@@ -1,0 +1,23 @@
+config XM_MIMON
+    tristate "CPU monitoring"
+    default n
+    help
+      Enable CPU monitoring functionality including
+      cpu netlink communication and cpu load notification.
+
+config MIMON_TASK_TRACK
+    tristate "Per-process CPU overuse tracking"
+    depends on XM_MIMON
+    default n
+    help
+      Per-process running time tracking with dual-rbtree detection.
+      Does not depend on MI_SCHED.
+
+config MIMON_TIME_STATS
+    tristate "CPU frequency time-in-state statistics"
+    depends on XM_MIMON
+    default n
+    help
+      Track per-CPU time spent at each frequency using the
+      cpu_frequency tracepoint. Initialized on demand when
+      bigcore monitoring is enabled.

@@ -14,6 +14,7 @@
 #include <linux/platform_device.h>
 #include <linux/slab.h>
 #include <linux/soc/qcom/qti_pmic_glink.h>
+#include <linux/delay.h>
 
 #include "drivers/usb/typec/ucsi/ucsi.h"
 
@@ -428,6 +429,7 @@ static int ucsi_qti_read(struct ucsi_dev *udev, unsigned int offset,
 {
 	struct ucsi_read_buf_req_msg ucsi_buf = { { 0 } };
 	int rc;
+	int retry_pcs = 0;
 
 	if (!validate_ucsi_msg(udev, offset, val_len))
 		return -EINVAL;
@@ -445,6 +447,21 @@ static int ucsi_qti_read(struct ucsi_dev *udev, unsigned int offset,
 	reinit_completion(&udev->read_ack);
 	rc = pmic_glink_write(udev->client, &ucsi_buf,
 					sizeof(ucsi_buf));
+
+	while(rc < 0 && retry_pcs < 10)
+	{
+		if (rc == -EAGAIN) {
+			pr_err("ucsi read failed, try read again %d\n", retry_pcs);
+			rc = pmic_glink_write(udev->client, &ucsi_buf,
+					sizeof(ucsi_buf));
+		} else {
+			pr_err("ucsi read failed,rc is other value, rc=%d\n", rc);
+			break;
+		}
+		msleep(50);
+		retry_pcs++;
+	}
+
 	if (rc < 0) {
 		pr_err("Error in sending message rc=%d\n", rc);
 		goto out;

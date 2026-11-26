@@ -24,8 +24,73 @@
 
 #include "qcom_dynamic_page_pool.h"
 
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+#include <trace/events/mi_low_lat_mem.h>
+EXPORT_TRACEPOINT_SYMBOL_GPL(mi_smart_refill_pool_shrink);
+#endif
+
 static LIST_HEAD(pool_list);
 static DEFINE_MUTEX(pool_list_lock);
+
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+struct dynamic_page_pool *mi_smart_refill_find_pool(int id)
+{
+	struct dynamic_page_pool *pool = NULL;
+	struct mi_smart_refill_data *data;
+	int found = 0;
+
+	mutex_lock(&pool_list_lock);
+	list_for_each_entry(pool, &pool_list, list) {
+		data = (struct mi_smart_refill_data *)(pool->sr_data);
+		if (IS_ERR_OR_NULL(data))
+			continue;
+		if (id == data->id) {
+			found = 1;
+			break;
+		}
+	}
+	mutex_unlock(&pool_list_lock);
+	if (found)
+		return pool;
+	else
+		return NULL;
+}
+EXPORT_SYMBOL_GPL(mi_smart_refill_find_pool);
+
+void mi_smart_refill_pools_init(struct list_head *list, int *dmabuf_pool_nums)
+{
+	struct dynamic_page_pool *pool = NULL;
+	struct mi_smart_refill_data *data;
+
+	*dmabuf_pool_nums = 0;
+	mutex_lock(&pool_list_lock);
+	list_for_each_entry(pool, &pool_list, list) {
+		data = (struct mi_smart_refill_data *)(pool->sr_data);
+		if (IS_ERR_OR_NULL(data))
+			continue;
+		if (data->active) {
+			list_add(&data->list, list);
+			(*dmabuf_pool_nums)++;
+		}
+	}
+	mutex_unlock(&pool_list_lock);
+}
+EXPORT_SYMBOL_GPL(mi_smart_refill_pools_init);
+
+void mi_smart_refill_update(void)
+{
+	struct dynamic_page_pool *pool = NULL;
+	struct mi_smart_refill_data *data;
+
+	list_for_each_entry(pool, &pool_list, list) {
+		data = (struct mi_smart_refill_data *)(pool->sr_data);
+		if (IS_ERR_OR_NULL(data))
+			continue;
+		data->count = atomic_read(&pool->count);
+	}
+}
+EXPORT_SYMBOL_GPL(mi_smart_refill_update);
+#endif
 
 void dynamic_page_pool_add(struct dynamic_page_pool *pool, struct page *page)
 {
@@ -84,6 +149,23 @@ int dynamic_page_pool_total(struct dynamic_page_pool *pool, bool high)
 	return count << pool->order;
 }
 
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+int mi_smart_refill_pool_init(struct dynamic_page_pool *pool)
+{
+	struct mi_smart_refill_data *data;
+
+	pool->sr_data = NULL;
+	pool->sr_data = kzalloc(sizeof(struct mi_smart_refill_data), GFP_KERNEL);
+	if (!pool->sr_data)
+		return -1;
+
+	data = (struct mi_smart_refill_data *)(pool->sr_data);
+	data->id = -1;
+	data->order = pool->order;
+	return 0;
+}
+#endif
+
 struct dynamic_page_pool *dynamic_page_pool_create(gfp_t gfp_mask, unsigned int order)
 {
 	struct dynamic_page_pool *pool = kmalloc(sizeof(*pool), GFP_KERNEL);
@@ -97,6 +179,10 @@ struct dynamic_page_pool *dynamic_page_pool_create(gfp_t gfp_mask, unsigned int 
 	pool->gfp_mask = gfp_mask | __GFP_COMP;
 	pool->order = order;
 	spin_lock_init(&pool->lock);
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+	if (mi_smart_refill_pool_init(pool))
+		return NULL;
+#endif
 
 	mutex_lock(&pool_list_lock);
 	list_add(&pool->list, &pool_list);
@@ -165,7 +251,10 @@ static int dynamic_page_pool_do_shrink(struct dynamic_page_pool *pool, gfp_t gfp
 
 	if (nr_to_scan == 0)
 		return dynamic_page_pool_total(pool, high);
-
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+	trace_mi_smart_refill_pool_shrink(pool->sr_data, pool->gfp_mask,
+			atomic_read(&pool->count), &nr_to_scan);
+#endif
 	while (freed < nr_to_scan) {
 		unsigned long flags;
 
@@ -279,11 +368,6 @@ struct dynamic_page_pool **dynamic_page_pool_create_pools(int vmid,
 	for (i = 0; i < NUM_ORDERS; i++) {
 		pool_list[i] = dynamic_page_pool_create(order_flags[i],
 							orders[i]);
-		pool_list[i]->vmid = vmid;
-		pool_list[i]->prerelease_callback = callback;
-		atomic_set(&pool_list[i]->count, 0);
-		pool_list[i]->last_low_watermark_ktime = 0;
-
 		if (IS_ERR_OR_NULL(pool_list[i])) {
 			int j;
 
@@ -295,6 +379,11 @@ struct dynamic_page_pool **dynamic_page_pool_create_pools(int vmid,
 			ret = -ENOMEM;
 			goto free_pool_arr;
 		}
+
+		pool_list[i]->vmid = vmid;
+		pool_list[i]->prerelease_callback = callback;
+		atomic_set(&pool_list[i]->count, 0);
+		pool_list[i]->last_low_watermark_ktime = 0;
 	}
 
 	return pool_list;

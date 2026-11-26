@@ -271,7 +271,6 @@ static inline bool _walt_can_migrate_task(struct task_struct *p, int dst_cpu,
 			wrq->walt_stats.nr_big_tasks < 2)
 			return false;
 	}
-
 	/* Don't detach task if dest cpu is halted */
 	if (cpu_halted(dst_cpu))
 		return false;
@@ -400,7 +399,6 @@ static int walt_lb_pull_tasks(int dst_cpu, int src_cpu,
 					!p->se.sched_delayed &&
 					need_active_lb(p, dst_cpu, src_cpu)) {
 				bool success;
-
 				active_balance = true;
 				src_rq->active_balance = 1;
 				src_rq->push_cpu = dst_cpu;
@@ -739,7 +737,11 @@ void walt_lb_tick(struct rq *rq)
 		goto out_unlock;
 
 	/* prevent active task migration to busy or same/lower capacity CPU */
-	if (!available_idle_cpu(new_cpu) || !check_for_higher_capacity(new_cpu, prev_cpu))
+	if (!available_idle_cpu(new_cpu) ||
+#if IS_ENABLED(CONFIG_OS_CPU_RTG_WALT)
+		!os_cpu_can_migrate_task(p, prev_cpu, new_cpu) ||
+#endif
+		!check_for_higher_capacity(new_cpu, prev_cpu))
 		goto out_unlock;
 
 	if (!is_min_possible_cluster_cpu(prev_cpu) && !task_fits_max(p, new_cpu))

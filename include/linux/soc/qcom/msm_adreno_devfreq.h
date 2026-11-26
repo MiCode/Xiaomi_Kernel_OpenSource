@@ -27,6 +27,16 @@ struct xstats {
 	unsigned long gpu_minfreq;
 };
 
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_GFLT
+struct devfreq_private_date {
+	int active_context_count;
+	u64 ram_time;
+	u64 ram_wait;
+};
+#endif
+// END Performance_TurboSched
+
 struct devfreq_msm_adreno_tz_data {
 	struct notifier_block nb;
 	struct {

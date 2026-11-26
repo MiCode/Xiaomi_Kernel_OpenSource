@@ -78,6 +78,7 @@ typedef void (*process_ed_fn)(struct qpace_event_descriptor *ed, int ed_index);
 
 DECLARE_STATIC_KEY_FALSE(qpace_drv_probed);
 
+
 #if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
 
 /*
@@ -167,6 +168,17 @@ size_t qpace_trigger_tr(int tr_num);
 void qpace_wait_for_tr_consumption(int tr_num, size_t nr_trigger, bool no_sleep);
 
 /*
+ * qpace_signal_tr_consumption() - Signal the ring_has_events completion for @tr_num
+ * @tr_num: Transfer ring whose event ring completion should be signaled
+ *
+ * Force-wake any thread blocked in qpace_wait_for_tr_consumption(@tr_num, false).
+ * Intended for teardown paths (e.g. kthread stop) where the consumer thread
+ * may be sleeping on the completion and needs to be unblocked so kthread_stop()
+ * can make progress.
+ */
+void qpace_signal_tr_consumption(int tr_num);
+
+/*
  * qpace_consume_er() - process completed event descriptors in the event ring @er_num
  * @er_num: Event ring for which we want process completed event descriptors
  * @success_handler: Callback for processing a successful event
@@ -246,7 +258,7 @@ static inline size_t qpace_trigger_tr(int tr_num)
 
 static inline void qpace_wait_for_tr_consumption(int tr_num, size_t nr_trigger, bool no_sleep)
 {
-
+	
 }
 
 static inline int qpace_consume_er(int er_num,

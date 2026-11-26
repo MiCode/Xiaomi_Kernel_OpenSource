@@ -1040,6 +1040,14 @@ static int clk_debug_pineapple_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+	// MIUI ADD: Performance_TurboSched
+	ret = clk_mc_cc_debug_register(&mc_cc_debug_mux.hw);
+	if (ret) {
+		dev_err(&pdev->dev, "Could not register mc cc clocks\n");
+		return ret;
+	}
+	// END Performance_TurboSched
+
 	dev_info(&pdev->dev, "Registered debug measure clocks\n");
 
 	return ret;

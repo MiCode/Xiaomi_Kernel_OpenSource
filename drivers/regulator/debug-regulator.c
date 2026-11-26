@@ -602,6 +602,8 @@ static int _regulator_is_enabled(struct regulator_dev *rdev)
 	return rdev->desc->ops->is_enabled(rdev);
 }
 
+
+
 static void regulator_debug_print_enabled(struct regulator_dev *rdev)
 {
 	struct regulator *reg;
@@ -629,10 +631,10 @@ static void regulator_debug_print_enabled(struct regulator_dev *rdev)
 	else
 		pr_info("%s[%u]\n", rdev_name(rdev), rdev->use_count);
 
-	/* Print a header if there are consumers. */
 	if (rdev->open_count)
 		pr_info("  %-32s EN    Min_uV   Max_uV  load_uA\n",
 			"Device-Supply");
+
 
 	list_for_each_entry(reg, &rdev->consumer_list, list) {
 		if (reg->supply_name)
@@ -645,6 +647,7 @@ static void regulator_debug_print_enabled(struct regulator_dev *rdev)
 			reg->voltage[PM_SUSPEND_ON].min_uV,
 			reg->voltage[PM_SUSPEND_ON].max_uV,
 			reg->uA_load);
+
 	}
 }
 
@@ -718,6 +721,8 @@ static int __init regulator_debug_init(void)
 		pr_err("%s: unable to create regulator debug_suspend debugfs directory, ret=%d\n",
 			__func__, ret);
 	}
+
+
 
 	return 0;
 }

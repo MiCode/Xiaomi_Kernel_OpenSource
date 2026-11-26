@@ -1,0 +1,22 @@
+shuntian_perf_config = {
+    # keep sorted
+    "CONFIG_FINGERPRINT_MI_FP": "m",
+    "CONFIG_SIDE_FINGERPRINT": "y",
+    "CONFIG_IR_SPI": "m",
+    "CONFIG_MI_POWER_SAVE": "m",
+    "CONFIG_MILLET_BINDER_GKI": "m",
+    "CONFIG_MILLET_CORE": "m",
+    "CONFIG_MILLET_PKG": "m",
+    "CONFIG_MILLET_HS": "m",
+    "CONFIG_MILLET_BINDER": "m",
+    "CONFIG_MILLET_SIG": "m",
+    "CONFIG_MILLET_CGROUP": "m",
+    "CONFIG_DEVICE_MODULES_DIO_DMABUF_MAPPER": "m",
+    "CONFIG_MI_CAM_WALT": "y",
+    "CONFIG_MCA_EXTERNAL_WIRELESS_NU1677": "m",
+    "CONFIG_FM_NTAG_I2C": "y",
+    "CONFIG_MCA_UT_TEST": "m",
+    "CONFIG_ZSMALLOC": "m",
+    "CONFIG_MI_DMABUF_DIO": "m",
+    "CONFIG_USB_F_RNDIS": "m",
+}

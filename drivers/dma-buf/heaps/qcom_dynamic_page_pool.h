@@ -23,6 +23,9 @@
 #include <linux/mutex.h>
 #include <linux/shrinker.h>
 #include <linux/types.h>
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+#include <linux/os-mem/mi_low_lat_mem/mi_dmabuf_smart_refill.h>
+#endif
 
 #define HIGH_ORDER_GFP  (((GFP_HIGHUSER | __GFP_ZERO | __GFP_NOWARN \
 				| __GFP_NORETRY) & ~__GFP_RECLAIM) \
@@ -91,7 +94,13 @@ struct dynamic_page_pool {
 	struct list_head list;
 	int vmid;
 	prerelease_callback prerelease_callback;
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+	void *sr_data;
+#endif
 };
+#if IS_ENABLED(CONFIG_MI_LOW_LAT_MEM)
+extern struct dynamic_page_pool *mi_smart_refill_find_pool(int id);
+#endif
 
 struct dynamic_page_pool **dynamic_page_pool_create_pools(int vmid,
 							  prerelease_callback callback);

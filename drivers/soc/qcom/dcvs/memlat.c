@@ -35,6 +35,15 @@
 #include <linux/qcom_scmi_vendor.h>
 #include <linux/cpu_phys_log_map.h>
 #include "trace-dcvs.h"
+#include <linux/suspend.h>
+#include <trace/events/power.h>
+#include <linux/list.h>
+
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_DFLT
+#include <linux/mi_soc.h>
+#endif
+// END Performance_TurboSched
 
 #define MAX_MEMLAT_GRPS	NUM_DCVS_HW_TYPES
 #define FP_NAME		"memlat_fp"
@@ -195,6 +204,8 @@ struct memlat_mon {
 	bool				is_compute;
 	u32				index;
 	struct mutex			sysfs_lock;
+	//node
+	struct list_head		node;
 };
 
 struct memlat_group {
@@ -247,11 +258,41 @@ struct memlat_dev_data {
 	struct scmi_protocol_handle	*ph;
 	bool				subsampling_enabled;
 	u32				cpucp_log_level;
+	//list
+	struct list_head		store_min_freq_list;
+	struct work_struct		store_min_freq_work;
 };
 
 static struct memlat_dev_data		*memlat_data;
 static DEFINE_PER_CPU(struct cpu_stats *, sampling_stats);
 static DEFINE_MUTEX(memlat_lock);
+
+bool skip_thaw_process = false;
+
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_DFLT
+extern void mi_dflt_process_raw_ctrs_hook(int dflt_cpu, u64 cycle_data, u64 stall_data);
+extern void mi_dflt_update_memlat_fp_vote_hook(struct dcvs_freq * voted_freqs, int grp);
+extern void mi_dflt_calculate_dflt_lantancy_hook(int hw_type, int cpu, s64 delta_us, u64 instructions, u64 miss, u64 cycles);
+extern void mi_dflt_calculate_mon_sampling_freq_hook(cpumask_t cpus, int hw_type);
+extern int mi_dflt_get_latency_enable(void);
+extern int mi_dflt_get_latency_enable_from_user(void);
+extern int mi_dflt_set_latency_enable(int new_dflt_latency_enable);
+extern void mi_dflt_set_latency_sample_start(bool new_dflt_latency_sample_start);
+extern bool mi_dflt_get_latency_sample_start(void);
+extern void mi_dflt_set_latency_vote_start(bool new_dflt_latency_vote_start);
+extern bool mi_dflt_get_latency_vote_start(void);
+extern void register_mi_dflt_lat_update_cb(mi_dflt_lat_update_cb f, struct hrtimer *timer, mi_dflt_lat_cal_cb cal_f);
+extern void unregister_mi_dflt_lat_update_cb(void);
+
+extern int mist_ddr_vote_enable(void);
+
+#endif
+
+
+static int dflt_debug = 0;
+module_param(dflt_debug, uint, 0644);
+// END Performance_TurboSched
 
 struct qcom_memlat_attr {
 	struct attribute		attr;
@@ -369,6 +410,53 @@ static ssize_t store_##name(struct kobject *kobj,                      \
 		return count;                                                   \
 }
 
+void set_min_freq_ddr(void)
+{
+	struct memlat_mon *mon;
+	struct memlat_mon *tmp;
+	struct memlat_group *grp;
+	struct scalar_param_msg msg;
+	const struct qcom_scmi_vendor_ops *ops =  memlat_data->ops;
+	int ret;
+
+	list_for_each_entry_safe(mon, tmp, &memlat_data->store_min_freq_list, node) {
+		grp = mon->memlat_grp;
+		//mon->min_freq
+		pr_err("%s hw_type:%d, index:%u min_freq:%u\n", __func__, grp->hw_type, mon->index, mon->min_freq);
+		if ((mon->type & CPUCP_MON) && ops) {
+			msg.hw_type = grp->hw_type;
+			msg.mon_idx = mon->index;
+			msg.val = mon->min_freq;
+			ret = ops->set_param(memlat_data->ph, &msg, MEMLAT_ALGO_STR, MEMLAT_SET_MIN_FREQ, sizeof(msg));
+			if (ret < 0)
+				printk_deferred(KERN_ERR "freq:%u set min_freq failed ret = %u\n", mon->min_freq, ret);
+		}
+		list_del(&mon->node);
+	}
+}
+
+
+static void memlat_suspend_trace(void *unused, const char *action,
+				   int event, bool start) {
+	//start: true thaw_process begin; false thaw_process end
+	if (!strcmp("thaw_processes", action)) {
+		if (start) {
+			skip_thaw_process = true;
+			pr_info("thaw_process begin");
+                } else {
+			skip_thaw_process = false;
+			//set_min_freq_ddr();
+			queue_work(memlat_data->memlat_wq, &memlat_data->store_min_freq_work);
+			pr_info("thaw_process end");
+		}
+	}
+}
+
+static void memlat_store_min_freq_work(struct work_struct *work)
+{
+	set_min_freq_ddr();
+}
+
 static ssize_t store_min_freq(struct kobject *kobj,
 			struct attribute *attr, const char *buf,
 			size_t count)
@@ -376,6 +464,7 @@ static ssize_t store_min_freq(struct kobject *kobj,
 	int ret;
 	unsigned int freq;
 	struct memlat_mon *mon = to_memlat_mon(kobj);
+  	struct memlat_mon *tmp;
 	struct memlat_group *grp = mon->memlat_grp;
 	struct scalar_param_msg msg;
 	const struct qcom_scmi_vendor_ops *ops =  memlat_data->ops;
@@ -383,8 +472,23 @@ static ssize_t store_min_freq(struct kobject *kobj,
 	ret = kstrtouint(buf, 10, &freq);
 	if (ret < 0)
 		return ret;
+
 	freq = max(freq, grp->hw_min_freq);
 	freq = min(freq, mon->max_freq);
+
+	if (skip_thaw_process) {
+		list_for_each_entry(tmp, &memlat_data->store_min_freq_list, node) {
+			if (tmp->index == mon->index) {
+				mon->min_freq = freq;
+				return count;
+			}
+		}
+		list_add(&mon->node, &memlat_data->store_min_freq_list);
+		mon->min_freq = freq;
+		return count;
+	}
+
+
 	mutex_lock(&mon->sysfs_lock);
 	if ((mon->type & CPUCP_MON) && ops) {
 		msg.hw_type = grp->hw_type;
@@ -393,7 +497,9 @@ static ssize_t store_min_freq(struct kobject *kobj,
 		ret = ops->set_param(memlat_data->ph,
 				&msg, MEMLAT_ALGO_STR, MEMLAT_SET_MIN_FREQ, sizeof(msg));
 		if (ret < 0) {
-			pr_err("failed to set min_freq :%d\n", ret);
+			//pr_err("failed to set min_freq :%d\n", ret);
+			printk_deferred(KERN_ERR "%s task:%s:%d:%d freq:%u set min_freq failed ret = %d\n", __func__, current->comm,
+					current->pid, current->tgid, freq, ret);
 			mutex_unlock(&mon->sysfs_lock);
 			return ret;
 		}
@@ -435,6 +541,37 @@ static ssize_t store_max_freq(struct kobject *kobj,
 	mon->max_freq = freq;
 	mutex_unlock(&mon->sysfs_lock);
 	return count;
+}
+
+static ssize_t store_skip_thaw_process_debug(struct kobject *kobj,
+			struct attribute *attr, const char *buf,
+			size_t count)
+{
+	int ret;
+	int start;
+
+	ret = kstrtouint(buf, 10, &start);
+	if (ret < 0)
+		return ret;
+
+	if (start)
+		skip_thaw_process = true;
+	else {
+		skip_thaw_process = false;
+		//set_min_freq_ddr();
+          	queue_work(memlat_data->memlat_wq, &memlat_data->store_min_freq_work);
+	}
+
+	return count;
+}
+
+static ssize_t show_skip_thaw_process_debug(struct kobject *kobj,
+			struct attribute *attr, char *buf)
+{
+	int ret;
+
+	ret = scnprintf(buf, PAGE_SIZE, "%d\n", skip_thaw_process);
+	return ret;
 }
 
 static ssize_t show_freq_map(struct kobject *kobj,
@@ -619,8 +756,10 @@ static ssize_t store_subsampling_enabled(struct kobject *kobj,
 	val = input ? 1 : 0;
 
 	mutex_lock(&memlat_lock);
-	if (val == memlat_data->subsampling_enabled)
+	if (val == memlat_data->subsampling_enabled) {
+		mutex_unlock(&memlat_lock);
 		goto out;
+	}
 
 	ret = ops->set_param(memlat_data->ph, &val, MEMLAT_ALGO_STR,
 				MEMLAT_SET_SUBSAMPLING_ENABLED, sizeof(val));
@@ -750,6 +889,7 @@ MEMLAT_ATTR_RW(wb_pct_thres);
 MEMLAT_ATTR_RW(wb_filter_ipm);
 MEMLAT_ATTR_RW(freq_scale_ceil_mhz);
 MEMLAT_ATTR_RW(freq_scale_floor_mhz);
+MEMLAT_ATTR_RW(skip_thaw_process_debug);
 
 static struct attribute *memlat_settings_attrs[] = {
 	&sample_ms.attr,
@@ -773,6 +913,7 @@ ATTRIBUTE_GROUPS(memlat_grp);
 
 static struct attribute *memlat_mon_attrs[] = {
 	&min_freq.attr,
+	&skip_thaw_process_debug.attr,
 	&max_freq.attr,
 	&freq_map.attr,
 	&cur_freq.attr,
@@ -878,6 +1019,12 @@ static void calculate_sampling_stats(void)
 	ktime_t now = ktime_get();
 	s64 delta_us, update_us;
 
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	u64 inst, miss, cycles;
+	#endif
+	// END Performance_TurboSched
+
 	update_us = ktime_us_delta(now, memlat_data->last_update_ts);
 	memlat_data->last_update_ts = now;
 
@@ -891,14 +1038,30 @@ static void calculate_sampling_stats(void)
 		level++;
 	}
 
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	if (mi_dflt_get_latency_enable()) {
+		mi_dflt_set_latency_vote_start(false);
+	}
+	#endif
+	// END Performance_TurboSched
+
 	for_each_possible_cpu(cpu) {
 		stats = per_cpu(sampling_stats, cpu);
 		delta = &stats->delta;
 		/* use update_us and now to synchronize idle cpus */
 		if (stats->idle_sample) {
+			// MIUI ADD: Performance_TurboSched
+			if(dflt_debug)
+				pr_err("mist 22 calculate_sampling_stats idle_sample \n");
+			// END Performance_TurboSched
 			delta_us = update_us;
 			stats->last_sample_ts = now;
 		} else {
+			// MIUI ADD: Performance_TurboSched
+			if(dflt_debug == 3)
+				pr_err("mist 33 calculate_sampling_stats normal \n");
+			// END Performance_TurboSched
 			delta_us = ktime_us_delta(stats->sample_ts,
 							stats->last_sample_ts);
 			stats->last_sample_ts = stats->sample_ts;
@@ -963,6 +1126,17 @@ static void calculate_sampling_stats(void)
 					stats->freq_mhz, stats->be_stall_pct,
 					stats->wb_pct[grp], stats->ipm[grp],
 					stats->fe_stall_pct);
+
+			// MIUI ADD: Performance_TurboSched
+			#ifdef CONFIG_MI_SOC_DFLT
+			if (mi_dflt_get_latency_enable()) {
+				inst = delta->common_ctrs[INST_IDX];
+				miss = delta->grp_ctrs[grp][MISS_IDX];
+				cycles = delta->common_ctrs[CYC_IDX];
+				mi_dflt_calculate_dflt_lantancy_hook(grp, cpu, delta_us, inst, miss, cycles);
+			}
+			#endif
+			// END Performance_TurboSched
 
 		}
 		memcpy(&stats->prev, &stats->curr, sizeof(stats->curr));
@@ -1054,6 +1228,14 @@ static void calculate_mon_sampling_freq(struct memlat_mon *mon)
 	}
 
 	mon->cur_freq = max_memfreq;
+
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	if (mi_dflt_get_latency_enable()) {
+		mi_dflt_calculate_mon_sampling_freq_hook(mon->cpus, hw);
+	}
+	#endif
+	// END Performance_TurboSched
 }
 
 /*
@@ -1108,6 +1290,13 @@ static void update_memlat_fp_vote(int cpu, u32 *fp_freqs)
 			continue;
 		voted_freqs[grp].ib = max_freqs[grp];
 		voted_freqs[grp].hw_type = grp;
+		// MIUI ADD: Performance_TurboSched
+		#ifdef CONFIG_MI_SOC_DFLT
+		if (mi_dflt_get_latency_enable()) {
+			mi_dflt_update_memlat_fp_vote_hook(voted_freqs, grp);
+		}
+		#endif
+		// END Performance_TurboSched
 	}
 	ret = qcom_dcvs_update_votes(FP_NAME, voted_freqs, commit_mask,
 							DCVS_FAST_PATH);
@@ -1186,8 +1375,46 @@ static void memlat_jiffies_update_cb(void *unused, void *extra)
 
 	if (unlikely(!memlat_data->inited))
 		return;
+	// MIUI ADD: Performance_TurboSched
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	if (mi_dflt_get_latency_enable()) {
+		if(!mist_ddr_vote_enable()) {
+			return;
+		}
+		if (mi_dflt_get_latency_vote_start()) {
+			if (delta_ns < ms_to_ktime(5)) {
+				pr_err(" %s enter, repeat vote\n", __func__);
+				return;
+			}
+
+			if(dflt_debug)
+				pr_info(" %s  enter, valid vote\n", __func__);
+
+			mi_dflt_set_latency_vote_start(false);
+
+			if (hrtimer_active(&memlat_data->timer)) {
+				pr_err(" %s enter, repeat timer\n", __func__);
+				return;
+				//hrtimer_cancel(&memlat_data->timer);
+			}
+
+			hrtimer_start(&memlat_data->timer,  ms_to_ktime(0),
+							HRTIMER_MODE_REL_PINNED);
+			memlat_data->last_jiffy_ts = now;
+		}
+		return;
+	}
+	#endif
+	// END Performance_TurboSched
 
 	if (delta_ns > ms_to_ktime(memlat_data->sample_ms)) {
+		// MIUI ADD: Performance_TurboSched
+		if(dflt_debug)
+		    pr_err("%s mist, normal vote delta_ns %lld\n", __func__, delta_ns);
+		// END Performance_TurboSched
+		// END Performance_TurboSched
+
 		hrtimer_start(&memlat_data->timer, MEMLAT_UPDATE_DELAY,
 						HRTIMER_MODE_REL_PINNED);
 		memlat_data->last_jiffy_ts = now;
@@ -1206,6 +1433,11 @@ static void process_raw_ctrs(struct cpu_stats *stats)
 	struct memlat_group *memlat_grp;
 	u32 event_id;
 	u64 ev_data;
+
+	// MIUI ADD: Performance_TurboSched
+	if(dflt_debug)
+		pr_err("mist 44 process_raw_ctrs  num_evs%d\n",  raw_ctrs->num_evs);
+	// END Performance_TurboSched
 
 	for (i = 0; i < raw_ctrs->num_evs; i++) {
 		event_id = raw_ctrs->event_ids[i];
@@ -1245,7 +1477,23 @@ static void memlat_pmu_idle_cb(struct qcom_pmu_data *data, int cpu, int state)
 		return;
 
 	spin_lock_irqsave(&stats->ctrs_lock, flags);
+
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	if(mi_dflt_get_latency_enable()) {
+		spin_unlock_irqrestore(&stats->ctrs_lock, flags);
+		return;
+	}
+	#endif
+	// END Performance_TurboSched
+
 	memcpy(&stats->raw_ctrs, data, sizeof(*data));
+
+	// MIUI ADD: Performance_TurboSched
+	if(dflt_debug == 5)
+		pr_err("mist 55 memlat_pmu_idle_cb %d \n", cpu);
+	// END Performance_TurboSched
+
 	process_raw_ctrs(stats);
 	stats->idle_sample = true;
 	spin_unlock_irqrestore(&stats->ctrs_lock, flags);
@@ -1255,6 +1503,94 @@ static struct qcom_pmu_notif_node memlat_idle_notif = {
 	.idle_cb = memlat_pmu_idle_cb,
 };
 
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_DFLT
+static void mi_dflt_latency_update_cb(int cpu, ktime_t new_time, struct qcom_pmu_data *stats)
+{
+    int ret, cur_cpu = cpu;
+	struct cpu_stats *cur_stats = per_cpu(sampling_stats, cur_cpu);
+    struct cpu_stats *stats_new;
+	int cpu_new,level = 0;
+	ktime_t now = ktime_get();
+	unsigned long flags;
+
+	//if (!mi_dflt_get_latency_sample_start())
+	//	return;
+
+	if (unlikely(!memlat_data->inited))
+		return;
+
+	spin_lock_irqsave(&cur_stats->ctrs_lock, flags);
+	//mi_dflt_set_latency_sample_start(false);
+
+	if(!mi_dflt_get_latency_enable_from_user()) {
+
+		spin_unlock_irqrestore(&cur_stats->ctrs_lock, flags);
+
+		local_irq_save(flags);
+		for_each_possible_cpu(cpu_new) {
+			stats_new = per_cpu(sampling_stats, cpu_new);
+			if (level == 0)
+				spin_lock(&stats_new->ctrs_lock);
+			else
+				spin_lock_nested(&stats_new->ctrs_lock, level);
+			level++;
+		}
+		mi_dflt_set_latency_enable(0);
+
+		for_each_possible_cpu(cpu_new) {
+			stats_new = per_cpu(sampling_stats, cpu_new);
+			spin_unlock(&stats_new->ctrs_lock);
+		}
+		local_irq_restore(flags);
+		return;
+	}
+
+	if(dflt_debug)
+		pr_err("mist 0714 mi_dflt_latency_update_cb on cpu%d now:%llu ,new_time: %llu \n", cpu, ktime_to_us(now) ,ktime_to_us(new_time));
+
+	cur_stats->sample_ts = now;
+	cur_stats->idle_sample = false;
+	cur_stats->raw_ctrs.num_evs = 0;
+	ret = qcom_pmu_read_all_local(&cur_stats->raw_ctrs);
+	if (ret < 0 || cur_stats->raw_ctrs.num_evs == 0) {
+		pr_err("error reading pmu counters on cpu%d: %d\n", cur_cpu, ret);
+	} else {
+		process_raw_ctrs(cur_stats);
+		mi_dflt_process_raw_ctrs_hook(cur_cpu, cur_stats->raw_ctrs.ev_data[1], cur_stats->raw_ctrs.ev_data[3]);
+	}
+
+	spin_unlock_irqrestore(&cur_stats->ctrs_lock, flags);
+
+	//memlat_data->last_jiffy_ts = now;
+	//calculate_sampling_stats();
+	//queue_work(memlat_data->memlat_wq, &memlat_data->work);
+
+    /*
+	struct cpu_stats *cur_stats;
+	ktime_t now = ktime_get();
+
+	if (unlikely(!memlat_data->inited))
+		return;
+
+	pr_err("mist 44 mi_dflt_latency_update_cb on cpu%d now:%llu ,new_time: %llu \n", cpu, ktime_to_us(now) ,ktime_to_us(new_time));
+
+
+	if(cpu == 8) {
+		memlat_data->last_jiffy_ts = now;
+		calculate_sampling_stats();
+		queue_work(memlat_data->memlat_wq, &memlat_data->work);
+	} else {
+		cur_stats = per_cpu(sampling_stats, cpu);
+		cur_stats->sample_ts = now;
+		cur_stats->idle_sample = false;
+		memcpy(&cur_stats->raw_ctrs, stats, sizeof(*stats));
+		process_raw_ctrs(cur_stats);
+	}*/
+}
+#endif
+// END Performance_TurboSched
+
 static void memlat_sched_tick_cb(void *unused, struct rq *rq)
 {
 	int ret, cpu = smp_processor_id();
@@ -1263,13 +1599,61 @@ static void memlat_sched_tick_cb(void *unused, struct rq *rq)
 	s64 delta_ns;
 	unsigned long flags;
 
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	int level  = 0;
+	#endif
+	// END Performance_TurboSched
 	if (unlikely(!memlat_data->inited))
 		return;
 
 	spin_lock_irqsave(&stats->ctrs_lock, flags);
+	// MIUI DEL: Performance_TurboSched
+	// move delta_ns behind dflt logic
+	// delta_ns = now - stats->last_sample_ts + HALF_TICK_NS;
+	// END Performance_TurboSched
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+
+    if(mi_dflt_get_latency_enable()) {
+		goto out;
+	}
+
+	if(mi_dflt_get_latency_enable_from_user()) {
+
+		spin_unlock_irqrestore(&stats->ctrs_lock, flags);
+
+		local_irq_save(flags);
+		for_each_possible_cpu(cpu) {
+			stats = per_cpu(sampling_stats, cpu);
+			if (level == 0)
+				spin_lock(&stats->ctrs_lock);
+			else
+				spin_lock_nested(&stats->ctrs_lock, level);
+			level++;
+		}
+		mi_dflt_set_latency_enable(1);
+
+		for_each_possible_cpu(cpu) {
+			stats = per_cpu(sampling_stats, cpu);
+			spin_unlock(&stats->ctrs_lock);
+		}
+		local_irq_restore(flags);
+		return;
+	}
+	#endif
+
 	delta_ns = now - stats->last_sample_ts + HALF_TICK_NS;
+	// END Performance_TurboSched
+
 	if (delta_ns < ms_to_ktime(memlat_data->sample_ms))
 		goto out;
+
+	// MIUI ADD: Performance_TurboSched
+	if(dflt_debug)
+		pr_err("mist 33 memlat_sched_tick_cb %d \n" , cpu);
+	// END Performance_TurboSched
+
 	stats->sample_ts = now;
 	stats->idle_sample = false;
 	stats->raw_ctrs.num_evs = 0;
@@ -1383,6 +1767,7 @@ static int memlat_sampling_init(void)
 		return -ENOMEM;
 	}
 	INIT_WORK(&memlat_data->work, &memlat_update_work);
+	INIT_WORK(&memlat_data->store_min_freq_work, &memlat_store_min_freq_work);
 
 	hrtimer_init(&memlat_data->timer, CLOCK_MONOTONIC, HRTIMER_MODE_REL);
 	memlat_data->timer.function = memlat_hrtimer_handler;
@@ -1407,6 +1792,12 @@ static int memlat_sampling_enable(void)
 	}
 
 	register_trace_android_vh_scheduler_tick(memlat_sched_tick_cb, NULL);
+
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	register_mi_dflt_lat_update_cb(mi_dflt_latency_update_cb, &memlat_data->timer, calculate_sampling_stats);
+	#endif
+	// END Performance_TurboSched
 	qcom_pmu_idle_register(&memlat_idle_notif);
 
 	return 0;
@@ -1809,6 +2200,12 @@ static int memlat_dev_probe(struct platform_device *pdev)
 		return ret;
 	}
 
+
+	ret = register_trace_suspend_resume(memlat_suspend_trace, NULL);
+	if (ret < 0)
+		dev_err(dev, "failed to register trace suspend resume: %d\n", ret);
+
+	INIT_LIST_HEAD(&dev_data->store_min_freq_list);
 	memlat_data = dev_data;
 
 	return 0;

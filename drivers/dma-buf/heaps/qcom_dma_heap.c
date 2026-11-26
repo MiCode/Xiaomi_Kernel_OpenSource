@@ -19,6 +19,12 @@
 #include "qcom_secure_system_heap.h"
 #include "qcom_dma_heap_priv.h"
 #include "qcom_system_movable_heap.h"
+#if IS_ENABLED(CONFIG_MI_EXTEND_POOL)
+#include "dpool.h"
+#endif
+
+#define CREATE_TRACE_POINTS
+#include <trace/events/mi_low_lat_mem.h>
 
 /*
  * We cache the file ops used by DMA-BUFs so that a user with a struct file
@@ -163,6 +169,12 @@ static struct platform_driver qcom_dma_heap_driver = {
 
 static int __init init_heap_driver(void)
 {
+#if IS_ENABLED(CONFIG_MI_EXTEND_POOL)
+	int ret = dpool_init();
+	if (ret)
+		pr_err("Failed to init extent pool: %d\n", ret);
+#endif
+
 	return platform_driver_register(&qcom_dma_heap_driver);
 }
 module_init(init_heap_driver);

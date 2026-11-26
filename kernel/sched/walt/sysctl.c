@@ -35,6 +35,12 @@ static int max_nr_pipeline = MAX_NR_PIPELINE;
 static unsigned int min_cfs_boost_prio = 99;
 static unsigned int max_cfs_boost_prio = 119;
 
+//MIUI ADD: Task_Attribute_Sched
+/* Callback function pointer for task_attribute.ko cluster packing, NULL when module not loaded */
+miui_cluster_packing_fn __rcu miui_cluster_packing_callback;
+EXPORT_SYMBOL_GPL(miui_cluster_packing_callback);
+//END Task_Attribute_Sched
+
 char *cgroup_names[ANDROID_CGROUPS] = {"", "top-app", "foreground", "background"};
 unsigned int sysctl_sched_topapp_updownmigrate_0[NUM_UPDOWN_SETTINGS];
 unsigned int sysctl_sched_topapp_updownmigrate_1[NUM_UPDOWN_SETTINGS];
@@ -157,6 +163,12 @@ unsigned int sysctl_topapp_weight_pct;
 
 /* range is [1 .. INT_MAX] */
 static int sysctl_task_read_pid = 1;
+
+// MIUI ADD: Camera_CamSched
+#ifdef CONFIG_MI_CAM_WALT
+int sysctl_sched_freq_cam_cpu02_pressure_enable = 0;
+#endif
+// END Camera_CamSched
 
 static int walt_proc_group_thresholds_handler(const struct ctl_table *table, int write,
 				       void __user *buffer, size_t *lenp,
@@ -2448,6 +2460,19 @@ static struct ctl_table walt_table[] = {
 		.extra1		= SYSCTL_ZERO,
 		.extra2		= SYSCTL_INT_MAX,
 	},
+//MIUI ADD: Camera_CamSched
+#ifdef CONFIG_MI_CAM_WALT
+	{
+		.procname	= "sched_freq_cam_cpu_pressure_enable",
+		.data		= &sysctl_sched_freq_cam_cpu02_pressure_enable,
+		.maxlen		= sizeof(int),
+		.mode		= 0644,
+		.proc_handler	= proc_dointvec_minmax,
+		.extra1		= SYSCTL_ZERO,
+		.extra2		= SYSCTL_ONE,
+	},
+#endif
+//END Camera_CamSched
 	{
 		.procname	= "sched_topapp_weight_pct",
 		.data		= &sysctl_topapp_weight_pct,

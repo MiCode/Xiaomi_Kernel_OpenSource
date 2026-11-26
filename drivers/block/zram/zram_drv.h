@@ -52,6 +52,9 @@ enum zram_pageflags {
 	ZRAM_IDLE,	/* not accessed page since last idle marking */
 	ZRAM_INCOMPRESSIBLE, /* none of the algorithms could compress it */
 
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+	ZRAM_OFFLOADED, /* page was offloaded by hardware */
+#endif
 	ZRAM_COMP_PRIORITY_BIT1, /* First bit of comp priority index */
 	ZRAM_COMP_PRIORITY_BIT2, /* Second bit of comp priority index */
 
@@ -66,7 +69,7 @@ struct zram_table_entry {
 		unsigned long handle;
 		unsigned long element;
 	};
-	unsigned int flags;
+	unsigned long flags;
 	spinlock_t lock;
 #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
 	ktime_t ac_time;
@@ -140,4 +143,5 @@ struct zram {
 	struct dentry *debugfs_dir;
 #endif
 };
+
 #endif

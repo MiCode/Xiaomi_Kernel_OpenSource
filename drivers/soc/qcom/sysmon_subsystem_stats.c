@@ -1713,6 +1713,31 @@ static int master_cdsp_stats_show(struct seq_file *s, void *d)
 
 DEFINE_SHOW_ATTRIBUTE(master_cdsp_stats);
 
+static ssize_t cdsp_power_stats_show(struct device *dev,
+				struct device_attribute *attr, char *buf)
+{
+	struct sysmon_smem_power_stats stats = {0};
+	int i, len = 0;
+
+	if (!g_sysmon_stats.smem_init_cdsp)
+		sysmon_smem_init_cdsp();
+
+	if (!g_sysmon_stats.sysmon_power_stats_cdsp)
+		return -ENODATA;
+
+	if (sysmon_stats_query_power_residency(CDSP, &stats))
+		return -EIO;
+
+	for (i = 0; i < SYSMON_POWER_STATS_MAX_CLK_LEVELS; i++) {
+		if (stats.clk_arr[i])
+			len += sysfs_emit_at(buf, len, "%u %u\n",
+					stats.clk_arr[i], stats.active_time[i]);
+	}
+
+	return len;
+}
+static DEVICE_ATTR_RO(cdsp_power_stats);
+
 static long dsp_utilization_stats_ioctl(struct file *file, unsigned int ioctl_num,
 			unsigned long ioctl_params)
 {
@@ -1838,13 +1863,17 @@ static int  __init sysmon_stats_init(void)
 		goto class_bail;
 	}
 
-	if (IS_ERR(device_create(me->dev_class, NULL,
+	me->dev = device_create(me->dev_class, NULL,
 						MKDEV(MAJOR(me->devno), 0),
 						NULL,
-						SUBSYSTEMSTATS_DEVICE_NAME_LOCAL))) {
+						SUBSYSTEMSTATS_DEVICE_NAME_LOCAL);
+	if (IS_ERR(me->dev)) {
 		pr_err("Cannot create subsystem stats Device\n");
 		goto device_bail;
 	}
+
+	if (device_create_file(me->dev, &dev_attr_cdsp_power_stats))
+		pr_err("Failed to create cdsp_power_stats sysfs node\n");
 
 	pr_debug("Subsystem stats device inserted\n");
 	return 0;
@@ -1863,6 +1892,7 @@ debugfs_bail:
 static void __exit sysmon_stats_exit(void)
 {
 	debugfs_remove_recursive(g_sysmon_stats.debugfs_dir);
+	device_remove_file(g_subsystem_stats.dev, &dev_attr_cdsp_power_stats);
 	device_destroy(g_subsystem_stats.dev_class, g_subsystem_stats.sysmon_cdev.dev);
 	class_destroy(g_subsystem_stats.dev_class);
 	cdev_del(&g_subsystem_stats.sysmon_cdev);

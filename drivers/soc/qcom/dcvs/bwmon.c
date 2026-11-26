@@ -28,6 +28,12 @@
 #include "bwmon.h"
 #include "trace-dcvs.h"
 
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_DFLT
+#include <linux/mi_soc.h>
+#endif
+// END Performance_TurboSched
+
 static LIST_HEAD(hwmon_list);
 static DEFINE_SPINLOCK(list_lock);
 static DEFINE_SPINLOCK(sample_irq_lock);
@@ -391,6 +397,17 @@ static BWMON_ATTR_RW(sched_boost_freq);
 show_list_attr(mbps_zones, NUM_MBPS_ZONES);
 store_list_attr(mbps_zones, NUM_MBPS_ZONES, 0U, UINT_MAX);
 static BWMON_ATTR_RW(mbps_zones);
+
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_DFLT
+extern void mi_dflt_set_bwmon_sample_start(int hw_type, bool new_dflt_bwmon_sample_start);
+extern void mi_dflt_bwmon_update_cur_freq_hook(u32 new_dflt_ib, int hw_type);
+extern bool mi_dflt_get_bwmon_sample_start(int hw_type);
+extern int mi_dflt_get_bwmon_enable(void);
+extern void register_mi_dflt_bw_update_cb(mi_dflt_bw_update_cb f);
+extern void unregister_mi_dflt_bw_update_cb(void);
+#endif
+// END Performance_TurboSched
 
 static struct attribute *bwmon_attrs[] = {
 	&min_freq.attr,
@@ -851,6 +868,14 @@ static bool bwmon_update_cur_freq(struct hwmon_node *node)
 		new_freq.ib = max(new_freq.ib, node->sched_boost_freq);
 	primary_ib_mbps = KHZ_TO_MBPS(new_freq.ib, hw->dcvs_width);
 
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	if (mi_dflt_get_bwmon_enable()) {
+		mi_dflt_bwmon_update_cur_freq_hook(new_freq.ib, new_freq.hw_type);
+	}
+	#endif
+	// END Performance_TurboSched
+
 	if (new_freq.ib != node->cur_freqs[0].ib ||
 			new_freq.ab != node->cur_freqs[0].ab) {
 		node->cur_freqs[0].ib = new_freq.ib;
@@ -927,6 +952,14 @@ static void bwmon_jiffies_update_cb(void *unused, void *extra)
 	bool sched_update = false, low_power_update = false;
 	int new_boost_state = -1;
 
+	// MIUI ADD: Performance_TurboSched
+	#ifdef CONFIG_MI_SOC_DFLT
+	if (mi_dflt_get_bwmon_enable()) {
+		return;
+	}
+	#endif
+	// END Performance_TurboSched
+
 	spin_lock_irqsave(&list_lock, flags);
 	list_for_each_entry(node, &hwmon_list, list) {
 		hw = node->hw;
@@ -945,6 +978,18 @@ static void bwmon_jiffies_update_cb(void *unused, void *extra)
 			low_power_update = should_trigger_low_power_update(node);
 		else
 			node->use_low_power_io_percent = false;
+
+		// MIUI ADD: Performance_TurboSched
+		#ifdef CONFIG_MI_SOC_DFLT
+		if  (mi_dflt_get_bwmon_sample_start(hw->dcvs_hw) && mi_dflt_get_bwmon_enable()) {
+			mi_dflt_set_bwmon_sample_start(hw->dcvs_hw, false);
+			queue_work(bwmon_wq, &hw->work);
+			hw->last_update_ts = now;
+			continue;
+		}
+		#endif
+		// END Performance_TurboSched
+
 		delta_ns = now - hw->last_update_ts + HALF_TICK_NS;
 		if (delta_ns > ms_to_ktime(hw->node->window_ms)
 				|| sched_update || low_power_update) {
@@ -954,6 +999,33 @@ static void bwmon_jiffies_update_cb(void *unused, void *extra)
 	}
 	spin_unlock_irqrestore(&list_lock, flags);
 }
+
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_MI_SOC_DFLT
+static void mi_dflt_bwmon_update_cb(void)
+{
+	struct bw_hwmon *hw;
+	struct hwmon_node *node = NULL;
+	unsigned long flags;
+	ktime_t now = ktime_get();
+
+	spin_lock_irqsave(&list_lock, flags);
+	list_for_each_entry(node, &hwmon_list, list) {
+		hw = node->hw;
+		if (!hw->is_active)
+			continue;
+
+		if (mi_dflt_get_bwmon_sample_start(hw->dcvs_hw)) {
+			mi_dflt_set_bwmon_sample_start(hw->dcvs_hw, false);
+			queue_work(bwmon_wq, &hw->work);
+			hw->last_update_ts = now;
+			continue;
+		}
+	}
+	spin_unlock_irqrestore(&list_lock, flags);
+}
+#endif
+// END Performance_TurboSched
 
 static void bwmon_monitor_work(struct work_struct *work)
 {
@@ -2203,6 +2275,12 @@ static int init_and_start_bwmon(struct platform_device *pdev, struct bwmon *m)
 		}
 		register_trace_android_vh_jiffies_update(
 						bwmon_jiffies_update_cb, NULL);
+
+		// MIUI ADD: Performance_TurboSched
+		#ifdef CONFIG_MI_SOC_DFLT
+		register_mi_dflt_bw_update_cb(mi_dflt_bwmon_update_cb);
+		#endif
+		// END Performance_TurboSched
 	}
 	mutex_unlock(&bwmon_lock);
 	ret = start_monitor(&m->hw);

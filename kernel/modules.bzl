@@ -3,6 +3,7 @@ load(":kernel/rcu/modules.bzl", register_rcu = "register_modules")
 load(":kernel/sched/walt/modules.bzl", register_sched_walt = "register_modules")
 load(":kernel/trace/modules.bzl", register_trace = "register_modules")
 
+
 def register_modules(registry):
     register_locking(registry)
     register_rcu(registry)

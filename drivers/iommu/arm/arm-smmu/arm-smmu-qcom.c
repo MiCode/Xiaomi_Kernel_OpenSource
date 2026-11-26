@@ -1295,8 +1295,8 @@ static phys_addr_t qtb500_trigger_atos(struct qsmmuv500_tbu_device *tbu, dma_add
 
 	val = readq_relaxed(qtb_base + QTB_OVR_ECATS_OUTFLD0);
 	if (val & QTB_OVR_ECATS_OUTFLD0_FAULT)
-		dev_err(tbu->dev, "ECATS generated a fault interrupt! OUTFLD0 = 0x%llx SID = 0x%x\n",
-			val, sid);
+		dev_err(tbu->dev, "ECATS generated a fault interrupt for iova 0x%llx OUTFLD0 = 0x%llx SID = 0x%x\n",
+			iova, val, sid);
 	else if (ecats_timedout)
 		dev_err_ratelimited(tbu->dev, "ECATS translation timed out!\n");
 	else
@@ -1369,84 +1369,6 @@ static struct qsmmuv500_tbu_device *qsmmuv500_find_tbu(struct arm_smmu_device *s
 	}
 
 	return NULL;
-}
-
-static int qsmmuv500_tbu_halt(struct qsmmuv500_tbu_device *tbu,
-			      struct arm_smmu_domain *smmu_domain)
-{
-	unsigned long flags;
-	struct arm_smmu_device *smmu = smmu_domain->smmu;
-	int ret = 0, idx = smmu_domain->cfg.cbndx;
-	u32 fsr;
-
-	if (of_property_read_bool(tbu->dev->of_node, "qcom,opt-out-tbu-halting")) {
-		dev_notice(tbu->dev, "TBU opted-out for halting!\n");
-		return -EBUSY;
-	}
-
-	spin_lock_irqsave(&tbu->halt_lock, flags);
-	if (tbu->halt_count) {
-		tbu->halt_count++;
-		goto out;
-	}
-
-	ret = tbu->impl->halt_req(tbu);
-	if (ret)
-		goto out;
-
-	fsr = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_FSR);
-	if ((fsr & ARM_SMMU_CB_FSR_FAULT) && (fsr & ARM_SMMU_CB_FSR_SS)) {
-		u32 sctlr_orig, sctlr;
-		/*
-		 * We are in a fault; Our request to halt the bus will not
-		 * complete until transactions in front of us (such as the fault
-		 * itself) have completed. Disable iommu faults and terminate
-		 * any existing transactions.
-		 */
-		sctlr_orig = arm_smmu_cb_read(smmu, idx, ARM_SMMU_CB_SCTLR);
-		sctlr = sctlr_orig & ~(ARM_SMMU_SCTLR_CFCFG | ARM_SMMU_SCTLR_CFIE);
-		arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_SCTLR, sctlr);
-
-		arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_FSR, fsr);
-		/*
-		 * Barrier required to ensure that the FSR is cleared
-		 * before resuming SMMU operation
-		 */
-		wmb();
-		arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_RESUME,
-				  ARM_SMMU_RESUME_TERMINATE);
-
-		arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_SCTLR, sctlr_orig);
-	}
-
-	ret = tbu->impl->halt_poll(tbu);
-	if (ret)
-		goto out;
-
-	tbu->halt_count = 1;
-out:
-	spin_unlock_irqrestore(&tbu->halt_lock, flags);
-	return ret;
-}
-
-static void qsmmuv500_tbu_resume(struct qsmmuv500_tbu_device *tbu)
-{
-	unsigned long flags;
-
-	spin_lock_irqsave(&tbu->halt_lock, flags);
-	if (WARN(!tbu->halt_count, "%s bad tbu->halt_count", dev_name(tbu->dev))) {
-		goto out;
-
-	} else if (tbu->halt_count > 1) {
-		tbu->halt_count--;
-		goto out;
-	}
-
-	tbu->impl->resume(tbu);
-
-	tbu->halt_count = 0;
-out:
-	spin_unlock_irqrestore(&tbu->halt_lock, flags);
 }
 
 /*
@@ -1719,16 +1641,13 @@ static phys_addr_t qsmmuv500_iova_to_phys(struct arm_smmu_domain *smmu_domain, d
 	if (!tbu)
 		return 0;
 
-	if (arm_smmu_power_on(tbu->pwr))
-		return 0;
-
 	if (iova >= (1ULL << tbu->iova_width)) {
 		dev_err_ratelimited(tbu->dev, "ECATS: address too large: %pad\n", &iova);
 		return 0;
 	}
 
-	if (qsmmuv500_tbu_halt(tbu, smmu_domain))
-		goto out_power_off;
+	if (arm_smmu_power_on(tbu->pwr))
+		return 0;
 
 	/*
 	 * ECATS can trigger the fault interrupt, so disable it temporarily
@@ -1785,9 +1704,7 @@ static phys_addr_t qsmmuv500_iova_to_phys(struct arm_smmu_domain *smmu_domain, d
 
 	arm_smmu_cb_write(smmu, idx, ARM_SMMU_CB_SCTLR, sctlr_orig);
 	spin_unlock_irqrestore(&data->atos_lock, spinlock_flags);
-	qsmmuv500_tbu_resume(tbu);
 
-out_power_off:
 	/* Read to complete prior write transcations */
 	tbu->impl->write_sync(tbu);
 

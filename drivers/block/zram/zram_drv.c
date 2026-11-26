@@ -16,6 +16,9 @@
 #define KMSG_COMPONENT "zram"
 #define pr_fmt(fmt) KMSG_COMPONENT ": " fmt
 
+#define DFX(fmt, ...) do {} while (0)
+#define DFX2(fmt, ...) do {} while (0)
+
 #include <linux/module.h>
 #include <linux/kernel.h>
 #include <linux/bio.h>
@@ -53,6 +56,11 @@ static const char *default_compressor = CONFIG_ZRAM_DEF_COMP;
 
 /* Module params (documentation at end) */
 static unsigned int num_devices = 1;
+#if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
+static bool qpace_pinned;
+static struct module *qpace_mod_ptr;
+static struct notifier_block zram_mod_nb;
+#endif
 /*
  * Support (1<<14)*4k=64MB of compression requests at the same time.
  * The mempool does not consume its member if they can get obtained directly.
@@ -67,6 +75,34 @@ static mempool_t zmeta_pool;
 static size_t huge_class_size;
 
 static const struct block_device_operations zram_devops;
+static int global_overflow_shadow = 0;
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+
+/* Dynamic bucket: jiffies-based sampling for free_pages evaluation */
+static int cached_bucket;
+static unsigned long last_bucket_jiffies;
+static int last_bucket = -1;
+
+/* Dynamic enable switch - controlled by persist.sys.qpace.dynamic at boot */
+static bool dynamic_enable = true;
+module_param_named(dynamic_enable, dynamic_enable, bool, 0644);
+MODULE_PARM_DESC(dynamic_enable, "Enable DREEM dynamic HW/SW routing (default: true)");
+#endif /* CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION */
+
+/* Submit counters for zram status */
+static atomic64_t zram_hw_submit_count = ATOMIC64_INIT(0);
+static atomic64_t zram_sw_submit_count = ATOMIC64_INIT(0);
+static atomic64_t zram_total_submit_count = ATOMIC64_INIT(0);
+
+/* CPU compress/decompress statistics (no QPaCE dependency) */
+static atomic64_t zram_submit_cpu_compress_count = ATOMIC64_INIT(0);
+static atomic64_t zram_submit_qpace_compress_count = ATOMIC64_INIT(0);
+static atomic64_t zram_submit_cpu_decompress_count = ATOMIC64_INIT(0);
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+static atomic64_t zram_submit_qpace_decompress_count = ATOMIC64_INIT(0);
+#endif
+static atomic64_t zram_cpu_compress_count = ATOMIC64_INIT(0);
+static atomic64_t zram_cpu_decompress_count = ATOMIC64_INIT(0);
 
 static void zram_free_page(struct zram *zram, size_t index);
 static int zram_read_page(struct zram *zram, struct page *page, u32 index,
@@ -189,7 +225,7 @@ static inline u32 zram_get_priority(struct zram *zram, u32 index)
 	return prio & ZRAM_COMP_PRIORITY_MASK;
 }
 
-static void zram_accessed(struct zram *zram, u32 index)
+void zram_accessed(struct zram *zram, u32 index)
 {
 	zram_clear_flag(zram, index, ZRAM_IDLE);
 #ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
@@ -312,17 +348,30 @@ static void mark_idle(struct zram *zram, ktime_t cutoff)
 		/*
 		 * Do not mark ZRAM_UNDER_WB slot as ZRAM_IDLE to close race.
 		 * See the comment in writeback_store.
+		 *
+		 * Also do not mark ZRAM_SAME slots as ZRAM_IDLE, because no
+		 * post-processing (recompress, writeback) happens to the
+		 * ZRAM_SAME slot.
+		 *
+		 * And ZRAM_WB slots simply cannot be ZRAM_IDLE.
 		 */
 		zram_slot_lock(zram, index);
-		if (zram_allocated(zram, index) &&
-				!zram_test_flag(zram, index, ZRAM_UNDER_WB)) {
-#ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
-			is_idle = !cutoff || ktime_after(cutoff,
-							 zram->table[index].ac_time);
-#endif
-			if (is_idle)
-				zram_set_flag(zram, index, ZRAM_IDLE);
+		if (!zram_allocated(zram, index) ||
+		    zram_test_flag(zram, index, ZRAM_WB) ||
+		    zram_test_flag(zram, index, ZRAM_UNDER_WB) ||
+		    zram_test_flag(zram, index, ZRAM_SAME)) {
+			zram_slot_unlock(zram, index);
+			continue;
 		}
+
+#ifdef CONFIG_ZRAM_TRACK_ENTRY_ACTIME
+		is_idle = !cutoff ||
+			ktime_after(cutoff, zram->table[index].ac_time);
+#endif
+		if (is_idle)
+			zram_set_flag(zram, index, ZRAM_IDLE);
+		else
+			zram_clear_flag(zram, index, ZRAM_IDLE);
 		zram_slot_unlock(zram, index);
 	}
 }
@@ -509,7 +558,7 @@ static ssize_t backing_dev_store(struct device *dev,
 	if (sz > 0 && file_name[sz - 1] == '\n')
 		file_name[sz - 1] = 0x00;
 
-	backing_dev = filp_open(file_name, O_RDWR | O_LARGEFILE | O_EXCL, 0);
+	backing_dev = filp_open_block(file_name, O_RDWR | O_LARGEFILE | O_EXCL, 0);
 	if (IS_ERR(backing_dev)) {
 		err = PTR_ERR(backing_dev);
 		backing_dev = NULL;
@@ -525,6 +574,12 @@ static ssize_t backing_dev_store(struct device *dev,
 	}
 
 	nr_pages = i_size_read(inode) >> PAGE_SHIFT;
+	/* Refuse to use zero sized device (also prevents self reference) */
+	if (!nr_pages) {
+		err = -EINVAL;
+		goto out;
+	}
+
 	bitmap_sz = BITS_TO_LONGS(nr_pages) * sizeof(long);
 	bitmap = kvzalloc(bitmap_sz, GFP_KERNEL);
 	if (!bitmap) {
@@ -836,20 +891,80 @@ static int read_from_bdev(struct zram *zram, struct page *page,
 static void free_block_bdev(struct zram *zram, unsigned long blk_idx) {};
 #endif
 
-#ifdef CONFIG_ZRAM_MEMORY_TRACKING
+#if defined(CONFIG_ZRAM_MEMORY_TRACKING) || IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
 
 static struct dentry *zram_debugfs_root;
+#endif
 
+/* dynamic_enable debugfs */
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+static int dynamic_enable_get(void *data, u64 *val)
+{
+	*val = dynamic_enable;
+	return 0;
+}
+
+static int dynamic_enable_set(void *data, u64 val)
+{
+	dynamic_enable = !!val;
+	pr_info("zram: dynamic_enable set to %llu\n", val);
+	return 0;
+}
+
+DEFINE_SIMPLE_ATTRIBUTE(dynamic_enable_fops, dynamic_enable_get, dynamic_enable_set, "%llu\n");
+
+static int zram_status_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "%-20s %-20s %-20s %-20s %-20s %-20s\n",
+		   "Sub_QPaCE_Comp", "Sub_CPU_Comp", "Sub_QPaCE_Decomp", "Sub_CPU_Decomp", "CPU_Comp", "CPU_Decomp");
+	seq_printf(m, "%-20llu %-20llu %-20llu %-20llu %-20llu %-20llu\n",
+		   atomic64_read(&zram_submit_qpace_compress_count),
+		   atomic64_read(&zram_submit_cpu_compress_count),
+		   atomic64_read(&zram_submit_qpace_decompress_count),
+		   atomic64_read(&zram_submit_cpu_decompress_count),
+		   atomic64_read(&zram_cpu_compress_count),
+		   atomic64_read(&zram_cpu_decompress_count));
+	return 0;
+}
+
+DEFINE_SHOW_ATTRIBUTE(zram_status);
+#endif /* CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION */
+
+#if defined(CONFIG_ZRAM_MEMORY_TRACKING) || IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
 static void zram_debugfs_create(void)
 {
 	zram_debugfs_root = debugfs_create_dir("zram", NULL);
+	if (IS_ERR_OR_NULL(zram_debugfs_root)) {
+		pr_err("zram: failed to create debugfs dir\n");
+		zram_debugfs_root = NULL;
+		return;
+	}
+
+#ifdef CONFIG_ZRAM_MEMORY_TRACKING
+	debugfs_create_file("submit_stats", 0400, zram_debugfs_root,
+			    NULL, &zram_submit_stats_fops);
+#endif
+
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+	debugfs_create_file("dynamic_enable", 0644, zram_debugfs_root,
+			    NULL, &dynamic_enable_fops);
+	debugfs_create_file("status", 0444, zram_debugfs_root,
+			    NULL, &zram_status_fops);
+#endif
+
+	pr_info("zram: debugfs created at /sys/kernel/debug/zram\n");
 }
 
 static void zram_debugfs_destroy(void)
 {
 	debugfs_remove_recursive(zram_debugfs_root);
 }
+#else
+static void zram_debugfs_create(void) {};
+static void zram_debugfs_destroy(void) {};
+#endif
 
+#ifdef CONFIG_ZRAM_MEMORY_TRACKING
 static ssize_t read_block_state(struct file *file, char __user *buf,
 				size_t count, loff_t *ppos)
 {
@@ -931,8 +1046,6 @@ static void zram_debugfs_unregister(struct zram *zram)
 	debugfs_remove_recursive(zram->debugfs_dir);
 }
 #else
-static void zram_debugfs_create(void) {};
-static void zram_debugfs_destroy(void) {};
 static void zram_debugfs_register(struct zram *zram) {};
 static void zram_debugfs_unregister(struct zram *zram) {};
 #endif
@@ -1216,12 +1329,16 @@ static void zram_meta_free(struct zram *zram, u64 disksize)
 	size_t num_pages = disksize >> PAGE_SHIFT;
 	size_t index;
 
+	if (!zram->table)
+		return;
+
 	/* Free all pages that are still in this zram device */
 	for (index = 0; index < num_pages; index++)
 		zram_free_page(zram, index);
 
 	zs_destroy_pool(zram->mem_pool);
 	vfree(zram->table);
+	zram->table = NULL;
 }
 
 static bool zram_meta_alloc(struct zram *zram, u64 disksize)
@@ -1236,6 +1353,7 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
 	zram->mem_pool = zs_create_pool(zram->disk->disk_name);
 	if (!zram->mem_pool) {
 		vfree(zram->table);
+		zram->table = NULL;
 		return false;
 	}
 
@@ -1244,6 +1362,7 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
 
 	for (index = 0; index < num_pages; index++)
 		spin_lock_init(&zram->table[index].lock);
+
 	return true;
 }
 
@@ -1269,6 +1388,11 @@ static void zram_free_page(struct zram *zram, size_t index)
 
 	if (zram_test_flag(zram, index, ZRAM_INCOMPRESSIBLE))
 		zram_clear_flag(zram, index, ZRAM_INCOMPRESSIBLE);
+
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+	if (zram_test_flag(zram, index, ZRAM_OFFLOADED))
+		zram_clear_flag(zram, index, ZRAM_OFFLOADED);
+#endif
 
 	zram_set_priority(zram, index, 0);
 
@@ -1345,7 +1469,9 @@ static int zram_read_from_zspool(struct zram *zram, struct page *page,
 		ret = 0;
 	} else {
 		dst = kmap_local_page(page);
-		if (zram->qpace) {
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+		if (zram_test_flag(zram, index, ZRAM_OFFLOADED)) {
+			atomic64_inc(&zram_submit_qpace_decompress_count);
 			pr_debug("%d: About to urgent-decomp: src: %p, dest: %p, size: %x!\n",
 				 current->pid, src, dst, size);
 
@@ -1357,9 +1483,15 @@ static int zram_read_from_zspool(struct zram *zram, struct page *page,
 				pr_debug("Decompressed: src: %p, dest: %p, size: %x!\n",
 					 src, dst, size);
 				ret = 0;
+				atomic64_inc(&zram_cpu_decompress_count);
 			}
-		} else {
+		} else
+#endif
+		{
+			atomic64_inc(&zram_submit_cpu_decompress_count);
 			ret = zcomp_decompress(zstrm, src, size, dst);
+			if (!ret)
+				atomic64_inc(&zram_cpu_decompress_count);
 		}
 
 		kunmap_local(dst);
@@ -1375,6 +1507,7 @@ static int zram_read_page(struct zram *zram, struct page *page, u32 index,
 	int ret;
 
 	zram_slot_lock(zram, index);
+
 	if (!zram_test_flag(zram, index, ZRAM_WB)) {
 		/* Slot should be locked through out the function call */
 		ret = zram_read_from_zspool(zram, page, index);
@@ -1392,7 +1525,7 @@ static int zram_read_page(struct zram *zram, struct page *page, u32 index,
 
 	/* Should NEVER happen. Return bio error if it does. */
 	if (WARN_ON(ret < 0))
-		panic("Decompression failed! err=%d, page=%u\n", ret, index);
+		pr_err("Decompression failed! err=%d, page=%u\n", ret, index);
 
 	return ret;
 }
@@ -1522,6 +1655,7 @@ compress_again:
 	zcomp_stream_put(zram->comps[ZRAM_PRIMARY_COMP]);
 	zs_unmap_object(zram->mem_pool, handle);
 	atomic64_add(comp_len, &zram->stats.compr_data_size);
+	atomic64_inc(&zram_cpu_compress_count);
 out:
 	/*
 	 * Free memory associated with this sector
@@ -1688,6 +1822,10 @@ static int zram_write_finish(struct qpace_request_meta *zmeta,
 		atomic64_inc(&zram->stats.huge_pages);
 		atomic64_inc(&zram->stats.huge_pages_since);
 	}
+	/* Mark this sector is handled by QPaCE */
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+	zram_set_flag(zram, index, ZRAM_OFFLOADED);
+#endif
 
 	if (flags) {
 		zram_set_flag(zram, index, flags);
@@ -1800,6 +1938,7 @@ static int _zram_req_queue_overflow_list_insert(struct qpace_control *qpace_ctl,
 	lockdep_assert_held(&qpace_ctl->queue_overflow_list_lock);
 	list_add(&zmeta->list_node, &qpace_ctl->queue_overflow_list);
 	qpace_ctl->overflow_list_count++;
+	WRITE_ONCE(global_overflow_shadow, qpace_ctl->overflow_list_count);
 
 	return 0;
 }
@@ -1849,6 +1988,7 @@ static void zram_abandon_requests(struct qpace_control *qpace_ctl)
 			break;
 		list_del(&zmeta->list_node);
 		qpace_ctl->overflow_list_count--;
+		WRITE_ONCE(global_overflow_shadow, qpace_ctl->overflow_list_count);
 		zram_qpace_req_err_handler(zmeta);
 	}
 	mutex_unlock(&qpace_ctl->queue_overflow_list_lock);
@@ -1875,6 +2015,7 @@ static int enqueue_from_overflow_list(struct qpace_control *qpace_ctl)
 
 			list_del(&zmeta->list_node);
 			qpace_ctl->overflow_list_count--;
+			WRITE_ONCE(global_overflow_shadow, qpace_ctl->overflow_list_count);
 			/* wait lock hold, no need to check return value */
 			_zram_req_queue(qpace_ctl, zmeta);
 			consumed++;
@@ -1937,12 +2078,13 @@ static void zram_compress_success_handler(struct qpace_event_descriptor *ed, int
 	} else {
 		comp_source = ed->out_addr;
 	}
-
 	no_reclaim = memalloc_noreclaim_save();
+
 	handle = zs_malloc(zmeta->zram->mem_pool, comp_len,
 			   GFP_NOIO |
 			   __GFP_HIGHMEM |
 			   __GFP_MOVABLE);
+
 	memalloc_noreclaim_restore(no_reclaim);
 	if (IS_ERR_VALUE(handle)) {
 		zram_abandon_requests(&comp_control);
@@ -2079,7 +2221,7 @@ static int qpace_zram_submit_bio(struct zram *zram, struct bio *bio,
 	struct qpace_request_meta *zmeta;
 	int ret = 0;
 
-
+	atomic64_inc(&zram_hw_submit_count);
 	do {
 		u32 index = iter.bi_sector >> SECTORS_PER_PAGE_SHIFT;
 		u32 offset = (iter.bi_sector & (SECTORS_PER_PAGE - 1)) <<
@@ -2202,6 +2344,13 @@ static int zram_recompress(struct zram *zram, u32 index, struct page *page,
 	ret = zram_read_from_zspool(zram, page, index);
 	if (ret)
 		return ret;
+
+	/*
+	 * We touched this entry so mark it as non-IDLE. This makes sure that
+	 * we don't preserve IDLE flag and don't incorrectly pick this entry
+	 * for different post-processing type (e.g. writeback).
+	 */
+	zram_clear_flag(zram, index, ZRAM_IDLE);
 
 	class_index_old = zs_lookup_class_index(zram->mem_pool, comp_len_old);
 	/*
@@ -2531,6 +2680,7 @@ static void zram_bio_write(struct zram *zram, struct bio *bio)
 	unsigned long start_time = bio_start_io_acct(bio);
 	struct bvec_iter iter = bio->bi_iter;
 
+	atomic64_inc(&zram_sw_submit_count);
 	do {
 		u32 index = iter.bi_sector >> SECTORS_PER_PAGE_SHIFT;
 		u32 offset = (iter.bi_sector & (SECTORS_PER_PAGE - 1)) <<
@@ -2562,6 +2712,99 @@ static void zram_bio_write(struct zram *zram, struct bio *bio)
 #define QPACE_READY()    (false)
 #endif
 
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+/*
+ * Bucket-based overflow threshold mapping.
+ * bucket 0~5 maps to increasingly generous overflow thresholds.
+ * Lower bucket (fewer free pages) = tighter threshold = easier fallback to SW.
+ */
+static inline int dyqpace_bucket_overflow_thres(int bucket)
+{
+	static const int thres_multiplier[6] = {
+		8, 8, 8, 8, 8, 8
+	};
+
+	return 128 * thres_multiplier[bucket];
+}
+
+/*
+ * Dynamic comp_thread priority based on memory pressure bucket.
+ * Only boost priority when memory is tight (bucket 0~2).
+ * Never lower below default nice=-10 to avoid priority inversion
+ * (comp_thread holds queue_lock).
+ */
+static void dyqpace_update_comp_priority(int bucket)
+{
+	static const int nice_map[6] = {
+		-20, -16, -12, -10, -10, -10
+	};
+	struct sched_attr attr = {
+		.size = sizeof(attr),
+		.sched_policy = SCHED_NORMAL,
+		.sched_nice = nice_map[bucket],
+	};
+
+	if (!comp_thread)
+		return;
+
+	sched_setattr_nocheck(comp_thread, &attr);
+}
+
+/*
+ * Refresh cached_bucket from free_pages, but only once every ~10ms.
+ * Avoids calling global_zone_page_state() on every bio.
+ */
+static inline void dyqpace_refresh_bucket(void)
+{
+	int free_pages, bucket;
+	struct zone *zone = &NODE_DATA(0)->node_zones[ZONE_NORMAL];
+
+	if (!time_after(jiffies, READ_ONCE(last_bucket_jiffies) + HZ / 100))
+		return;
+
+	WRITE_ONCE(last_bucket_jiffies, jiffies);
+
+	free_pages = zone_page_state(zone, NR_FREE_PAGES);
+	bucket = clamp(free_pages >> 12, 0, 5);
+
+	if (bucket != READ_ONCE(last_bucket)) {
+
+		dyqpace_update_comp_priority(bucket);
+		WRITE_ONCE(last_bucket, bucket);
+	}
+	WRITE_ONCE(cached_bucket, bucket);
+}
+
+static void dynamic_bio_write(struct zram *zram, struct bio *bio,
+				struct qpace_control *qpace_control)
+{
+	int dyqpace_shadow_overflowlist_count;
+	int overflowlist_count_threshold;
+	int bucket;
+	bool is_kswapd;
+
+	/* Refresh bucket at most once per ~100ms */
+	dyqpace_refresh_bucket();
+	bucket = READ_ONCE(cached_bucket);
+
+
+	is_kswapd = (current->flags & PF_KSWAPD) != 0;
+	if (bucket >= 5 && !is_kswapd) {
+		zram_bio_write(zram, bio);
+		return;
+	}
+
+	overflowlist_count_threshold = dyqpace_bucket_overflow_thres(bucket);
+
+	dyqpace_shadow_overflowlist_count = READ_ONCE(global_overflow_shadow);
+	if (dyqpace_shadow_overflowlist_count < overflowlist_count_threshold) {
+		qpace_zram_submit_bio(zram, bio, &comp_control);
+	} else {
+		zram_bio_write(zram, bio);
+	}
+}
+#endif /* CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION */
+
 /*
  * Handler function for all zram I/O requests.
  */
@@ -2574,14 +2817,20 @@ static void zram_submit_bio(struct bio *bio)
 		zram_bio_read(zram, bio);
 		break;
 	case REQ_OP_WRITE:
+		atomic64_inc(&zram_total_submit_count);
 		/* qpace_drv should in theory probed earlier than zram */
+#if IS_ENABLED(CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION)
+		if (zram->qpace && QPACE_READY() && dynamic_enable) {
+			atomic64_inc(&zram_submit_qpace_compress_count);
+			dynamic_bio_write(zram, bio, &comp_control);
+		} else if (zram->qpace && QPACE_READY()) {
+#else
 		if (zram->qpace && QPACE_READY()) {
+#endif /* CONFIG_QTI_PAGE_DYNAMIC_COMPRESSION */
+			atomic64_inc(&zram_submit_qpace_compress_count);
 			qpace_zram_submit_bio(zram, bio, &comp_control);
-		} else if (zram->qpace) {
-			WARN_ON_ONCE(1);
-			bio->bi_status = BLK_STS_IOERR;
-			bio_endio(bio);
 		} else {
+			atomic64_inc(&zram_submit_cpu_compress_count);
 			zram_bio_write(zram, bio);
 		}
 		break;
@@ -2632,11 +2881,6 @@ static void zram_reset_device(struct zram *zram)
 	down_write(&zram->init_lock);
 
 	zram->limit_pages = 0;
-
-	if (!init_done(zram)) {
-		up_write(&zram->init_lock);
-		return;
-	}
 
 	set_capacity_and_notify(zram->disk, 0);
 	part_stat_set_all(zram->disk->part0, 0);
@@ -2853,6 +3097,16 @@ free_pages:
 static void kill_comp_thread(void)
 {
 	complete_all(&comp_control.work_available);
+
+       /*
+        * The kthread (zram_qpace_comp) may be blocked on
+        * ev_rings[COMPRESS_RING].ring_has_events inside
+        * qpace_wait_for_tr_consumption().  Signal it so the
+        * thread can exit and kthread_stop() does not hang forever.
+        */
+#if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
+	qpace_signal_tr_consumption(COMPRESS_RING);
+#endif
 	kthread_stop(comp_thread);
 	comp_thread = NULL;
 }
@@ -2937,7 +3191,7 @@ static int zram_add(void)
 		 * only allowed to enter once, unlikely to fail and if it fails
 		 * qpace functionality will be broken.
 		 */
-		comp_thread = kthread_run(zram_qpace_comp, NULL, "zram_comp");
+		comp_thread = kthread_run(zram_qpace_comp, NULL, "zramdreem");
 		if (IS_ERR(comp_thread)) {
 			pr_warn("Failed to run zram_qpace_comp\n");
 			ret = PTR_ERR(comp_thread);
@@ -2974,13 +3228,13 @@ static int zram_add(void)
 	zram->disk->private_data = zram;
 	snprintf(zram->disk->disk_name, 16, "zram%d", device_id);
 
+	comp_algorithm_set(zram, ZRAM_PRIMARY_COMP, default_compressor);
+
 	/* Actual capacity set using sysfs (/sys/block/zram<id>/disksize */
 	set_capacity(zram->disk, 0);
 	ret = device_add_disk(NULL, zram->disk, zram_disk_groups);
 	if (ret)
 		goto out_cleanup_disk;
-
-	comp_algorithm_set(zram, ZRAM_PRIMARY_COMP, default_compressor);
 
 	zram_debugfs_register(zram);
 	pr_info("Added device: %s\n", zram->disk->disk_name);
@@ -3006,46 +3260,35 @@ free_zram:
 
 static int zram_remove(struct zram *zram)
 {
-	bool claimed;
-
 	mutex_lock(&zram->disk->open_mutex);
-	if (disk_openers(zram->disk)) {
-		mutex_unlock(&zram->disk->open_mutex);
-		return -EBUSY;
+	/* Prevent new opens */
+	zram->claim = true;
+	mutex_unlock(&zram->disk->open_mutex);
+
+	/* Reset capacity to 0 to stop new I/O */
+	set_capacity_and_notify(zram->disk, 0);
+
+	/* Stop comp_thread before freeing resources it may access */
+	if (zram->qpace && comp_thread) {
+		timer_delete(&comp_control.work_available_timer);
+		kill_comp_thread();
 	}
 
-	claimed = zram->claim;
-	if (!claimed)
-		zram->claim = true;
-	mutex_unlock(&zram->disk->open_mutex);
+	/* Wait for pending I/O to finish */
+	sync_blockdev(zram->disk->part0);
 
 	zram_debugfs_unregister(zram);
 
-	if (claimed) {
-		/*
-		 * If we were claimed by reset_store(), del_gendisk() will
-		 * wait until reset_store() is done, so nothing need to do.
-		 */
-		;
-	} else {
-		/* Make sure all the pending I/O are finished */
-		sync_blockdev(zram->disk->part0);
-		zram_reset_device(zram);
-	}
+	/* Reset device state */
+	zram_reset_device(zram);
 
-	/* In contrast, clean mempool and stop thread if use qpace */
-	if (zram->qpace) {
+	/* Now safe to free mempool since comp_thread is stopped */
+	if (zram->qpace)
 		mempool_exit(&zmeta_pool);
-		if (comp_thread)
-			kill_comp_thread();
-	}
 
 	pr_info("Removed device: %s\n", zram->disk->disk_name);
 
 	del_gendisk(zram->disk);
-
-	/* del_gendisk drains pending reset_store */
-	WARN_ON_ONCE(claimed && zram->claim);
 
 	/*
 	 * disksize_store() may be called in between zram_reset_device()
@@ -3144,23 +3387,70 @@ static void destroy_devices(void)
 	cpuhp_remove_multi_state(CPUHP_ZCOMP_PREPARE);
 }
 
+#if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
+static int zram_mod_notify(struct notifier_block *nb, unsigned long action,
+			   void *data)
+{
+	struct module *mod = data;
+
+	if (strcmp(mod->name, "qpace_drv") != 0)
+		return NOTIFY_DONE;
+
+	switch (action) {
+	case MODULE_STATE_COMING:
+		if (!qpace_pinned && try_module_get(mod)) {
+			qpace_mod_ptr = mod;
+			qpace_pinned = true;
+			pr_info("zram: pinned qpace_drv (late load)\n");
+		}
+		break;
+	case MODULE_STATE_GOING:
+		if (qpace_pinned) {
+			if (qpace_mod_ptr)
+				module_put(qpace_mod_ptr);
+			qpace_mod_ptr = NULL;
+			qpace_pinned = false;
+			pr_warn("zram: qpace_drv unloading, QPaCE disabled\n");
+		}
+		break;
+	}
+	return NOTIFY_DONE;
+}
+#endif
+
 static int __init zram_init(void)
 {
-	struct zram_table_entry zram_te;
 	int ret;
 
-	BUILD_BUG_ON(__NR_ZRAM_PAGEFLAGS > sizeof(zram_te.flags) * 8);
+#if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
+		/*
+		 * Register module notifier to track qpace_drv load/unload.
+		 * When qpace_drv loads after zram, the notifier callback will
+		 * pin it with try_module_get().  When qpace_drv loads before
+		 * zram, MODULE_SOFTDEP("pre: qpace_drv") ensures proper
+		 * ordering and the kernel module loader maintains the
+		 * dependency (zram references EXPORT_SYMBOL_GPL qpace symbols).
+		 */
+		zram_mod_nb.notifier_call = zram_mod_notify;
+		zram_mod_nb.priority = 0;
+		register_module_notifier(&zram_mod_nb);
+		pr_info("zram: watching for qpace_drv load/unload\n");
+#endif
+
+	BUILD_BUG_ON(
+		__NR_ZRAM_PAGEFLAGS >
+		BITS_PER_TYPE(typeof_member(struct zram_table_entry, flags)));
 
 	ret = cpuhp_setup_state_multi(CPUHP_ZCOMP_PREPARE, "block/zram:prepare",
 				      zcomp_cpu_up_prepare, zcomp_cpu_dead);
 	if (ret < 0)
-		return ret;
+		goto out_unregister_notifier;
 
 	ret = class_register(&zram_control_class);
 	if (ret) {
 		pr_err("Unable to register zram-control class\n");
 		cpuhp_remove_multi_state(CPUHP_ZCOMP_PREPARE);
-		return ret;
+		goto out_unregister_notifier;
 	}
 
 	zram_debugfs_create();
@@ -3169,7 +3459,8 @@ static int __init zram_init(void)
 		pr_err("Unable to get major number\n");
 		class_unregister(&zram_control_class);
 		cpuhp_remove_multi_state(CPUHP_ZCOMP_PREPARE);
-		return -EBUSY;
+		ret = -EBUSY;
+		goto out_unregister_notifier;
 	}
 
 	while (num_devices != 0) {
@@ -3185,12 +3476,25 @@ static int __init zram_init(void)
 
 out_error:
 	destroy_devices();
+out_unregister_notifier:
+#if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
+	unregister_module_notifier(&zram_mod_nb);
+#endif
 	return ret;
 }
 
 static void __exit zram_exit(void)
 {
 	destroy_devices();
+
+#if IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)
+	unregister_module_notifier(&zram_mod_nb);
+	if (qpace_pinned && qpace_mod_ptr) {
+		module_put(qpace_mod_ptr);
+		qpace_mod_ptr = NULL;
+	}
+	qpace_pinned = false;
+#endif
 }
 
 module_init(zram_init);
@@ -3204,4 +3508,5 @@ MODULE_PARM_DESC(qpace_pool_size, "fs_bio_set pool size used by QPaCE");
 
 MODULE_LICENSE("Dual BSD/GPL");
 MODULE_AUTHOR("Nitin Gupta <ngupta@vflare.org>");
-MODULE_DESCRIPTION("Compressed RAM Block Device");
+MODULE_DESCRIPTION("Compressed RAM Block Device. QPaCE CONFIG: "__stringify(IS_ENABLED(CONFIG_QTI_PAGE_COMPRESSION_ENGINE)));
+MODULE_SOFTDEP("pre: qpace_drv");

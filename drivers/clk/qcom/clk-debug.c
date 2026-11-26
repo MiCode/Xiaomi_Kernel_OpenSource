@@ -24,6 +24,9 @@
 #include "gdsc-debug.h"
 
 static struct clk_hw *measure;
+// MIUI ADD: Performance_TurboSched
+static struct clk_hw *mc_cc;
+// END Performance_TurboSched
 static bool debug_suspend;
 static bool debug_suspend_atomic;
 static bool qcom_clk_debug_inited;
@@ -500,6 +503,53 @@ exit:
 DEFINE_DEBUGFS_ATTRIBUTE(clk_measure_fops, clk_debug_measure_get,
 			 clk_debug_measure_set, "%lld\n");
 
+// MIUI ADD: Performance_TurboSched
+int clk_debug_mc_cc_get(void *data, u64 *val)
+{
+	struct clk_debug_mux *meas = to_clk_measure(measure);
+	struct clk_debug_mux *mux = NULL;
+	struct clk_hw *parent;
+	int ret = -EINVAL;
+	u32 regval;
+
+	if (unlikely(IS_ERR_OR_NULL(mc_cc)))
+		return ret;
+
+	ret = clk_runtime_get_debug_mux(meas);
+	if (ret)
+		return ret;
+
+	mutex_lock(&clk_debug_lock);
+/*
+	ret = clk_find_and_set_parent(measure, hw);
+	if (ret) {
+		pr_err("Failed to set the debug mux's parent.\n");
+		goto exit;
+	}
+	parent = clk_hw_get_parent(measure);
+*/
+	parent = mc_cc;
+	if (parent && clk_is_debug_mux(parent))
+		mux = to_clk_measure(parent);
+
+	if (mux && !mux->mux_sels) {
+		regmap_read(mux->regmap, mux->period_offset, &regval);
+		if (!regval) {
+			pr_err("Error reading mccc period register\n");
+			goto exit;
+		}
+		*val = 1000000000000UL;
+		do_div(*val, regval);
+	}
+
+exit:
+	mutex_unlock(&clk_debug_lock);
+	clk_runtime_put_debug_mux(meas);
+	return ret;
+}
+EXPORT_SYMBOL(clk_debug_mc_cc_get);
+// END Performance_TurboSched
+
 void clk_debug_measure_add(struct clk_hw *hw, struct dentry *dentry)
 {
 	debugfs_create_file("clk_measure", 0444, dentry, hw, &clk_measure_fops);
@@ -539,6 +589,21 @@ int clk_debug_measure_register(struct clk_hw *hw)
 	return 0;
 }
 EXPORT_SYMBOL(clk_debug_measure_register);
+// MIUI ADD: Performance_TurboSched
+int clk_mc_cc_debug_register(struct clk_hw *hw)
+{
+	if (IS_ERR_OR_NULL(mc_cc)) {
+		if (clk_is_debug_mux(hw)) {
+			mc_cc = hw;
+			return 0;
+		}
+		return -EINVAL;
+	}
+
+	return 0;
+}
+EXPORT_SYMBOL(clk_mc_cc_debug_register);
+// END Performance_TurboSched
 
 /**
  * map_debug_bases - maps each debug mux based on phandle
@@ -902,7 +967,7 @@ static int clock_debug_print_clock(struct hw_debug_clk *dclk, struct seq_file *s
 /*
  * clock_debug_print_enabled_clocks() - Print names of enabled clocks
  */
-static void clock_debug_print_enabled_clocks(struct seq_file *s)
+void clock_debug_print_enabled_clocks(struct seq_file *s)
 {
 	struct hw_debug_clk *dclk;
 	int cnt = 0;
@@ -1039,6 +1104,7 @@ static int clk_debug_suspend_atomic_enable_set(void *data, u64 val)
 DEFINE_DEBUGFS_ATTRIBUTE(clk_debug_suspend_atomic_enable_fops,
 	clk_debug_suspend_atomic_enable_get, clk_debug_suspend_atomic_enable_set, "%llu\n");
 
+
 static void clk_hw_debug_remove(struct hw_debug_clk *dclk)
 {
 	if (dclk) {
@@ -1124,6 +1190,7 @@ int clk_debug_init(void)
 
 	debugfs_create_file("clk_enabled_list", 0444, rootdir,
 			    &clk_hw_debug_list, &clk_enabled_list_fops);
+
 
 	debugfs_create_file("trace_clocks", 0444, rootdir,
 			    &clk_hw_debug_list, &clk_enabled_trace_fops);

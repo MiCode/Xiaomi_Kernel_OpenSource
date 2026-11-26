@@ -47,6 +47,16 @@ def register_modules(registry):
     )
 
     registry.register(
+        name = "drivers/usb/gadget/function/xm_usb_pri_interface",
+        out = "xm_usb_pri_interface.ko",
+        config = "CONFIG_XM_USB_PRI_INTERFACE",
+        srcs = [
+            # do not sort
+            "drivers/usb/gadget/function/xm_usb_pri_interface.c",
+        ],
+    )
+
+    registry.register(
         name = "drivers/usb/gadget/function/usb_f_gsi",
         out = "usb_f_gsi.ko",
         config = "CONFIG_USB_F_GSI",
@@ -92,6 +102,25 @@ def register_modules(registry):
             "drivers/virt/gunyah/gh_msgq",
             "drivers/virt/gunyah/gh_dbl",
             "arch/arm64/gunyah/gh_arm_drv",
+        ],
+    )
+
+    registry.register(
+        name = "drivers/usb/gadget/function/usb_f_rndis",
+        out = "usb_f_rndis.ko",
+        config = "CONFIG_USB_F_RNDIS",
+        srcs = [
+            # do not sort
+            "drivers/usb/gadget/function/f_rndis.c",
+            "drivers/usb/gadget/function/rndis.h",
+            "drivers/usb/gadget/function/u_rndis.h",
+            "drivers/usb/gadget/function/ndis.h",
+            "drivers/usb/gadget/function/u_ether.h",
+            "drivers/usb/gadget/function/u_ether_configfs.h",
+        ],
+        deps = [
+            # do not sort
+            "drivers/usb/gadget/function/usb_f_gsi",
         ],
     )
 

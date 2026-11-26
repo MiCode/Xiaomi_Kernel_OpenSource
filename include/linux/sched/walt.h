@@ -37,6 +37,8 @@ enum pause_client {
 #define MAX_CPUS_PER_CLUSTER 6
 #define MAX_CLUSTERS 4
 
+
+
 struct core_ctl_notif_data {
 	unsigned int nr_big;
 	unsigned int coloc_load_pct;
@@ -162,6 +164,11 @@ struct walt_task_struct {
 	u64				mark_start_birth_ts;
 	u8				high_util_history;
 	u8				mpam_part_id;
+// MIUI ADD: Performance_TurboSched
+#ifdef CONFIG_METIS_WALT
+	unsigned int			layered;
+#endif
+// END Performance_TurboSched
 	u8				yield_state;
 	u16				busy_bitmap;
 	u32				period_contrib_run;
@@ -173,7 +180,7 @@ struct walt_task_struct {
 	int				pipeline_activity_cnt;
 	atomic_t			event_windows;
 	u8				lib_app_state;
-
+	int                             mmlock_wakeup;
 };
 
 #define wts_to_ts(wts) ({ \

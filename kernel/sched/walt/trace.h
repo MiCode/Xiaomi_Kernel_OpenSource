@@ -1207,13 +1207,24 @@ TRACE_EVENT(sched_rt_find_lowest_rq,
 );
 
 TRACE_EVENT(sched_task_util,
-
+#if IS_ENABLED(CONFIG_OS_CPU_RTG_WALT)
+	TP_PROTO(struct task_struct *p, unsigned long candidates,
+		int best_energy_cpu, bool sync, int need_idle, int fastpath,
+		u64 start_t, bool uclamp_boosted, int start_cpu, int yield_cnt,
+		cpumask_t *rtg_mask),
+#else
 	TP_PROTO(struct task_struct *p, unsigned long candidates,
 		int best_energy_cpu, bool sync, int need_idle, int fastpath,
 		u64 start_t, bool uclamp_boosted, int start_cpu, int yield_cnt),
-
+#endif
+	
+#if IS_ENABLED(CONFIG_OS_CPU_RTG_WALT)
+	TP_ARGS(p, candidates, best_energy_cpu, sync, need_idle, fastpath,
+		start_t, uclamp_boosted, start_cpu, yield_cnt, rtg_mask),
+#else
 	TP_ARGS(p, candidates, best_energy_cpu, sync, need_idle, fastpath,
 		start_t, uclamp_boosted, start_cpu, yield_cnt),
+#endif
 
 	TP_STRUCT__entry(
 		__field(int,		pid)
@@ -1226,7 +1237,11 @@ TRACE_EVENT(sched_task_util,
 		__field(int,		need_idle)
 		__field(int,		fastpath)
 		__field(int,		placement_boost)
+#if IS_ENABLED(CONFIG_OS_CPU_RTG_WALT)
+		__field(unsigned long,	rtg_cpu)
+#else
 		__field(int,		rtg_cpu)
+#endif
 		__field(u64,		latency)
 		__field(bool,		uclamp_boosted)
 		__field(bool,		is_rtg)
@@ -1287,8 +1302,23 @@ TRACE_EVENT(sched_task_util,
 			((struct walt_task_struct *)android_task_vendor_data(p))->lst;
 		pipeline_demand(((struct walt_task_struct *)android_task_vendor_data(p)),
 				&__entry->gold_demand, &__entry->prime_demand);
+#if IS_ENABLED(CONFIG_OS_CPU_RTG_WALT)
+		__entry->rtg_cpu		= cpumask_bits(rtg_mask)[0];
+#endif
 	),
-
+#if IS_ENABLED(CONFIG_OS_CPU_RTG_WALT)
+	TP_printk("pid=%d comm=%s util=%lu prev_cpu=%d candidates=%#lx best_energy_cpu=%d sync=%d need_idle=%d fastpath=%d placement_boost=%d latency=%llu stune_boosted=%d is_rtg=%d rtg_skip_min=%d start_cpu=%d unfilter=%u affinity=%lx task_boost=%d low_latency=%d iowaited=%d load_boost=%d sync_state=%d pipeline_cpu=%d yield_cnt=%d event_cnt=%d activity_cnt=%u lst=%d pipeline_gold_demand=%llu pipeline_prime_demand=%llu rtg_cpu=%lx",
+		__entry->pid, __entry->comm, __entry->util, __entry->prev_cpu,
+		__entry->candidates, __entry->best_energy_cpu, __entry->sync,
+		__entry->need_idle, __entry->fastpath, __entry->placement_boost,
+		__entry->latency, __entry->uclamp_boosted,
+		__entry->is_rtg, __entry->rtg_skip_min, __entry->start_cpu,
+		__entry->unfilter, __entry->cpus_allowed, __entry->task_boost,
+		__entry->low_latency, __entry->iowaited, __entry->load_boost,
+		__entry->sync_state, __entry->pipeline_cpu, __entry->yield_cnt,
+		__entry->event_win, __entry->activity_cnt, __entry->lst, __entry->gold_demand,
+		__entry->prime_demand, __entry->rtg_cpu)
+#else
 	TP_printk("pid=%d comm=%s util=%lu prev_cpu=%d candidates=%#lx best_energy_cpu=%d sync=%d need_idle=%d fastpath=%d placement_boost=%d latency=%llu stune_boosted=%d is_rtg=%d rtg_skip_min=%d start_cpu=%d unfilter=%u affinity=%lx task_boost=%d low_latency=%d iowaited=%d load_boost=%d sync_state=%d pipeline_cpu=%d yield_cnt=%d event_cnt=%d activity_cnt=%u lst=%d pipeline_gold_demand=%llu pipeline_prime_demand=%llu",
 		__entry->pid, __entry->comm, __entry->util, __entry->prev_cpu,
 		__entry->candidates, __entry->best_energy_cpu, __entry->sync,
@@ -1300,6 +1330,7 @@ TRACE_EVENT(sched_task_util,
 		__entry->sync_state, __entry->pipeline_cpu, __entry->yield_cnt,
 		__entry->event_win, __entry->activity_cnt, __entry->lst, __entry->gold_demand,
 		__entry->prime_demand)
+#endif
 );
 
 /*

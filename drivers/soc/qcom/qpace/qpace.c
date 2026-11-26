@@ -17,7 +17,9 @@
 #include <linux/of_device.h>
 #include <linux/iopoll.h>
 #include <linux/suspend.h>
+#include <linux/debugfs.h>
 #include <dt-bindings/interconnect/qcom,icc.h>
+#include <linux/atomic.h>
 
 #include "qpace-constants.h"
 #include "qpace-reg-accessors.h"
@@ -97,6 +99,13 @@ static struct device *qpace_dev;
 static struct dev_pm_qos_request qos_req;
 DEFINE_STATIC_KEY_FALSE(qpace_drv_probed);
 EXPORT_SYMBOL_GPL(qpace_drv_probed);
+
+
+static struct dentry *qpace_debugfs_dir;
+static atomic64_t qpace_request_count = ATOMIC64_INIT(0);
+static atomic64_t qpace_compress_request_count = ATOMIC64_INIT(0);
+static atomic64_t qpace_decompress_request_count = ATOMIC64_INIT(0);
+static atomic64_t qpace_error_count = ATOMIC64_INIT(0);
 
 /*
  * =============================================================================
@@ -287,12 +296,15 @@ int qpace_urgent_decompress(phys_addr_t input_addr,
 		trace_end_qpace_urgent_decompress((void *) input_addr,
 			(void *) output_addr, input_size, stat_reg_val);
 
+		atomic64_inc(&qpace_error_count);
 		return -EINVAL;
 	}
 
 	trace_end_qpace_urgent_decompress((void *) input_addr,
 		(void *) output_addr, input_size, stat_reg_val);
 
+	atomic64_inc(&qpace_request_count);
+	atomic64_inc(&qpace_decompress_request_count);
 	return FIELD_GET(URG_CMD_0_ED_STAT_SIZE, stat_reg);
 }
 EXPORT_SYMBOL_GPL(qpace_urgent_decompress);
@@ -494,6 +506,7 @@ static void deinit_event_rings(int num_rings_to_deinit)
 		deinit_event_ring(er_num);
 
 	kfree(ev_rings);
+	ev_rings = NULL;
 }
 
 static int init_event_rings(void)
@@ -721,6 +734,8 @@ int qpace_queue_compress(int tr_num, phys_addr_t src_addr, phys_addr_t dst_addr)
 
 	transfer_ring_increment(ring);
 
+	atomic64_inc(&qpace_request_count);
+	atomic64_inc(&qpace_compress_request_count);
 	return ret;
 }
 EXPORT_SYMBOL_GPL(qpace_queue_compress);
@@ -817,13 +832,21 @@ static inline bool read_last_cycle_bit(struct qpace_event_descriptor *ed)
  */
 void qpace_wait_for_tr_consumption(int tr_num, size_t nr_trigger, bool no_sleep)
 {
-	struct event_ring *ev_ring = &ev_rings[tr_num];
+	struct event_ring *ev_ring;
 	struct qpace_event_descriptor *last_ed_to_consume;
 	unsigned long ret;
 	bool last_cycle_bit, val;
 	/* single core: 0.52 GB/s @ SVS -> 7.69us/page */
 	unsigned long timeout_us = 100 * USEC_PER_MSEC;
 	size_t offset;
+
+	if (!ev_rings || tr_num < 0 || tr_num >= NUM_RINGS) {
+		pr_warn("QPACE: invalid args in %s: ev_rings=%p, tr_num=%d\n",
+			__func__, ev_rings, tr_num);
+		return;
+	}
+
+	ev_ring = &ev_rings[tr_num];
 
 	/* Validate nr_trigger to prevent underflow */
 	if (WARN_ON_ONCE(nr_trigger == 0 || nr_trigger > DESCRIPTORS_PER_RING)) {
@@ -874,6 +897,27 @@ void qpace_wait_for_tr_consumption(int tr_num, size_t nr_trigger, bool no_sleep)
 		panic("QPACE: Timeout of polling ed cycle_bit, panic\n");
 }
 EXPORT_SYMBOL_GPL(qpace_wait_for_tr_consumption);
+
+/*
+ * qpace_signal_tr_consumption() - Signal the ring_has_events completion for @tr_num
+ * @tr_num: Transfer ring whose event ring completion should be signaled
+ *
+ * Force-wake any thread blocked in qpace_wait_for_tr_consumption(@tr_num, false).
+ * Intended for teardown paths (e.g. kthread stop) where the consumer thread
+ * may be sleeping on the completion and needs to be unblocked so kthread_stop()
+ * can make progress.
+ */
+void qpace_signal_tr_consumption(int tr_num)
+{
+	if (!ev_rings || tr_num < 0 || tr_num >= NUM_RINGS) {
+		pr_warn("QPACE: invalid args in %s: ev_rings=%p, tr_num=%d\n",
+			__func__, ev_rings, tr_num);
+		return;
+	}
+
+	complete_all(&ev_rings[tr_num].ring_has_events);
+}
+EXPORT_SYMBOL_GPL(qpace_signal_tr_consumption);
 
 static inline void qpace_free_er_entries(int er_num, int n_consumed_entries)
 {
@@ -1292,6 +1336,19 @@ bool is_qpace_dev_available(void)
 }
 EXPORT_SYMBOL_GPL(is_qpace_dev_available);
 
+static int qpace_status_show(struct seq_file *m, void *v)
+{
+	seq_printf(m, "%-12s %-12s %-12s\n",
+		   "Compress", "Decompress", "Error");
+	seq_printf(m, "%-12lld %-12lld %-12lld\n",
+		   atomic64_read(&qpace_compress_request_count),
+		   atomic64_read(&qpace_decompress_request_count),
+		   atomic64_read(&qpace_error_count));
+	return 0;
+}
+
+DEFINE_SHOW_ATTRIBUTE(qpace_status);
+
 static int qpace_probe(struct platform_device *pdev)
 {
 	struct device *dev = &pdev->dev;
@@ -1318,6 +1375,16 @@ static int qpace_probe(struct platform_device *pdev)
 	smp_mb();
 	static_branch_enable(&qpace_drv_probed);
 
+	/* Clean up debugfs resources allocated in qpace_probe */
+	qpace_debugfs_dir = debugfs_create_dir("qpace", NULL);
+	if (IS_ERR_OR_NULL(qpace_debugfs_dir)) {
+		pr_warn("QPaCE: Failed to create debugfs directory\n");
+		qpace_debugfs_dir = NULL;
+	} else {
+		debugfs_create_file("status", 0444, qpace_debugfs_dir, NULL, &qpace_status_fops);
+		pr_info("QPaCE: Debugfs nodes created\n");
+	}
+
 	return ret;
 
 power_off:
@@ -1331,6 +1398,10 @@ static void qpace_remove(struct platform_device *pdev)
 	deinit_transfer_rings(NUM_RINGS);
 	deinit_event_rings(NUM_RINGS);
 	qpace_power_off(&pdev->dev);
+
+	if (qpace_debugfs_dir)
+		debugfs_remove_recursive(qpace_debugfs_dir);
+	qpace_debugfs_dir = NULL;
 }
 
 static const struct of_device_id qpace_match_table[] = {

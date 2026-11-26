@@ -180,6 +180,9 @@ COPY_FILES = [
     "net/mac80211/wpa.h",
     # mac80211.ko files end
     "drivers/soc/qcom/qcom-pbs.c",
+    "drivers/usb/gadget/function/u_ether.c",
+    "drivers/usb/gadget/function/u_ether.h",
+    "drivers/usb/gadget/function/u_ether_configfs.h",
 ]
 
 def define_common_upstream_files():
