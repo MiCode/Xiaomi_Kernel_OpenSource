@@ -21,9 +21,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y bc bison build-essential ccache curl flex gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi git libelf-dev libssl-dev lld llvm python2 unzip zip
 
-      - name: Setup AOSP Clang 11
+      - name: Setup Proton Clang
         run: |
-          URL=$(echo "aHR0cHM6Ly9naXRsYWIuY29tL2NyZHJvaWRhbmRyb2lkL2FuZHJvaWRfcHJlYnVpbHRzX2NsYW5nX2hvc3RfbGludXgteDg2X2NsYW5nLXIzODM5MDIuZ2l0" | base64 -d)
+          URL=$(echo "aHR0cHM6Ly9naXRodWIuY29tL2tkcmFnMG4vcHJvdG9uLWNsYW5nLmdpdA==" | base64 -d)
           git clone --depth=1 "$URL" clang
 
       - name: Compile Kernel
