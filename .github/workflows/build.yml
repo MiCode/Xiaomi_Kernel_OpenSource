@@ -1,39 +1,30 @@
-name: Build Earth Kernel
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - earth-s-oss
-
+name: Build Kernel
+on: [workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     steps:
-      - name: Checkout Kernel Source
+      - name: Checkout Kernel
         uses: actions/checkout@v4
         with:
-          ref: earth-s-oss
-          fetch-depth: 1
+          depth: 1
 
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y bc bison build-essential ccache curl flex gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi git libelf-dev libssl-dev lld llvm python2 unzip zip
+          sudo apt-get install -y bc bison build-essential cpio curl flex git libelf-dev libssl-dev python3 zip
 
-      - name: Setup Proton Clang
+      - name: Clone Clang
+        run: git clone --depth=1 https://gitlab.com clang
+
+      - name: Build
         run: |
-          URL=$(echo "aHR0cHM6Ly9naXRodWIuY29tL2tkcmFnMG4vcHJvdG9uLWNsYW5nLmdpdA==" | base64 -d)
-          git clone --depth=1 "$URL" clang
+          export PATH="$GITHUB_WORKSPACE/clang/bin:$PATH"
+          make O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- earth_defconfig
+          make -j$(nproc) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu-
 
-      - name: Compile Kernel
-        run: |
-          export PATH="$PWD/clang/bin:$PATH"
-          make O=out ARCH=arm64 earth_defconfig
-          make -j$(nproc) O=out ARCH=arm64 CC=clang CLANG_TRIPLE=aarch64-linux-gnu- CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_ARM32=arm-linux-gnueabi- KCFLAGS="-w" Image.gz
-
-      - name: Upload Compiled Kernel
+      - name: Upload Kernel
         uses: actions/upload-artifact@v4
         with:
-          name: Earth-Kernel-Image
-          path: out/arch/arm64/boot/Image.gz
+          name: Image.gz-dtb
+          path: out/arch/arm64/boot/Image.gz-dtb
