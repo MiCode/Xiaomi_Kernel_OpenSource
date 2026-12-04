@@ -2,6 +2,9 @@ name: Build Earth Kernel
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - earth-s-oss
 
 jobs:
   build:
