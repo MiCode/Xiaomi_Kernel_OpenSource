@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
- * Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc. All rights reserved.
  */
+
+#define pr_fmt(fmt) "si-core: %s: " fmt, __func__
 
 #include <linux/kobject.h>
 #include <linux/sysfs.h>
@@ -13,6 +15,14 @@
 
 #include "si_core.h"
 #include "si_core_adci.h"
+
+#define CREATE_TRACE_POINTS
+#include "trace_si_core.h"
+
+#if IS_ENABLED(CONFIG_QSEECOM_PROXY)
+#include <linux/qseecom_kernel.h>
+#include <soc/qcom/qseecomi.h>
+#endif
 
 /* Static 'Primordial Object' operations. */
 
@@ -542,12 +552,19 @@ static int prepare_msg(struct si_object_invoke_ctx *oic,
 		return -ENOSPC;
 
 	arg_for_each_input_buffer(i, u) {
+		void *msg_ptr;
+
 		msg->args[ib].b.offset = offset;
 		msg->args[ib].b.size = u[i].b.size;
 		if (!arg_in_bounds(&msg->args[ib], msg_size))
 			return -ENOMEM;
 
-		memcpy(OFFSET_TO_PTR(msg, offset), u[i].b.addr, u[i].b.size);
+		msg_ptr = OFFSET_TO_PTR(msg, offset);
+
+		if (!u[i].flags)
+			memcpy(msg_ptr, u[i].b.addr, u[i].b.size);
+		else if (copy_from_user(msg_ptr, u[i].b.uaddr, u[i].b.size))
+			return -EFAULT;
 
 		offset = align_offset(u[i].b.size + offset);
 		ib++;
@@ -606,9 +623,14 @@ static int update_args(struct si_arg u[], struct si_object_invoke_ctx *oic)
 
 	ob = ib;
 	arg_for_each_output_buffer(i, u) {
+		void *msg_ptr = OFFSET_TO_PTR(msg, msg->args[ob].b.offset);
 
-		memcpy(u[i].b.addr, OFFSET_TO_PTR(msg, msg->args[ob].b.offset),
-			msg->args[ob].b.size);
+		if (!u[i].flags) {
+			memcpy(u[i].b.addr, msg_ptr, msg->args[ob].b.size);
+		} else if (copy_to_user(u[i].b.uaddr, msg_ptr, msg->args[ob].b.size)) {
+			/* On failour, continue so that we process output objects for RELEASE.*/
+			ret = -EFAULT;
+		}
 
 		u[i].b.size = msg->args[ob].b.size;
 		ob++;
@@ -842,6 +864,8 @@ static void si_object_invoke(struct si_object_invoke_ctx *oic, struct qtee_callb
 		break;
 	}
 
+	trace_si_objcet_invoke_ret(si_object_name(object), typeof_si_object(object),
+		object_id, msg->op, errno);
 out:
 
 	oic->errno = errno;
@@ -893,6 +917,7 @@ int si_object_do_invoke(struct si_object_invoke_ctx *oic,
 
 	cb_msg = (struct qtee_callback *)oic->out.msg.addr;
 
+	trace_si_objcet_do_invoke_wait(si_object_name(object), typeof_si_object(object), op);
 	while (1) {
 		if (oic->flags & OIC_FLAG_BUSY) {
 			errno = oic->errno;
@@ -979,8 +1004,27 @@ int si_object_do_invoke(struct si_object_invoke_ctx *oic,
 		/* SUCCESS. Release async request queued for this context.*/
 		__release__async_queued_reqs(oic);
 
-		/* Is it a callback request?! */
-		if (response_type != QTEE_RESULT_INBOUND_REQ_NEEDED) {
+		/* Is it not a callback request?! */
+		if (response_type == QTEE_RESULT_INBOUND_REQ_NEEDED) {
+			oic->flags |= OIC_FLAG_BUSY;
+
+			/* Before dispatching the request, handle any pending async requests. */
+			__fetch__async_reqs(oic);
+
+			si_object_invoke(oic, cb_msg);
+
+		} else {
+#if IS_ENABLED(CONFIG_QSEECOM_PROXY)
+			if (response_type == QSEOS_RESULT_INCOMPLETE ||
+			response_type == QSEOS_RESULT_BLOCKED_ON_LISTENER) {
+				ret = qseecom_process_listener_from_smcinvoke(result,
+					&response_type, &data);
+				if (ret)
+					pr_err("qseecom bridge failed with= %d\n", ret);
+			}
+			trace_qseecom_process_listener_from_smcinvoke_ret(response_type, *result,
+				ret);
+#endif
 
 			if (!*result) {
 				ret = update_args(u, oic);
@@ -992,19 +1036,13 @@ int si_object_do_invoke(struct si_object_invoke_ctx *oic,
 
 			break;
 
-		} else {
-			oic->flags |= OIC_FLAG_BUSY;
-
-			/* Before dispatching the request, handle any pending async requests. */
-			__fetch__async_reqs(oic);
-
-			si_object_invoke(oic, cb_msg);
 		}
 	}
 
 	__fetch__async_reqs(oic);
 
 out:
+	trace_si_objcet_do_invoke_ret(si_object_name(object), typeof_si_object(object), op, ret);
 	si_object_invoke_ctx_uninit(oic);
 
 	return ret;

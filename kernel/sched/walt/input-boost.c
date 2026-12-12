@@ -141,8 +141,8 @@ static void do_input_boost(struct work_struct *work)
 	pr_debug("Setting input boost min for all CPUs\n");
 	for_each_possible_cpu(cpu) {
 		i_sync_info = &per_cpu(sync_info, cpu);
-		i_sync_info->input_boost_min = sysctl_input_boost_freq[cpu];
-	}
+		i_sync_info->input_boost_min = sysctl_input_boost_freq[cpu];;
+        }
 
 	/* Update policies for all online CPUs */
 	update_policy_online();
@@ -164,6 +164,7 @@ static void inputboost_input_event(struct input_handle *handle,
 		unsigned int type, unsigned int code, int value)
 {
 	u64 now;
+
 	int cpu;
 	int enabled = 0;
 
@@ -175,7 +176,6 @@ static void inputboost_input_event(struct input_handle *handle,
 	}
 	if (!enabled)
 		return;
-
 	now = ktime_to_us(ktime_get());
 	if (now - last_input_time < MIN_INPUT_INTERVAL)
 		return;
