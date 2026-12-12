@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Rfchip T1/T2 device configuration
+#
+
+menu "GPIO devices"
+
+config MI_T1_CHIP
+	tristate "Mi T1 chip"
+	default n
+	help
+    This adds support for Mi T1 chip.
+
+endmenu

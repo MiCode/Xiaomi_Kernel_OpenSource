@@ -1039,7 +1039,6 @@ static int clk_debug_pineapple_probe(struct platform_device *pdev)
 		dev_err(&pdev->dev, "Could not register Measure clocks\n");
 		return ret;
 	}
-
 	dev_info(&pdev->dev, "Registered debug measure clocks\n");
 
 	return ret;

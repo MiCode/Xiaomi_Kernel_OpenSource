@@ -1,0 +1,5 @@
+config MI_T2_JTAG
+	tristate "MI T2 jtag"
+	default n
+	help
+		This adds support for Mi T2 jtag.

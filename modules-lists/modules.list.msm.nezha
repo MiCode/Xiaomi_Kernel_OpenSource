@@ -1,0 +1,6 @@
+gpio-tiantong-dxs702.ko
+et5907mv-regulator.ko
+hl7603-regulator.ko
+iorap2.ko
+gpu_stats.ko
+mi_mem_limit.ko
