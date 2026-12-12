@@ -25,6 +25,7 @@
  * the pointer here at compile time as ERR_PTR() evaluates to a function.
  */
 #define FOPS_INIT_VAL ERR_PTR(-EINVAL)
+
 static const struct file_operations *dma_buf_cached_fops;
 
 static int qcom_dma_heap_probe(struct platform_device *pdev)

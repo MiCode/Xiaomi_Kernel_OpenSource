@@ -1,8 +1,16 @@
+target_arch_map = {
+    "byron" : "canoe",
+}
+
 targets = [
     # keep sorted
     "canoe",
+    #"gen3auto",
+    "autogvm",
+    "lahaina",
     "sun",
     "vienna",
+    "byron",
 ]
 
 la_variants = [
@@ -13,12 +21,12 @@ la_variants = [
 
 le_targets = [
     # keep sorted
-    "sun-allyes",
+    #"sun-allyes",
 ]
 
 le_variants = [
     # keep sorted
-    "perf-defconfig",
+    #"perf-defconfig",
 ]
 
 vm_types = [
@@ -28,6 +36,7 @@ vm_types = [
 
 vm_target_bases = [
     "sun",
+    "canoe",
 ]
 
 vm_targets = ["{}-{}".format(t, vt) for t in vm_target_bases for vt in vm_types]
@@ -52,3 +61,9 @@ def get_all_non_la_variants():
 
 def get_all_variants():
     return get_all_la_variants() + get_all_le_variants() + get_all_vm_variants()
+
+def get_arch_of_target(target):
+    arch = target_arch_map.get(target)
+    if not arch:
+        arch = target
+    return arch

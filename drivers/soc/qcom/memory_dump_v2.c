@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 /*
  * Copyright (c) 2014-2017, 2019-2021, The Linux Foundation. All rights reserved.
- * Copyright (c) 2022-2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #include <linux/platform_device.h>
@@ -21,6 +21,7 @@
 #include <linux/module.h>
 #include <linux/of_reserved_mem.h>
 #include <linux/firmware/qcom/qcom_scm.h>
+#include <linux/debugfs.h>
 
 #define MSM_DUMP_TABLE_VERSION		MSM_DUMP_MAKE_VERSION(2, 0)
 
@@ -86,6 +87,7 @@ struct cpuss_regdump_data {
 
 struct cpuss_dump_data {
 	struct mutex mutex;
+	int node_initialized;
 	struct cpuss_regdump_data *cpussregdata;
 	struct sprs_dump_data *sprdata[MAX_CORE_NUM];
 };
@@ -108,6 +110,19 @@ struct msm_memory_dump {
 	struct msm_dump_table *table;
 };
 
+struct memdump_info {
+	struct device		*dev;
+	struct device_node	*dev_node;
+	const char		*name;
+	struct list_head	link;
+	struct mutex		mutex;
+	phys_addr_t		base;
+	void			*vbase;
+	size_t			size;
+	bool			enable;
+	bool			active;
+};
+
 /**
  * Set bit 0 if percore reg dump initialized.
  * Set bit 1 if spr dump initialized.
@@ -115,8 +130,14 @@ struct msm_memory_dump {
 #define PERCORE_REG_INITIALIZED BIT(0)
 #define SPRS_INITIALIZED BIT(1)
 
+static LIST_HEAD(dynamic_dump_list);
+DEFINE_MUTEX(dump_mutex);
 static struct msm_memory_dump memdump;
-
+static int dynamic_memdump_enable;
+#if defined(CONFIG_DEEPSLEEP) || defined(CONFIG_HIBERNATION)
+static size_t total_size;
+static phys_addr_t global_mini_phys_addr;
+#endif
 /**
  * reset_sprs_dump_table - reset the sprs dump table
  *
@@ -769,16 +790,29 @@ static int memory_dump_create_files(struct device *dev,
 	return ret;
 }
 
-static void cpuss_create_nodes(struct platform_device *pdev,
-			int initialized)
+static void cpuss_create_nodes(struct device *dev)
 {
-	if (initialized & PERCORE_REG_INITIALIZED) {
-		if (memory_dump_create_files(&pdev->dev, register_dump_attrs))
-			dev_err(&pdev->dev, "Fail to create files for cpuss register dump\n");
+	struct cpuss_dump_data *cpudata = dev_get_drvdata(dev);
+	int i, initialized;
+
+	if (!cpudata)
+		return;
+
+	initialized = cpudata->node_initialized;
+
+	if (cpudata->cpussregdata && !(initialized & PERCORE_REG_INITIALIZED)) {
+		if (memory_dump_create_files(dev, register_dump_attrs))
+			dev_err(dev, "Fail to create files for cpuss register dump\n");
+		cpudata->node_initialized |= PERCORE_REG_INITIALIZED;
 	}
-	if (initialized & SPRS_INITIALIZED) {
-		if (memory_dump_create_files(&pdev->dev, spr_dump_attrs))
-			dev_err(&pdev->dev, "Fail to create files for spr dump\n");
+
+	for (i = 0; i < MAX_CORE_NUM; i++) {
+		if (cpudata->sprdata[i] && !(initialized & SPRS_INITIALIZED)) {
+			if (memory_dump_create_files(dev, spr_dump_attrs))
+				dev_err(dev, "Fail to create files for spr dump\n");
+			cpudata->node_initialized |= SPRS_INITIALIZED;
+			break;
+		}
 	}
 }
 
@@ -915,6 +949,35 @@ int msm_dump_data_register_nominidump(enum msm_dump_table_ids id,
 EXPORT_SYMBOL(msm_dump_data_register_nominidump);
 
 #define MSM_DUMP_TOTAL_SIZE_OFFSET	0x724
+
+static bool is_memdump_imem_area_intact(struct platform_device *pdev,
+					size_t size)
+{
+	struct device_node *np;
+	void __iomem *imem_base;
+	uint64_t *table_data = devm_kzalloc(&pdev->dev,
+		sizeof(memdump.table_phys), GFP_KERNEL);
+	size_t size_data;
+
+	np = of_find_compatible_node(NULL, NULL, "qcom,msm-imem-mem_dump_table");
+	if (!np)
+		return false;
+
+	imem_base = of_iomap(np, 0);
+	if (!imem_base)
+		return false;
+
+	memcpy_fromio(table_data, imem_base, sizeof(memdump.table_phys));
+	memcpy_fromio(&size_data, imem_base + MSM_DUMP_TOTAL_SIZE_OFFSET,
+		      sizeof(memdump.table_phys));
+
+	if (!memcmp(table_data, &memdump.table_phys, sizeof(memdump.table_phys))
+	    && (size_data == size))
+		return true;
+	else
+		return false;
+}
+
 static int init_memdump_imem_area(size_t size)
 {
 	struct device_node *np;
@@ -971,26 +1034,6 @@ static int init_memory_dump(void *dump_vaddr, phys_addr_t phys_addr)
 	return 0;
 }
 
-static int mem_dump_reserve_mem(struct device *dev)
-{
-	struct device_node *mem_node;
-	int ret;
-
-	mem_node = of_parse_phandle(dev->of_node, "memory-region", 0);
-	if (mem_node) {
-		ret = of_reserved_mem_device_init_by_idx(dev,
-				dev->of_node, 0);
-		of_node_put(dev->of_node);
-		if (ret) {
-			dev_err(dev,
-				"Failed to initialize reserved mem, ret %d\n",
-				ret);
-			return ret;
-		}
-	}
-	return 0;
-}
-
 static int cpuss_regdump_init(struct device *dev,
 		void *dump_vaddr, u32 size)
 {
@@ -1025,118 +1068,57 @@ static int sprs_dump_init(struct device *dev,
 	return -ENOMEM;
 }
 
-static int cpuss_dump_init(struct platform_device *pdev,
+static void cpuss_dump_init(struct device *dev,
 		void *dump_vaddr, u32 size, u32 id)
 {
-	struct cpuss_dump_data *cpudata = dev_get_drvdata(&pdev->dev);
-	static int initialized;
+	struct cpuss_dump_data *cpudata = dev_get_drvdata(dev);
 
 	if (!cpudata) {
-		cpudata = devm_kzalloc(&pdev->dev,
+		cpudata = devm_kzalloc(dev,
 				sizeof(struct cpuss_dump_data), GFP_KERNEL);
 		if (cpudata) {
 			mutex_init(&cpudata->mutex);
-			platform_set_drvdata(pdev, cpudata);
+			dev_set_drvdata(dev, cpudata);
 		} else
-			return initialized;
+			return;
 	}
 
 	if (id == CPUSS_REGDUMP) {
-		if (!cpuss_regdump_init(&pdev->dev, dump_vaddr, size))
-			initialized |= PERCORE_REG_INITIALIZED;
+		if (cpuss_regdump_init(dev, dump_vaddr, size))
+			dev_err(dev, "cpuss regdump init fail\n");
 	} else {
-		if (!sprs_dump_init(&pdev->dev, dump_vaddr, size, id))
-			initialized |= SPRS_INITIALIZED;
+		if (sprs_dump_init(dev, dump_vaddr, size, id))
+			dev_err(dev, "id:%d spr dump init fail\n", id);
 	}
-
-	return initialized;
 }
 
 #define MSM_DUMP_DATA_SIZE sizeof(struct msm_dump_data)
-static int mem_dump_alloc(struct platform_device *pdev)
+static void mem_dump_parse_register_entry(struct memdump_info *dump_info)
 {
-	struct device_node *child_node;
-	const struct device_node *node = pdev->dev.of_node;
+	u32 size, id;
+	int ret;
+	struct device_node *child_node, *parent_node;
 	struct msm_dump_data *dump_data;
 	struct msm_dump_entry dump_entry;
-	struct md_region md_entry;
-	size_t total_size;
-	u32 size, id;
-	int ret, no_of_nodes;
-	dma_addr_t dma_handle;
-	phys_addr_t phys_addr, mini_phys_addr;
-	struct sg_table mem_dump_sgt;
-	void *dump_vaddr, *mini_dump_vaddr;
-	uint32_t ns_vmids[] = {VMID_HLOS};
-	uint32_t ns_vm_perms[] = {PERM_READ | PERM_WRITE};
-	u64 shm_bridge_handle;
-	int initialized;
+	phys_addr_t phys_addr = dump_info->base;
+	void *dump_vaddr = dump_info->vbase;
 
-	if (mem_dump_reserve_mem(&pdev->dev) != 0)
-		return -ENOMEM;
-	total_size = size = ret = no_of_nodes = 0;
-	/* For dump table registration with IMEM */
-	total_size = sizeof(struct msm_dump_table) * 2;
-	for_each_available_child_of_node(node, child_node) {
+	if (!dump_info->dev_node)
+		parent_node = of_find_node_by_name(dump_info->dev->of_node, dump_info->name);
+	else
+		parent_node = dump_info->dev_node;
+
+	for_each_available_child_of_node(parent_node, child_node) {
 		ret = of_property_read_u32(child_node, "qcom,dump-size", &size);
 		if (ret) {
-			dev_err(&pdev->dev, "Unable to find size for %s\n",
+			dev_err(dump_info->dev, "Unable to find size for %s\n",
 					child_node->name);
 			continue;
 		}
 
-		total_size += size;
-		no_of_nodes++;
-	}
-
-	total_size += (MSM_DUMP_DATA_SIZE * no_of_nodes);
-	total_size = ALIGN(total_size, SZ_4K);
-	dump_vaddr = dmam_alloc_coherent(&pdev->dev, total_size,
-						&dma_handle, GFP_KERNEL);
-	if (!dump_vaddr)
-		return -ENOMEM;
-
-	dma_get_sgtable(&pdev->dev, &mem_dump_sgt, dump_vaddr,
-						dma_handle, total_size);
-	phys_addr = page_to_phys(sg_page(mem_dump_sgt.sgl));
-	sg_free_table(&mem_dump_sgt);
-
-	memset(dump_vaddr, 0x0, total_size);
-	ret = qtee_shmbridge_register(phys_addr, total_size, ns_vmids,
-			ns_vm_perms, 1, PERM_READ|PERM_WRITE, &shm_bridge_handle);
-	if (ret) {
-		dev_err(&pdev->dev, "Failed to create shm bridge.ret=%d\n", ret);
-		return ret;
-	}
-
-	ret = init_memory_dump(dump_vaddr, phys_addr);
-	if (ret) {
-		dev_err(&pdev->dev, "Memory Dump table set up is failed\n");
-		qtee_shmbridge_deregister(shm_bridge_handle);
-		return ret;
-	}
-
-	ret = qcom_scm_assign_dump_table_region(1, phys_addr, total_size);
-	if (ret) {
-		ret = init_memdump_imem_area(total_size);
-		if (ret) {
-			qtee_shmbridge_deregister(shm_bridge_handle);
-			return ret;
-		}
-	}
-
-	mini_dump_vaddr = dump_vaddr;
-	mini_phys_addr = phys_addr;
-	dump_vaddr += (sizeof(struct msm_dump_table) * 2);
-	phys_addr += (sizeof(struct msm_dump_table) * 2);
-	for_each_available_child_of_node(node, child_node) {
-		ret = of_property_read_u32(child_node, "qcom,dump-size", &size);
-		if (ret)
-			continue;
-
 		ret = of_property_read_u32(child_node, "qcom,dump-id", &id);
 		if (ret) {
-			dev_err(&pdev->dev, "Unable to find id for %s\n",
+			dev_err(dump_info->dev, "Unable to find id for %s\n",
 					child_node->name);
 			continue;
 		}
@@ -1151,44 +1133,504 @@ static int mem_dump_alloc(struct platform_device *pdev)
 		ret = msm_dump_data_register_nominidump(MSM_DUMP_TABLE_APPS,
 					&dump_entry);
 		if (ret)
-			dev_err(&pdev->dev, "Data dump setup failed, id = %d\n",
+			dev_err(dump_info->dev, "Data dump setup failed, id = %d\n",
 				id);
 
 		if ((id == CPUSS_REGDUMP) ||
 				((id >= SPR_DUMP_CPU0) && (id <= SPR_DUMP_CPU7)))
-			initialized = cpuss_dump_init(pdev,
+			cpuss_dump_init(dump_info->dev,
 				(dump_vaddr + MSM_DUMP_DATA_SIZE), size, id);
 
 		dump_vaddr += (size + MSM_DUMP_DATA_SIZE);
 		phys_addr += (size  + MSM_DUMP_DATA_SIZE);
 	}
 
-	md_entry.phys_addr = mini_phys_addr;
-	md_entry.virt_addr = (u64)mini_dump_vaddr;
-	md_entry.size = total_size;
-	strscpy(md_entry.name, "MEMDUMP", sizeof(md_entry.name));
-	if (msm_minidump_add_region(&md_entry) < 0)
-		dev_err(&pdev->dev, "Mini dump entry failed id = %d\n", id);
+	if (!dump_info->dev_node)
+		of_node_put(parent_node);
+	cpuss_create_nodes(dump_info->dev);
+	reset_sprs_dump_table(dump_info->dev);
+}
 
-	cpuss_create_nodes(pdev, initialized);
+static size_t mem_dump_calc_dump_total_size(const struct device_node *node)
+{
+	size_t total_size, no_of_nodes;
+	u32 size;
+	struct device_node *child_node;
+	int ret;
 
-	if (initialized & SPRS_INITIALIZED)
-		reset_sprs_dump_table(&pdev->dev);
+	ret = total_size = size = no_of_nodes = 0;
+	for_each_available_child_of_node(node, child_node) {
+		ret = of_property_read_u32(child_node, "qcom,dump-size", &size);
+		if (ret)
+			continue;
+
+		total_size += size;
+		no_of_nodes++;
+	}
+
+	total_size += (MSM_DUMP_DATA_SIZE * no_of_nodes);
+
+	return total_size;
+}
+
+static int mem_dump_alloc(struct platform_device *pdev, struct device_node *node,
+		struct reserved_mem *rmem, size_t *rmem_offset)
+{
+	size_t total_size;
+	int ret;
+	phys_addr_t phys_addr;
+	void *dump_vaddr;
+	struct memdump_info *dump_info;
+
+	dump_info = devm_kzalloc(&pdev->dev, sizeof(*dump_info), GFP_KERNEL);
+	if (!dump_info)
+		return  -ENOMEM;
+
+	total_size = ret = 0;
+	/* For dump table registration with IMEM */
+
+	total_size += mem_dump_calc_dump_total_size(node);
+	total_size = ALIGN(total_size, SZ_4K);
+
+	phys_addr = rmem->base + *rmem_offset;
+	dump_vaddr = memremap(phys_addr, total_size, MEMREMAP_WB);
+	if (!dump_vaddr)
+		return -ENOMEM;
+
+	memset(dump_vaddr, 0x0, total_size);
+
+	dump_info->vbase = dump_vaddr;
+	dump_info->base = phys_addr;
+	dump_info->dev_node = node;
+	dump_info->dev = &pdev->dev;
+	mem_dump_parse_register_entry(dump_info);
+	*rmem_offset = *rmem_offset + total_size;
 
 	return ret;
 }
 
+static void dynamic_mem_dump_free_rmem(phys_addr_t base, uint32_t size)
+{
+	u64 tmp;
+
+	for (tmp = base; tmp < base + size; tmp += PAGE_SIZE)
+		free_reserved_page(phys_to_page(tmp));
+}
+
+#ifdef CONFIG_QCOM_DYNAMIC_MEMORY_DUMP
+
+static int dynamic_mem_dump_disable(struct memdump_info *dump_info)
+{
+	mutex_lock(&dump_info->mutex);
+	if (!dump_info->active) {
+		mutex_unlock(&dump_info->mutex);
+		return 0;
+	}
+
+	dynamic_mem_dump_free_rmem(dump_info->base, dump_info->size);
+
+	dump_info->active = false;
+	dump_info->enable = false;
+	mutex_unlock(&dump_info->mutex);
+
+	return 0;
+}
+
+static int dynamic_mem_dump_enable(struct memdump_info *dump_info)
+{
+	void *vbase;
+	int ret = 0;
+
+	mutex_lock(&dump_info->mutex);
+	if (!dump_info->active) {
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	if (dump_info->enable)
+		goto out;
+
+	vbase = memremap(dump_info->base, dump_info->size, MEMREMAP_WB);
+	if (!vbase) {
+		ret = -ENOMEM;
+		goto out;
+	}
+
+	memset(vbase, 0x0, dump_info->size);
+	dump_info->vbase = vbase;
+
+	mem_dump_parse_register_entry(dump_info);
+	dump_info->enable = true;
+
+out:
+	mutex_unlock(&dump_info->mutex);
+	return ret;
+}
+
+static ssize_t disable_show(struct device *dev,
+			    struct device_attribute *attr,
+			    char *buf)
+{
+	struct memdump_info *dump_info, *tmp;
+	char local_buf[64];
+	int len = 0, count = 0;
+	const char *dump_name;
+
+	buf[0] = '\0';
+	len = scnprintf(local_buf, 64, "disabled dump entries:\n");
+	strlcat(buf, local_buf, PAGE_SIZE);
+	count += len;
+	list_for_each_entry_safe(dump_info, tmp, &dynamic_dump_list, link) {
+		if (dump_info->active)
+			continue;
+		dump_name = dump_info->name;
+		len = scnprintf(local_buf, 64, "%s\n", dump_name);
+		if ((count + len) > PAGE_SIZE) {
+			dev_err(dev, "Couldn't show complete entries\n");
+			break;
+		}
+		strlcat(buf, local_buf, PAGE_SIZE);
+		count += len;
+	}
+	return count;
+}
+
+static ssize_t disable_store(struct device *dev,
+				struct device_attribute *attr,
+				const char *buf,
+				size_t size)
+{
+	struct memdump_info *dump_info, *tmp;
+	char str[32] = "";
+	const char *dump_name;
+	bool found = false;
+	int ret;
+
+	if (strlen(buf) >= 32)
+		return -EINVAL;
+	if (sscanf(buf, "%s", str) != 1)
+		return -EINVAL;
+
+	list_for_each_entry_safe(dump_info, tmp, &dynamic_dump_list, link) {
+		dump_name = dump_info->name;
+		if (!strcmp(str, dump_name)) {
+			found = true;
+			ret = dynamic_mem_dump_disable(dump_info);
+			break;
+		}
+	}
+
+	if (!found) {
+		dev_err(dev, "invalid input\n");
+		return -EINVAL;
+	}
+
+	return ret ? ret : size;
+}
+static DEVICE_ATTR_RW(disable);
+
+static ssize_t enable_show(struct device *dev,
+			    struct device_attribute *attr,
+			    char *buf)
+{
+	struct memdump_info *dump_info, *tmp;
+	char local_buf[64];
+	int len = 0, count = 0;
+	const char *dump_name;
+
+	buf[0] = '\0';
+	len = scnprintf(local_buf, 64, "enabled dump entries:\n");
+	strlcat(buf, local_buf, PAGE_SIZE);
+	count += len;
+
+	list_for_each_entry_safe(dump_info, tmp, &dynamic_dump_list, link) {
+		if (!dump_info->enable)
+			continue;
+		dump_name = dump_info->name;
+		len = scnprintf(local_buf, 64, "%s\n", dump_name);
+		if ((count + len) > PAGE_SIZE) {
+			dev_err(dev, "Couldn't show complete entries\n");
+			break;
+		}
+		strlcat(buf, local_buf, PAGE_SIZE);
+		count += len;
+	}
+
+	return count;
+}
+
+static ssize_t enable_store(struct device *dev,
+			    struct device_attribute *attr,
+			    const char *buf,
+			    size_t size)
+{
+	struct memdump_info *dump_info, *tmp;
+	char str[32] = "";
+	const char *dump_name;
+	bool found = false;
+	int ret;
+
+	if (strlen(buf) >= 32)
+		return -EINVAL;
+	if (sscanf(buf, "%s", str) != 1)
+		return -EINVAL;
+
+	list_for_each_entry_safe(dump_info, tmp, &dynamic_dump_list, link) {
+		dump_name = dump_info->name;
+		if (!strcmp(str, dump_name)) {
+			found = true;
+			ret = dynamic_mem_dump_enable(dump_info);
+			break;
+		}
+	}
+
+	if (!found) {
+		dev_err(dev, "invalid input\n");
+		return -EINVAL;
+	}
+
+	return ret ? ret : size;
+}
+static DEVICE_ATTR_RW(enable);
+
+static ssize_t available_dynamic_dumps_show(struct device *dev,
+			    struct device_attribute *attr,
+			    char *buf)
+{
+	struct memdump_info *dump_info, *tmp;
+	char local_buf[64];
+	int len = 0, count = 0;
+	const char *dump_name;
+
+	buf[0] = '\0';
+	len = scnprintf(local_buf, 64, "all available dump entries:\n");
+	strlcat(buf, local_buf, PAGE_SIZE);
+	count += len;
+	list_for_each_entry_safe(dump_info, tmp, &dynamic_dump_list, link) {
+		dump_name = dump_info->name;
+		len = scnprintf(local_buf, 64, "%s\n", dump_name);
+		if ((count + len) > PAGE_SIZE) {
+			dev_err(dev, "Couldn't show complete entries\n");
+			break;
+		}
+		strlcat(buf, local_buf, PAGE_SIZE);
+		count += len;
+	}
+	return count;
+}
+static DEVICE_ATTR_RO(available_dynamic_dumps);
+
+static struct attribute *dynamic_dump_attrs[] = {
+	&dev_attr_available_dynamic_dumps.attr,
+	&dev_attr_enable.attr,
+	&dev_attr_disable.attr,
+	NULL,
+};
+
+static struct attribute_group dynamic_dump_group = {
+	.attrs = dynamic_dump_attrs,
+	.name = "dynamic_mem_dump",
+};
+
+static int dynamic_mem_dump_alloc(struct platform_device *pdev, struct device_node *node,
+			struct reserved_mem *rmem, size_t *rmem_offset)
+{
+	struct device_node *child_node;
+	int ret = 0;
+	size_t total_size, used_size;
+	struct memdump_info *dump_info;
+
+	ret = sysfs_create_group(&pdev->dev.kobj, &dynamic_dump_group);
+	if (ret)
+		return ret;
+
+	used_size = *rmem_offset;
+
+	for_each_available_child_of_node(node, child_node) {
+		total_size = mem_dump_calc_dump_total_size(child_node);
+		if (!total_size)
+			continue;
+		total_size = ALIGN(total_size, PAGE_SIZE);
+		dump_info = devm_kzalloc(&pdev->dev, sizeof(*dump_info), GFP_KERNEL);
+		if (!dump_info)
+			continue;
+
+		dump_info->name = child_node->name;
+		dump_info->dev = &pdev->dev;
+		dump_info->base = rmem->base + used_size;
+		dump_info->size = total_size;
+		dump_info->active = true;
+		mutex_init(&dump_info->mutex);
+		used_size += total_size;
+		if (used_size > rmem->base + rmem->size) {
+			dev_err(&pdev->dev, "no memory, rmem_size: %llu, used_size: %ld\n",
+					rmem->size, used_size);
+			of_node_put(child_node);
+			return -ENOMEM;
+		}
+		list_add(&dump_info->link, &dynamic_dump_list);
+	}
+
+	*rmem_offset = used_size;
+
+	return 0;
+}
+
+static int set_dynamic_memdump(const char *val, const struct kernel_param *kp)
+{
+	int enable = 0;
+	struct memdump_info *dump_info, *tmp;
+	int ret = 0;
+
+	if (sscanf(val, "%du", &enable) != 1)
+		return -EINVAL;
+
+	if (enable) {
+		list_for_each_entry_safe(dump_info, tmp, &dynamic_dump_list, link) {
+			ret = dynamic_mem_dump_enable(dump_info);
+			if (ret)
+				break;
+		}
+		dynamic_memdump_enable = 1;
+	}
+	return 0;
+}
+#else
+static int dynamic_mem_dump_alloc(struct platform_device *pdev, struct device_node *node,
+			struct reserved_mem *rmem, size_t *rmem_offset)
+{
+	return 0;
+}
+
+static int set_dynamic_memdump(const char *val, const struct kernel_param *kp)
+{
+	return 0;
+}
+#endif
+
+static const struct kernel_param_ops dynamic_memdump_param_ops = {
+	.set = set_dynamic_memdump,
+	.get = param_get_int,
+};
+
+module_param_cb(enable_dynamic_memdump, &dynamic_memdump_param_ops, &dynamic_memdump_enable, 0444);
+
 static int mem_dump_probe(struct platform_device *pdev)
 {
 	int ret;
+	const struct device_node *node = pdev->dev.of_node;
+	struct device_node *rmem_node;
+	struct reserved_mem *rmem;
+	struct device_node *child_node;
+	uint32_t ns_vmids[] = {VMID_HLOS};
+	uint32_t ns_vm_perms[] = {PERM_READ | PERM_WRITE};
+	u64 shm_bridge_handle;
+	size_t free_size, used_size;
+	void *memdump_vaddr;
+	phys_addr_t phys_addr;
+	struct md_region md_entry;
 
 	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(64));
 	if (ret < 0)
 		return ret;
 
-	ret = mem_dump_alloc(pdev);
+	rmem_node = of_parse_phandle(node, "memory-region", 0);
+	if (!rmem_node) {
+		dev_err(&pdev->dev, "no memory-region for dump\n");
+		return -EINVAL;
+	}
+	rmem = of_reserved_mem_lookup(rmem_node);
+	of_node_put(rmem_node);
+	if (!rmem) {
+		dev_err(&pdev->dev, "reserved memory for dump fail\n");
+		return -EINVAL;
+	}
+
+	used_size = sizeof(struct msm_dump_table) * 2;
+	used_size = ALIGN(used_size, SZ_4K);
+	phys_addr = rmem->base;
+	memdump_vaddr = memremap(phys_addr, used_size, MEMREMAP_WB);
+	if (!memdump_vaddr)
+		return -ENOMEM;
+
+	memset(memdump_vaddr, 0x0, used_size);
+
+	ret = init_memory_dump(memdump_vaddr, phys_addr);
+	if (ret) {
+		dev_err(&pdev->dev, "Memory Dump table set up is failed\n");
+		return ret;
+	}
+
+	for_each_available_child_of_node(node, child_node) {
+		if (of_property_read_bool(child_node, "qcom,dynamic-mem-dump")) {
+			ret = dynamic_mem_dump_alloc(pdev, child_node, rmem, &used_size);
+			if (ret)
+				dev_err(&pdev->dev, "dynamic dump alloc failed\n");
+		} else {
+			ret = mem_dump_alloc(pdev, child_node, rmem, &used_size);
+			if (ret)
+				dev_err(&pdev->dev, "static dump alloc failed\n");
+		}
+	}
+
+	free_size = rmem->size - used_size;
+	if (free_size > 0)
+		dynamic_mem_dump_free_rmem(rmem->base + used_size, free_size);
+
+	ret = qtee_shmbridge_register(phys_addr, used_size, ns_vmids,
+			ns_vm_perms, 1, PERM_READ|PERM_WRITE, &shm_bridge_handle);
+	if (ret) {
+		dev_err(&pdev->dev, "Failed to create shm bridge.ret=%d\n", ret);
+		return ret;
+	}
+
+	ret = qcom_scm_assign_dump_table_region(1, phys_addr, used_size);
+	if (ret) {
+		ret = init_memdump_imem_area(used_size);
+		if (ret) {
+			qtee_shmbridge_deregister(shm_bridge_handle);
+			return ret;
+		}
+	}
+
+#if defined(CONFIG_DEEPSLEEP) || defined(CONFIG_HIBERNATION)
+	total_size = used_size;
+	global_mini_phys_addr = phys_addr;
+#endif
+	md_entry.phys_addr = phys_addr;
+	md_entry.virt_addr = (u64)memdump_vaddr;
+	md_entry.size = used_size;
+	strscpy(md_entry.name, "MEMDUMP", sizeof(md_entry.name));
+	if (msm_minidump_add_region(&md_entry) < 0)
+		dev_err(&pdev->dev, "Mini dump entry failed name = %s\n", md_entry.name);
+
 	return ret;
 }
+
+#if defined(CONFIG_DEEPSLEEP) || defined(CONFIG_HIBERNATION)
+static int mem_dump_resume(struct platform_device *pdev)
+{
+	int ret;
+
+	if (!is_memdump_imem_area_intact(pdev, total_size)) {
+		ret = qcom_scm_assign_dump_table_region(1, global_mini_phys_addr,
+							total_size);
+		if (ret) {
+			ret = init_memdump_imem_area(total_size);
+			if (ret)
+				dev_err(&pdev->dev,
+					"init memdump imem area failed, ret=%d\n", ret);
+		}
+	}
+
+	return 0;
+}
+#else
+static int mem_dump_resume(struct platform_device *pdev)
+{
+	return 0;
+}
+#endif
 
 static const struct of_device_id mem_dump_match_table[] = {
 	{.compatible = "qcom,mem-dump",},
@@ -1197,6 +1639,7 @@ static const struct of_device_id mem_dump_match_table[] = {
 
 static struct platform_driver mem_dump_driver = {
 	.probe = mem_dump_probe,
+	.resume = mem_dump_resume,
 	.driver = {
 		.name = "msm_mem_dump",
 		.of_match_table = mem_dump_match_table,

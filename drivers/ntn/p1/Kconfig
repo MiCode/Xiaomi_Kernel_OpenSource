@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# P1 NTN driver configuration
+#
+
+menu "NTN device driver"
+
+        config GPIO_TIANTONG_DXS702
+            tristate "Tiantong DXS702 Modem driver"
+            default n
+            help
+            This adds support for Tiantong DXS702 modem.
+
+        config ET5907MV_REGULATOR
+            tristate "et5907mv regulator driver"
+            default n
+            help
+            This adds support for et5907mv regulator.
+
+        config HL7603_REGULATOR
+            tristate "HL7603 regulator driver"
+            default n
+            help
+            This adds support for hl7603 regulator.
+
+endmenu

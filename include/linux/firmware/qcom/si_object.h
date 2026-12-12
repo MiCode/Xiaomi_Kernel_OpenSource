@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
 /*
- * Copyright (c) 2023 Qualcomm Innovation Center, Inc. All rights reserved.
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
  */
 
 #ifndef _LINUX_SI_OBJECT_H__
@@ -41,6 +41,7 @@ struct si_object;
 /**
  * struct si_arg - argument for QTEE object invocation.
  * @type: type of argument
+ * @flags: extra flags.
  * @b: address and size if type of argument is buffer
  * @o: si_object instance if type of argument is object
  */
@@ -52,9 +53,16 @@ struct si_arg {
 		SI_AT_IO,	/* Input Object.  */
 		SI_AT_OO	/* Output Object. */
 	} type;
+
+/* 'uaddr' holds a __user address. */
+#define SI_ARG_FLAGS_UADDR 1
+	char flags;
 	union {
 		struct si_buffer {
-			void *addr;
+			union {
+				void *addr;
+				void __user *uaddr;
+			};
 			size_t size;
 		} b;
 		struct si_object *o;
@@ -215,8 +223,17 @@ void free_si_object(struct si_object *object);
 
 int init_si_object_user(struct si_object *object, enum si_object_type ot,
 	struct si_object_operations *ops, const char *fmt, ...);
+struct si_object *init_si_mem_object(phys_addr_t paddr, size_t size,
+	void (*release)(void *), void *private);
 
 int get_si_object(struct si_object *object);
 void put_si_object(struct si_object *object);
+int get_async_proto_version(void);
+
+/* si-core helpers */
+int si_core_get_client_env(struct si_object_invoke_ctx *oic, struct si_object **client_env);
+int si_core_client_env_open(struct si_object_invoke_ctx *oic, struct si_object *client_env,
+			    u32 uid_val, struct si_object **service);
+
 
 #endif /* _LINUX_SI_OBJECT_H__ */
