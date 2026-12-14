@@ -1,0 +1,18 @@
+kernel_platform/msm-kernel a4a6dfc1d sapphire: ufs-qcom: Xiaomi UFS diagnostics for mi_memory
+vendor/qcom/opensource/audio-kernel a673b7f dsp: spf-core: match sapphire close-all timeout (1000 ms)
+vendor/qcom/opensource/bt-kernel 2c59aa2 Merge c99d95afe9ec718056caf84ef0110c1df037061f on remote branch
+vendor/qcom/opensource/camera-kernel b9900f5 sapphire: camera: match the stock sapphire camera module
+vendor/qcom/opensource/dataipa d31308d sapphire: ipahal: rule prefetch buffer size 128 like stock
+vendor/qcom/opensource/datarmnet ec95489 Merge ee54d2fd87b05169f2dfb7d450ec09ecaaca6e17 on remote branch
+vendor/qcom/opensource/datarmnet-ext de8edc0 Merge ce01d67a9685d7f941a68d5379e665be3cbabe74 on remote branch
+vendor/qcom/opensource/display-drivers 9155b81 sapphire: msm_drm: Xiaomi mi_disp display layer like stock
+vendor/qcom/opensource/graphics-kernel f6d50c5 sapphire: kgsl: khaje uses page pools like stock
+vendor/qcom/opensource/mmrm-driver 0bdd754 Merge commit '1b16586dc771564229dc27a588b5a297c14c31f2' into mmrm-kernel-waipio.ln
+vendor/qcom/opensource/securemsm-kernel f70a1a7 Merge 95e3302e7957a143fb64eed5e364d74cbd0810df on remote branch
+vendor/qcom/opensource/video-driver 05bb100 Merge 58033f423cf3254a75fc4268c8ce1166ea6334f2 on remote branch
+vendor/qcom/opensource/wlan/platform 6ab1338 Merge 6ce40d5c60936dbd5e239c9085d9ea106b5b7fa6 on remote branch
+vendor/qcom/opensource/wlan/qcacld-3.0 694cefc xiaomi: import topaz-t-oss qcacld changes
+vendor/qcom/opensource/wlan/qca-wifi-host-cmn db3a22e Merge 21ff39ad64d57f1869b122a007385d7a1d89bdc0 on remote branch
+vendor/qcom/opensource/wlan/fw-api 8d871e1 Merge 7b7d8fcd8c62ffc4e2ad734ac8fd206077b48a54 on remote branch
+vendor/xiaomi/opensource   df2cf9b mi_memory: use the UFS diagnostics from our ufs-qcom.h
+devicetree                 1a496d0 Make the tree relocatable: no host paths in Makefile/tools
