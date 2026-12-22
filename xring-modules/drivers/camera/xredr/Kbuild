@@ -1,0 +1,20 @@
+ccflags-y += \
+	-I$(KERNEL_SRC)/../xring-modules/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/cam_edr/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xredr/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/cam_edr/include \
+	-I$(KERNEL_SRC)/../../platform/common/mntn \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/mntn \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific/ \
+	-DDEBUG
+
+subdir-ccflags-y += $(ccflags-y)
+
+XRISP_EDR := xrisp_edr
+
+obj-$(CONFIG_XRING_ISP_EDR) += $(XRISP_EDR).o
+
+
+$(XRISP_EDR)-y += cam_event/xrisp_event.o
+$(XRISP_EDR)-y += cam_submit/xrisp_submit.o
+$(XRISP_EDR)-y += cam_mdr/xrisp_mdr.o

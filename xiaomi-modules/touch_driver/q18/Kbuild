@@ -1,0 +1,113 @@
+# Log that this Kbuild file is being processed
+$(warning Compiling q18/Kbuild for Goodix Berlin touch driver)
+$(warning CONFIG_TOUCHSCREEN_GOODIX_BRL_Q18_9926: $(CONFIG_TOUCHSCREEN_GOODIX_BRL_Q18_9926))
+$(warning CONFIG_TOUCHSCREEN_NT38xxx_HOSTDL_SPI: $(CONFIG_TOUCHSCREEN_NT38xxx_HOSTDL_SPI))
+$(warning CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE_Q18: $(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE_Q18))
+$(warning CONFIG_FACTORY_BUILD: $(CONFIG_FACTORY_BUILD))
+$(warning CONFIG_TRUSTED_TOUCH: $(CONFIG_TRUSTED_TOUCH))
+
+TOUCH_PRODUCT:=q18
+$(info [$(TOUCH_PRODUCT)-tp_drv:Kbuild] TOUCH_ROOT:$(TOUCH_ROOT),TOUCH_ROOT_PRODUCT:$(TOUCH_ROOT_PRODUCT))
+$(info [$(TOUCH_PRODUCT)-tp_drv::Kbuild] FACTORY_BUILD:$(FACTORY_BUILD), CONFIG_FACTORY_BUILD:$(CONFIG_FACTORY_BUILD))
+
+#ifneq ($(TOUCH_ROOT),)
+#	-include $(TOUCH_ROOT)/$(TOUCH_PRODUCT)/config/xiaomi_touch.conf
+#	LINUXINCLUDE += -include $(TOUCH_ROOT)/$(TOUCH_PRODUCT)/config/xiaomi_touch.h
+#	ifeq (y, $(strip $(CONFIG_FACTORY_BUILD)))
+#	LINUXINCLUDE += -include $(TOUCH_ROOT)/$(TOUCH_PRODUCT)/config/xiaomi_touch_factory.h
+#	endif
+#endif
+
+ifeq ($(CONFIG_FACTORY_BUILD), m)
+    CDEFINES += -DCONFIG_TOUCH_FACTORY_BUILD
+else ifeq ($(CONFIG_FACTORY_BUILD), y)
+    CDEFINES += -DCONFIG_TOUCH_FACTORY_BUILD
+endif
+
+CDEFINES += -Wall\
+	-Werror\
+	-D__linux__
+
+CDEFINES += \
+	-DTOUCH_PLATFORM_XRING \
+	-DTOUCH_THP_SUPPORT	\
+	-DCONFIG_TOUCHSCREEN_NVT_DEBUG_FS \
+	-DTOUCH_FOLDABLE_SCREEN_SUPPORT
+
+LINUX_INC += -Iinclude/linux \
+				-Iinclude/linux/drm
+
+ccflags-y += $(LINUX_INC)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/
+ccflags-y += -I$(KERNEL_SRC)/../xiaomi-modules/touch_driver/q18/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/spi/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/mi_disp/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sensorhub/firq
+
+KBUILD_CPPFLAGS += $(CDEFINES)
+
+ifneq (y, $(strip $(CONFIG_FACTORY_BUILD)))
+$(info [$(TOUCH_PRODUCT)-tp_drv::Kbuild] ENABLE_SCP_TP)
+#暂时屏蔽scp
+# KBUILD_CPPFLAGS += -DENABLE_SCP_TP
+endif
+$(info [$(TOUCH_PRODUCT)-tp_drv:Kbuild] LINUXINCLUDE:$(LINUXINCLUDE), KBUILD_CPPFLAGS:$(KBUILD_CPPFLAGS))
+
+ifeq ($(call cc-option-yn, -Wmaybe-uninitialized),y)
+EXTRA_CFLAGS += -Wmaybe-uninitialized
+endif
+
+ifeq ($(call cc-option-yn, -Wheader-guard),y)
+EXTRA_CFLAGS += -Wheader-guard
+endif
+
+# First build xiaomi_touch
+XIAOMI_TOUCH_DIR = ./xiaomi
+obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE_Q18) += xiaomi_touch_lhasa.o
+xiaomi_touch_lhasa-m := \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_knock_data.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_core.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_proc.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_operations.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_sys.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_mode.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_evdev.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_sensorhub.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_netlink.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_device.o
+$(warning Compiled xiaomi_touch_lhasa.ko)
+
+PRI_DIR := ./nt38xxx/
+obj-$(CONFIG_TOUCHSCREEN_NT38xxx_HOSTDL_SPI) += nt38900_touch.o
+nt38900_touch-y := $(PRI_DIR)nt38xxx.o \
+	$(PRI_DIR)nt38xxx_fw_update.o \
+	$(PRI_DIR)nt38xxx_ext_proc.o \
+	$(PRI_DIR)nt38xxx_selftest.o
+
+SEC_DIR := ./goodix9926/
+obj-$(CONFIG_TOUCHSCREEN_GOODIX_BRL_Q18_9926) += goodix_core_9926.o
+goodix_core_9926-y := \
+			$(SEC_DIR)goodix_brl_i2c.o \
+			$(SEC_DIR)goodix_brl_spi.o \
+			$(SEC_DIR)goodix_brl_hw.o \
+			$(SEC_DIR)goodix_ts_core.o \
+			$(SEC_DIR)goodix_cfg_bin.o \
+			$(SEC_DIR)goodix_ts_utils.o \
+			$(SEC_DIR)goodix_brl_fwupdate.o \
+			$(SEC_DIR)goodix_ts_gesture.o \
+			$(SEC_DIR)goodix_ts_inspect.o \
+			$(SEC_DIR)goodix_ts_tools.o \
+			$(SEC_DIR)goodix_brl_normalize_coeffi_update.o
+
+$(warning Compiled goodix_core_9926.ko)
+
+# add ADV4101 I2C Device driver
+$(warning Compiling adv4101_config.ko)
+WAPPER_DIR := ./adv4101_config/
+obj-$(CONFIG_TOUCHSCREEN_Q18_ADV4101_CONFIG) += adv4101_config.o
+adv4101_config-y := $(WAPPER_DIR)adv4101_config.o
+$(warning Compiled adv4101_config.ko)
+
+CDEFINES += -DBUILD_TIMESTAMP=\"$(shell date -u +'%Y-%m-%dT%H:%M:%SZ')\"
+
+$(warning Compiled q18/Kbuild for Goodix Berlin touch driver)

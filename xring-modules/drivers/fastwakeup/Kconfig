@@ -1,0 +1,6 @@
+# FASTWAKEUP Configuration
+config XRING_FAST_WAKEUP
+	tristate "xring fast wakeup"
+	default n
+	help
+	  This allows user configuration of DDR Fast Wakeup

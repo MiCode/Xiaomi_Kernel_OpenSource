@@ -1,0 +1,20 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "l3_lp_ctrl",
+    srcs = glob(["*.c",]),
+    copts = [
+    ],
+    kconfig = "Kconfig",
+    # defconfig = "defconfig",
+    conditional_srcs = {
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+    ],
+)

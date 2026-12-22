@@ -1,0 +1,147 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+* Copyright 2023 XiaoMi
+*
+*/
+#include "xring_o3.dtsi"
+#include "xring_o3_clock.dtsi"
+#include <dt-bindings/xring/platform-specific/dma/xr_dma.h>
+#include <dt-bindings/xring/xr-o3-clock.h>
+
+&soc_bus{
+    dmac0: dma-controller@DEC00000 {
+        compatible = "xring,axi-dma";
+        reg = <0x0 0xDEC00000 0x0 0x84000>;
+        clocks = <&xr_clk XR_PCLK_DMA0>, <&xr_clk XR_CLK_DMA0>;
+        clock-names = "pclk_dma0", "clk_dma0";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 700 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 701 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 702 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 703 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 704 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 705 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 706 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 707 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 708 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 709 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 710 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 711 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 712 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 713 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 714 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 715 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 716 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 717 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 718 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 719 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 720 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 721 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 722 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 723 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 724 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 725 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 726 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 727 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 728 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 729 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 730 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 731 IRQ_TYPE_LEVEL_HIGH>;
+        #dma-cells = <2>;
+        dma-channels = <32>;
+        dma-requests = <43>;
+        snps,dma-masters = <1>;
+        snps,data-width = <3>;
+        snps,block-size = <0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000>; /* 4MB */
+        snps,priority = <CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0
+                         CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0
+                         CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0
+                         CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0>;
+        xr,vmid = <CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0
+                   CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0
+                   CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0
+                   CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0>;
+        xr,secure = <NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC
+                     NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC
+                     NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC
+                     NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC NOSEC>;
+        dma-type = "dmac_203a";
+        dma-id = <XR_PERI_DMA0>;
+        iommus = <&peri_smmu 23 0 0>;
+        smmu_stage2;
+        smmu_default_iommu;
+        status = "okay";
+    };
+
+    dmac1: dma-controller@DED00000 {
+        compatible = "xring,axi-dma";
+        reg = <0x0 0xDED00000 0x0 0x84000>;
+        clocks = <&xr_clk XR_PCLK_DMA1>, <&xr_clk XR_CLK_DMA1>;
+        clock-names = "pclk_dma1", "clk_dma1";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 732 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 733 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 734 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 735 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 736 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 737 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 738 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 739 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 740 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 741 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 742 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 743 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 744 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 745 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 746 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 747 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 748 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 749 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 750 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 751 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 752 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 753 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 754 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 755 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 756 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 757 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 758 IRQ_TYPE_LEVEL_HIGH>;
+        #dma-cells = <2>;
+        dma-channels = <27>;
+        dma-requests = <37>;
+        snps,dma-masters = <1>;
+        snps,data-width = <3>;
+        snps,block-size = <0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000 0x400000
+                           0x400000 0x400000 0x400000>; /* 4MB */
+        snps,priority = <CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0
+                         CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0
+                         CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0
+                         CH_PRIOR_0 CH_PRIOR_0 CH_PRIOR_0>;
+        xr,vmid = <CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0
+                   CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0
+                   CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0 CH_VMID_0
+                   CH_VMID_0 CH_VMID_0 CH_VMID_0>;
+        xr,secure = <NOSEC NOSEC NOSEC NOSEC SEC   SEC   NOSEC NOSEC
+                     NOSEC NOSEC SEC   SEC   NOSEC NOSEC NOSEC NOSEC
+                     SEC   SEC   SEC   SEC   NOSEC NOSEC NOSEC NOSEC
+                     NOSEC NOSEC NOSEC>;
+        dma-type = "dmac_203a";
+        dma-id = <XR_PERI_DMA1>;
+        iommus = <&peri_smmu 23 0 0>;
+        smmu_stage2;
+        smmu_default_iommu;
+        status = "okay";
+    };
+};

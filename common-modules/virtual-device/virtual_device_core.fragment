@@ -1,0 +1,9 @@
+# Drivers needed by any virtual device
+CONFIG_DRM_VIRTIO_GPU=m
+CONFIG_HW_RANDOM_VIRTIO=m
+CONFIG_SND_VIRTIO=m
+CONFIG_VIRTIO_INPUT=m
+CONFIG_VIRTIO_NET=m
+
+# Disable module signing during build
+# CONFIG_MODULE_SIG_ALL is not set

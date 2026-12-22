@@ -1,0 +1,34 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+xring_ddk_module(
+    name = "fingerprint_driver",
+    srcs = glob([
+        "*.c",
+        "*.h",
+    ]),
+    out = "mi_fp.ko",
+    copts = [
+        "-DCONFIG_FINGERPRINT_MI_FP",
+        "-DCONFIG_SIDE_FINGERPRINT",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/display/dpu:xring-drm",
+        "//xring-modules/drivers/regulator:xr_regulator",
+    ],
+    hdrs = glob([
+        "*.h",
+    ]),
+    includes = ["."],
+)
+
+print("fingerprint_drivers_headers")

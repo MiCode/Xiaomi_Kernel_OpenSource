@@ -1,0 +1,26 @@
+config 	XRING_DOZE
+	tristate "support kernel doze vote"
+	depends on XRING_PM_COMM
+	help
+	  Say yes here to support kernel doze vote debug
+
+config XRING_DOZE_DEBUG
+	bool "enable doze debug"
+	depends on DEBUG_FS
+	depends on XRING_DOZE
+	default n
+	help
+	  support kernel doze dfx
+
+config XRING_DOZE_O1
+        bool "XRING DOZE for O1"
+        depends on XRING_DOZE
+        help
+          This is an option to select different configuration on platfrom O1
+
+config XRING_DOZE_O3
+        bool "XRING DOZE for O3"
+        depends on XRING_DOZE
+        help
+          This is an option to select different configuration on platfrom O3
+

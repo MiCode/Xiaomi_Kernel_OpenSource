@@ -1,0 +1,13 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "apb_timer",
+    srcs = glob(["*.c", "*.h"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    hdrs = [ "dw_apb_timer.h" ],
+    includes = [ "." ],
+)

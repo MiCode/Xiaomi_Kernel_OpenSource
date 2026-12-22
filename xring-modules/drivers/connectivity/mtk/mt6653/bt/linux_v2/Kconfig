@@ -1,0 +1,7 @@
+config BTMTK_BUILD_QA_DBG
+	bool "Enable BT QA debug (BUILD_QA_DBG)"
+	default n
+
+config BTMTK_DEBUG_SOP
+	bool "Enable BT debug SOP"
+	default n

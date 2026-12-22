@@ -1,0 +1,138 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_isp_onetrack",
+    out = "xr_isp.ko",
+    srcs =  glob(
+                    include = ["**/*.c", "**/*.h"],
+                    exclude = [
+                                "platform/**/*",
+                                "cam_clk/dev/**/*",
+                                "cam_aoc/xrisp_aoc.c",
+                    ],
+                    exclude_directories = 1,
+                    allow_empty = False,
+            ),
+    conditional_srcs = {
+        "CONFIG_XRING_ISP_O3": {
+            True: glob(
+                        include = [
+                                    "platform/o3/**/*.c",
+                                    "platform/o3/**/*.h",
+                                    "cam_clk/dev/**/*.h",
+                        ],
+                        exclude = [
+                                    "platform/o3/cam_regulator_hw/**/*",
+                                    "cam_clk_hw/dev/xrisp_clk_hw.c",
+                        ],
+                        exclude_directories = 1,
+                        allow_empty = False,
+                    ),
+        },
+        "CONFIG_XRING_ISP_AOC": {
+            True: glob(["cam_aoc/*"]),
+        },
+    },
+    copts = [
+        "-DDEBUG",
+        "-DXRISP_AOC_DEBUG",
+    ],
+    kconfig = "Kconfig",
+    includes = [
+        "include",
+        "cam_aoc",
+        "cam_cbm",
+        "cam_cdm",
+        "cam_common",
+        "cam_rproc",
+        "cam_sysfs",
+        "cam_clk",
+        "cam_clk/core",
+        "cam_clk/dev",
+        "cam_clk/dev/debug",
+        "cam_edr",
+        "cam_edr/cam_fatal",
+        "cam_edr/cam_ipc",
+        "cam_edr/cam_ramlog",
+        "cam_edr/cam_wdt",
+        "cam_edr/include",
+        "cam_ipcm",
+        "cam_ipcm/cam_ipcm_rpc",
+        "cam_module",
+        "cam_module/cam_csiphy",
+        "cam_module/cam_sensor",
+        "cam_module/cam_utils",
+        "cam_module/cam_parklens",
+        "cam_module/include",
+        "platform/o3/include",
+        "platform/o3/cam_clk_hw",
+        "platform/o3/cam_clk_hw/core",
+        "platform/o3/cam_clk_hw/dev",
+        "platform/o3/cam_dfx",
+        "platform/o3/cam_pm_hw",
+        "platform/o3/cam_regulator_hw",
+        "platform/o3/cam_rproc_hw",
+    ],
+    linux_includes = [
+        "drivers/remoteproc",
+    ],
+    deps = [
+        "//xring-modules/drivers/camera/xredr:xrisp_edr_headers",
+        "//xring-modules/drivers/camera/common:xrisp_common_headers",
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/camera/xredr:xrisp_edr",
+        "//xring-modules/drivers/camera/common:xrisp_com",
+        "//xring-modules/drivers/camera/xrisp:xrisp_clk",
+        "//xring-modules/drivers/xr_mem:xr_mem_s1",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/ipc:xr_ipc",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/hpc/o3:hpc_boot",
+        "//xring-modules/drivers/sensorhub/framework/app_router:shub_app_router",
+        "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+        "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+        "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+        "//xring-modules/drivers/thermal:xring_thermal",
+    ],
+)
+
+xring_ddk_module(
+    name = "xrisp_clk",
+    srcs = glob([
+            "cam_clk/dev/**/*",
+            ]),
+    conditional_srcs = {
+        "CONFIG_XRING_ISP_O3": {
+            True: [
+                "platform/o3/cam_clk_hw/dev/xrisp_clk_hw.c",
+            ],
+        },
+    },
+    kconfig = "Kconfig",
+    includes = [
+        "include",
+        "cam_clk/dev",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)
+
+xring_ddk_module(
+    name = "xrisp_regulator",
+    srcs = glob([
+            "platform/o3/cam_regulator_hw/*",
+            "include/xrisp_reg_ops_api.h",
+            ]),
+    kconfig = "Kconfig",
+    includes = [
+        "include",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)
+

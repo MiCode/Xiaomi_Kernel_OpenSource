@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * wifi subsystem specification for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+/ {
+	wifi_smmu: wifi_smmu {
+		status = "disabled";
+	};
+
+	wifi: wifi {
+		flavor-bin = "eap_f3";
+		pinctrl-names = "wf_rst_off",
+				"wf_rst_on",
+				"wf_rst_sleep";
+		status = "disabled";
+	};
+
+	wifi_tx_cma: wifi_tx_cma {
+		status = "disabled";
+	};
+
+	wifi_misc: wifi_misc {
+		status = "disabled";
+	};
+
+	connfem: connfem {
+		status = "disabled";
+	};
+
+	wifi_page_pool: wifi_page_pool {
+		dynamic-alloc = <0>;
+		status = "disabled";
+	};
+
+	wmt_cdev: wmt_cdev {
+		status = "disabled";
+	};
+
+	connv3: connv3 {
+		radio-support = "wifi", "bt";
+		pinctrl-names = "connsys-pin-pmic-en-default",
+				"connsys-pin-pmic-en-set",
+				"connsys-pin-pmic-en-clr",
+				"connsys-pin-pmic-faultb-default",
+				"connsys-pin-pmic-faultb-enable",
+				"connsys-pin-pmic-en-sleep",
+				"connsys-pin-pmic-faultb-sleep",
+				"connsys-pin-uart-txd-init",
+				"connsys-pin-uart-txd-default",
+				"connsys-pin-uart-txd-sleep",
+				"connsys-pin-uart-rxd-init",
+				"connsys-pin-uart-rxd-default",
+				"connsys-pin-uart-rxd-sleep",
+				"connsys-pin-uart-txd-pre",
+				"connsys-pin-uart-rxd-pre",
+				"connsys-pin-dfd-init",
+				"connsys-pin-dfd-trigger",
+				"connsys-pin-dfd-release",
+				"connsys-pin-por-init",
+				"connsys-pin-por-reset-trigger",
+				"connsys-pin-por-reset-done";
+		status = "disabled";
+	};
+
+	xiaomi_wifi_gpio: xiaomi_wifi_gpio {
+		status = "disabled";
+	};
+};

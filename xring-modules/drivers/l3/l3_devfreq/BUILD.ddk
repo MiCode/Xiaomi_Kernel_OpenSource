@@ -1,0 +1,21 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "l3_devfreq",
+    srcs = glob(["*.h"]),
+    conditional_srcs = {
+        "CONFIG_XRING_L3_DEVFREQ": {
+            True: ["l3_devfreq.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers"
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/atf_shmem:atf_shmem",
+    ],
+    kconfig = "Kconfig",
+)

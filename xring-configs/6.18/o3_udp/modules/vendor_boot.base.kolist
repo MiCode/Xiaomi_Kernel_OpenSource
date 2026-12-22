@@ -1,0 +1,175 @@
+# 关于驱动加载顺序说明：
+#  ko 加载的顺序以在 modules_list.bzl 的 BASE_MODULES 中出现的先后顺序加载
+#  BASE_MODULES 列表顺序已参考本文件列表调整。
+#  新增 ko 如果有加载顺序需求，请看 BASE_MODULES 中的顺序即可。
+
+# dfx
+xr_bootup_stage1.ko
+
+securelib.ko
+
+# dfx
+xr_dfx.ko
+dmd.ko
+xring-noc.ko
+dw_wdt.ko
+xring-ub.ko
+
+# kdump
+xr_kdump.ko
+xr_minidump.ko
+
+# cpu ras
+xring_ras.ko
+
+# clk
+xr-clk.ko
+xr_vote_mng.ko
+peri-dvfs.ko
+media-dvfs.ko
+
+# bcl
+cpu_hotplug_vote.ko
+
+pinctrl-xr.ko
+
+# perf
+flowctrl_vote.ko
+flowctrl.ko
+perf-actuator.ko
+
+# os-cpu
+os_cpu_plat_common.ko
+os_cpu_vip_sched.ko
+
+#cpufreq
+xr_cpufreq.ko
+
+# cpu_sched
+sched-walt.ko
+
+# cpufreq_xres
+cpufreq_xres.ko
+
+# thermal
+xring_thermal.ko
+
+# pmodel
+xr_pmodel.ko
+
+# bigdata
+xr_bigdata.ko
+
+# dynamic
+xr_dynamic_governor.ko
+
+# timestamp
+xr_timestamp.ko
+
+# xring-hook
+xr_vh_printk.ko
+
+# timer & rtc
+xr_ip_reset.ko
+apb_timer.ko
+dw_apb_rtc.ko
+
+# smmu
+xring_smmu.ko
+
+# dma
+xring_axi_dmac.ko
+
+# hwspinlock
+xr_hwspinlock.ko
+
+# i2c
+xring_i2c.ko
+
+# uart
+xr_uart.ko
+
+# boot
+ab_slot_bootable_ctrl.ko
+xr_bootup_track_stage1.ko
+
+# usb
+xring-dwc3.ko
+xring-xhci-hcd.ko
+xring_usb_reset.ko
+xring_usb_repeater.ko
+xring_usb_phy.ko
+redriver.ko
+xring_usb.ko
+ps5169.ko
+
+# memory
+xr_mem_s1.ko
+
+# pmic
+xr-spmi-controller.ko
+xr-pmic-spmi.ko
+xr_pmic.ko
+xr_regulator.ko
+xr_volt_switch_mng.ko
+xr_privacy_key.ko
+
+# ufs
+xr_ufs.ko
+# ufs rpmb
+xr_rpmb.ko
+
+# pkvm smmu
+xring_pkvm_smmu.ko
+
+# pkvm
+pkvm_console.ko
+pkvm_lib.ko
+
+# pkvm display
+xring_pkvm_display.ko
+
+# ffa
+xr_ffa-module.ko
+
+# secap
+xrsp_driver.ko
+
+# tee
+mitee.ko
+
+# miev
+miev.ko
+
+# fbe
+fbe.ko
+
+# ipc
+xr_ipc.ko
+
+# slc
+xring_slc.ko
+
+# ddr
+xr_ddr.ko
+
+# dpu
+xring-drm.ko
+
+# cpu pmu
+xring_arm_pmu.ko
+
+# doze
+xr_doze.ko
+
+# sr
+xr_pm_comm.ko
+
+# lpctrl
+lp-dfx.ko
+
+# hwid
+hwid.ko
+
+# dump_display
+dump_display.ko

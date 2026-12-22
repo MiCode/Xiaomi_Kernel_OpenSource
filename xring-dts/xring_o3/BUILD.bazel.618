@@ -1,0 +1,82 @@
+load(
+    "//build/kernel/kleaf:kernel.bzl",
+    "dtb_image",
+    "dtbo_image",
+    "kernel_build",
+    "kernel_dtstree",
+)
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+
+kernel_dtstree(
+    name = "dtstree",
+    srcs = glob([
+        "Makefile",
+        "**/*.dtsi",
+        "**/*.dts",
+        "**/*.dtso",
+    ]) + ["//xring-modules:xring_dt-bindings"],
+    makefile = "Makefile",
+    visibility = ["//visibility:public"],
+)
+
+_DTS_SRCS = glob(["soc/*.dts"])
+
+_DTSO_SRCS = glob(["overlay/**/*.dtso"])
+
+_DTB_OUTS = [s.replace(".dts", ".dtb") for s in _DTS_SRCS]
+
+_DTBO_OUTS = [s.replace(".dtso", ".dtbo") for s in _DTSO_SRCS]
+
+kernel_build(
+    name = "dtb_build",
+    srcs = ["//common:kernel_aarch64_sources"],
+    outs = _DTB_OUTS,
+    base_kernel = "//common:kernel_aarch64",
+    dtstree = ":dtstree",
+    make_goals = ["dtbs"],
+    makefile = "//common:Makefile",
+    tags = ["manual"],
+)
+
+kernel_build(
+    name = "dtbo_build",
+    srcs = ["//common:kernel_aarch64_sources"],
+    outs = _DTBO_OUTS,
+    base_kernel = "//common:kernel_aarch64",
+    dtstree = ":dtstree",
+    make_goals = ["dtbs"],
+    makefile = "//common:Makefile",
+    tags = ["manual"],
+)
+
+dtb_image(
+    name = "dtb_image",
+    srcs = [":dtb_build"],
+    out = "dtb.img",
+    visibility = ["//visibility:public"],
+)
+
+dtbo_image(
+    name = "dtbo_image",
+    srcs = [":dtbo_build"],
+    out = "dtbo.img",
+    config_file = ":dtbo.layout",
+    visibility = ["//visibility:public"],
+)
+
+copy_file(
+    name = "sdtb_image",
+    src = "//xring-utils/prebuilts/sec_dtb:sdtb.img",
+    out = "sdtb.img",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "all_images",
+    srcs = [
+        ":dtb_image",
+        ":dtbo_image",
+        ":sdtb_image",
+    ],
+    visibility = ["//visibility:public"],
+)

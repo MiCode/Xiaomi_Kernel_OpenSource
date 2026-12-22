@@ -1,0 +1,3 @@
+ifeq ($(CONFIG_XRING_ISP_O3), y)
+obj-y += platform/o3/
+endif

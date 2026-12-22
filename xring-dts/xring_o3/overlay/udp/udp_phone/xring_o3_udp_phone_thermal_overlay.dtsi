@@ -1,0 +1,51 @@
+
+
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * thermal subsystem overlay dts for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ */
+#include <dt-bindings/thermal/thermal.h>
+
+&tsensor {
+    status = "okay";
+};
+
+&ntc_sensor {
+    status = "okay";
+};
+
+&virttsens {
+    status = "okay";
+};
+
+&thermal_zones {
+    shell-thermal {
+        cooling-maps {
+            map1 {
+                trip = <&shell_target>;
+                cooling-device = <&CPU0 THERMAL_NO_LIMIT 5
+                                  &CPU4 THERMAL_NO_LIMIT 13>;
+                contribution = <2048>;
+            };
+            map2 {
+                trip = <&shell_target>;
+                cooling-device = <&CPU8 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+                contribution = <1024>;
+            };
+            map3 {
+                trip = <&shell_target>;
+                cooling-device = <&gpufreq_core THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+                contribution = <1024>;
+            };
+        };
+    };
+};
+
+&{/} {
+    thermal-message {
+        board-sensor = "VIRTUAL-SENSOR0";
+        ipa-virtual-sensor = "shell-thermal";
+    };
+};

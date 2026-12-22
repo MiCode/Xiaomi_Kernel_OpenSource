@@ -1,0 +1,292 @@
+# dfx
+xr_bootup_stage2.ko
+dfx_switch_rw.ko
+
+# coul
+xr_pmic_coul_defense.ko
+xr_coul.ko
+
+# sdio
+xr_sdio.ko
+
+gps_scp.ko
+gps_sync_eintcnt.ko
+
+# wlan
+cfg80211.ko
+connfem.ko
+conninfra.ko
+wmt_chrdev_wifi_connac3.ko
+wlan_drv_gen4m_eap_6653.ko
+
+# bt
+btmtk_uart_unify.ko
+
+#uwb
+uwb-sr200.ko
+
+# nfc
+nfc_i2c.ko
+nfc_ese.ko
+
+# ntag
+ntag_i2c.ko
+
+# memory
+xr_mem_s2.ko
+dio_dma_mapper.ko
+
+# isp
+xr_isp.ko
+xrisp_com.ko
+xrisp_clk.ko
+xrisp_ldo.ko
+xrisp_flash.ko
+sgm37864.ko
+xrisp_edr.ko
+vi5301.ko
+# dpu
+xring-ade.ko
+
+# boot
+xr_bootup_track_stage2.ko
+
+# audio
+xring_audio_hw_third.ko
+xring_audio_hw_soc.ko
+xring_audio_asoc.ko
+
+# usb
+xring_usb_rndis.ko
+xring_usb_adsp_v2.ko
+
+# mpam
+xring_mpam.ko
+
+# npufreq_drv
+npu_freq_drv.ko
+
+# npufreq_qos
+npu_freq_qos.ko
+
+# bcl
+bcl.ko
+
+# thermal
+thermal_trace.ko
+thermal_passive_policy.ko
+gpu_hotplug_cdev.ko
+
+# cbqc
+xr_cbqc.ko
+
+# cme
+xr_cme.ko
+
+# l3
+l3_lp_ctrl.ko
+
+# cpucfg
+xr_cpucfg.ko
+
+# cpu_sched
+touch_boost.ko
+
+# lbmnt
+xr-lbmnt.ko
+
+# dvfs-gov
+dvfs-gov.ko
+
+# os-cpu qis
+os_cpu_qi.ko
+os_cpu_qs.ko
+
+# qis
+# xr-qi.ko
+# xr-qs.ko
+
+# gpufreq
+xr_gpufreq.ko
+
+# sr
+xring_sys_pm.ko
+
+# pcie
+pcie_xring.ko
+
+#cpufreq
+cpu_stats.ko
+
+# cpuidle
+xr_cpuidle.ko
+
+# nt_touch
+nt_touch.ko
+
+# gpu
+mali_kbase.ko
+
+# hpc
+hpc-mbox.ko
+hpc-boot.ko
+hpc-rpc.ko
+hpc-xrp-boot.ko
+hpc-xrp-task.ko
+
+# modem
+gpio_sap_ctrl.ko
+thinmd_exception.ko
+wwan_gpio_pwrctl.ko
+mtk_pcie.ko
+mtk_common.ko
+
+# pmu
+dsu_pmu.ko
+
+# l3_devfreq
+l3_devfreq.ko
+
+# spi
+xr_spi_mmio.ko
+
+# i3c
+xring_i3c.ko
+
+# synaptics_tcm2
+xr_synaptics_tcm2.ko
+
+# i2c_dev
+i2c_dev.ko
+
+# spidev
+spidev.ko
+
+# pwm
+xring_pwm.ko
+
+# profile_monitor
+xr_ip_freq_trace.ko
+
+# dse
+dse.ko
+
+# avs
+xring_avs.ko
+
+# gic_routing
+gic_routing.ko
+
+# sensorhub
+shub_boot_prepare.ko
+shub_chre_router.ko
+shub_conn_ipc_if.ko
+shub_dfx.ko
+xr_firq.ko
+shub_ipc_drv.ko
+shub_boot.ko
+shub_app_router.ko
+shub_direct_channel.ko
+shub_sensor.ko
+
+# atf
+atf_shmem.ko
+
+# nv
+xr_nv.ko
+
+# vpu
+xring_vpu_memmap.ko
+xring_vdec.ko
+xring_venc.ko
+
+# mca
+mca_voter.ko
+tcpc_sc660x.ko
+tcpc_sc2150.ko
+external_tcpc.ko
+ex_pd_protocol.ko
+mca_platform_cp_class.ko
+mca_strategy_quickchg_comp.ko
+mca_pd_auth.ko
+mca_workqueue.ko
+mca_charge_mievent.ko
+mca_business_charger_comp.ko
+bq27z561.ko
+mca_platform_fg_ic_ops.ko
+mca_strategy_buckchg.ko
+mca_strategy_fg_comp.ko
+mca_strategy_fg_class.ko
+mca_strategy_class.ko
+mca_business_misc_comp.ko
+mca_charge_interface.ko
+mca_connector_antiburn.ko
+mca_sysfs.ko
+mca_business_battery_comp.ko
+mca_platform_bc12_class.ko
+mca_quick_wireless.ko
+mca_protocol_pd_class.ko
+mca_xring_usb.ko
+sc8581.ko
+sc8577.ko
+sc8510.ko
+mca_protocol_class.ko
+mca_parse_dts.ko
+mca_platform_loadsw_class.ko
+mca_platform_wireless_class.ko
+mca_common.ko
+mca_wireless_revchg.ko
+mca_xring_o1_sysfs.ko
+mca_subpmic_sysfs.ko
+mca_basic_wireless.ko
+mca_protocol_qc_class.ko
+mca_event.ko
+mca_log.ko
+mca_charger_thermal.ko
+hl7603.ko
+sc8315.ko
+mca_hwid.ko
+mca_xring_panel.ko
+nuvolta_1652.ko
+sc96281_comp.ko
+sc9625_comp.ko
+sc96231_comp.ko
+mca_buckchg_jeita.ko
+mca_platform_buckchg_class.ko
+mca_smart_charge.ko
+mca_connector_antiburn.ko
+mca_bmd.ko
+mca_soc_limit.ko
+mca_platform_base.ko
+mca_path_control.ko
+mca_lpd_detect.ko
+mca_vbat_ovp_monitor.ko
+mca_ibat_ocp_monitor.ko
+mca_platform_subpmic_cid_class.ko
+protocol_pd_manager.ko
+charger_partition.ko
+fsa4480-i2c.ko
+xm_charger.ko
+xring_usb_gpio.ko
+xm_usb_pri_interface.ko
+xm_utils.ko
+nanosic_platform.ko
+xm_battmngr_init.ko
+subpmic_sc6601a.ko
+subpmic_sc6601a_driver.ko
+subpmic_sc6601a_cid.ko
+redriver.ko
+ps5169.ko
+whs3844.ko
+mca_usb_dp_in.ko
+sc7611.ko
+
+# 32 bit
+tango32.ko
+
+#perf
+perf_monitor.ko
+
+#migt
+migt.ko
+

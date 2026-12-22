@@ -1,0 +1,4 @@
+config XRING_EASY_SHELL
+        tristate "Support for XRing easy_shell"
+        default n
+

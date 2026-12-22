@@ -1,0 +1,5 @@
+config 	XRING_IP_FREQ_TRACE
+	tristate "bottom freq trace"
+	default n
+	help
+	  Say yes here to support dump bottom pi freq to systrace

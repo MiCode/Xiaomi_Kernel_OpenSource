@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * lbmnt specification for X-Ring xring_o3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ * Fanshaohua <fanshaohua@xiaomi.com>
+ */
+
+/ {
+	lbmnt {
+		compatible = "xring,lbmnt";
+		lat {
+			mem_len = <0x6C>;
+			data_clr_off = <0x44>;
+			lat_sum_off = <0x54>;
+			tx_sum_off = <0x58>;
+			hist_grpA_num_off = <0x5C>;
+			hist_grpB_num_off = <0x60>;
+			hist_grpC_num_off = <0x64>;
+			hist_grpD_num_off = <0x68>;
+			node-map {
+				node0 {
+					base = <0xDC4C0000>;
+					cpus = <7 10>;
+				};
+				node1 {
+					base = <0xDC5C0000>;
+					cpus = <8 11>;
+				};
+				node2 {
+					base = <0xDC6C0000>;
+					cpus = <0 9>;
+				};
+				node3 {
+					base = <0xDC7C0000>;
+					cpus = <1 2>;
+				};
+				node4 {
+					base = <0xDC8C0000>;
+					cpus = <3 4>;
+				};
+				node5 {
+					base = <0xDC9C0000>;
+					cpus = <5 6>;
+				};
+			};
+		};
+		bw {
+			base = <0xDC5E0000 0xDC9E0000>;
+			mem_len = <0x138>;
+			data_clr_off = <0x100>;
+			hist_grp_off = <0x128 0x12C 0x130 0x134>;
+			bw_cnt_off = <0x104 0x108 0x10C 0x110>;
+		};
+		mbw {
+			base = <0xDC6E0000>;
+			mem_len = <0x48>;
+			data_clr_off = <0x4>;
+			req_cnt_off = <0x8 0xC 0x10 0x14 0x18 0x1C 0x20 0x24>;
+			gnt_cnt_off = <0x28 0x2C 0x30 0x34 0x38 0x3C 0x40 0x44>;
+		};
+	};
+};

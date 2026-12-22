@@ -1,0 +1,4 @@
+config SWITCH_RTL907X
+        tristate "RealTek RTL907X Switch Driver"
+        help
+          Enable Power Control for RealTek RTL907X Switch.

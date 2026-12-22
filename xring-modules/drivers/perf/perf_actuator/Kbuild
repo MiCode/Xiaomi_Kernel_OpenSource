@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-2.0
+obj-$(CONFIG_XRING_PERF_ACTUATOR) += perf-actuator.o
+perf-actuator-$(CONFIG_XRING_PERF_ACTUATOR) := perf_actuator.o perf_common.o
+perf-actuator-$(CONFIG_XRING_CPU_PG) += perf_pg.o
+perf-actuator-$(CONFIG_XRING_FBT) += perf_fbt.o perf_fbt_common.o

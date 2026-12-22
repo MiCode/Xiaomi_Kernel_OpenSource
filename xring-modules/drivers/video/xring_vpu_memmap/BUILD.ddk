@@ -1,0 +1,25 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_module")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_vpu_memmap",
+    out = "xring_vpu_memmap.ko",
+    srcs = [
+        "xring_memmap.c",
+    ],
+    copts = [
+        "-g",
+    ],
+    kconfig = "Kconfig.618",
+    hdrs = [ "xring_memmap.h" ],
+    includes = [ "." ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/video:xring_vpu_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_mem/slc:xring_slc",
+    ],
+)

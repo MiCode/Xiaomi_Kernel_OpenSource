@@ -1,0 +1,18 @@
+obj-$(CONFIG_XRING_CPU_HOTPLUG_VOTE) += cpu_hotplug_vote.o
+
+cpu_hotplug_vote-y := cpu_hotplug_vote_main.o cpu_hotplug_vote_sysfs.o
+cpu_hotplug_vote-$(CONFIG_XRING_CPU_HOTPLUG_VOTE_DEBUG) += cpu_hotplug_vote_debug.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific
+
+
+obj-$(CONFIG_XRING_BCL) += bcl.o
+bcl-y := bcl_core.o \
+         bcl_power.o \
+         bcl_dts.o \
+         bcl_sysfs.o \
+
+bcl-$(CONFIG_XRING_BCL_DEBUG) += bcl_debug.o
+CFLAGS_bcl_trace.o := -I$(src)

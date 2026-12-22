@@ -1,0 +1,27 @@
+config XRING_ISP_LDO
+  tristate "XRing ISP External LDO interface"
+  default n
+  help
+    This is a External LDO driver for XRing ISP
+
+config XRING_ISP_LDO_WL28681C
+       tristate "WL28681C"
+       depends on XRING_ISP_LDO
+       help
+         This is WL28681C LDO driver
+
+config XRING_ISP_LDO_ET5907MV
+       tristate "ET5907MV"
+       depends on XRING_ISP_LDO
+       help
+         This is ET5907MV LDO driver
+config XRING_ISP_LDO_WL2868C
+       tristate "WL2868C"
+       depends on XRING_ISP_LDO
+       help
+         This is WL2868C LDO driver
+config XRING_ISP_LDO_SGM38121
+       tristate "SGM38121"
+       depends on XRING_ISP_LDO
+       help
+         This is SGM38121 LDO driver

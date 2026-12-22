@@ -1,0 +1,27 @@
+CFLAGS_trace.o				:= -I$(KERNEL_SRC)/../xring-modules/drivers/usb/adsp/v2
+
+obj-$(CONFIG_XRING_USB_ADSP) := xring_usb_adsp.o
+xring_usb_adsp-y := core.o switch.o hcd.o ipc.o xhci-helper.o adsp-pm.o
+xring_usb_adsp-$(CONFIG_XRING_USB_DEBUG) += debugfs.o
+
+ifneq ($(CONFIG_TRACING),)
+	xring_usb_adsp-y				+= trace.o
+endif
+
+ifeq ($(CONFIG_XRING_USB_XHCI_HCD),)
+ccflags-y += \
+        -I$(KERNEL_SRC)/../xring-modules/drivers/usb
+else
+ccflags-y += -I$(KERNEL_SRC)/drivers/usb
+endif
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include
+ccflags-y += -I$(KERNEL_SRC)/../common/sound/usb
+
+ifeq ($(CONFIG_XRING_SND_SOC_V1_0),y)
+ccflags-y += \
+        -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include/V1
+else ifeq ($(CONFIG_XRING_SND_SOC_V3_0),y)
+ccflags-y += \
+        -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include/V3
+endif

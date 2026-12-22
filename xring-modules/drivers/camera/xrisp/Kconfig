@@ -1,0 +1,34 @@
+config XRING_ISP
+  tristate "XRing ISP V4L2 interface"
+  help
+    This is a V4L2 driver for XRing ISP
+
+config XRING_ISP_O3
+  bool "ISP Driver for Xring O3 Platform"
+  help
+    "For xring o3"
+
+config XRING_ISP_VERIFY_FW
+  tristate "Support for XRing ISP verify and test"
+  depends on XRING_ISP
+  help
+    ISP verify and test
+
+config XRING_ISP_REGULATOR
+  tristate "Support for XRing ISP regulator register and test"
+  depends on XRING_IP_REGULATOR
+  help
+    ISP regulator register and test
+
+config XRING_ISP_CLK
+  tristate "Support for XRing ISP clk register and test"
+  depends on XRING_CLK
+  help
+    ISP clk register and test
+
+config XRING_ISP_AOC
+       tristate "XRing isp aoc"
+       depends on XRING_ISP
+       help
+         This is XRing ISP AOC (Always On Camera) function
+

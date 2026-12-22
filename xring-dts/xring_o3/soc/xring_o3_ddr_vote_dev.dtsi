@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * DDR vote dev specification for X-Ring O3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+
+/ {
+	ddr_vote_dev {
+		compatible = "xring,ddr_vote_dev";
+		ddr_type_freq_reg = <0xCF201FB4>;
+		vote-mngs = <&m2_arbiter1_xctrlddr VOTE_MNG_M2_XCTRLDDR_CH0>;
+		vote-mng-names = "vote_mng_ddr_vote_dev";
+		status = "okay";
+	};
+};

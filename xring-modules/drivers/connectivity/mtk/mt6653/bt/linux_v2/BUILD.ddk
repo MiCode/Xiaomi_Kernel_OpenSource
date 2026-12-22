@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: BSD-2-Clause
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+filegroup(
+    name = "srcs_btmtk",
+    srcs = glob(
+        [
+            "*.c",
+            "chip/*.c",
+            "proj/btmtk_proj_sp.c",
+            "proj/btmtk_proj_sp_debug.c",
+            "uart/btmtktty.c",
+        ],
+    )
+)
+
+filegroup(
+    name = "srcs_btmtk_headers",
+    srcs = glob(
+        [
+            "include/*.h",
+            "include/chip/*.h",
+            "include/uart/tty/*.h",
+            "proj/include/*.h",
+        ],
+    )
+)
+
+ddk_headers(
+    name = "btmtk_headers",
+    hdrs = [":srcs_btmtk_headers"],
+)
+
+xring_ddk_module(
+    name = "btmtk_uart_unify",
+    kconfig = "Kconfig",
+    srcs = [
+        ":srcs_btmtk",
+    ],
+    includes = [
+        "include",
+        "include/chip",
+        "include/uart/tty",
+        "proj/include",
+    ],
+    hdrs = [":btmtk_headers"],
+    copts = [
+        "-Werror",
+        "-Wno-missing-prototypes",
+        "-Wno-error=format",
+        "-Wno-error=format-extra-args",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/modem/T9X/mediatek/wwan:tmi3_fsm_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/connectivity/mtk/mt6653/connfem:connfem",
+        "//xring-modules/drivers/connectivity/mtk/mt6653/conninfra:conninfra",
+        "//xring-modules/drivers/doze:xr_doze",
+        "//xring-modules/drivers/modem/T9X/mediatek/wwan:tmi3",
+    ],
+    local_defines = [
+        # Basic configurations
+        # BUILD_QA_DBG and BTMTK_DEBUG_SOP are controlled via Kconfig:
+        #   CONFIG_BTMTK_BUILD_QA_DBG / CONFIG_BTMTK_DEBUG_SOP
+        # enabled in ddk.defconfig.eng for eng/userdebug variants.
+        # The Makefile maps them to -DBUILD_QA_DBG=1 / -DBTMTK_DEBUG_SOP.
+    ] + [
+        "STPBTFWLOG_ENABLE=1",
+        # BT related configurations
+        "CFG_SUPPORT_BT_DL_WIFI_PATCH=1",
+        "CFG_SUPPORT_BT_DL_ZB_PATCH=1",
+        "CFG_SUPPORT_BLUEZ=0",
+        "CFG_SUPPORT_HW_DVT=0",
+        "CFG_SUPPORT_WAKEUP_IRQ=0",
+        "CFG_SUPPORT_DVT=0",
+        "CFG_GKI_SUPPORT=0",
+        "CFG_SUPPORT_MULTI_DEV_NODE=0",
+        "CFG_SUPPORT_LEAUDIO_CLK=0",
+        "CFG_SUPPORT_DEINT_IRQ=0",
+        "CFG_SUPPORT_HOSTWAKE=1",
+        "CFG_MTK_BT_DFD_DUMP_SUPPORT=1",
+        "CFG_SUPPORT_RHW_DBG_SOP=0",
+        "CFG_SUPPORT_RHW_DUMP=0",
+        # Chip interface configuration
+        "CHIP_IF_UART_TTY=1",
+        # Other configurations
+        "DEBUG_DUMP_TIME",
+        "BTMTK_ISOC_TEST=0",
+        "USE_DEVICE_NODE=1",
+        "SLEEP_ENABLE=1",
+        "CONFIG_SUPPORT_UARTDBG=0",
+        "CFG_MTK_CCCI_EAP_IDC_UART_SUPPORT=1",
+        "BTMTK_LOG_LVL=0",
+        "_FORTIFY_SOURCE=2",
+    ],
+)

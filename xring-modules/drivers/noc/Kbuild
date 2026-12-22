@@ -1,0 +1,16 @@
+obj-$(CONFIG_XRING_NOC) += xring-noc.o
+
+xring-noc-objs := noc.o
+
+xring-noc-$(CONFIG_XRING_NOC_O3) += noc_bus_info_o3.o noc_plat_o3.o
+
+xring-noc-$(CONFIG_XRING_NOC_STATISTIC) += noc_statistic.o
+xring-noc-$(CONFIG_XRING_NOC_TRACE) += noc_trace.o
+xring-noc-$(CONFIG_XRING_NOC_EXCEPTION_PROCESS) += noc_exception.o
+
+obj-$(CONFIG_XRING_UB) += xring-ub.o
+xring-ub-objs := ub.o
+xring-ub-$(CONFIG_XRING_UB_EXCEPTION_PROCESS) += ub_exception.o
+
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/hwid/

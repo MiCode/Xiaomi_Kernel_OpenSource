@@ -1,0 +1,13 @@
+config XRING_ISP_FLASH
+	tristate "Support for XRing ISP flash Driver"
+	depends on LEDS_CLASS_FLASH
+	default n
+	help
+	  Say yes here to Support XRing ISP flash Driver
+
+config XRING_FLASH_SGM37864
+	tristate "Support for XRing flash led SGM37864"
+	depends on LEDS_CLASS_FLASH
+	default n
+	help
+	  Say yes here to Support SGM37864

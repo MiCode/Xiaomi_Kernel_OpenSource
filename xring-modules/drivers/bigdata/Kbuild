@@ -1,0 +1,7 @@
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/bigdata/include
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/pmu/include/xring_o3
+
+obj-$(CONFIG_XRING_BIGDATA) += xr_bigdata.o
+
+xr_bigdata-objs := bigdata.o bigdata_rpc.o bigdata_sysfs.o

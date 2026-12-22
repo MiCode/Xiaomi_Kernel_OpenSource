@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * MPAM specification for X-Ring O3
+ *
+ * Copyright (C) 2022-2025 XiaoMi, Inc.
+ *
+ * Yimin Lou <louyimin@xiaomi.com>
+ */
+
+/* The base address for the cluster MPAM register
+ * is 0x10000 of the utility bus.
+ */
+
+/{
+	dsu_msc: dsu_msc@DD010000 {
+		compatible = "xring,mpam";
+		reg = <0 0xDD010000 0 0x4000>;
+		partid-max = /bits/ 16 <7>;
+		hw_config_version = /bits/ 8 <2>;
+		interrupts = <GIC_SPI 350 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "error";
+		status = "okay";
+
+		enhance {
+			mcm_v1 {
+				slice-regs = <0xDC680000 0x60>,
+					     <0xDC880000 0x60>,
+					     <0xDC980000 0x60>,
+					     <0xDC580000 0x60>;
+				event_cnt = <16>;
+				avg_alloc_cnt = <5>;
+				cache_config_max = <0xffff>;
+				status = "okay";
+			};
+		};
+	};
+};

@@ -1,0 +1,408 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ */
+
+#include <dt-bindings/xring/platform-specific/memory_layout.h>
+#include <dt-bindings/xring/platform-specific/fcm_acpu_address_map.h>
+#include <dt-bindings/xring/platform-specific/ipc_resource.h>
+
+&xring_ip_regulator {
+	aud_always_on_regulator: aud_always_on_regulator {
+		status = "okay";
+		compatible = "xring,aud-always-on-regulator";
+		regulator-name = "vdd_aud_fpga";
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		regulator-always-on;
+	};
+};
+
+/ {
+	pcm0: xring,xr-pcm {
+		compatible = "xring,xr-pcm-dsp";
+		xring,xr-pcm-dsp-id = <0>;
+	};
+
+	pcm1: xring,xr-fast-pcm {
+		compatible = "xring,xr-pcm-dsp";
+		xring,xr-pcm-dsp-id = <1>;
+		xring,xr-fast-pcm;
+	};
+
+	pcm2: xring,xr-ultra-pcm {
+		compatible = "xring,xr-pcm-dsp";
+		xring,xr-pcm-dsp-id = <2>;
+		xring,xr-ultra-pcm;
+	};
+
+	direct: xring,xr-direct-pcm {
+		compatible = "xring,xr-direct-dsp";
+		xring,xr-direct-dsp-id = <0>;
+		xring,xr-direct-pcm;
+	};
+
+	proxy: xring,xr-proxy {
+		compatible = "xring,xr-proxy-dsp";
+	};
+
+	voice: xring,xr-voice-dsp{
+		compatible = "xring,xr-voice-dsp";
+	};
+
+	incall: xring,xr-incall-dsp{
+		compatible = "xring,xr-incall-dsp";
+	};
+
+	loopback: xring,xr-loopback-dsp{
+		compatible = "xring,xr-loopback-dsp";
+	};
+
+	routing: xring,xr-pcm-routing {
+		compatible = "xring,xr-pcm-routing";
+	};
+
+	compress: xring,xr-compress {
+		compatible = "xring,xr-compress-dsp";
+		slc-mode = <1>;
+	};
+
+	voip: xring,xr-voip {
+		compatible = "xring,xr-voip-dsp";
+	};
+
+	haptic: xring,xr-haptic {
+		compatible = "xring,xr-haptic";
+	};
+
+	spatial: xring,xr-spatial {
+		compatible = "xring,xr-spatial";
+	};
+
+	karaoke: xring,xr-karaoke {
+		compatible = "xring,xr-karaoke";
+	};
+
+	hf: xring,xr-hf-dsp {
+		compatible = "xring,xr-hf-dsp";
+	};
+
+	lsm: xring,xr-lsm {
+		compatible = "xring,xr-lsm-dsp";
+	};
+
+	acd: xring,xr-acd {
+		compatible = "xring,xr-acd-dsp";
+	};
+
+	asr: xring,xr-asr {
+		compatible = "xring,xr-pcm-dsp";
+		xring,xr-pcm-dsp-id = <4>;
+	};
+
+	mmap: xring,xr-mmap {
+		compatible = "xring,xr-mmap-dsp";
+	};
+
+	epu: xring,xr-epu {
+		compatible = "xring,xr-epu";
+	};
+
+	direct1: xring,xr-direct1-pcm {
+		compatible = "xring,xr-direct-dsp";
+		xring,xr-direct-dsp-id = <1>;
+		xring,xr-direct1-pcm;
+	};
+
+	direct2: xring,xr-direct2-pcm {
+		compatible = "xring,xr-direct-dsp";
+		xring,xr-direct-dsp-id = <2>;
+	};
+
+	audif_codec: xring,xr-audif-codec {
+		compatible = "xring,xr-audif-codec";
+	};
+
+	xring,xr-dai-fe {
+		compatible = "xring,xr-dai-fe";
+	};
+
+	dai_i2s0_rx: xring,xr-dai-i2s0-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <0>;
+	};
+
+	dai_i2s0_tx: xring,xr-dai-i2s0-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <1>;
+	};
+
+	dai_i2s1_rx: xring,xr-dai-i2s1-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <2>;
+	};
+
+	dai_i2s1_tx: xring,xr-dai-i2s1-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <3>;
+	};
+
+	dai_i2s2_rx: xring,xr-dai-i2s2-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <4>;
+	};
+
+	dai_i2s2_tx: xring,xr-dai-i2s2-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <5>;
+	};
+
+	dai_i2s3_tx: xring,xr-dai-i2s3-tx {
+		status = "okay";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <7>;
+	};
+
+	dai_i2s5_tx: xring,xr-dai-i2s5-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <11>;
+	};
+
+	dai_i2s6_rx: xring,xr-dai-i2s6-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <12>;
+	};
+
+	dai_i2s6_tx: xring,xr-dai-i2s6-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <13>;
+	};
+
+	dai_i2s7_rx: xring,xr-dai-i2s7-rx {
+		status = "okay";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <14>;
+	};
+
+	dai_i2s7_tx: xring,xr-dai-i2s7-tx {
+		status = "okay";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <15>;
+	};
+
+	dai_i2s8_rx: xring,xr-dai-i2s8-rx {
+		status = "disable";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <16>;
+	};
+
+	dai_i2s8_tx: xring,xr-dai-i2s8-tx {
+		status = "disable";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <17>;
+	};
+
+	dai_i2s9_rx: xring,xr-dai-i2s9-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <18>;
+	};
+
+	dai_i2s10_rx: xring,xr-dai-i2s10-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <20>;
+	};
+
+	dai_i2s10_tx: xring,xr-dai-i2s10-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <21>;
+	};
+
+	dai_i2s11_rx: xring,xr-dai-i2s11-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <22>;
+	};
+
+	dai_i2s11_tx: xring,xr-dai-i2s11-tx {
+		status = "okay";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <23>;
+	};
+
+	dai_i2s13_rx: xring,xr-dai-i2s13-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <26>;
+	};
+
+	dai_i2s16_tx: xring,xr-dai-i2s16-tx {
+		status = "disable";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <32>;
+	};
+
+	dai_i2s7_8_rx: xring,xr-dai-i2s7_8-rx {
+		status = "disable";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <34>;
+	};
+
+	dai_i2s7_8_tx: xring,xr-dai-i2s7_8-tx {
+		status = "disable";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <35>;
+	};
+
+	dai_pdm0: xring,xr-dai-pdm0 {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <36>;
+	};
+
+	dai_pdm1: xring,xr-dai-pdm1 {
+		status = "okay";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <37>;
+	};
+
+	dai_pdm3: xring,xr-dai-pdm3 {
+		status = "okay";
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <39>;
+	};
+
+	dai_audio_usb_rx: xring,xr-aud-usb-dai-rx {
+		compatible = "xring,xr-aud-usb-dai-dev";
+		xring,xr-aud-usb-dai-id = <0>;
+	};
+
+	dai_audio_usb_tx: xring,xr-aud-usb-dai-tx {
+		compatible = "xring,xr-aud-usb-dai-dev";
+		xring,xr-aud-usb-dai-id = <1>;
+	};
+
+	dai_proxy_rx: xring,xr-dai-proxy-rx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <44>;
+	};
+
+	dai_proxy_tx: xring,xr-dai-proxy-tx {
+		compatible = "xring,xr-aud-port-dai-dev";
+		xring,xr-aud-port-id = <45>;
+	};
+
+	xr_snd: sound {
+		compatible = "xring,xr-asoc-snd";
+		xring,model = "xr-snd-card";
+		xring,product-type = <0>;
+		xring,i2s-audio-intf = <1>;
+		xring,audio-usb-intf = <1>;
+		xring,codec-fmt = <1>;
+
+		asoc-platform = <&pcm0> , <&pcm1>, <&pcm2>, <&voice>, <&loopback>, <&routing>, <&compress>, <&voip>,
+			<&haptic>, <&lsm>, <&direct>, <&spatial>, <&mmap>, <&karaoke>, <&incall>, <&hf>, <&asr>, <&acd>,
+			<&epu>, <&direct1>, <&proxy>, <&direct2>;
+		asoc-platform-names = "xr-pcm-dsp.0", "xr-pcm-dsp.1", "xr-pcm-dsp.2", "xr-voice-dsp", "xr-loopback-dsp",
+			"xr-pcm-routing", "xr-compress-dsp", "xr-voip-dsp", "xr-haptic", "xr-lsm-dsp", "xr-direct-dsp.0",
+			"xr-spatial", "xr-mmap-dsp", "xr-karaoke", "xr-incall-dsp", "xr-hf-dsp", "xr-pcm-dsp.4", "xr-acd-dsp",
+			"xr-epu-dsp", "xr-direct-dsp.1", "xr-proxy-dsp", "xr-direct-dsp.2";
+
+		asoc-cpu = <&dai_i2s0_rx>, <&dai_i2s0_tx>, <&dai_i2s1_rx>, <&dai_i2s1_tx>, <&dai_i2s2_rx>, <&dai_i2s2_tx>, <&dai_i2s3_tx>,
+			<&dai_i2s6_rx>, <&dai_i2s6_tx>, <&dai_i2s7_rx>, <&dai_i2s7_tx>, <&dai_i2s8_rx>, <&dai_i2s8_tx>, <&dai_i2s9_rx>,
+			<&dai_i2s10_rx>, <&dai_i2s10_tx>, <&dai_i2s11_rx>, <&dai_i2s11_tx>, <&dai_i2s13_rx>, <&dai_i2s16_tx>,
+			<&dai_i2s7_8_rx>, <&dai_i2s7_8_tx>, <&dai_pdm0>, <&dai_pdm1>, <&dai_pdm3>,<&dai_audio_usb_rx>,
+			<&dai_audio_usb_tx>, <&dai_proxy_rx>, <&dai_proxy_tx>;
+		asoc-cpu-names = "xr-dai-i2s.0", "xr-dai-i2s.1", "xr-dai-i2s.2", "xr-dai-i2s.3", "xr-dai-i2s.4", "xr-dai-i2s.5",
+			"xr-dai-i2s.7", "xr-dai-i2s.12", "xr-dai-i2s.13", "xr-dai-i2s.14", "xr-dai-i2s.15", "xr-dai-i2s.16", "xr-dai-i2s.17",
+			"xr-dai-i2s.18", "xr-dai-i2s.20", "xr-dai-i2s.21", "xr-dai-i2s.22", "xr-dai-i2s.23", "xr-dai-i2s.26",
+ 			"xr-dai-i2s.32", "xr-dai-i2s.34", "xr-dai-i2s.35", "xr-dai-pdm.0", "xr-dai-pdm.1", "xr-vad-pdm.3",
+			"xr-aud-usb-dai-rx", "xr-aud-usb-dai-tx", "xr-dai-proxy.0", "xr-dai-proxy.1";
+	};
+
+	xr_audio_memory: xring,xr-audio-cma {
+		compatible = "xring,xr-audio-cma";
+		memory-region = <&adsp_share_cma>;
+	};
+
+	xr_audio_nne: xring,xr-audio-nne {
+		compatible = "xring,xr-audio-nne";
+	};
+
+	audio_mbx1: xring,audio_mbx1 {
+		status = "okay";
+		compatible = "xring,audio-mbx-drv";
+		mbx-id = <0>;
+		mbx-base-offset = <0x0>;
+	};
+
+	audio_mbx2: xring,audio_mbx2 {
+		status = "okay";
+		compatible = "xring,audio-mbx-drv";
+		mbx-id = <1>;
+		mbx-base-offset = <0x4000>;
+	};
+
+	audio_mbx3: xring,audio_mbx3 {
+		status = "okay";
+		compatible = "xring,audio-mbx-drv";
+		mbx-id = <2>;
+		mbx-base-offset = <0x8000>;
+	};
+
+	audio_ipc: xring,audio_ipc {
+		status = "okay";
+		compatible = "xring,audio-ipc-drv";
+		channel-num = <3>;
+		aon-chan-id = <IPC_VC_LPIS_NS_AP_ADSP_WAKE_UP>;
+		peri-chan-id = <IPC_VC_PERI_NS_AP_ADSP_AUDIO>;
+		peri-virt-chan-id = <IPC_VC_PERI_NS_AP_ADSP_AUDIO_VIRT>;
+	};
+
+	xr_audio_pinctrl: xring,xr-audio-pinctrl {
+		status = "okay";
+		compatible = "xring,xr-audio-pinctrl";
+	};
+
+	audio_usb: xring,xr-audio-usb {
+		compatible = "xring,xr-audio-usb";
+	};
+
+	xr_audio_tools: xring,xr-audio-tool {
+		compatible = "xring,xr-audio-tool";
+		smartpai2s = <6>; /*PORT_ID_LMS_IIS6*/
+	};
+
+	audif: xring,xr-audif@CE84C000 {
+		compatible = "xring,xr-audif";
+		reg = <0x00 0xCE84C000 0x00 0x4000>;
+		interrupts = <GIC_SPI 346 IRQ_TYPE_LEVEL_HIGH>,
+					 <GIC_SPI 347 IRQ_TYPE_LEVEL_HIGH>,
+					 <GIC_SPI 587 IRQ_TYPE_LEVEL_HIGH>;
+		dmas = <&dmac1 25 29>, <&dmac1 27 32>, <&dmac1 26 31>;/*tx-rx:30,rx-rx:33*/
+		dma-names = "tx-lx", "rx-lx", "tx-da3";
+	};
+
+	adsp_wdt: xring,adsp-wdt {
+		status = "okay";
+		compatible = "xring,adsp-wdt";
+		interrupts = <GIC_SPI 348 IRQ_TYPE_LEVEL_HIGH>,
+				 <GIC_SPI 692 IRQ_TYPE_LEVEL_HIGH>;
+	};
+
+	adsp_boot: xring,adsp-boot {
+		status = "okay";
+		compatible = "xring,aduio-adsp-boot";
+		reg = <XR_ADSP_RUN_MEM_BASE_HIGH XR_ADSP_RUN_MEM_BASE_LOW 0X0 0x2500000>;
+		regulator_asp-supply = <&asp>;
+		device-type = <0>;
+	};
+
+	i2s_drv: xring,audio_i2s {
+		status = "okay";
+		compatible = "xring,audio-i2s-drv";
+		reg = <0x00 0xDE850000 0x00 0x1020
+			0x00 ACPU_PERI_I2S16 0x00 ACPU_PERI_I2S16_SIZE
+			0x00 ACPU_PERI_I2S17 0x00 ACPU_PERI_I2S17_SIZE>;
+		interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>,
+					 <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
+		dmas = <&dmac0 29 37>;
+		dma-names = "rx";
+	};
+};

@@ -1,0 +1,21 @@
+ifdef CONFIG_XRING_UFS_O1
+	ccflags-y += -I$(srctree)/../xring-modules/drivers/ufs/xring-ufs/platform/xring_o1
+else ifdef CONFIG_XRING_UFS_O3
+	ccflags-y += -I$(srctree)/../xring-modules/drivers/ufs/xring-ufs/platform/xring_o3
+endif
+	ccflags-y += -I$(srctree)/../xring-modules/include/dt-bindings/xring/platform-specific
+
+	obj-$(CONFIG_XRING_UFS) += xr_ufs.o
+	xr_ufs-objs += ufs-xring.o ufs-xring-sysfs.o
+	# UFS platform realative
+	xr_ufs-$(CONFIG_XRING_UFS_O1) += ./platform/xring_o1/ufs-xring-platform.o \
+	./platform/xring_o1/ufs-xring-mphy.o
+	xr_ufs-$(CONFIG_XRING_UFS_O3) += ./platform/xring_o3/ufs-xring-platform.o \
+	./platform/xring_o3/ufs-xring-mphy.o
+	xr_ufs-$(CONFIG_XRING_UFS_CRYPTO) += ufs-xring-crypto.o
+ifdef CONFIG_XRING_UFS_O1
+	xr_ufs-$(CONFIG_XRING_DEBUG) += ufs-xring-debug.o
+else ifdef CONFIG_XRING_UFS_O3
+	xr_ufs-$(CONFIG_XRING_UFS_DEBUG) += ufs-xring-debug.o
+endif
+xr_ufs-$(CONFIG_XRING_UFS_RPMB) += ufs-xring-rpmb.o

@@ -1,0 +1,142 @@
+menu "XRing Memory Subsystem"
+
+config XR_MEM
+        bool "XR Memory Subsystem Support"
+        default y
+        help
+          Enable the XR Memory Subsystem.
+
+if XR_MEM
+# smmu
+config XRING_O1_SMMU_ENABLE
+        bool "XRING O1 SMMU Driver"
+        depends on IOMMU_SUPPORT
+        default n
+        help
+          Choose this option to enable xring O1 smmu driver.
+
+config XRING_O3_SMMU_ENABLE
+        bool "XRING O3 SMMU Driver"
+        depends on IOMMU_SUPPORT
+        default n
+        help
+          Choose this option to enable xring O3 smmu driver.
+
+if XRING_O1_SMMU_ENABLE
+        source "../xring-modules/drivers/xr_mem/smmu/Kconfig"
+endif
+if XRING_O3_SMMU_ENABLE
+        source "../xring-modules/drivers/xr_mem/smmu_o3/Kconfig"
+endif
+
+# slc
+source "../xring-modules/drivers/xr_mem/slc/Kconfig"
+
+config XR_MEM_STAGE1
+        tristate "Xring Memory Module STAGE 1"
+        default n
+        help
+          Build the memory module insmod in stage1.
+
+# mem_adapter
+config XRING_MEM_ADAPTER
+        bool "XRING MEM ADAPTER"
+        depends on XR_MEM_STAGE1
+        help
+          Choose this option to enable xring mem adapter.
+          When enable this option, you get APIs from os adapter to get
+          meminfo, do memory reclaim, kill process, do cache operation, do TLB
+          operations and so on ...
+
+if XRING_MEM_ADAPTER
+        source "../xring-modules/drivers/xr_mem/mem_adapter/Kconfig"
+endif
+
+# heaps
+config XRING_DMABUF_HEAPS
+        bool "XRING DMA-BUF Heaps"
+        depends on XR_MEM_STAGE1 && DMABUF_HEAPS && GENERIC_ALLOCATOR && XRING_MEM_ADAPTER
+        help
+          Choose this option to enable dma-buf Multi heap. This heap is
+          backed by the Generic Allocator.
+          When enable this option, you will get many char device in /dev/dma_heap
+          When alloc from these heap like cma heap or system heap
+          you will get dma-buf which is physically contiguous.
+
+if XRING_DMABUF_HEAPS
+        source "../xring-modules/drivers/xr_mem/heaps/Kconfig"
+endif
+
+# meminfo
+config XRING_MEMINFO
+        bool "XRING MEMINFO"
+        depends on XR_MEM_STAGE1
+        help
+          Choose this option to enable xring memory dfx.
+
+# memtrack
+config XRING_MEMTRACK
+        bool "XRING MEMTRACK"
+        depends on XR_MEM_STAGE1
+        help
+          Choose this option to enable xring memory track.
+
+config XR_MEM_STAGE2
+    tristate "Xring Memory Module STAGE 2"
+    default n
+    help
+      Build the memory module insmod in stage2.
+
+# lowmemorykiller
+config XRING_LMK
+        bool "XRING LMK MODULE"
+        depends on XR_MEM_STAGE2
+        help
+          Choose this option to enable xring lowmemorykiller.
+          When the system enters a low memory scenario or user mode
+          actively triggers recycling, this module will be called to
+          kill the process.
+
+if XRING_LMK
+        source "../xring-modules/drivers/xr_mem/lowmemorykiller/Kconfig"
+endif
+
+# abord_mm_opt
+config XRING_MM_ABORD
+        bool "XRING MEM ABORD"
+        depends on XR_MEM_STAGE2
+        help
+          Choose this option to enable mem abord opt.
+          When enable this option, you will use APIs from os adapter to abord
+          madvise or compactd in certain scenarios to improve performance,
+          and so on ...
+
+# kshrink_slabd
+config XRING_KSHRINK_SLABD
+        bool "XRING KSHRINK SLABD"
+        depends on XR_MEM_STAGE2
+        help
+          Choose this option to enable kshrink slabd.
+          When the system enters a low memory scenario or the user actively
+          triggers recycling, shrink_slab will be executed asynchronously to
+          reduce the synchronization waiting time.
+
+# mm_event
+config XRING_MM_EVENT
+        bool "XRING MEMORY EVENT"
+        depends on XR_MEM_STAGE2
+        default n
+        depends on MIEV
+        help
+          Big data tracking in memory, connected to miev
+
+# fault_ahead
+config XRING_FAULT_AHEAD
+        bool "XRING FAULT AHEAD"
+        depends on XR_MEM_STAGE2
+        default n
+        help
+          Choose this option to enable file fault_ahead feature.
+
+endif
+endmenu

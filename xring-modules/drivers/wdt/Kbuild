@@ -1,0 +1,4 @@
+obj-$(CONFIG_XRING_WDT) += dw_wdt.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/mntn/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific/mntn/

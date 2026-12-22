@@ -1,0 +1,8 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "gpio_sap_ctrl",
+    srcs = glob(["*.c", "*.h"]),
+)

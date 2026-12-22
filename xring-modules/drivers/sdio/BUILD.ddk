@@ -1,0 +1,24 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_sdio",
+    srcs = [
+        "xr_dwcmshc.c",
+    ] + glob(["*.h"]),
+
+    conditional_srcs = {
+        "CONFIG_XRING_SDIO_DWCMSHC_O3": {
+            True: ["xring_o3/platform.c"],
+        },
+    },
+
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+    ],
+    kconfig = "Kconfig.host",
+)

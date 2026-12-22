@@ -1,0 +1,40 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_slc",
+    out = "xring_slc.ko",
+    srcs = glob([
+        "*.h",
+    ]),
+
+    copts = [
+        "-Wno-missing-prototypes",
+    ],
+    kconfig = "Kconfig",
+    conditional_srcs = {
+        "CONFIG_XRING_SLC": {
+            True: [
+                "xring_slc_api.c",
+                "xring_slc_driver.c",
+                "xring_slc_hw.c",
+                ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+#        "//xring-uapi:xring_uapi_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+        "//xring-modules/drivers/xr_arm_ffa:xr_ffa-module",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/dmd:dmd",
+    ],
+
+    hdrs = [
+        "xring_slc_internal.h",
+        ],
+    includes = [ "." ],
+)

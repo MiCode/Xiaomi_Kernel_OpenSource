@@ -1,0 +1,3298 @@
+/*
+ * Copyright (C) 2025-2026 XiaoMi, Inc.
+ *
+ * Description: head file for cpu_crg
+ *
+ */
+
+#ifndef __CPU_CRG_REGIF_H__
+#define __CPU_CRG_REGIF_H__
+
+#define CPU_CRG_INTR_MASK_CPUB                     0x0010
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_INI_ERR_CPUB_PLL_SHIFT                0
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_INI_ERR_CPUB_PLL_MASK                 0x00000001
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_UNLOCK_CPUB_PLL_SHIFT                 1
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_UNLOCK_CPUB_PLL_MASK                  0x00000002
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_VOTE_EN_ERR_CPUB_PLL_SHIFT                2
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_VOTE_EN_ERR_CPUB_PLL_MASK                 0x00000004
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_INI_ERR_CPUB_PLL1_SHIFT               3
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_INI_ERR_CPUB_PLL1_MASK                0x00000008
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_UNLOCK_CPUB_PLL1_SHIFT                4
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_PLL_UNLOCK_CPUB_PLL1_MASK                 0x00000010
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_VOTE_EN_ERR_CPUB_PLL1_SHIFT               5
+#define CPU_CRG_INTR_MASK_CPUB_INTR_MASK_VOTE_EN_ERR_CPUB_PLL1_MASK                0x00000020
+#define CPU_CRG_INTR_CLEAR_CPUB                    0x0014
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_INI_ERR_CPUB_PLL_SHIFT              0
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_INI_ERR_CPUB_PLL_MASK               0x00000001
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_UNLOCK_CPUB_PLL_SHIFT               1
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_UNLOCK_CPUB_PLL_MASK                0x00000002
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_VOTE_EN_ERR_CPUB_PLL_SHIFT              2
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_VOTE_EN_ERR_CPUB_PLL_MASK               0x00000004
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_INI_ERR_CPUB_PLL1_SHIFT             3
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_INI_ERR_CPUB_PLL1_MASK              0x00000008
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_UNLOCK_CPUB_PLL1_SHIFT              4
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_PLL_UNLOCK_CPUB_PLL1_MASK               0x00000010
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_VOTE_EN_ERR_CPUB_PLL1_SHIFT             5
+#define CPU_CRG_INTR_CLEAR_CPUB_INTR_CLEAR_VOTE_EN_ERR_CPUB_PLL1_MASK              0x00000020
+#define CPU_CRG_INTR_MASK_CPUM                     0x0018
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_INI_ERR_CPUM_PLL0_SHIFT               0
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_INI_ERR_CPUM_PLL0_MASK                0x00000001
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_UNLOCK_CPUM_PLL0_SHIFT                1
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_UNLOCK_CPUM_PLL0_MASK                 0x00000002
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_VOTE_EN_ERR_CPUM_PLL0_SHIFT               2
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_VOTE_EN_ERR_CPUM_PLL0_MASK                0x00000004
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_INI_ERR_CPUM_PLL1_SHIFT               3
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_INI_ERR_CPUM_PLL1_MASK                0x00000008
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_UNLOCK_CPUM_PLL1_SHIFT                4
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_PLL_UNLOCK_CPUM_PLL1_MASK                 0x00000010
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_VOTE_EN_ERR_CPUM_PLL1_SHIFT               5
+#define CPU_CRG_INTR_MASK_CPUM_INTR_MASK_VOTE_EN_ERR_CPUM_PLL1_MASK                0x00000020
+#define CPU_CRG_INTR_CLEAR_CPUM                    0x001c
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_INI_ERR_CPUM_PLL0_SHIFT             0
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_INI_ERR_CPUM_PLL0_MASK              0x00000001
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_UNLOCK_CPUM_PLL0_SHIFT              1
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_UNLOCK_CPUM_PLL0_MASK               0x00000002
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_VOTE_EN_ERR_CPUM_PLL0_SHIFT             2
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_VOTE_EN_ERR_CPUM_PLL0_MASK              0x00000004
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_INI_ERR_CPUM_PLL1_SHIFT             3
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_INI_ERR_CPUM_PLL1_MASK              0x00000008
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_UNLOCK_CPUM_PLL1_SHIFT              4
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_PLL_UNLOCK_CPUM_PLL1_MASK               0x00000010
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_VOTE_EN_ERR_CPUM_PLL1_SHIFT             5
+#define CPU_CRG_INTR_CLEAR_CPUM_INTR_CLEAR_VOTE_EN_ERR_CPUM_PLL1_MASK              0x00000020
+#define CPU_CRG_INTR_MASK_CPUL                     0x0020
+#define CPU_CRG_INTR_MASK_CPUL_INTR_MASK_PLL_INI_ERR_CPUL_PLL_SHIFT                0
+#define CPU_CRG_INTR_MASK_CPUL_INTR_MASK_PLL_INI_ERR_CPUL_PLL_MASK                 0x00000001
+#define CPU_CRG_INTR_MASK_CPUL_INTR_MASK_PLL_UNLOCK_CPUL_PLL_SHIFT                 1
+#define CPU_CRG_INTR_MASK_CPUL_INTR_MASK_PLL_UNLOCK_CPUL_PLL_MASK                  0x00000002
+#define CPU_CRG_INTR_MASK_CPUL_INTR_MASK_VOTE_EN_ERR_CPUL_PLL_SHIFT                2
+#define CPU_CRG_INTR_MASK_CPUL_INTR_MASK_VOTE_EN_ERR_CPUL_PLL_MASK                 0x00000004
+#define CPU_CRG_INTR_CLEAR_CPUL                    0x0024
+#define CPU_CRG_INTR_CLEAR_CPUL_INTR_CLEAR_PLL_INI_ERR_CPUL_PLL_SHIFT              0
+#define CPU_CRG_INTR_CLEAR_CPUL_INTR_CLEAR_PLL_INI_ERR_CPUL_PLL_MASK               0x00000001
+#define CPU_CRG_INTR_CLEAR_CPUL_INTR_CLEAR_PLL_UNLOCK_CPUL_PLL_SHIFT               1
+#define CPU_CRG_INTR_CLEAR_CPUL_INTR_CLEAR_PLL_UNLOCK_CPUL_PLL_MASK                0x00000002
+#define CPU_CRG_INTR_CLEAR_CPUL_INTR_CLEAR_VOTE_EN_ERR_CPUL_PLL_SHIFT              2
+#define CPU_CRG_INTR_CLEAR_CPUL_INTR_CLEAR_VOTE_EN_ERR_CPUL_PLL_MASK               0x00000004
+#define CPU_CRG_INTR_MASK_DSU                      0x0028
+#define CPU_CRG_INTR_MASK_DSU_INTR_MASK_PLL_INI_ERR_DSU_PLL_SHIFT                  0
+#define CPU_CRG_INTR_MASK_DSU_INTR_MASK_PLL_INI_ERR_DSU_PLL_MASK                   0x00000001
+#define CPU_CRG_INTR_MASK_DSU_INTR_MASK_PLL_UNLOCK_DSU_PLL_SHIFT                   1
+#define CPU_CRG_INTR_MASK_DSU_INTR_MASK_PLL_UNLOCK_DSU_PLL_MASK                    0x00000002
+#define CPU_CRG_INTR_MASK_DSU_INTR_MASK_VOTE_EN_ERR_DSU_PLL_SHIFT                  2
+#define CPU_CRG_INTR_MASK_DSU_INTR_MASK_VOTE_EN_ERR_DSU_PLL_MASK                   0x00000004
+#define CPU_CRG_INTR_CLEAR_DSU                     0x002c
+#define CPU_CRG_INTR_CLEAR_DSU_INTR_CLEAR_PLL_INI_ERR_DSU_PLL_SHIFT                0
+#define CPU_CRG_INTR_CLEAR_DSU_INTR_CLEAR_PLL_INI_ERR_DSU_PLL_MASK                 0x00000001
+#define CPU_CRG_INTR_CLEAR_DSU_INTR_CLEAR_PLL_UNLOCK_DSU_PLL_SHIFT                 1
+#define CPU_CRG_INTR_CLEAR_DSU_INTR_CLEAR_PLL_UNLOCK_DSU_PLL_MASK                  0x00000002
+#define CPU_CRG_INTR_CLEAR_DSU_INTR_CLEAR_VOTE_EN_ERR_DSU_PLL_SHIFT                2
+#define CPU_CRG_INTR_CLEAR_DSU_INTR_CLEAR_VOTE_EN_ERR_DSU_PLL_MASK                 0x00000004
+#define CPU_CRG_INTR_STATUS_CPU_PLL                0x0030
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUB_PLL_SHIFT         0
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUB_PLL_MASK          0x00000001
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUB_PLL_SHIFT          1
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUB_PLL_MASK           0x00000002
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUB_PLL_SHIFT         2
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUB_PLL_MASK          0x00000004
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUB_PLL1_SHIFT        3
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUB_PLL1_MASK         0x00000008
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUB_PLL1_SHIFT         4
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUB_PLL1_MASK          0x00000010
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUB_PLL1_SHIFT        5
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUB_PLL1_MASK         0x00000020
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUM_PLL0_SHIFT        6
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUM_PLL0_MASK         0x00000040
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUM_PLL0_SHIFT         7
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUM_PLL0_MASK          0x00000080
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUM_PLL0_SHIFT        8
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUM_PLL0_MASK         0x00000100
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUM_PLL1_SHIFT        9
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUM_PLL1_MASK         0x00000200
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUM_PLL1_SHIFT         10
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUM_PLL1_MASK          0x00000400
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUM_PLL1_SHIFT        11
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUM_PLL1_MASK         0x00000800
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUL_PLL_SHIFT         12
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_CPUL_PLL_MASK          0x00001000
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUL_PLL_SHIFT          13
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_CPUL_PLL_MASK           0x00002000
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUL_PLL_SHIFT         14
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_CPUL_PLL_MASK          0x00004000
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_DSU_PLL_SHIFT          15
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_INI_ERR_STATUS_DSU_PLL_MASK           0x00008000
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_DSU_PLL_SHIFT           16
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_PLL_UNLOCK_STATUS_DSU_PLL_MASK            0x00010000
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_DSU_PLL_SHIFT          17
+#define CPU_CRG_INTR_STATUS_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_DSU_PLL_MASK           0x00020000
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL            0x0034
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUB_PLL_SHIFT 0
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUB_PLL_MASK  0x00000001
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUB_PLL_SHIFT  1
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUB_PLL_MASK   0x00000002
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUB_PLL_SHIFT 2
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUB_PLL_MASK  0x00000004
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUB_PLL1_SHIFT 3
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUB_PLL1_MASK  0x00000008
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUB_PLL1_SHIFT 4
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUB_PLL1_MASK  0x00000010
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUB_PLL1_SHIFT 5
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUB_PLL1_MASK  0x00000020
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUM_PLL0_SHIFT 6
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUM_PLL0_MASK  0x00000040
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUM_PLL0_SHIFT 7
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUM_PLL0_MASK  0x00000080
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUM_PLL0_SHIFT 8
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUM_PLL0_MASK  0x00000100
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUM_PLL1_SHIFT 9
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUM_PLL1_MASK  0x00000200
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUM_PLL1_SHIFT 10
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUM_PLL1_MASK  0x00000400
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUM_PLL1_SHIFT 11
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUM_PLL1_MASK  0x00000800
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUL_PLL_SHIFT 12
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_CPUL_PLL_MASK  0x00001000
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUL_PLL_SHIFT  13
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_CPUL_PLL_MASK   0x00002000
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUL_PLL_SHIFT 14
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_CPUL_PLL_MASK  0x00004000
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_DSU_PLL_SHIFT  15
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_INI_ERR_STATUS_MSK_DSU_PLL_MASK   0x00008000
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_DSU_PLL_SHIFT   16
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_PLL_UNLOCK_STATUS_MSK_DSU_PLL_MASK    0x00010000
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_DSU_PLL_SHIFT  17
+#define CPU_CRG_INTR_STATUS_MSK_CPU_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_DSU_PLL_MASK   0x00020000
+#define CPU_CRG_CPU_PLL_LOCK_STATE                 0x0038
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL_LOCK_SHIFT                             0
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL_LOCK_MASK                              0x00000001
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL1_LOCK_SHIFT                            1
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL1_LOCK_MASK                             0x00000002
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL0_LOCK_SHIFT                            2
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL0_LOCK_MASK                             0x00000004
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL1_LOCK_SHIFT                            3
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL1_LOCK_MASK                             0x00000008
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUL_PLL_LOCK_SHIFT                             4
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUL_PLL_LOCK_MASK                              0x00000010
+#define CPU_CRG_CPU_PLL_LOCK_STATE_DSU_PLL_LOCK_SHIFT                              5
+#define CPU_CRG_CPU_PLL_LOCK_STATE_DSU_PLL_LOCK_MASK                               0x00000020
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL_LOCK_STATE_SHIFT                       6
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL_LOCK_STATE_MASK                        0x00000040
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL1_LOCK_STATE_SHIFT                      7
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUB_PLL1_LOCK_STATE_MASK                       0x00000080
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL0_LOCK_STATE_SHIFT                      8
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL0_LOCK_STATE_MASK                       0x00000100
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL1_LOCK_STATE_SHIFT                      9
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUM_PLL1_LOCK_STATE_MASK                       0x00000200
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUL_PLL_LOCK_STATE_SHIFT                       10
+#define CPU_CRG_CPU_PLL_LOCK_STATE_CPUL_PLL_LOCK_STATE_MASK                        0x00000400
+#define CPU_CRG_CPU_PLL_LOCK_STATE_DSU_PLL_LOCK_STATE_SHIFT                        11
+#define CPU_CRG_CPU_PLL_LOCK_STATE_DSU_PLL_LOCK_STATE_MASK                         0x00000800
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_RAW           0x0040
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_RAW_INTR_VMIN_DN2AVS_PULSE_RAW_SHIFT          0
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_FORCE         0x0044
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_FORCE_INTR_VMIN_DN2AVS_PULSE_RAW_SHIFT        0
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_MASK          0x0048
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_MASK_INTR_VMIN_DN2AVS_PULSE_MASK_SHIFT        0
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_MASK_INTR_VMIN_DN2AVS_PULSE_MASK_MASK         0x00000001
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_STATUS        0x004c
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_STATUS_INTR_VMIN_DN2AVS_PULSE_STATUS_SHIFT    0
+#define CPU_CRG_INTR_VMIN_DN2AVS_INT_STATUS_INTR_VMIN_DN2AVS_PULSE_STATUS_MASK     0x00000001
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_RAW           0x0050
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_RAW_INTR_VMIN_UP2AVS_PULSE_RAW_SHIFT          0
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_FORCE         0x0054
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_FORCE_INTR_VMIN_UP2AVS_PULSE_RAW_SHIFT        0
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_MASK          0x0058
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_MASK_INTR_VMIN_UP2AVS_PULSE_MASK_SHIFT        0
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_MASK_INTR_VMIN_UP2AVS_PULSE_MASK_MASK         0x00000001
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_STATUS        0x005c
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_STATUS_INTR_VMIN_UP2AVS_PULSE_STATUS_SHIFT    0
+#define CPU_CRG_INTR_VMIN_UP2AVS_INT_STATUS_INTR_VMIN_UP2AVS_PULSE_STATUS_MASK     0x00000001
+#define CPU_CRG_CLKGT0_SET                         0x2000
+#define CPU_CRG_CLKGT0_SET_GT_CLK_CPUB_SHIFT                                       0
+#define CPU_CRG_CLKGT0_SET_GT_CLK_CPUM_SHIFT                                       1
+#define CPU_CRG_CLKGT0_SET_GT_CLK_CPUL_SHIFT                                       2
+#define CPU_CRG_CLKGT0_SET_GT_CLK_DSU_SHIFT                                        3
+#define CPU_CRG_CLKGT0_SET_GT_CLK_LOGIC_CPUB_PLL_SHIFT                             4
+#define CPU_CRG_CLKGT0_SET_GT_CLK_LOGIC_CPUB_PLL1_SHIFT                            5
+#define CPU_CRG_CLKGT0_SET_GT_CLK_LOGIC_CPUM_PLL0_SHIFT                            6
+#define CPU_CRG_CLKGT0_SET_GT_CLK_LOGIC_CPUM_PLL1_SHIFT                            7
+#define CPU_CRG_CLKGT0_SET_GT_CLK_LOGIC_CPUL_PLL_SHIFT                             8
+#define CPU_CRG_CLKGT0_SET_GT_CLK_LOGIC_DSU_PLL_SHIFT                              9
+#define CPU_CRG_CLKGT0_SET_GT_CLK_ONSYS_VMIN_CTRL_SHIFT                            10
+#define CPU_CRG_CLKGT0_CLR                         0x2004
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_CPUB_SHIFT                                       0
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_CPUM_SHIFT                                       1
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_CPUL_SHIFT                                       2
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_DSU_SHIFT                                        3
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_LOGIC_CPUB_PLL_SHIFT                             4
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_LOGIC_CPUB_PLL1_SHIFT                            5
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_LOGIC_CPUM_PLL0_SHIFT                            6
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_LOGIC_CPUM_PLL1_SHIFT                            7
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_LOGIC_CPUL_PLL_SHIFT                             8
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_LOGIC_DSU_PLL_SHIFT                              9
+#define CPU_CRG_CLKGT0_CLR_GT_CLK_ONSYS_VMIN_CTRL_SHIFT                            10
+#define CPU_CRG_CLKGT0_READ                        0x2008
+#define CPU_CRG_CLKGT0_READ_GT_CLK_CPUB_SHIFT                                      0
+#define CPU_CRG_CLKGT0_READ_GT_CLK_CPUB_MASK                                       0x00000001
+#define CPU_CRG_CLKGT0_READ_GT_CLK_CPUM_SHIFT                                      1
+#define CPU_CRG_CLKGT0_READ_GT_CLK_CPUM_MASK                                       0x00000002
+#define CPU_CRG_CLKGT0_READ_GT_CLK_CPUL_SHIFT                                      2
+#define CPU_CRG_CLKGT0_READ_GT_CLK_CPUL_MASK                                       0x00000004
+#define CPU_CRG_CLKGT0_READ_GT_CLK_DSU_SHIFT                                       3
+#define CPU_CRG_CLKGT0_READ_GT_CLK_DSU_MASK                                        0x00000008
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUB_PLL_SHIFT                            4
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUB_PLL_MASK                             0x00000010
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUB_PLL1_SHIFT                           5
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUB_PLL1_MASK                            0x00000020
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUM_PLL0_SHIFT                           6
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUM_PLL0_MASK                            0x00000040
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUM_PLL1_SHIFT                           7
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUM_PLL1_MASK                            0x00000080
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUL_PLL_SHIFT                            8
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_CPUL_PLL_MASK                             0x00000100
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_DSU_PLL_SHIFT                             9
+#define CPU_CRG_CLKGT0_READ_GT_CLK_LOGIC_DSU_PLL_MASK                              0x00000200
+#define CPU_CRG_CLKGT0_READ_GT_CLK_ONSYS_VMIN_CTRL_SHIFT                           10
+#define CPU_CRG_CLKGT0_READ_GT_CLK_ONSYS_VMIN_CTRL_MASK                            0x00000400
+#define CPU_CRG_CLKST0                             0x200c
+#define CPU_CRG_CLKST0_ST_CLK_CPUL_SHIFT                                           2
+#define CPU_CRG_CLKST0_ST_CLK_CPUL_MASK                                            0x00000004
+#define CPU_CRG_CLKST0_ST_CLK_DSU_SHIFT                                            3
+#define CPU_CRG_CLKST0_ST_CLK_DSU_MASK                                             0x00000008
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUB_PLL_SHIFT                                 4
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUB_PLL_MASK                                  0x00000010
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUB_PLL1_SHIFT                                5
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUB_PLL1_MASK                                 0x00000020
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUM_PLL0_SHIFT                                6
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUM_PLL0_MASK                                 0x00000040
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUM_PLL1_SHIFT                                7
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUM_PLL1_MASK                                 0x00000080
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUL_PLL_SHIFT                                 8
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_CPUL_PLL_MASK                                  0x00000100
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_DSU_PLL_SHIFT                                  9
+#define CPU_CRG_CLKST0_ST_CLK_LOGIC_DSU_PLL_MASK                                   0x00000200
+#define CPU_CRG_CLKST0_ST_CLK_ONSYS_VMIN_CTRL_SHIFT                                10
+#define CPU_CRG_CLKST0_ST_CLK_ONSYS_VMIN_CTRL_MASK                                 0x00000400
+#define CPU_CRG_RST0_SET                           0x2010
+#define CPU_CRG_RST0_SET_IP_RST_SSMOD_CPUB_PLL_N_SHIFT                             0
+#define CPU_CRG_RST0_SET_IP_RST_SSMOD_CPUB_PLL1_N_SHIFT                            1
+#define CPU_CRG_RST0_SET_IP_RST_SSMOD_CPUM_PLL0_N_SHIFT                            2
+#define CPU_CRG_RST0_SET_IP_RST_SSMOD_CPUL_PLL_N_SHIFT                             3
+#define CPU_CRG_RST0_SET_IP_RST_SSMOD_DSU_PLL_N_SHIFT                              4
+#define CPU_CRG_RST0_SET_IP_RST_LOGIC_CPUB_PLL_N_SHIFT                             5
+#define CPU_CRG_RST0_SET_IP_RST_LOGIC_CPUB_PLL1_N_SHIFT                            6
+#define CPU_CRG_RST0_SET_IP_RST_LOGIC_CPUM_PLL0_N_SHIFT                            7
+#define CPU_CRG_RST0_SET_IP_RST_LOGIC_CPUM_PLL1_N_SHIFT                            8
+#define CPU_CRG_RST0_SET_IP_RST_LOGIC_CPUL_PLL_N_SHIFT                             9
+#define CPU_CRG_RST0_SET_IP_RST_LOGIC_DSU_PLL_N_SHIFT                              10
+#define CPU_CRG_RST0_SET_IP_RST_CPUB_VDCS_N_SHIFT                                  11
+#define CPU_CRG_RST0_SET_IP_RST_CPUB_VD_N_SHIFT                                    12
+#define CPU_CRG_RST0_SET_IP_RST_CPUB_CS_N_SHIFT                                    13
+#define CPU_CRG_RST0_SET_IP_RST_CPUM_VDCS_N_SHIFT                                  14
+#define CPU_CRG_RST0_SET_IP_RST_CPUM_VD_N_SHIFT                                    15
+#define CPU_CRG_RST0_SET_IP_RST_CPUM_CS_N_SHIFT                                    16
+#define CPU_CRG_RST0_SET_IP_RST_CPUL_VDCS_N_SHIFT                                  17
+#define CPU_CRG_RST0_SET_IP_RST_CPUL_VD_N_SHIFT                                    18
+#define CPU_CRG_RST0_SET_IP_RST_CPUL_CS_N_SHIFT                                    19
+#define CPU_CRG_RST0_SET_IP_RST_DSU_VDCS_N_SHIFT                                   20
+#define CPU_CRG_RST0_SET_IP_RST_DSU_VD_N_SHIFT                                     21
+#define CPU_CRG_RST0_SET_IP_RST_DSU_CS_N_SHIFT                                     22
+#define CPU_CRG_RST0_SET_IP_RST_ONSYS_VMIN_CTRL_N_SHIFT                            23
+#define CPU_CRG_RST0_CLR                           0x2014
+#define CPU_CRG_RST0_CLR_IP_RST_SSMOD_CPUB_PLL_N_SHIFT                             0
+#define CPU_CRG_RST0_CLR_IP_RST_SSMOD_CPUB_PLL1_N_SHIFT                            1
+#define CPU_CRG_RST0_CLR_IP_RST_SSMOD_CPUM_PLL0_N_SHIFT                            2
+#define CPU_CRG_RST0_CLR_IP_RST_SSMOD_CPUL_PLL_N_SHIFT                             3
+#define CPU_CRG_RST0_CLR_IP_RST_SSMOD_DSU_PLL_N_SHIFT                              4
+#define CPU_CRG_RST0_CLR_IP_RST_LOGIC_CPUB_PLL_N_SHIFT                             5
+#define CPU_CRG_RST0_CLR_IP_RST_LOGIC_CPUB_PLL1_N_SHIFT                            6
+#define CPU_CRG_RST0_CLR_IP_RST_LOGIC_CPUM_PLL0_N_SHIFT                            7
+#define CPU_CRG_RST0_CLR_IP_RST_LOGIC_CPUM_PLL1_N_SHIFT                            8
+#define CPU_CRG_RST0_CLR_IP_RST_LOGIC_CPUL_PLL_N_SHIFT                             9
+#define CPU_CRG_RST0_CLR_IP_RST_LOGIC_DSU_PLL_N_SHIFT                              10
+#define CPU_CRG_RST0_CLR_IP_RST_CPUB_VDCS_N_SHIFT                                  11
+#define CPU_CRG_RST0_CLR_IP_RST_CPUB_VD_N_SHIFT                                    12
+#define CPU_CRG_RST0_CLR_IP_RST_CPUB_CS_N_SHIFT                                    13
+#define CPU_CRG_RST0_CLR_IP_RST_CPUM_VDCS_N_SHIFT                                  14
+#define CPU_CRG_RST0_CLR_IP_RST_CPUM_VD_N_SHIFT                                    15
+#define CPU_CRG_RST0_CLR_IP_RST_CPUM_CS_N_SHIFT                                    16
+#define CPU_CRG_RST0_CLR_IP_RST_CPUL_VDCS_N_SHIFT                                  17
+#define CPU_CRG_RST0_CLR_IP_RST_CPUL_VD_N_SHIFT                                    18
+#define CPU_CRG_RST0_CLR_IP_RST_CPUL_CS_N_SHIFT                                    19
+#define CPU_CRG_RST0_CLR_IP_RST_DSU_VDCS_N_SHIFT                                   20
+#define CPU_CRG_RST0_CLR_IP_RST_DSU_VD_N_SHIFT                                     21
+#define CPU_CRG_RST0_CLR_IP_RST_DSU_CS_N_SHIFT                                     22
+#define CPU_CRG_RST0_CLR_IP_RST_ONSYS_VMIN_CTRL_N_SHIFT                            23
+#define CPU_CRG_RST0_READ                          0x2018
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUB_PLL_N_SHIFT                            0
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUB_PLL_N_MASK                             0x00000001
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUB_PLL1_N_SHIFT                           1
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUB_PLL1_N_MASK                            0x00000002
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUM_PLL0_N_SHIFT                           2
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUM_PLL0_N_MASK                            0x00000004
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUL_PLL_N_SHIFT                            3
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_CPUL_PLL_N_MASK                             0x00000008
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_DSU_PLL_N_SHIFT                             4
+#define CPU_CRG_RST0_READ_IP_RST_SSMOD_DSU_PLL_N_MASK                              0x00000010
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUB_PLL_N_SHIFT                            5
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUB_PLL_N_MASK                             0x00000020
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUB_PLL1_N_SHIFT                           6
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUB_PLL1_N_MASK                            0x00000040
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUM_PLL0_N_SHIFT                           7
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUM_PLL0_N_MASK                            0x00000080
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUM_PLL1_N_SHIFT                           8
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUM_PLL1_N_MASK                            0x00000100
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUL_PLL_N_SHIFT                            9
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_CPUL_PLL_N_MASK                             0x00000200
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_DSU_PLL_N_SHIFT                             10
+#define CPU_CRG_RST0_READ_IP_RST_LOGIC_DSU_PLL_N_MASK                              0x00000400
+#define CPU_CRG_RST0_READ_IP_RST_CPUB_VDCS_N_SHIFT                                 11
+#define CPU_CRG_RST0_READ_IP_RST_CPUB_VDCS_N_MASK                                  0x00000800
+#define CPU_CRG_RST0_READ_IP_RST_CPUB_VD_N_SHIFT                                   12
+#define CPU_CRG_RST0_READ_IP_RST_CPUB_VD_N_MASK                                    0x00001000
+#define CPU_CRG_RST0_READ_IP_RST_CPUB_CS_N_SHIFT                                   13
+#define CPU_CRG_RST0_READ_IP_RST_CPUB_CS_N_MASK                                    0x00002000
+#define CPU_CRG_RST0_READ_IP_RST_CPUM_VDCS_N_SHIFT                                 14
+#define CPU_CRG_RST0_READ_IP_RST_CPUM_VDCS_N_MASK                                  0x00004000
+#define CPU_CRG_RST0_READ_IP_RST_CPUM_VD_N_SHIFT                                   15
+#define CPU_CRG_RST0_READ_IP_RST_CPUM_VD_N_MASK                                    0x00008000
+#define CPU_CRG_RST0_READ_IP_RST_CPUM_CS_N_SHIFT                                   16
+#define CPU_CRG_RST0_READ_IP_RST_CPUM_CS_N_MASK                                    0x00010000
+#define CPU_CRG_RST0_READ_IP_RST_CPUL_VDCS_N_SHIFT                                 17
+#define CPU_CRG_RST0_READ_IP_RST_CPUL_VDCS_N_MASK                                  0x00020000
+#define CPU_CRG_RST0_READ_IP_RST_CPUL_VD_N_SHIFT                                   18
+#define CPU_CRG_RST0_READ_IP_RST_CPUL_VD_N_MASK                                    0x00040000
+#define CPU_CRG_RST0_READ_IP_RST_CPUL_CS_N_SHIFT                                   19
+#define CPU_CRG_RST0_READ_IP_RST_CPUL_CS_N_MASK                                    0x00080000
+#define CPU_CRG_RST0_READ_IP_RST_DSU_VDCS_N_SHIFT                                  20
+#define CPU_CRG_RST0_READ_IP_RST_DSU_VDCS_N_MASK                                   0x00100000
+#define CPU_CRG_RST0_READ_IP_RST_DSU_VD_N_SHIFT                                    21
+#define CPU_CRG_RST0_READ_IP_RST_DSU_VD_N_MASK                                     0x00200000
+#define CPU_CRG_RST0_READ_IP_RST_DSU_CS_N_SHIFT                                    22
+#define CPU_CRG_RST0_READ_IP_RST_DSU_CS_N_MASK                                     0x00400000
+#define CPU_CRG_RST0_READ_IP_RST_ONSYS_VMIN_CTRL_N_SHIFT                           23
+#define CPU_CRG_RST0_READ_IP_RST_ONSYS_VMIN_CTRL_N_MASK                            0x00800000
+#define CPU_CRG_AUTOSCTRL0                         0x2020
+#define CPU_CRG_AUTOSCTRL0_GT_AUTO_CLK_CPUL_BYPASS_SHIFT                           2
+#define CPU_CRG_AUTOSCTRL0_GT_AUTO_CLK_CPUL_BYPASS_MASK                            0x00000004
+#define CPU_CRG_AUTOSCTRL0_GT_AUTO_CLK_DSU_BYPASS_SHIFT                            3
+#define CPU_CRG_AUTOSCTRL0_GT_AUTO_CLK_DSU_BYPASS_MASK                             0x00000008
+#define CPU_CRG_PERICTRL0                          0x2024
+#define CPU_CRG_PERICTRL1                          0x2028
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_NN_BYPASS_SHIFT                          0
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_NN_BYPASS_MASK                           0x00000001
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_MBW_BYPASS_SHIFT                         6
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_MBW_BYPASS_MASK                          0x00000040
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_FASTWAKEUP_BYPASS_SHIFT                  7
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_FASTWAKEUP_BYPASS_MASK                   0x00000080
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_CBQC_BYPASS_SHIFT                        8
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_CBQC_BYPASS_MASK                         0x00000100
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_MCM_BYPASS_SHIFT                         9
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_MCM_BYPASS_MASK                          0x00000200
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_APBRING_BYPASS_SHIFT                     10
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_CPU_APBRING_BYPASS_MASK                      0x00000400
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_UB_AA_SLV_BYPASS_SHIFT                       11
+#define CPU_CRG_PERICTRL1_CLKRST_FLAG_UB_AA_SLV_BYPASS_MASK                        0x00000800
+#define CPU_CRG_PERISTAT0                          0x202c
+#define CPU_CRG_PERISTAT0_DIV_DONE_CLK_CPUL_SHIFT                                  0
+#define CPU_CRG_PERISTAT0_DIV_DONE_CLK_CPUL_MASK                                   0x00000001
+#define CPU_CRG_PERISTAT0_DIV_DONE_CLK_DSU_SHIFT                                   1
+#define CPU_CRG_PERISTAT0_DIV_DONE_CLK_DSU_MASK                                    0x00000002
+#define CPU_CRG_PERISTAT0_CPUB_LOAD_SHIFT                                          2
+#define CPU_CRG_PERISTAT0_CPUB_LOAD_MASK                                           0x00000004
+#define CPU_CRG_PERISTAT0_CPUM_LOAD_SHIFT                                          3
+#define CPU_CRG_PERISTAT0_CPUM_LOAD_MASK                                           0x00000008
+#define CPU_CRG_PERISTAT0_CPUL_LOAD_SHIFT                                          4
+#define CPU_CRG_PERISTAT0_CPUL_LOAD_MASK                                           0x00000010
+#define CPU_CRG_PERISTAT0_DSU_LOAD_SHIFT                                           5
+#define CPU_CRG_PERISTAT0_DSU_LOAD_MASK                                            0x00000020
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_CPUB_SHIFT                                    8
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_CPUB_MASK                                     0x00000300
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_CPUM_SHIFT                                    10
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_CPUM_MASK                                     0x00000c00
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_CPUL_SHIFT                                    12
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_CPUL_MASK                                     0x00003000
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_DSU_SHIFT                                     14
+#define CPU_CRG_PERISTAT0_SW_ACK_CLK_DSU_MASK                                      0x0000c000
+#define CPU_CRG_RST1_SET                           0x2030
+#define CPU_CRG_RST1_SET_IP_RST_CPU_APBRING_N_SHIFT                                0
+#define CPU_CRG_RST1_SET_IP_RST_CPU_MCM_N_SHIFT                                    1
+#define CPU_CRG_RST1_SET_IP_RST_CPU_CBQC_N_SHIFT                                   2
+#define CPU_CRG_RST1_SET_IP_RST_CPU_FASTWAKEUP_N_SHIFT                             3
+#define CPU_CRG_RST1_SET_IP_RST_CPU_MBW_N_SHIFT                                    4
+#define CPU_CRG_RST1_SET_IP_RST_CPU_ACM_N_SHIFT                                    5
+#define CPU_CRG_RST1_SET_IP_RST_UB_AA_SLV_N_SHIFT                                  6
+#define CPU_CRG_RST1_SET_IP_RST_CPU_NN_N_SHIFT                                     11
+#define CPU_CRG_RST1_CLR                           0x2034
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_APBRING_N_SHIFT                                0
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_MCM_N_SHIFT                                    1
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_CBQC_N_SHIFT                                   2
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_FASTWAKEUP_N_SHIFT                             3
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_MBW_N_SHIFT                                    4
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_ACM_N_SHIFT                                    5
+#define CPU_CRG_RST1_CLR_IP_RST_UB_AA_SLV_N_SHIFT                                  6
+#define CPU_CRG_RST1_CLR_IP_RST_CPU_NN_N_SHIFT                                     11
+#define CPU_CRG_RST1_READ                          0x2038
+#define CPU_CRG_RST1_READ_IP_RST_CPU_APBRING_N_SHIFT                               0
+#define CPU_CRG_RST1_READ_IP_RST_CPU_APBRING_N_MASK                                0x00000001
+#define CPU_CRG_RST1_READ_IP_RST_CPU_MCM_N_SHIFT                                   1
+#define CPU_CRG_RST1_READ_IP_RST_CPU_MCM_N_MASK                                    0x00000002
+#define CPU_CRG_RST1_READ_IP_RST_CPU_CBQC_N_SHIFT                                  2
+#define CPU_CRG_RST1_READ_IP_RST_CPU_CBQC_N_MASK                                   0x00000004
+#define CPU_CRG_RST1_READ_IP_RST_CPU_FASTWAKEUP_N_SHIFT                            3
+#define CPU_CRG_RST1_READ_IP_RST_CPU_FASTWAKEUP_N_MASK                             0x00000008
+#define CPU_CRG_RST1_READ_IP_RST_CPU_MBW_N_SHIFT                                   4
+#define CPU_CRG_RST1_READ_IP_RST_CPU_MBW_N_MASK                                    0x00000010
+#define CPU_CRG_RST1_READ_IP_RST_CPU_ACM_N_SHIFT                                   5
+#define CPU_CRG_RST1_READ_IP_RST_CPU_ACM_N_MASK                                    0x00000020
+#define CPU_CRG_RST1_READ_IP_RST_UB_AA_SLV_N_SHIFT                                 6
+#define CPU_CRG_RST1_READ_IP_RST_UB_AA_SLV_N_MASK                                  0x00000040
+#define CPU_CRG_RST1_READ_IP_RST_CPU_NN_N_SHIFT                                    11
+#define CPU_CRG_RST1_READ_IP_RST_CPU_NN_N_MASK                                     0x00000800
+#define CPU_CRG_CPUB_PLL_VOTE_CFG                  0x2040
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_FSM_BYPASS_SHIFT                        0
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_FSM_BYPASS_MASK                         0x00000001
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_LOCK_TIMEOUT_SHIFT                      1
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_LOCK_TIMEOUT_MASK                       0x000003fe
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_RETRY_TIME_CFG_SHIFT                    10
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_RETRY_TIME_CFG_MASK                     0x00001c00
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_FSM_EN_SHIFT                            13
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_FSM_EN_MASK                             0x00002000
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_CFG_RSV0_SHIFT                          14
+#define CPU_CRG_CPUB_PLL_VOTE_CFG_CPUB_PLL_CFG_RSV0_MASK                           0xffffc000
+#define CPU_CRG_CPUB_PLL_PRESS_TEST                0x2044
+#define CPU_CRG_CPUB_PLL_PRESS_TEST_CPUB_PLL_PRESS_TEST_EN_SHIFT                   0
+#define CPU_CRG_CPUB_PLL_PRESS_TEST_CPUB_PLL_PRESS_TEST_EN_MASK                    0x00000001
+#define CPU_CRG_CPUB_PLL_PRESS_TEST_CPUB_PLL_PRESS_TEST_TIMES_SHIFT                1
+#define CPU_CRG_CPUB_PLL_PRESS_TEST_CPUB_PLL_PRESS_TEST_TIMES_MASK                 0x01fffffe
+#define CPU_CRG_CPUB_PLL_PRESS_TEST_CPUB_PLL_CFG_RSV1_SHIFT                        25
+#define CPU_CRG_CPUB_PLL_PRESS_TEST_CPUB_PLL_CFG_RSV1_MASK                         0xfe000000
+#define CPU_CRG_CPUB_PLL_VOTE_MASK                 0x2048
+#define CPU_CRG_CPUB_PLL_VOTE_MASK_CPUB_PLL_HW_VOTE_MASK_SHIFT                     0
+#define CPU_CRG_CPUB_PLL_VOTE_MASK_CPUB_PLL_HW_VOTE_MASK_MASK                      0x000000ff
+#define CPU_CRG_CPUB_PLL_VOTE_MASK_CPUB_PLL_CFG_RSV2_SHIFT                         8
+#define CPU_CRG_CPUB_PLL_VOTE_MASK_CPUB_PLL_CFG_RSV2_MASK                          0xffffff00
+#define CPU_CRG_CPUB_PLL_ERR_BOOT_CNT              0x204c
+#define CPU_CRG_CPUB_PLL_ERR_BOOT_CNT_CPUB_PLL_ERR_BOOT_CNT_SHIFT                  0
+#define CPU_CRG_CPUB_PLL_ERR_BOOT_CNT_CPUB_PLL_ERR_BOOT_CNT_MASK                   0x00ffffff
+#define CPU_CRG_CPUB_PLL_ERR_BOOT_CNT_CPUB_PLL_PRESS_TEST_END_SHIFT                24
+#define CPU_CRG_CPUB_PLL_ERR_BOOT_CNT_CPUB_PLL_PRESS_TEST_END_MASK                 0x01000000
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG                 0x2050
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_SSMOD_EN_SHIFT                         0
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_SSMOD_EN_MASK                          0x00000001
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_DIVVAL_SHIFT                           1
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_DIVVAL_MASK                            0x0000007e
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_SPREAD_SHIFT                           7
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_SPREAD_MASK                            0x00000f80
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_DOWNSPREAD_SHIFT                       12
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_DOWNSPREAD_MASK                        0x00001000
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_CFG_RSV3_SHIFT                         13
+#define CPU_CRG_CPUB_PLL_SSMOD_CFG_CPUB_PLL_CFG_RSV3_MASK                          0xffffe000
+#define CPU_CRG_CPUB_PLL_DEBUG                     0x2054
+#define CPU_CRG_CPUB_PLL_DEBUG_CPU_PLL_OFFSETCALBYP_SHIFT                          0
+#define CPU_CRG_CPUB_PLL_DEBUG_CPU_PLL_OFFSETCALBYP_MASK                           0x00000001
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALCNT_SHIFT                         1
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALCNT_MASK                          0x0000000e
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALEN_SHIFT                          4
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALEN_MASK                           0x00000010
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALIN_SHIFT                          5
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALIN_MASK                           0x0001ffe0
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALRSTN_SHIFT                        17
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETCALRSTN_MASK                         0x00020000
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETFASTCAL_SHIFT                        18
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_OFFSETFASTCAL_MASK                         0x00040000
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_CFG_RSV4_SHIFT                             19
+#define CPU_CRG_CPUB_PLL_DEBUG_CPUB_PLL_CFG_RSV4_MASK                              0xfff80000
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE               0x2058
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_EN_STATE_SHIFT                       0
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_EN_STATE_MASK                        0x00000001
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_OFFSETCALOUT_SHIFT                   1
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_OFFSETCALOUT_MASK                    0x00001ffe
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_OFFSETCALLOCK_SHIFT                  13
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_OFFSETCALLOCK_MASK                   0x00002000
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_OFFSETCALOVF_SHIFT                   14
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_OFFSETCALOVF_MASK                    0x00004000
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_FSM_CUR_STATE_SHIFT                  15
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_FSM_CUR_STATE_MASK                   0x00078000
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_RETRY_TIMES_CNT_SHIFT                19
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_CPUB_PLL_RETRY_TIMES_CNT_MASK                 0x00380000
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_ST_CLK_CPUB_PLL_SHIFT                         22
+#define CPU_CRG_CPUB_PLL_DEBUG_STATE_ST_CLK_CPUB_PLL_MASK                          0x00400000
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG                 0x2060
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_FSM_BYPASS_SHIFT                      0
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_FSM_BYPASS_MASK                       0x00000001
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_LOCK_TIMEOUT_SHIFT                    1
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_LOCK_TIMEOUT_MASK                     0x000003fe
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_RETRY_TIME_CFG_SHIFT                  10
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_RETRY_TIME_CFG_MASK                   0x00001c00
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_FSM_EN_SHIFT                          13
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_FSM_EN_MASK                           0x00002000
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_CFG_RSV0_SHIFT                        14
+#define CPU_CRG_CPUB_PLL1_VOTE_CFG_CPUB_PLL1_CFG_RSV0_MASK                         0xffffc000
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST               0x2064
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST_CPUB_PLL1_PRESS_TEST_EN_SHIFT                 0
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST_CPUB_PLL1_PRESS_TEST_EN_MASK                  0x00000001
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST_CPUB_PLL1_PRESS_TEST_TIMES_SHIFT              1
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST_CPUB_PLL1_PRESS_TEST_TIMES_MASK               0x01fffffe
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST_CPUB_PLL1_CFG_RSV1_SHIFT                      25
+#define CPU_CRG_CPUB_PLL1_PRESS_TEST_CPUB_PLL1_CFG_RSV1_MASK                       0xfe000000
+#define CPU_CRG_CPUB_PLL1_ERR_BOOT_CNT             0x2068
+#define CPU_CRG_CPUB_PLL1_ERR_BOOT_CNT_CPUB_PLL1_ERR_BOOT_CNT_SHIFT                0
+#define CPU_CRG_CPUB_PLL1_ERR_BOOT_CNT_CPUB_PLL1_ERR_BOOT_CNT_MASK                 0x00ffffff
+#define CPU_CRG_CPUB_PLL1_ERR_BOOT_CNT_CPUB_PLL1_PRESS_TEST_END_SHIFT              24
+#define CPU_CRG_CPUB_PLL1_ERR_BOOT_CNT_CPUB_PLL1_PRESS_TEST_END_MASK               0x01000000
+#define CPU_CRG_CPUB_PLL1_VOTE_MASK                0x206c
+#define CPU_CRG_CPUB_PLL1_VOTE_MASK_CPUB_PLL1_HW_VOTE_MASK_SHIFT                   0
+#define CPU_CRG_CPUB_PLL1_VOTE_MASK_CPUB_PLL1_HW_VOTE_MASK_MASK                    0x000000ff
+#define CPU_CRG_CPUB_PLL1_VOTE_MASK_CPUB_PLL1_CFG_RSV2_SHIFT                       8
+#define CPU_CRG_CPUB_PLL1_VOTE_MASK_CPUB_PLL1_CFG_RSV2_MASK                        0xffffff00
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG                0x2070
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_SSMOD_EN_SHIFT                       0
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_SSMOD_EN_MASK                        0x00000001
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_DIVVAL_SHIFT                         1
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_DIVVAL_MASK                          0x0000007e
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_SPREAD_SHIFT                         7
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_SPREAD_MASK                          0x00000f80
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_DOWNSPREAD_SHIFT                     12
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_DOWNSPREAD_MASK                      0x00001000
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_CFG_RSV3_SHIFT                       13
+#define CPU_CRG_CPUB_PLL1_SSMOD_CFG_CPUB_PLL1_CFG_RSV3_MASK                        0xffffe000
+#define CPU_CRG_CPUB_PLL1_DEBUG                    0x2074
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPU_PLL1_OFFSETCALBYP_SHIFT                        0
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPU_PLL1_OFFSETCALBYP_MASK                         0x00000001
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALCNT_SHIFT                       1
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALCNT_MASK                        0x0000000e
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALEN_SHIFT                        4
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALEN_MASK                         0x00000010
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALIN_SHIFT                        5
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALIN_MASK                         0x0001ffe0
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALRSTN_SHIFT                      17
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETCALRSTN_MASK                       0x00020000
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETFASTCAL_SHIFT                      18
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_OFFSETFASTCAL_MASK                       0x00040000
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_CFG_RSV4_SHIFT                           19
+#define CPU_CRG_CPUB_PLL1_DEBUG_CPUB_PLL1_CFG_RSV4_MASK                            0xfff80000
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE              0x2078
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_EN_STATE_SHIFT                     0
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_EN_STATE_MASK                      0x00000001
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_OFFSETCALOUT_SHIFT                 1
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_OFFSETCALOUT_MASK                  0x00001ffe
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_OFFSETCALLOCK_SHIFT                13
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_OFFSETCALLOCK_MASK                 0x00002000
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_OFFSETCALOVF_SHIFT                 14
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_OFFSETCALOVF_MASK                  0x00004000
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_FSM_CUR_STATE_SHIFT                15
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_FSM_CUR_STATE_MASK                 0x00078000
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_RETRY_TIMES_CNT_SHIFT              19
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_CPUB_PLL1_RETRY_TIMES_CNT_MASK               0x00380000
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_ST_CLK_CPUB_PLL1_SHIFT                       22
+#define CPU_CRG_CPUB_PLL1_DEBUG_STATE_ST_CLK_CPUB_PLL1_MASK                        0x00400000
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG                 0x2080
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_FSM_BYPASS_SHIFT                      0
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_FSM_BYPASS_MASK                       0x00000001
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_LOCK_TIMEOUT_SHIFT                    1
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_LOCK_TIMEOUT_MASK                     0x000003fe
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_RETRY_TIME_CFG_SHIFT                  10
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_RETRY_TIME_CFG_MASK                   0x00001c00
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_FSM_EN_SHIFT                          13
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_FSM_EN_MASK                           0x00002000
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_CFG_RSV0_SHIFT                        14
+#define CPU_CRG_CPUM_PLL0_VOTE_CFG_CPUM_PLL0_CFG_RSV0_MASK                         0xffffc000
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST               0x2084
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST_CPUM_PLL0_PRESS_TEST_EN_SHIFT                 0
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST_CPUM_PLL0_PRESS_TEST_EN_MASK                  0x00000001
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST_CPUM_PLL0_PRESS_TEST_TIMES_SHIFT              1
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST_CPUM_PLL0_PRESS_TEST_TIMES_MASK               0x01fffffe
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST_CPUM_PLL0_CFG_RSV1_SHIFT                      25
+#define CPU_CRG_CPUM_PLL0_PRESS_TEST_CPUM_PLL0_CFG_RSV1_MASK                       0xfe000000
+#define CPU_CRG_CPUM_PLL0_VOTE_MASK                0x2088
+#define CPU_CRG_CPUM_PLL0_VOTE_MASK_CPUM_PLL0_HW_VOTE_MASK_SHIFT                   0
+#define CPU_CRG_CPUM_PLL0_VOTE_MASK_CPUM_PLL0_HW_VOTE_MASK_MASK                    0x000000ff
+#define CPU_CRG_CPUM_PLL0_VOTE_MASK_CPUM_PLL0_CFG_RSV2_SHIFT                       8
+#define CPU_CRG_CPUM_PLL0_VOTE_MASK_CPUM_PLL0_CFG_RSV2_MASK                        0xffffff00
+#define CPU_CRG_CPUM_PLL0_ERR_BOOT_CNT             0x208c
+#define CPU_CRG_CPUM_PLL0_ERR_BOOT_CNT_CPUM_PLL0_ERR_BOOT_CNT_SHIFT                0
+#define CPU_CRG_CPUM_PLL0_ERR_BOOT_CNT_CPUM_PLL0_ERR_BOOT_CNT_MASK                 0x00ffffff
+#define CPU_CRG_CPUM_PLL0_ERR_BOOT_CNT_CPUM_PLL0_PRESS_TEST_END_SHIFT              24
+#define CPU_CRG_CPUM_PLL0_ERR_BOOT_CNT_CPUM_PLL0_PRESS_TEST_END_MASK               0x01000000
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG                0x2090
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_SSMOD_EN_SHIFT                       0
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_SSMOD_EN_MASK                        0x00000001
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_DIVVAL_SHIFT                         1
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_DIVVAL_MASK                          0x0000007e
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_SPREAD_SHIFT                         7
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_SPREAD_MASK                          0x00000f80
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_DOWNSPREAD_SHIFT                     12
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_DOWNSPREAD_MASK                      0x00001000
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_CFG_RSV3_SHIFT                       13
+#define CPU_CRG_CPUM_PLL0_SSMOD_CFG_CPUM_PLL0_CFG_RSV3_MASK                        0xffffe000
+#define CPU_CRG_CPUM_PLL0_DEBUG                    0x2094
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALBYP_SHIFT                       0
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALBYP_MASK                        0x00000001
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALCNT_SHIFT                       1
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALCNT_MASK                        0x0000000e
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALEN_SHIFT                        4
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALEN_MASK                         0x00000010
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALIN_SHIFT                        5
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALIN_MASK                         0x0001ffe0
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALRSTN_SHIFT                      17
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETCALRSTN_MASK                       0x00020000
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETFASTCAL_SHIFT                      18
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_OFFSETFASTCAL_MASK                       0x00040000
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_CFG_RSV4_SHIFT                           19
+#define CPU_CRG_CPUM_PLL0_DEBUG_CPUM_PLL0_CFG_RSV4_MASK                            0xfff80000
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE              0x2098
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_EN_STATE_SHIFT                     0
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_EN_STATE_MASK                      0x00000001
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_OFFSETCALOUT_SHIFT                 1
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_OFFSETCALOUT_MASK                  0x00001ffe
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_OFFSETCALLOCK_SHIFT                13
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_OFFSETCALLOCK_MASK                 0x00002000
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_OFFSETCALOVF_SHIFT                 14
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_OFFSETCALOVF_MASK                  0x00004000
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_FSM_CUR_STATE_SHIFT                15
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_FSM_CUR_STATE_MASK                 0x00078000
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_RETRY_TIMES_CNT_SHIFT              19
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_CPUM_PLL0_RETRY_TIMES_CNT_MASK               0x00380000
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_ST_CLK_CPUM_PLL0_SHIFT                       22
+#define CPU_CRG_CPUM_PLL0_DEBUG_STATE_ST_CLK_CPUM_PLL0_MASK                        0x00400000
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG                 0x20a0
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_FSM_BYPASS_SHIFT                      0
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_FSM_BYPASS_MASK                       0x00000001
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_LOCK_TIMEOUT_SHIFT                    1
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_LOCK_TIMEOUT_MASK                     0x000003fe
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_RETRY_TIME_CFG_SHIFT                  10
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_RETRY_TIME_CFG_MASK                   0x00001c00
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_FSM_EN_SHIFT                          13
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_FSM_EN_MASK                           0x00002000
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_CFG_RSV0_SHIFT                        14
+#define CPU_CRG_CPUM_PLL1_VOTE_CFG_CPUM_PLL1_CFG_RSV0_MASK                         0xffffc000
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST               0x20a4
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST_CPUM_PLL1_PRESS_TEST_EN_SHIFT                 0
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST_CPUM_PLL1_PRESS_TEST_EN_MASK                  0x00000001
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST_CPUM_PLL1_PRESS_TEST_TIMES_SHIFT              1
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST_CPUM_PLL1_PRESS_TEST_TIMES_MASK               0x01fffffe
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST_CPUM_PLL1_CFG_RSV1_SHIFT                      25
+#define CPU_CRG_CPUM_PLL1_PRESS_TEST_CPUM_PLL1_CFG_RSV1_MASK                       0xfe000000
+#define CPU_CRG_CPUM_PLL1_VOTE_MASK                0x20a8
+#define CPU_CRG_CPUM_PLL1_VOTE_MASK_CPUM_PLL1_HW_VOTE_MASK_SHIFT                   0
+#define CPU_CRG_CPUM_PLL1_VOTE_MASK_CPUM_PLL1_HW_VOTE_MASK_MASK                    0x000000ff
+#define CPU_CRG_CPUM_PLL1_VOTE_MASK_CPUM_PLL1_CFG_RSV2_SHIFT                       8
+#define CPU_CRG_CPUM_PLL1_VOTE_MASK_CPUM_PLL1_CFG_RSV2_MASK                        0xffffff00
+#define CPU_CRG_CPUM_PLL1_ERR_BOOT_CNT             0x20ac
+#define CPU_CRG_CPUM_PLL1_ERR_BOOT_CNT_CPUM_PLL1_ERR_BOOT_CNT_SHIFT                0
+#define CPU_CRG_CPUM_PLL1_ERR_BOOT_CNT_CPUM_PLL1_ERR_BOOT_CNT_MASK                 0x00ffffff
+#define CPU_CRG_CPUM_PLL1_ERR_BOOT_CNT_CPUM_PLL1_PRESS_TEST_END_SHIFT              24
+#define CPU_CRG_CPUM_PLL1_ERR_BOOT_CNT_CPUM_PLL1_PRESS_TEST_END_MASK               0x01000000
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE              0x20b0
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_CPUM_PLL1_EN_STATE_SHIFT                     0
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_CPUM_PLL1_EN_STATE_MASK                      0x00000001
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_CPUM_PLL1_FSM_CUR_STATE_SHIFT                15
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_CPUM_PLL1_FSM_CUR_STATE_MASK                 0x00078000
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_CPUM_PLL1_RETRY_TIMES_CNT_SHIFT              19
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_CPUM_PLL1_RETRY_TIMES_CNT_MASK               0x00380000
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_ST_CLK_CPUM_PLL1_SHIFT                       22
+#define CPU_CRG_CPUM_PLL1_DEBUG_STATE_ST_CLK_CPUM_PLL1_MASK                        0x00400000
+#define CPU_CRG_CPUL_PLL_VOTE_CFG                  0x20c0
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_FSM_BYPASS_SHIFT                        0
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_FSM_BYPASS_MASK                         0x00000001
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_LOCK_TIMEOUT_SHIFT                      1
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_LOCK_TIMEOUT_MASK                       0x000003fe
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_RETRY_TIME_CFG_SHIFT                    10
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_RETRY_TIME_CFG_MASK                     0x00001c00
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_FSM_EN_SHIFT                            13
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_FSM_EN_MASK                             0x00002000
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_CFG_RSV0_SHIFT                          14
+#define CPU_CRG_CPUL_PLL_VOTE_CFG_CPUL_PLL_CFG_RSV0_MASK                           0xffffc000
+#define CPU_CRG_CPUL_PLL_PRESS_TEST                0x20c4
+#define CPU_CRG_CPUL_PLL_PRESS_TEST_CPUL_PLL_PRESS_TEST_EN_SHIFT                   0
+#define CPU_CRG_CPUL_PLL_PRESS_TEST_CPUL_PLL_PRESS_TEST_EN_MASK                    0x00000001
+#define CPU_CRG_CPUL_PLL_PRESS_TEST_CPUL_PLL_PRESS_TEST_TIMES_SHIFT                1
+#define CPU_CRG_CPUL_PLL_PRESS_TEST_CPUL_PLL_PRESS_TEST_TIMES_MASK                 0x01fffffe
+#define CPU_CRG_CPUL_PLL_PRESS_TEST_CPUL_PLL1_CFG_RSV1_SHIFT                       25
+#define CPU_CRG_CPUL_PLL_PRESS_TEST_CPUL_PLL1_CFG_RSV1_MASK                        0xfe000000
+#define CPU_CRG_CPUL_PLL_VOTE_MASK                 0x20c8
+#define CPU_CRG_CPUL_PLL_VOTE_MASK_CPUL_PLL_HW_VOTE_MASK_SHIFT                     0
+#define CPU_CRG_CPUL_PLL_VOTE_MASK_CPUL_PLL_HW_VOTE_MASK_MASK                      0x000000ff
+#define CPU_CRG_CPUL_PLL_VOTE_MASK_CPUL_PLL_CFG_RSV2_SHIFT                         8
+#define CPU_CRG_CPUL_PLL_VOTE_MASK_CPUL_PLL_CFG_RSV2_MASK                          0xffffff00
+#define CPU_CRG_CPUL_PLL_ERR_BOOT_CNT              0x20cc
+#define CPU_CRG_CPUL_PLL_ERR_BOOT_CNT_CPUL_PLL_ERR_BOOT_CNT_SHIFT                  0
+#define CPU_CRG_CPUL_PLL_ERR_BOOT_CNT_CPUL_PLL_ERR_BOOT_CNT_MASK                   0x00ffffff
+#define CPU_CRG_CPUL_PLL_ERR_BOOT_CNT_CPUL_PLL_PRESS_TEST_END_SHIFT                24
+#define CPU_CRG_CPUL_PLL_ERR_BOOT_CNT_CPUL_PLL_PRESS_TEST_END_MASK                 0x01000000
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG                 0x20d0
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_SSMOD_EN_SHIFT                         0
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_SSMOD_EN_MASK                          0x00000001
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_DIVVAL_SHIFT                           1
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_DIVVAL_MASK                            0x0000007e
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_SPREAD_SHIFT                           7
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_SPREAD_MASK                            0x00000f80
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_DOWNSPREAD_SHIFT                       12
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_DOWNSPREAD_MASK                        0x00001000
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_CFG_RSV3_SHIFT                         13
+#define CPU_CRG_CPUL_PLL_SSMOD_CFG_CPUL_PLL_CFG_RSV3_MASK                          0xffffe000
+#define CPU_CRG_CPUL_PLL_DEBUG                     0x20d4
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALBYP_SHIFT                         0
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALBYP_MASK                          0x00000001
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALCNT_SHIFT                         1
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALCNT_MASK                          0x0000000e
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALEN_SHIFT                          4
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALEN_MASK                           0x00000010
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALIN_SHIFT                          5
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALIN_MASK                           0x0001ffe0
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALRSTN_SHIFT                        17
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETCALRSTN_MASK                         0x00020000
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETFASTCAL_SHIFT                        18
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_OFFSETFASTCAL_MASK                         0x00040000
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_CFG_RSV4_SHIFT                             19
+#define CPU_CRG_CPUL_PLL_DEBUG_CPUL_PLL_CFG_RSV4_MASK                              0xfff80000
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE               0x20d8
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_EN_STATE_SHIFT                       0
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_EN_STATE_MASK                        0x00000001
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_OFFSETCALOUT_SHIFT                   1
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_OFFSETCALOUT_MASK                    0x00001ffe
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_OFFSETCALLOCK_SHIFT                  13
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_OFFSETCALLOCK_MASK                   0x00002000
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_OFFSETCALOVF_SHIFT                   14
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_OFFSETCALOVF_MASK                    0x00004000
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_FSM_CUR_STATE_SHIFT                  15
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_FSM_CUR_STATE_MASK                   0x00078000
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_RETRY_TIMES_CNT_SHIFT                19
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_CPUL_PLL_RETRY_TIMES_CNT_MASK                 0x00380000
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_ST_CLK_CPUL_PLL_SHIFT                         22
+#define CPU_CRG_CPUL_PLL_DEBUG_STATE_ST_CLK_CPUL_PLL_MASK                          0x00400000
+#define CPU_CRG_DSU_PLL_VOTE_CFG                   0x20e0
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_FSM_BYPASS_SHIFT                          0
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_FSM_BYPASS_MASK                           0x00000001
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_LOCK_TIMEOUT_SHIFT                        1
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_LOCK_TIMEOUT_MASK                         0x000003fe
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_RETRY_TIME_CFG_SHIFT                      10
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_RETRY_TIME_CFG_MASK                       0x00001c00
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_FSM_EN_SHIFT                              13
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_FSM_EN_MASK                               0x00002000
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_CFG_RSV0_SHIFT                            14
+#define CPU_CRG_DSU_PLL_VOTE_CFG_DSU_PLL_CFG_RSV0_MASK                             0xffffc000
+#define CPU_CRG_DSU_PLL_PRESS_TEST                 0x20e4
+#define CPU_CRG_DSU_PLL_PRESS_TEST_DSU_PLL_PRESS_TEST_EN_SHIFT                     0
+#define CPU_CRG_DSU_PLL_PRESS_TEST_DSU_PLL_PRESS_TEST_EN_MASK                      0x00000001
+#define CPU_CRG_DSU_PLL_PRESS_TEST_DSU_PLL_PRESS_TEST_TIMES_SHIFT                  1
+#define CPU_CRG_DSU_PLL_PRESS_TEST_DSU_PLL_PRESS_TEST_TIMES_MASK                   0x01fffffe
+#define CPU_CRG_DSU_PLL_PRESS_TEST_DSU_PLL1_CFG_RSV1_SHIFT                         25
+#define CPU_CRG_DSU_PLL_PRESS_TEST_DSU_PLL1_CFG_RSV1_MASK                          0xfe000000
+#define CPU_CRG_DSU_PLL_VOTE_MASK                  0x20e8
+#define CPU_CRG_DSU_PLL_VOTE_MASK_DSU_PLL_HW_VOTE_MASK_SHIFT                       0
+#define CPU_CRG_DSU_PLL_VOTE_MASK_DSU_PLL_HW_VOTE_MASK_MASK                        0x000000ff
+#define CPU_CRG_DSU_PLL_VOTE_MASK_DSU_PLL_CFG_RSV2_SHIFT                           8
+#define CPU_CRG_DSU_PLL_VOTE_MASK_DSU_PLL_CFG_RSV2_MASK                            0xffffff00
+#define CPU_CRG_DSU_PLL_ERR_BOOT_CNT               0x20ec
+#define CPU_CRG_DSU_PLL_ERR_BOOT_CNT_DSU_PLL_ERR_BOOT_CNT_SHIFT                    0
+#define CPU_CRG_DSU_PLL_ERR_BOOT_CNT_DSU_PLL_ERR_BOOT_CNT_MASK                     0x00ffffff
+#define CPU_CRG_DSU_PLL_ERR_BOOT_CNT_DSU_PLL_PRESS_TEST_END_SHIFT                  24
+#define CPU_CRG_DSU_PLL_ERR_BOOT_CNT_DSU_PLL_PRESS_TEST_END_MASK                   0x01000000
+#define CPU_CRG_DSU_PLL_SSMOD_CFG                  0x20f0
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_SSMOD_EN_SHIFT                           0
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_SSMOD_EN_MASK                            0x00000001
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_DIVVAL_SHIFT                             1
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_DIVVAL_MASK                              0x0000007e
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_SPREAD_SHIFT                             7
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_SPREAD_MASK                              0x00000f80
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_DOWNSPREAD_SHIFT                         12
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_DOWNSPREAD_MASK                          0x00001000
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_CFG_RSV3_SHIFT                           13
+#define CPU_CRG_DSU_PLL_SSMOD_CFG_DSU_PLL_CFG_RSV3_MASK                            0xffffe000
+#define CPU_CRG_DSU_PLL_DEBUG                      0x20f4
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALBYP_SHIFT                           0
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALBYP_MASK                            0x00000001
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALCNT_SHIFT                           1
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALCNT_MASK                            0x0000000e
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALEN_SHIFT                            4
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALEN_MASK                             0x00000010
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALIN_SHIFT                            5
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALIN_MASK                             0x0001ffe0
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALRSTN_SHIFT                          17
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETCALRSTN_MASK                           0x00020000
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETFASTCAL_SHIFT                          18
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_OFFSETFASTCAL_MASK                           0x00040000
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_CFG_RSV4_SHIFT                               19
+#define CPU_CRG_DSU_PLL_DEBUG_DSU_PLL_CFG_RSV4_MASK                                0xfff80000
+#define CPU_CRG_DSU_PLL_DEBUG_STATE                0x20f8
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_EN_STATE_SHIFT                         0
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_EN_STATE_MASK                          0x00000001
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_OFFSETCALOUT_SHIFT                     1
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_OFFSETCALOUT_MASK                      0x00001ffe
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_OFFSETCALLOCK_SHIFT                    13
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_OFFSETCALLOCK_MASK                     0x00002000
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_OFFSETCALOVF_SHIFT                     14
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_OFFSETCALOVF_MASK                      0x00004000
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_FSM_CUR_STATE_SHIFT                    15
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_FSM_CUR_STATE_MASK                     0x00078000
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_RETRY_TIMES_CNT_SHIFT                  19
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_DSU_PLL_RETRY_TIMES_CNT_MASK                   0x00380000
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_ST_CLK_DSU_PLL_SHIFT                           22
+#define CPU_CRG_DSU_PLL_DEBUG_STATE_ST_CLK_DSU_PLL_MASK                            0x00400000
+#define CPU_CRG_IPTEST_CLKDIV0                     0x2100
+#define CPU_CRG_IPTEST_CLKDIV0_DIV_CLK_CPUB_PLL_TEST_SHIFT                         0
+#define CPU_CRG_IPTEST_CLKDIV0_DIV_CLK_CPUB_PLL_TEST_MASK                          0x0000003f
+#define CPU_CRG_IPTEST_CLKDIV0_SC_GT_CLK_CPUB_PLL_TEST_SHIFT                       6
+#define CPU_CRG_IPTEST_CLKDIV0_SC_GT_CLK_CPUB_PLL_TEST_MASK                        0x00000040
+#define CPU_CRG_IPTEST_CLKDIV0_DIV_CLK_CPUB_PLL1_TEST_SHIFT                        7
+#define CPU_CRG_IPTEST_CLKDIV0_DIV_CLK_CPUB_PLL1_TEST_MASK                         0x00001f80
+#define CPU_CRG_IPTEST_CLKDIV0_SC_GT_CLK_CPUB_PLL1_TEST_SHIFT                      13
+#define CPU_CRG_IPTEST_CLKDIV0_SC_GT_CLK_CPUB_PLL1_TEST_MASK                       0x00002000
+#define CPU_CRG_IPTEST_CLKDIV1                     0x2104
+#define CPU_CRG_IPTEST_CLKDIV1_DIV_CLK_CPUM_PLL0_TEST_SHIFT                        0
+#define CPU_CRG_IPTEST_CLKDIV1_DIV_CLK_CPUM_PLL0_TEST_MASK                         0x0000003f
+#define CPU_CRG_IPTEST_CLKDIV1_SC_GT_CLK_CPUM_PLL0_TEST_SHIFT                      6
+#define CPU_CRG_IPTEST_CLKDIV1_SC_GT_CLK_CPUM_PLL0_TEST_MASK                       0x00000040
+#define CPU_CRG_IPTEST_CLKDIV1_DIV_CLK_CPUM_PLL1_TEST_SHIFT                        7
+#define CPU_CRG_IPTEST_CLKDIV1_DIV_CLK_CPUM_PLL1_TEST_MASK                         0x00001f80
+#define CPU_CRG_IPTEST_CLKDIV1_SC_GT_CLK_CPUM_PLL1_TEST_SHIFT                      13
+#define CPU_CRG_IPTEST_CLKDIV1_SC_GT_CLK_CPUM_PLL1_TEST_MASK                       0x00002000
+#define CPU_CRG_IPTEST_CLKDIV2                     0x2108
+#define CPU_CRG_IPTEST_CLKDIV2_DIV_CLK_CPUL_PLL_TEST_SHIFT                         0
+#define CPU_CRG_IPTEST_CLKDIV2_DIV_CLK_CPUL_PLL_TEST_MASK                          0x0000003f
+#define CPU_CRG_IPTEST_CLKDIV2_SC_GT_CLK_CPUL_PLL_TEST_SHIFT                       6
+#define CPU_CRG_IPTEST_CLKDIV2_SC_GT_CLK_CPUL_PLL_TEST_MASK                        0x00000040
+#define CPU_CRG_IPTEST_CLKDIV2_DIV_CLK_DSU_PLL_TEST_SHIFT                          7
+#define CPU_CRG_IPTEST_CLKDIV2_DIV_CLK_DSU_PLL_TEST_MASK                           0x00001f80
+#define CPU_CRG_IPTEST_CLKDIV2_SC_GT_CLK_DSU_PLL_TEST_SHIFT                        13
+#define CPU_CRG_IPTEST_CLKDIV2_SC_GT_CLK_DSU_PLL_TEST_MASK                         0x00002000
+#define CPU_CRG_CPU2PERI_TEST                      0x210c
+#define CPU_CRG_CPU2PERI_TEST_SEL_CLK_CPU2PERI_PLL_TEST_SHIFT                      7
+#define CPU_CRG_CPU2PERI_TEST_SEL_CLK_CPU2PERI_PLL_TEST_MASK                       0x00000780
+#define CPU_CRG_CPUB_VDCS_DEBUG_0                  0x2270
+#define CPU_CRG_CPUB_VDCS_DEBUG_0_CPUB_VDCS_TIME_CNT_H_SHIFT                       0
+#define CPU_CRG_CPUB_VDCS_DEBUG_0_CPUB_VDCS_TIME_CNT_H_MASK                        0x0000ffff
+#define CPU_CRG_CPUB_VDCS_DEBUG_1                  0x2274
+#define CPU_CRG_CPUM_VDCS_DEBUG_0                  0x2278
+#define CPU_CRG_CPUM_VDCS_DEBUG_0_CPUM_VDCS_TIME_CNT_H_SHIFT                       0
+#define CPU_CRG_CPUM_VDCS_DEBUG_0_CPUM_VDCS_TIME_CNT_H_MASK                        0x0000ffff
+#define CPU_CRG_CPUM_VDCS_DEBUG_1                  0x227c
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL                0x2288
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUB_VDCS_TIMER_EN_SHIFT                       0
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUB_VDCS_TIMER_EN_MASK                        0x00000001
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUB_VDCS_TIMER_CLR_SHIFT                      1
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUB_VDCS_TIMER_CLR_MASK                       0x00000002
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUM_VDCS_TIMER_EN_SHIFT                       2
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUM_VDCS_TIMER_EN_MASK                        0x00000004
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUM_VDCS_TIMER_CLR_SHIFT                      3
+#define CPU_CRG_CPU_VDCS_DEBUG_CTRL_CPUM_VDCS_TIMER_CLR_MASK                       0x00000008
+#define CPU_CRG_IPTEST_CLKDIV0_VDCS                0x2290
+#define CPU_CRG_IPTEST_CLKDIV0_VDCS_DIV_CLK_CPUB_VDCS_TEST_SHIFT                   0
+#define CPU_CRG_IPTEST_CLKDIV0_VDCS_DIV_CLK_CPUB_VDCS_TEST_MASK                    0x0000003f
+#define CPU_CRG_IPTEST_CLKDIV0_VDCS_SC_GT_CLK_CPUB_VDCS_TEST_SHIFT                 6
+#define CPU_CRG_IPTEST_CLKDIV0_VDCS_SC_GT_CLK_CPUB_VDCS_TEST_MASK                  0x00000040
+#define CPU_CRG_IPTEST_CLKDIV1_VDCS                0x2294
+#define CPU_CRG_IPTEST_CLKDIV1_VDCS_DIV_CLK_CPUM_VDCS_TEST_SHIFT                   0
+#define CPU_CRG_IPTEST_CLKDIV1_VDCS_DIV_CLK_CPUM_VDCS_TEST_MASK                    0x0000003f
+#define CPU_CRG_IPTEST_CLKDIV1_VDCS_SC_GT_CLK_CPUM_VDCS_TEST_SHIFT                 6
+#define CPU_CRG_IPTEST_CLKDIV1_VDCS_SC_GT_CLK_CPUM_VDCS_TEST_MASK                  0x00000040
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS                0x2298
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_DIV_CLK_CPUL_VDCS_TEST_SHIFT                   0
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_DIV_CLK_CPUL_VDCS_TEST_MASK                    0x0000003f
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_SC_GT_CLK_CPUL_VDCS_TEST_SHIFT                 6
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_SC_GT_CLK_CPUL_VDCS_TEST_MASK                  0x00000040
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_DIV_CLK_DSU_VDCS_TEST_SHIFT                    7
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_DIV_CLK_DSU_VDCS_TEST_MASK                     0x00001f80
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_SC_GT_CLK_DSU_VDCS_TEST_SHIFT                  13
+#define CPU_CRG_IPTEST_CLKDIV2_VDCS_SC_GT_CLK_DSU_VDCS_TEST_MASK                   0x00002000
+#define CPU_CRG_VDCS_CTRL0_CPUB                    0x2300
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_DROP_EXIT_HOLD_SHIFT                     0
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_DROP_EXIT_HOLD_MASK                      0x000003ff
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_VDCS_BPS_SHIFT                           10
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_VDCS_BPS_MASK                            0x00000400
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_LOCK_BPS_SHIFT                           11
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_LOCK_BPS_MASK                            0x00000800
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_GT_CLK_VDCS_BPS_SHIFT                    12
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_GT_CLK_VDCS_BPS_MASK                     0x00001000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_CPU_WFX_BPS_SHIFT                        13
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_CPU_WFX_BPS_MASK                         0x00002000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_L2_IDLE_BPS_SHIFT                        14
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_L2_IDLE_BPS_MASK                         0x00004000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_DVFS_EN_BPS_SHIFT                        15
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_DVFS_EN_BPS_MASK                         0x00008000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_CPU_LOAD_BPS_SHIFT                       16
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_CPU_LOAD_BPS_MASK                        0x00010000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_VBAT_PROTECT_BPS_SHIFT                   17
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_VBAT_PROTECT_BPS_MASK                    0x00020000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_AFTC_DN_BPS_SHIFT                        18
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_AFTC_DN_BPS_MASK                         0x00040000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_AFTC_DIV_BPS_SHIFT                       19
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_AFTC_DIV_BPS_MASK                        0x00080000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_AFTC_DN_SEL_BPS_SHIFT                    20
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_AFTC_DN_SEL_BPS_MASK                     0x00100000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_PCD_DN_BPS_SHIFT                         21
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_PCD_DN_BPS_MASK                          0x00200000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_OCOT_DN_BPS_SHIFT                        22
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_OCOT_DN_BPS_MASK                         0x00400000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV0_BPS_SHIFT                   23
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV0_BPS_MASK                    0x00800000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV1_BPS_SHIFT                   24
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV1_BPS_MASK                    0x01000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV2_BPS_SHIFT                   25
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV2_BPS_MASK                    0x02000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV3_BPS_SHIFT                   26
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV3_BPS_MASK                    0x04000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV4_BPS_SHIFT                   27
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV4_BPS_MASK                    0x08000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV5_BPS_SHIFT                   28
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV5_BPS_MASK                    0x10000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV6_BPS_SHIFT                   29
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV6_BPS_MASK                    0x20000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV7_BPS_SHIFT                   30
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_FREQ_DN_RSV7_BPS_MASK                    0x40000000
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_PCD_DIV_BPS_SHIFT                        31
+#define CPU_CRG_VDCS_CTRL0_CPUB_CPUB_VDCS_PCD_DIV_BPS_MASK                         0x80000000
+#define CPU_CRG_VDCS_CTRL1_CPUB                    0x2304
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_VDCS_EN_HOLD_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_VDCS_EN_HOLD_MASK                        0x000003ff
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_VBAT_ECALL_DIV_RATIO_SHIFT               10
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_VBAT_ECALL_DIV_RATIO_MASK                0x0000fc00
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_WFX_CORE_NUM_SHIFT                       16
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_WFX_CORE_NUM_MASK                        0x00030000
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_OCOT_DIV_BPS_SHIFT                       18
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_OCOT_DIV_BPS_MASK                        0x00040000
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_ECALL_FREQ_DN_BPS_SHIFT                  19
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_ECALL_FREQ_DN_BPS_MASK                   0x00080000
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_ECALL_MODE_SEL_SHIFT                     20
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_ECALL_MODE_SEL_MASK                      0x00100000
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_SMOOTH_FREQ_SCALING_BPS_SHIFT            21
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_VDCS_SMOOTH_FREQ_SCALING_BPS_MASK             0x00200000
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_CPM_EN_HOLD_THRESHOLD_SHIFT                   22
+#define CPU_CRG_VDCS_CTRL1_CPUB_CPUB_CPM_EN_HOLD_THRESHOLD_MASK                    0xffc00000
+#define CPU_CRG_VDCS_CTRL2_CPUB                    0x2308
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_FILTERSEL_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_FILTERSEL_MASK                        0x00000007
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_LOCKDET_COUNTER_SHIFT                 3
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_LOCKDET_COUNTER_MASK                  0x00000018
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_ICPSEL_SHIFT                          5
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_ICPSEL_MASK                           0x00000060
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_FREQSEL_SHIFT                         7
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_FREQSEL_MASK                          0x00000380
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_CS_RESERVED2_SHIFT                            10
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_CS_RESERVED2_MASK                             0x0000fc00
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_LOCKDET_DELAY_SHIFT                      16
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_LOCKDET_DELAY_MASK                       0x00030000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_LOCKDET_PATH_SHIFT                       18
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_LOCKDET_PATH_MASK                        0x000c0000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_BIASSEL_SHIFT                         20
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_BIASSEL_MASK                          0x00700000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_DELAYLINE_RES_SHIFT                   23
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_DELAYLINE_RES_MASK                    0x07800000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_INIT_SEL_SHIFT                        27
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_INIT_SEL_MASK                         0x18000000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_ENABLE_SHIFT                          29
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_ENABLE_MASK                           0x20000000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_CLK_GATING_SHIFT                      30
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_VDCS_CS_CLK_GATING_MASK                       0x40000000
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_RESERVED2_SHIFT                               31
+#define CPU_CRG_VDCS_CTRL2_CPUB_CPUB_RESERVED2_MASK                                0x80000000
+#define CPU_CRG_VDCS_CTRL3_CPUB                    0x230c
+#define CPU_CRG_VDCS_CTRL4_CPUB                    0x2310
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_VDCS_VD_CLK_DRIVE_EN_SHIFT                    0
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_VDCS_VD_CLK_DRIVE_EN_MASK                     0x00000001
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_VDCS_VD_CLK_GATING_SHIFT                      1
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_VDCS_VD_CLK_GATING_MASK                       0x00000002
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CAP_SEL_SHIFT                                 2
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CAP_SEL_MASK                                  0x0000000c
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CDL_CAP_SEL_SHIFT                             4
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CDL_CAP_SEL_MASK                              0x00000010
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CPM_DEBUG_EN_SHIFT                            5
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CPM_DEBUG_EN_MASK                             0x00000020
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_DEBUG_THERMO_SEL_SHIFT                        6
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_DEBUG_THERMO_SEL_MASK                         0x00000040
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_RESERVED4_SHIFT                               7
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_RESERVED4_MASK                                0x0000ff80
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CS_CLK_EN_TIME_SHIFT                          16
+#define CPU_CRG_VDCS_CTRL4_CPUB_CPUB_CS_CLK_EN_TIME_MASK                           0xffff0000
+#define CPU_CRG_VDCS_CTRL5_CPUB                    0x2314
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_VDCS_DIV2_STATE_TIME_SHIFT                    0
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_VDCS_DIV2_STATE_TIME_MASK                     0x00000fff
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_VDCS_DIVN_STATE_TIME_SHIFT                    12
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_VDCS_DIVN_STATE_TIME_MASK                     0x00fff000
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_CPM_EN_HOLD_BPS_SHIFT                         24
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_CPM_EN_HOLD_BPS_MASK                          0x01000000
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_RESERVED5_SHIFT                               25
+#define CPU_CRG_VDCS_CTRL5_CPUB_CPUB_RESERVED5_MASK                                0xfe000000
+#define CPU_CRG_VDCS_CTRL6_CPUB                    0x2318
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_VDCS_THRESHOLD_SHIFT                     0
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_VDCS_THRESHOLD_MASK                      0x0000001f
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_FREQ_DN_SEL_SHIFT                        5
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_FREQ_DN_SEL_MASK                         0x00000020
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_VD_DIV_EN_SHIFT                          6
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_VD_DIV_EN_MASK                           0x00000040
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_CODE_PG_SHIFT                            7
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_CODE_PG_MASK                             0x00000180
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_CODE_RST_SHIFT                           9
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_CODE_RST_MASK                            0x00000600
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_FREQ_DN_SOFT_SHIFT                       11
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_FREQ_DN_SOFT_MASK                        0x00000800
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_FREQ_DIV_SOFT_SHIFT                      12
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_VDCS_FREQ_DIV_SOFT_MASK                       0x00001000
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_RESERVED6_SHIFT                               13
+#define CPU_CRG_VDCS_CTRL6_CPUB_CPUB_RESERVED6_MASK                                0x0000e000
+#define CPU_CRG_VDCS_STATE0_CPUB                   0x231c
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VD_OUT_SHIFT                            0
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VD_OUT_MASK                             0x0000003f
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_CLOCK_STRETCH_FLAG_SHIFT                6
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_CLOCK_STRETCH_FLAG_MASK                 0x000000c0
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_DROP_DETECT_SHIFT                       8
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_DROP_DETECT_MASK                        0x00000100
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VDCS_LOCK_SHIFT                         9
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VDCS_LOCK_MASK                          0x00000200
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VDCS_OVER_SHIFT                         10
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VDCS_OVER_MASK                          0x00000400
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VDCS_UNDER_SHIFT                        11
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VDCS_UNDER_MASK                         0x00000800
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_ST_CLK_VDCS_SHIFT                       12
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_ST_CLK_VDCS_MASK                        0x00001000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_WFX_STATE_SHIFT                         13
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_WFX_STATE_MASK                          0x0001e000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_L2_IDLE_STATE_SHIFT                     17
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_L2_IDLE_STATE_MASK                      0x00020000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_DVFS_EN_STATE_SHIFT                     18
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_DVFS_EN_STATE_MASK                      0x00040000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_CPU_LOAD_STATE_SHIFT                    19
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_CPU_LOAD_STATE_MASK                     0x00080000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_CORE_IDLE_STATE_SHIFT                   20
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_CORE_IDLE_STATE_MASK                    0x00100000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VBAT_PROTECT_STATE_SHIFT                21
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_VDCS_VBAT_PROTECT_STATE_MASK                 0x00200000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_AFTC_EN_STATE_SHIFT                          22
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_AFTC_EN_STATE_MASK                           0x01c00000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_PCD_EN_STATE_SHIFT                           25
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_PCD_EN_STATE_MASK                            0x06000000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_OCOT_EN_STATE_SHIFT                          27
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_OCOT_EN_STATE_MASK                           0x08000000
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_RESERVED_STATE0_SHIFT                        28
+#define CPU_CRG_VDCS_STATE0_CPUB_CPUB_RESERVED_STATE0_MASK                         0xf0000000
+#define CPU_CRG_VDCS_STATE1_CPUB                   0x2320
+#define CPU_CRG_VDCS_CTRL0_CPUM                    0x2330
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_DROP_EXIT_HOLD_SHIFT                     0
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_DROP_EXIT_HOLD_MASK                      0x000003ff
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_VDCS_BPS_SHIFT                           10
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_VDCS_BPS_MASK                            0x00000400
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_LOCK_BPS_SHIFT                           11
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_LOCK_BPS_MASK                            0x00000800
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_GT_CLK_VDCS_BPS_SHIFT                    12
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_GT_CLK_VDCS_BPS_MASK                     0x00001000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_CPU_WFX_BPS_SHIFT                        13
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_CPU_WFX_BPS_MASK                         0x00002000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_L2_IDLE_BPS_SHIFT                        14
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_L2_IDLE_BPS_MASK                         0x00004000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_DVFS_EN_BPS_SHIFT                        15
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_DVFS_EN_BPS_MASK                         0x00008000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_CPU_LOAD_BPS_SHIFT                       16
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_CPU_LOAD_BPS_MASK                        0x00010000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_VBAT_PROTECT_BPS_SHIFT                   17
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_VBAT_PROTECT_BPS_MASK                    0x00020000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_AFTC_DN_BPS_SHIFT                        18
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_AFTC_DN_BPS_MASK                         0x00040000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_AFTC_DIV_BPS_SHIFT                       19
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_AFTC_DIV_BPS_MASK                        0x00080000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_AFTC_DN_SEL_BPS_SHIFT                    20
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_AFTC_DN_SEL_BPS_MASK                     0x00100000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_PCD_DN_BPS_SHIFT                         21
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_PCD_DN_BPS_MASK                          0x00200000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_OCOT_DN_BPS_SHIFT                        22
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_OCOT_DN_BPS_MASK                         0x00400000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV0_BPS_SHIFT                   23
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV0_BPS_MASK                    0x00800000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV1_BPS_SHIFT                   24
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV1_BPS_MASK                    0x01000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV2_BPS_SHIFT                   25
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV2_BPS_MASK                    0x02000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV3_BPS_SHIFT                   26
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV3_BPS_MASK                    0x04000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV4_BPS_SHIFT                   27
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV4_BPS_MASK                    0x08000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV5_BPS_SHIFT                   28
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV5_BPS_MASK                    0x10000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV6_BPS_SHIFT                   29
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV6_BPS_MASK                    0x20000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV7_BPS_SHIFT                   30
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_FREQ_DN_RSV7_BPS_MASK                    0x40000000
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_PCD_DIV_BPS_SHIFT                        31
+#define CPU_CRG_VDCS_CTRL0_CPUM_CPUM_VDCS_PCD_DIV_BPS_MASK                         0x80000000
+#define CPU_CRG_VDCS_CTRL1_CPUM                    0x2334
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_VDCS_EN_HOLD_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_VDCS_EN_HOLD_MASK                        0x000003ff
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_VBAT_ECALL_DIV_RATIO_SHIFT               10
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_VBAT_ECALL_DIV_RATIO_MASK                0x0000fc00
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_WFX_CORE_NUM_SHIFT                       16
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_WFX_CORE_NUM_MASK                        0x00030000
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_OCOT_DIV_BPS_SHIFT                       18
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_OCOT_DIV_BPS_MASK                        0x00040000
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_ECALL_FREQ_DN_BPS_SHIFT                  19
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_ECALL_FREQ_DN_BPS_MASK                   0x00080000
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_ECALL_MODE_SEL_SHIFT                     20
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_ECALL_MODE_SEL_MASK                      0x00100000
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_SMOOTH_FREQ_SCALING_BPS_SHIFT            21
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_VDCS_SMOOTH_FREQ_SCALING_BPS_MASK             0x00200000
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_CPM_EN_HOLD_THRESHOLD_SHIFT                   22
+#define CPU_CRG_VDCS_CTRL1_CPUM_CPUM_CPM_EN_HOLD_THRESHOLD_MASK                    0xffc00000
+#define CPU_CRG_VDCS_CTRL2_CPUM                    0x2338
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_FILTERSEL_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_FILTERSEL_MASK                        0x00000007
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_LOCKDET_COUNTER_SHIFT                 3
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_LOCKDET_COUNTER_MASK                  0x00000018
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_ICPSEL_SHIFT                          5
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_ICPSEL_MASK                           0x00000060
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_FREQSEL_SHIFT                         7
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_FREQSEL_MASK                          0x00000380
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_CS_RESERVED2_SHIFT                            10
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_CS_RESERVED2_MASK                             0x0000fc00
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_LOCKDET_DELAY_SHIFT                      16
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_LOCKDET_DELAY_MASK                       0x00030000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_LOCKDET_PATH_SHIFT                       18
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_LOCKDET_PATH_MASK                        0x000c0000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_BIASSEL_SHIFT                         20
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_BIASSEL_MASK                          0x00700000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_DELAYLINE_RES_SHIFT                   23
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_DELAYLINE_RES_MASK                    0x07800000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_INIT_SEL_SHIFT                        27
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_INIT_SEL_MASK                         0x18000000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_ENABLE_SHIFT                          29
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_ENABLE_MASK                           0x20000000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_CLK_GATING_SHIFT                      30
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_VDCS_CS_CLK_GATING_MASK                       0x40000000
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_RESERVED2_SHIFT                               31
+#define CPU_CRG_VDCS_CTRL2_CPUM_CPUM_RESERVED2_MASK                                0x80000000
+#define CPU_CRG_VDCS_CTRL3_CPUM                    0x233c
+#define CPU_CRG_VDCS_CTRL4_CPUM                    0x2340
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_VDCS_VD_CLK_DRIVE_EN_SHIFT                    0
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_VDCS_VD_CLK_DRIVE_EN_MASK                     0x00000001
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_VDCS_VD_CLK_GATING_SHIFT                      1
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_VDCS_VD_CLK_GATING_MASK                       0x00000002
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CAP_SEL_SHIFT                                 2
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CAP_SEL_MASK                                  0x0000000c
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CDL_CAP_SEL_SHIFT                             4
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CDL_CAP_SEL_MASK                              0x00000010
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CPM_DEBUG_EN_SHIFT                            5
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CPM_DEBUG_EN_MASK                             0x00000020
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_DEBUG_THERMO_SEL_SHIFT                        6
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_DEBUG_THERMO_SEL_MASK                         0x00000040
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_RESERVED4_SHIFT                               7
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_RESERVED4_MASK                                0x0000ff80
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CS_CLK_EN_TIME_SHIFT                          16
+#define CPU_CRG_VDCS_CTRL4_CPUM_CPUM_CS_CLK_EN_TIME_MASK                           0xffff0000
+#define CPU_CRG_VDCS_CTRL5_CPUM                    0x2344
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_VDCS_DIV2_STATE_TIME_SHIFT                    0
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_VDCS_DIV2_STATE_TIME_MASK                     0x00000fff
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_VDCS_DIVN_STATE_TIME_SHIFT                    12
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_VDCS_DIVN_STATE_TIME_MASK                     0x00fff000
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_CPM_EN_HOLD_BPS_SHIFT                         24
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_CPM_EN_HOLD_BPS_MASK                          0x01000000
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_RESERVED5_SHIFT                               25
+#define CPU_CRG_VDCS_CTRL5_CPUM_CPUM_RESERVED5_MASK                                0xfe000000
+#define CPU_CRG_VDCS_CTRL6_CPUM                    0x2348
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_VDCS_THRESHOLD_SHIFT                     0
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_VDCS_THRESHOLD_MASK                      0x0000001f
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_FREQ_DN_SEL_SHIFT                        5
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_FREQ_DN_SEL_MASK                         0x00000020
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_VD_DIV_EN_SHIFT                          6
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_VD_DIV_EN_MASK                           0x00000040
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_CODE_PG_SHIFT                            7
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_CODE_PG_MASK                             0x00000180
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_CODE_RST_SHIFT                           9
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_CODE_RST_MASK                            0x00000600
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_FREQ_DN_SOFT_SHIFT                       11
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_FREQ_DN_SOFT_MASK                        0x00000800
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_FREQ_DIV_SOFT_SHIFT                      12
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_VDCS_FREQ_DIV_SOFT_MASK                       0x00001000
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_RESERVED6_SHIFT                               13
+#define CPU_CRG_VDCS_CTRL6_CPUM_CPUM_RESERVED6_MASK                                0x0000e000
+#define CPU_CRG_VDCS_STATE0_CPUM                   0x234c
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VD_OUT_SHIFT                            0
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VD_OUT_MASK                             0x0000003f
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_CLOCK_STRETCH_FLAG_SHIFT                6
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_CLOCK_STRETCH_FLAG_MASK                 0x000000c0
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_DROP_DETECT_SHIFT                       8
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_DROP_DETECT_MASK                        0x00000100
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VDCS_LOCK_SHIFT                         9
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VDCS_LOCK_MASK                          0x00000200
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VDCS_OVER_SHIFT                         10
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VDCS_OVER_MASK                          0x00000400
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VDCS_UNDER_SHIFT                        11
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VDCS_UNDER_MASK                         0x00000800
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_ST_CLK_VDCS_SHIFT                       12
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_ST_CLK_VDCS_MASK                        0x00001000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_WFX_STATE_SHIFT                         13
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_WFX_STATE_MASK                          0x0001e000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_L2_IDLE_STATE_SHIFT                     17
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_L2_IDLE_STATE_MASK                      0x00020000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_DVFS_EN_STATE_SHIFT                     18
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_DVFS_EN_STATE_MASK                      0x00040000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_CPU_LOAD_STATE_SHIFT                    19
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_CPU_LOAD_STATE_MASK                     0x00080000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_CORE_IDLE_STATE_SHIFT                   20
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_CORE_IDLE_STATE_MASK                    0x00100000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VBAT_PROTECT_STATE_SHIFT                21
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_VDCS_VBAT_PROTECT_STATE_MASK                 0x00200000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_AFTC_EN_STATE_SHIFT                          22
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_AFTC_EN_STATE_MASK                           0x01c00000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_PCD_EN_STATE_SHIFT                           25
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_PCD_EN_STATE_MASK                            0x06000000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_OCOT_EN_STATE_SHIFT                          27
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_OCOT_EN_STATE_MASK                           0x08000000
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_RESERVED_STATE0_SHIFT                        28
+#define CPU_CRG_VDCS_STATE0_CPUM_CPUM_RESERVED_STATE0_MASK                         0xf0000000
+#define CPU_CRG_VDCS_STATE1_CPUM                   0x2350
+#define CPU_CRG_VDCS_CTRL0_CPUL                    0x2360
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_DROP_EXIT_HOLD_SHIFT                     0
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_DROP_EXIT_HOLD_MASK                      0x000003ff
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_VDCS_BPS_SHIFT                           10
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_VDCS_BPS_MASK                            0x00000400
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_LOCK_BPS_SHIFT                           11
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_LOCK_BPS_MASK                            0x00000800
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_GT_CLK_VDCS_BPS_SHIFT                    12
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_GT_CLK_VDCS_BPS_MASK                     0x00001000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_CPU_WFX_BPS_SHIFT                        13
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_CPU_WFX_BPS_MASK                         0x00002000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_L2_IDLE_BPS_SHIFT                        14
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_L2_IDLE_BPS_MASK                         0x00004000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_DVFS_EN_BPS_SHIFT                        15
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_DVFS_EN_BPS_MASK                         0x00008000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_CPU_LOAD_BPS_SHIFT                       16
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_CPU_LOAD_BPS_MASK                        0x00010000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_VBAT_PROTECT_BPS_SHIFT                   17
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_VBAT_PROTECT_BPS_MASK                    0x00020000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_AFTC_DN_BPS_SHIFT                        18
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_AFTC_DN_BPS_MASK                         0x00040000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_AFTC_DIV_BPS_SHIFT                       19
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_AFTC_DIV_BPS_MASK                        0x00080000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_AFTC_DN_SEL_BPS_SHIFT                    20
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_AFTC_DN_SEL_BPS_MASK                     0x00100000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_PCD_DN_BPS_SHIFT                         21
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_PCD_DN_BPS_MASK                          0x00200000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_OCOT_DN_BPS_SHIFT                        22
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_OCOT_DN_BPS_MASK                         0x00400000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV0_BPS_SHIFT                   23
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV0_BPS_MASK                    0x00800000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV1_BPS_SHIFT                   24
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV1_BPS_MASK                    0x01000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV2_BPS_SHIFT                   25
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV2_BPS_MASK                    0x02000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV3_BPS_SHIFT                   26
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV3_BPS_MASK                    0x04000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV4_BPS_SHIFT                   27
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV4_BPS_MASK                    0x08000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV5_BPS_SHIFT                   28
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV5_BPS_MASK                    0x10000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV6_BPS_SHIFT                   29
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV6_BPS_MASK                    0x20000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV7_BPS_SHIFT                   30
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_FREQ_DN_RSV7_BPS_MASK                    0x40000000
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_PCD_DIV_BPS_SHIFT                        31
+#define CPU_CRG_VDCS_CTRL0_CPUL_CPUL_VDCS_PCD_DIV_BPS_MASK                         0x80000000
+#define CPU_CRG_VDCS_CTRL1_CPUL                    0x2364
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_VDCS_EN_HOLD_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_VDCS_EN_HOLD_MASK                        0x000003ff
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_VBAT_ECALL_DIV_RATIO_SHIFT               10
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_VBAT_ECALL_DIV_RATIO_MASK                0x0000fc00
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_WFX_CORE_NUM_SHIFT                       16
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_WFX_CORE_NUM_MASK                        0x00030000
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_OCOT_DIV_BPS_SHIFT                       18
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_OCOT_DIV_BPS_MASK                        0x00040000
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_ECALL_FREQ_DN_BPS_SHIFT                  19
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_ECALL_FREQ_DN_BPS_MASK                   0x00080000
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_ECALL_MODE_SEL_SHIFT                     20
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_ECALL_MODE_SEL_MASK                      0x00100000
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_SMOOTH_FREQ_SCALING_BPS_SHIFT            21
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_VDCS_SMOOTH_FREQ_SCALING_BPS_MASK             0x00200000
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_CPM_EN_HOLD_THRESHOLD_SHIFT                   22
+#define CPU_CRG_VDCS_CTRL1_CPUL_CPUL_CPM_EN_HOLD_THRESHOLD_MASK                    0xffc00000
+#define CPU_CRG_VDCS_CTRL2_CPUL                    0x2368
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_FILTERSEL_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_FILTERSEL_MASK                        0x00000007
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_LOCKDET_COUNTER_SHIFT                 3
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_LOCKDET_COUNTER_MASK                  0x00000018
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_ICPSEL_SHIFT                          5
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_ICPSEL_MASK                           0x00000060
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_FREQSEL_SHIFT                         7
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_FREQSEL_MASK                          0x00000380
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_CS_RESERVED2_SHIFT                            10
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_CS_RESERVED2_MASK                             0x0000fc00
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_LOCKDET_DELAY_SHIFT                      16
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_LOCKDET_DELAY_MASK                       0x00030000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_LOCKDET_PATH_SHIFT                       18
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_LOCKDET_PATH_MASK                        0x000c0000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_BIASSEL_SHIFT                         20
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_BIASSEL_MASK                          0x00700000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_DELAYLINE_RES_SHIFT                   23
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_DELAYLINE_RES_MASK                    0x07800000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_INIT_SEL_SHIFT                        27
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_INIT_SEL_MASK                         0x18000000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_ENABLE_SHIFT                          29
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_ENABLE_MASK                           0x20000000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_CLK_GATING_SHIFT                      30
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_VDCS_CS_CLK_GATING_MASK                       0x40000000
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_RESERVED2_SHIFT                               31
+#define CPU_CRG_VDCS_CTRL2_CPUL_CPUL_RESERVED2_MASK                                0x80000000
+#define CPU_CRG_VDCS_CTRL3_CPUL                    0x236c
+#define CPU_CRG_VDCS_CTRL4_CPUL                    0x2370
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_VDCS_VD_CLK_DRIVE_EN_SHIFT                    0
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_VDCS_VD_CLK_DRIVE_EN_MASK                     0x00000001
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_VDCS_VD_CLK_GATING_SHIFT                      1
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_VDCS_VD_CLK_GATING_MASK                       0x00000002
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CAP_SEL_SHIFT                                 2
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CAP_SEL_MASK                                  0x0000000c
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CDL_CAP_SEL_SHIFT                             4
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CDL_CAP_SEL_MASK                              0x00000010
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CPM_DEBUG_EN_SHIFT                            5
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CPM_DEBUG_EN_MASK                             0x00000020
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_DEBUG_THERMO_SEL_SHIFT                        6
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_DEBUG_THERMO_SEL_MASK                         0x00000040
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_RESERVED4_SHIFT                               7
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_RESERVED4_MASK                                0x0000ff80
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CS_CLK_EN_TIME_SHIFT                          16
+#define CPU_CRG_VDCS_CTRL4_CPUL_CPUL_CS_CLK_EN_TIME_MASK                           0xffff0000
+#define CPU_CRG_VDCS_CTRL5_CPUL                    0x2374
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_VDCS_DIV2_STATE_TIME_SHIFT                    0
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_VDCS_DIV2_STATE_TIME_MASK                     0x00000fff
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_VDCS_DIVN_STATE_TIME_SHIFT                    12
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_VDCS_DIVN_STATE_TIME_MASK                     0x00fff000
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_CPM_EN_HOLD_BPS_SHIFT                         24
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_CPM_EN_HOLD_BPS_MASK                          0x01000000
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_RESERVED5_SHIFT                               25
+#define CPU_CRG_VDCS_CTRL5_CPUL_CPUL_RESERVED5_MASK                                0xfe000000
+#define CPU_CRG_VDCS_CTRL6_CPUL                    0x2378
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_VDCS_THRESHOLD_SHIFT                     0
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_VDCS_THRESHOLD_MASK                      0x0000001f
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_FREQ_DN_SEL_SHIFT                        5
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_FREQ_DN_SEL_MASK                         0x00000020
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_VD_DIV_EN_SHIFT                          6
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_VD_DIV_EN_MASK                           0x00000040
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_CODE_PG_SHIFT                            7
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_CODE_PG_MASK                             0x00000180
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_CODE_RST_SHIFT                           9
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_CODE_RST_MASK                            0x00000600
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_FREQ_DN_SOFT_SHIFT                       11
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_FREQ_DN_SOFT_MASK                        0x00000800
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_FREQ_DIV_SOFT_SHIFT                      12
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_VDCS_FREQ_DIV_SOFT_MASK                       0x00001000
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_RESERVED6_SHIFT                               13
+#define CPU_CRG_VDCS_CTRL6_CPUL_CPUL_RESERVED6_MASK                                0x0000e000
+#define CPU_CRG_VDCS_STATE0_CPUL                   0x237c
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VD_OUT_SHIFT                            0
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VD_OUT_MASK                             0x0000003f
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_CLOCK_STRETCH_FLAG_SHIFT                6
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_CLOCK_STRETCH_FLAG_MASK                 0x000000c0
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_DROP_DETECT_SHIFT                       8
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_DROP_DETECT_MASK                        0x00000100
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VDCS_LOCK_SHIFT                         9
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VDCS_LOCK_MASK                          0x00000200
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VDCS_OVER_SHIFT                         10
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VDCS_OVER_MASK                          0x00000400
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VDCS_UNDER_SHIFT                        11
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VDCS_UNDER_MASK                         0x00000800
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_ST_CLK_VDCS_SHIFT                       12
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_ST_CLK_VDCS_MASK                        0x00001000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_WFX_STATE_SHIFT                         13
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_WFX_STATE_MASK                          0x0001e000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_L2_IDLE_STATE_SHIFT                     17
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_L2_IDLE_STATE_MASK                      0x00020000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_DVFS_EN_STATE_SHIFT                     18
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_DVFS_EN_STATE_MASK                      0x00040000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_CPU_LOAD_STATE_SHIFT                    19
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_CPU_LOAD_STATE_MASK                     0x00080000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_CORE_IDLE_STATE_SHIFT                   20
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_CORE_IDLE_STATE_MASK                    0x00100000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VBAT_PROTECT_STATE_SHIFT                21
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_VDCS_VBAT_PROTECT_STATE_MASK                 0x00200000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_AFTC_EN_STATE_SHIFT                          22
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_AFTC_EN_STATE_MASK                           0x01c00000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_PCD_EN_STATE_SHIFT                           25
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_PCD_EN_STATE_MASK                            0x06000000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_OCOT_EN_STATE_SHIFT                          27
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_OCOT_EN_STATE_MASK                           0x08000000
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_RESERVED_STATE0_SHIFT                        28
+#define CPU_CRG_VDCS_STATE0_CPUL_CPUL_RESERVED_STATE0_MASK                         0xf0000000
+#define CPU_CRG_VDCS_STATE1_CPUL                   0x2380
+#define CPU_CRG_VDCS_CTRL0_DSU                     0x2390
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_DROP_EXIT_HOLD_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_DROP_EXIT_HOLD_MASK                        0x000003ff
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_VDCS_BPS_SHIFT                             10
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_VDCS_BPS_MASK                              0x00000400
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_LOCK_BPS_SHIFT                             11
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_LOCK_BPS_MASK                              0x00000800
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_GT_CLK_VDCS_BPS_SHIFT                      12
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_GT_CLK_VDCS_BPS_MASK                       0x00001000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_CPU_WFX_BPS_SHIFT                          13
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_CPU_WFX_BPS_MASK                           0x00002000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_L2_IDLE_BPS_SHIFT                          14
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_L2_IDLE_BPS_MASK                           0x00004000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_DVFS_EN_BPS_SHIFT                          15
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_DVFS_EN_BPS_MASK                           0x00008000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_CPU_LOAD_BPS_SHIFT                         16
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_CPU_LOAD_BPS_MASK                          0x00010000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_VBAT_PROTECT_BPS_SHIFT                     17
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_VBAT_PROTECT_BPS_MASK                      0x00020000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_AFTC_DN_BPS_SHIFT                          18
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_AFTC_DN_BPS_MASK                           0x00040000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_AFTC_DIV_BPS_SHIFT                         19
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_AFTC_DIV_BPS_MASK                          0x00080000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_AFTC_DN_SEL_BPS_SHIFT                      20
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_AFTC_DN_SEL_BPS_MASK                       0x00100000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_PCD_DN_BPS_SHIFT                           21
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_PCD_DN_BPS_MASK                            0x00200000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_OCOT_DN_BPS_SHIFT                          22
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_OCOT_DN_BPS_MASK                           0x00400000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV0_BPS_SHIFT                     23
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV0_BPS_MASK                      0x00800000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV1_BPS_SHIFT                     24
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV1_BPS_MASK                      0x01000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV2_BPS_SHIFT                     25
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV2_BPS_MASK                      0x02000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV3_BPS_SHIFT                     26
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV3_BPS_MASK                      0x04000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV4_BPS_SHIFT                     27
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV4_BPS_MASK                      0x08000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV5_BPS_SHIFT                     28
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV5_BPS_MASK                      0x10000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV6_BPS_SHIFT                     29
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV6_BPS_MASK                      0x20000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV7_BPS_SHIFT                     30
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_FREQ_DN_RSV7_BPS_MASK                      0x40000000
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_PCD_DIV_BPS_SHIFT                          31
+#define CPU_CRG_VDCS_CTRL0_DSU_DSU_VDCS_PCD_DIV_BPS_MASK                           0x80000000
+#define CPU_CRG_VDCS_CTRL1_DSU                     0x2394
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_VDCS_EN_HOLD_SHIFT                         0
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_VDCS_EN_HOLD_MASK                          0x000003ff
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_VBAT_ECALL_DIV_RATIO_SHIFT                 10
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_VBAT_ECALL_DIV_RATIO_MASK                  0x0000fc00
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_WFX_CORE_NUM_SHIFT                         16
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_WFX_CORE_NUM_MASK                          0x00030000
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_OCOT_DIV_BPS_SHIFT                         18
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_OCOT_DIV_BPS_MASK                          0x00040000
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_ECALL_FREQ_DN_BPS_SHIFT                    19
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_ECALL_FREQ_DN_BPS_MASK                     0x00080000
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_ECALL_MODE_SEL_SHIFT                       20
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_ECALL_MODE_SEL_MASK                        0x00100000
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_SMOOTH_FREQ_SCALING_BPS_SHIFT              21
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_VDCS_SMOOTH_FREQ_SCALING_BPS_MASK               0x00200000
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_CPM_EN_HOLD_THRESHOLD_SHIFT                     22
+#define CPU_CRG_VDCS_CTRL1_DSU_DSU_CPM_EN_HOLD_THRESHOLD_MASK                      0xffc00000
+#define CPU_CRG_VDCS_CTRL2_DSU                     0x2398
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_FILTERSEL_SHIFT                         0
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_FILTERSEL_MASK                          0x00000007
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_LOCKDET_COUNTER_SHIFT                   3
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_LOCKDET_COUNTER_MASK                    0x00000018
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_ICPSEL_SHIFT                            5
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_ICPSEL_MASK                             0x00000060
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_FREQSEL_SHIFT                           7
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_FREQSEL_MASK                            0x00000380
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_CS_RESERVED2_SHIFT                              10
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_CS_RESERVED2_MASK                               0x0000fc00
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_LOCKDET_DELAY_SHIFT                        16
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_LOCKDET_DELAY_MASK                         0x00030000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_LOCKDET_PATH_SHIFT                         18
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_LOCKDET_PATH_MASK                          0x000c0000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_BIASSEL_SHIFT                           20
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_BIASSEL_MASK                            0x00700000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_DELAYLINE_RES_SHIFT                     23
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_DELAYLINE_RES_MASK                      0x07800000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_INIT_SEL_SHIFT                          27
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_INIT_SEL_MASK                           0x18000000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_ENABLE_SHIFT                            29
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_ENABLE_MASK                             0x20000000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_CLK_GATING_SHIFT                        30
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_VDCS_CS_CLK_GATING_MASK                         0x40000000
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_RESERVED2_SHIFT                                 31
+#define CPU_CRG_VDCS_CTRL2_DSU_DSU_RESERVED2_MASK                                  0x80000000
+#define CPU_CRG_VDCS_CTRL3_DSU                     0x239c
+#define CPU_CRG_VDCS_CTRL4_DSU                     0x23a0
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_VDCS_VD_CLK_DRIVE_EN_SHIFT                      0
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_VDCS_VD_CLK_DRIVE_EN_MASK                       0x00000001
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_VDCS_VD_CLK_GATING_SHIFT                        1
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_VDCS_VD_CLK_GATING_MASK                         0x00000002
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CAP_SEL_SHIFT                                   2
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CAP_SEL_MASK                                    0x0000000c
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CDL_CAP_SEL_SHIFT                               4
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CDL_CAP_SEL_MASK                                0x00000010
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CPM_DEBUG_EN_SHIFT                              5
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CPM_DEBUG_EN_MASK                               0x00000020
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_DEBUG_THERMO_SEL_SHIFT                          6
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_DEBUG_THERMO_SEL_MASK                           0x00000040
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_RESERVED4_SHIFT                                 7
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_RESERVED4_MASK                                  0x0000ff80
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CS_CLK_EN_TIME_SHIFT                            16
+#define CPU_CRG_VDCS_CTRL4_DSU_DSU_CS_CLK_EN_TIME_MASK                             0xffff0000
+#define CPU_CRG_VDCS_CTRL5_DSU                     0x23a4
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_VDCS_DIV2_STATE_TIME_SHIFT                      0
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_VDCS_DIV2_STATE_TIME_MASK                       0x00000fff
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_VDCS_DIVN_STATE_TIME_SHIFT                      12
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_VDCS_DIVN_STATE_TIME_MASK                       0x00fff000
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_CPM_EN_HOLD_BPS_SHIFT                           24
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_CPM_EN_HOLD_BPS_MASK                            0x01000000
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_RESERVED5_SHIFT                                 25
+#define CPU_CRG_VDCS_CTRL5_DSU_DSU_RESERVED5_MASK                                  0xfe000000
+#define CPU_CRG_VDCS_CTRL6_DSU                     0x23a8
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_VDCS_THRESHOLD_SHIFT                       0
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_VDCS_THRESHOLD_MASK                        0x0000001f
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_FREQ_DN_SEL_SHIFT                          5
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_FREQ_DN_SEL_MASK                           0x00000020
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_VD_DIV_EN_SHIFT                            6
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_VD_DIV_EN_MASK                             0x00000040
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_CODE_PG_SHIFT                              7
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_CODE_PG_MASK                               0x00000180
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_CODE_RST_SHIFT                             9
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_CODE_RST_MASK                              0x00000600
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_FREQ_DN_SOFT_SHIFT                         11
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_FREQ_DN_SOFT_MASK                          0x00000800
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_FREQ_DIV_SOFT_SHIFT                        12
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_VDCS_FREQ_DIV_SOFT_MASK                         0x00001000
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_RESERVED6_SHIFT                                 13
+#define CPU_CRG_VDCS_CTRL6_DSU_DSU_RESERVED6_MASK                                  0x0000e000
+#define CPU_CRG_VDCS_STATE0_DSU                    0x23ac
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VD_OUT_SHIFT                              0
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VD_OUT_MASK                               0x0000003f
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_CLOCK_STRETCH_FLAG_SHIFT                  6
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_CLOCK_STRETCH_FLAG_MASK                   0x000000c0
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_DROP_DETECT_SHIFT                         8
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_DROP_DETECT_MASK                          0x00000100
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VDCS_LOCK_SHIFT                           9
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VDCS_LOCK_MASK                            0x00000200
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VDCS_OVER_SHIFT                           10
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VDCS_OVER_MASK                            0x00000400
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VDCS_UNDER_SHIFT                          11
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VDCS_UNDER_MASK                           0x00000800
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_ST_CLK_VDCS_SHIFT                         12
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_ST_CLK_VDCS_MASK                          0x00001000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_WFX_STATE_SHIFT                           13
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_WFX_STATE_MASK                            0x0001e000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_L2_IDLE_STATE_SHIFT                       17
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_L2_IDLE_STATE_MASK                        0x00020000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_DVFS_EN_STATE_SHIFT                       18
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_DVFS_EN_STATE_MASK                        0x00040000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_CPU_LOAD_STATE_SHIFT                      19
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_CPU_LOAD_STATE_MASK                       0x00080000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_CORE_IDLE_STATE_SHIFT                     20
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_CORE_IDLE_STATE_MASK                      0x00100000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VBAT_PROTECT_STATE_SHIFT                  21
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_VDCS_VBAT_PROTECT_STATE_MASK                   0x00200000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_AFTC_EN_STATE_SHIFT                            22
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_AFTC_EN_STATE_MASK                             0x01c00000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_PCD_EN_STATE_SHIFT                             25
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_PCD_EN_STATE_MASK                              0x06000000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_OCOT_EN_STATE_SHIFT                            27
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_OCOT_EN_STATE_MASK                             0x08000000
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_RESERVED_STATE0_SHIFT                          28
+#define CPU_CRG_VDCS_STATE0_DSU_DSU_RESERVED_STATE0_MASK                           0xf0000000
+#define CPU_CRG_VDCS_STATE1_DSU                    0x23b0
+#define CPU_CRG_PERICTRL2                          0x2400
+#define CPU_CRG_PERICTRL2_ONSYS_AVS_EN_SHIFT                                       0
+#define CPU_CRG_PERICTRL2_ONSYS_AVS_EN_MASK                                        0x00000001
+#define CPU_CRG_PERICTRL2_VMIN_DN2AVS_CNT_BYPASS_SHIFT                             1
+#define CPU_CRG_PERICTRL2_VMIN_DN2AVS_CNT_BYPASS_MASK                              0x00000002
+#define CPU_CRG_PERICTRL2_LOAD_CNT_CFG_SHIFT                                       2
+#define CPU_CRG_PERICTRL2_LOAD_CNT_CFG_MASK                                        0x0000001c
+#define CPU_CRG_PERICTRL3                          0x2404
+#define CPU_CRG_PERICTRL3_TIME_CNT_CFG_SHIFT                                       0
+#define CPU_CRG_PERICTRL3_TIME_CNT_CFG_MASK                                        0x000000ff
+#define CPU_CRG_PERICTRL3_CNT_1MS_CFG_SHIFT                                        8
+#define CPU_CRG_PERICTRL3_CNT_1MS_CFG_MASK                                         0x01ffff00
+#define CPU_CRG_PERICTRL4                          0x2408
+#define CPU_CRG_PERICTRL4_VMIN_UP_CFG_SHIFT                                        0
+#define CPU_CRG_PERICTRL4_VMIN_UP_CFG_MASK                                         0x00ffffff
+#define CPU_CRG_PERICTRL5                          0x240c
+#define CPU_CRG_PERICTRL5_VMIN_DN_CFG_SHIFT                                        0
+#define CPU_CRG_PERICTRL5_VMIN_DN_CFG_MASK                                         0x00ffffff
+#define CPU_CRG_PERICTRL6                          0x2410
+#define CPU_CRG_PERICTRL6_SLIDE_CNT_CFG_DN_SHIFT                                   0
+#define CPU_CRG_PERICTRL6_SLIDE_CNT_CFG_DN_MASK                                    0x000fffff
+#define CPU_CRG_PERICTRL7                          0x2414
+#define CPU_CRG_PERICTRL7_SLIDE_CNT_CFG_UP_SHIFT                                   0
+#define CPU_CRG_PERICTRL7_SLIDE_CNT_CFG_UP_MASK                                    0x000fffff
+#define CPU_CRG_PERICTRL8                          0x2418
+#define CPU_CRG_PERICTRL8_ST_VMIN_DN2AVS_SHIFT                                     0
+#define CPU_CRG_PERICTRL8_ST_VMIN_DN2AVS_MASK                                      0x00000001
+#define CPU_CRG_PERICTRL8_ST_VMIN_UP2AVS_SHIFT                                     1
+#define CPU_CRG_PERICTRL8_ST_VMIN_UP2AVS_MASK                                      0x00000002
+#define CPU_CRG_PERICTRL8_DN2AVS_TIMEOUT_CNT_SHIFT                                 2
+#define CPU_CRG_PERICTRL8_DN2AVS_TIMEOUT_CNT_MASK                                  0x000003fc
+#define CPU_CRG_PERICTRL8_UP2AVS_TIMEOUT_CNT_SHIFT                                 10
+#define CPU_CRG_PERICTRL8_UP2AVS_TIMEOUT_CNT_MASK                                  0x0003fc00
+#define CPU_CRG_PERICTRL9                          0x241c
+#define CPU_CRG_PERICTRL9_CPUL_ON_SYS_AVS_CTRL_SHIFT                               0
+#define CPU_CRG_PERICTRL9_CPUL_ON_SYS_AVS_CTRL_MASK                                0x00000003
+#define CPU_CRG_RSV_IN                             0x2ff8
+#define CPU_CRG_RSV_OUT                            0x2ffc
+#define CPU_CRG_VERSION_TAIL                       0x3ffc
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_mask_pll_ini_err_cpub_pll  :  1;
+        unsigned int intr_mask_pll_unlock_cpub_pll   :  1;
+        unsigned int intr_mask_vote_en_err_cpub_pll  :  1;
+        unsigned int intr_mask_pll_ini_err_cpub_pll1 :  1;
+        unsigned int intr_mask_pll_unlock_cpub_pll1  :  1;
+        unsigned int intr_mask_vote_en_err_cpub_pll1 :  1;
+        unsigned int reserved_0                      : 26;
+    } reg;
+} cpu_crg_intr_mask_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_clear_pll_ini_err_cpub_pll  :  1;
+        unsigned int intr_clear_pll_unlock_cpub_pll   :  1;
+        unsigned int intr_clear_vote_en_err_cpub_pll  :  1;
+        unsigned int intr_clear_pll_ini_err_cpub_pll1 :  1;
+        unsigned int intr_clear_pll_unlock_cpub_pll1  :  1;
+        unsigned int intr_clear_vote_en_err_cpub_pll1 :  1;
+        unsigned int reserved_0                       : 26;
+    } reg;
+} cpu_crg_intr_clear_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_mask_pll_ini_err_cpum_pll0 :  1;
+        unsigned int intr_mask_pll_unlock_cpum_pll0  :  1;
+        unsigned int intr_mask_vote_en_err_cpum_pll0 :  1;
+        unsigned int intr_mask_pll_ini_err_cpum_pll1 :  1;
+        unsigned int intr_mask_pll_unlock_cpum_pll1  :  1;
+        unsigned int intr_mask_vote_en_err_cpum_pll1 :  1;
+        unsigned int reserved_0                      : 26;
+    } reg;
+} cpu_crg_intr_mask_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_clear_pll_ini_err_cpum_pll0 :  1;
+        unsigned int intr_clear_pll_unlock_cpum_pll0  :  1;
+        unsigned int intr_clear_vote_en_err_cpum_pll0 :  1;
+        unsigned int intr_clear_pll_ini_err_cpum_pll1 :  1;
+        unsigned int intr_clear_pll_unlock_cpum_pll1  :  1;
+        unsigned int intr_clear_vote_en_err_cpum_pll1 :  1;
+        unsigned int reserved_0                       : 26;
+    } reg;
+} cpu_crg_intr_clear_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_mask_pll_ini_err_cpul_pll :  1;
+        unsigned int intr_mask_pll_unlock_cpul_pll  :  1;
+        unsigned int intr_mask_vote_en_err_cpul_pll :  1;
+        unsigned int reserved_0                     : 29;
+    } reg;
+} cpu_crg_intr_mask_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_clear_pll_ini_err_cpul_pll :  1;
+        unsigned int intr_clear_pll_unlock_cpul_pll  :  1;
+        unsigned int intr_clear_vote_en_err_cpul_pll :  1;
+        unsigned int reserved_0                      : 29;
+    } reg;
+} cpu_crg_intr_clear_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_mask_pll_ini_err_dsu_pll :  1;
+        unsigned int intr_mask_pll_unlock_dsu_pll  :  1;
+        unsigned int intr_mask_vote_en_err_dsu_pll :  1;
+        unsigned int reserved_0                    : 29;
+    } reg;
+} cpu_crg_intr_mask_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_clear_pll_ini_err_dsu_pll :  1;
+        unsigned int intr_clear_pll_unlock_dsu_pll  :  1;
+        unsigned int intr_clear_vote_en_err_dsu_pll :  1;
+        unsigned int reserved_0                     : 29;
+    } reg;
+} cpu_crg_intr_clear_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_pll_ini_err_status_cpub_pll  :  1;
+        unsigned int intr_pll_unlock_status_cpub_pll   :  1;
+        unsigned int intr_vote_en_err_status_cpub_pll  :  1;
+        unsigned int intr_pll_ini_err_status_cpub_pll1 :  1;
+        unsigned int intr_pll_unlock_status_cpub_pll1  :  1;
+        unsigned int intr_vote_en_err_status_cpub_pll1 :  1;
+        unsigned int intr_pll_ini_err_status_cpum_pll0 :  1;
+        unsigned int intr_pll_unlock_status_cpum_pll0  :  1;
+        unsigned int intr_vote_en_err_status_cpum_pll0 :  1;
+        unsigned int intr_pll_ini_err_status_cpum_pll1 :  1;
+        unsigned int intr_pll_unlock_status_cpum_pll1  :  1;
+        unsigned int intr_vote_en_err_status_cpum_pll1 :  1;
+        unsigned int intr_pll_ini_err_status_cpul_pll  :  1;
+        unsigned int intr_pll_unlock_status_cpul_pll   :  1;
+        unsigned int intr_vote_en_err_status_cpul_pll  :  1;
+        unsigned int intr_pll_ini_err_status_dsu_pll   :  1;
+        unsigned int intr_pll_unlock_status_dsu_pll    :  1;
+        unsigned int intr_vote_en_err_status_dsu_pll   :  1;
+        unsigned int reserved_0                        : 14;
+    } reg;
+} cpu_crg_intr_status_cpu_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_pll_ini_err_status_msk_cpub_pll  :  1;
+        unsigned int intr_pll_unlock_status_msk_cpub_pll   :  1;
+        unsigned int intr_vote_en_err_status_msk_cpub_pll  :  1;
+        unsigned int intr_pll_ini_err_status_msk_cpub_pll1 :  1;
+        unsigned int intr_pll_unlock_status_msk_cpub_pll1  :  1;
+        unsigned int intr_vote_en_err_status_msk_cpub_pll1 :  1;
+        unsigned int intr_pll_ini_err_status_msk_cpum_pll0 :  1;
+        unsigned int intr_pll_unlock_status_msk_cpum_pll0  :  1;
+        unsigned int intr_vote_en_err_status_msk_cpum_pll0 :  1;
+        unsigned int intr_pll_ini_err_status_msk_cpum_pll1 :  1;
+        unsigned int intr_pll_unlock_status_msk_cpum_pll1  :  1;
+        unsigned int intr_vote_en_err_status_msk_cpum_pll1 :  1;
+        unsigned int intr_pll_ini_err_status_msk_cpul_pll  :  1;
+        unsigned int intr_pll_unlock_status_msk_cpul_pll   :  1;
+        unsigned int intr_vote_en_err_status_msk_cpul_pll  :  1;
+        unsigned int intr_pll_ini_err_status_msk_dsu_pll   :  1;
+        unsigned int intr_pll_unlock_status_msk_dsu_pll    :  1;
+        unsigned int intr_vote_en_err_status_msk_dsu_pll   :  1;
+        unsigned int reserved_0                            : 14;
+    } reg;
+} cpu_crg_intr_status_msk_cpu_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_lock        :  1;
+        unsigned int cpub_pll1_lock       :  1;
+        unsigned int cpum_pll0_lock       :  1;
+        unsigned int cpum_pll1_lock       :  1;
+        unsigned int cpul_pll_lock        :  1;
+        unsigned int dsu_pll_lock         :  1;
+        unsigned int cpub_pll_lock_state  :  1;
+        unsigned int cpub_pll1_lock_state :  1;
+        unsigned int cpum_pll0_lock_state :  1;
+        unsigned int cpum_pll1_lock_state :  1;
+        unsigned int cpul_pll_lock_state  :  1;
+        unsigned int dsu_pll_lock_state   :  1;
+        unsigned int reserved_0           : 20;
+    } reg;
+} cpu_crg_cpu_pll_lock_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_dn2avs_pulse_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} cpu_crg_intr_vmin_dn2avs_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_dn2avs_pulse_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} cpu_crg_intr_vmin_dn2avs_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_dn2avs_pulse_mask :  1;
+        unsigned int reserved_0                  : 31;
+    } reg;
+} cpu_crg_intr_vmin_dn2avs_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_dn2avs_pulse_status :  1;
+        unsigned int reserved_0                    : 31;
+    } reg;
+} cpu_crg_intr_vmin_dn2avs_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_up2avs_pulse_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} cpu_crg_intr_vmin_up2avs_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_up2avs_pulse_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} cpu_crg_intr_vmin_up2avs_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_up2avs_pulse_mask :  1;
+        unsigned int reserved_0                  : 31;
+    } reg;
+} cpu_crg_intr_vmin_up2avs_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vmin_up2avs_pulse_status :  1;
+        unsigned int reserved_0                    : 31;
+    } reg;
+} cpu_crg_intr_vmin_up2avs_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_cpub            :  1;
+        unsigned int gt_clk_cpum            :  1;
+        unsigned int gt_clk_cpul            :  1;
+        unsigned int gt_clk_dsu             :  1;
+        unsigned int gt_clk_logic_cpub_pll  :  1;
+        unsigned int gt_clk_logic_cpub_pll1 :  1;
+        unsigned int gt_clk_logic_cpum_pll0 :  1;
+        unsigned int gt_clk_logic_cpum_pll1 :  1;
+        unsigned int gt_clk_logic_cpul_pll  :  1;
+        unsigned int gt_clk_logic_dsu_pll   :  1;
+        unsigned int gt_clk_onsys_vmin_ctrl :  1;
+        unsigned int reserved_0             : 21;
+    } reg;
+} cpu_crg_clkgt0_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_cpub            :  1;
+        unsigned int gt_clk_cpum            :  1;
+        unsigned int gt_clk_cpul            :  1;
+        unsigned int gt_clk_dsu             :  1;
+        unsigned int gt_clk_logic_cpub_pll  :  1;
+        unsigned int gt_clk_logic_cpub_pll1 :  1;
+        unsigned int gt_clk_logic_cpum_pll0 :  1;
+        unsigned int gt_clk_logic_cpum_pll1 :  1;
+        unsigned int gt_clk_logic_cpul_pll  :  1;
+        unsigned int gt_clk_logic_dsu_pll   :  1;
+        unsigned int gt_clk_onsys_vmin_ctrl :  1;
+        unsigned int reserved_0             : 21;
+    } reg;
+} cpu_crg_clkgt0_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_cpub            :  1;
+        unsigned int gt_clk_cpum            :  1;
+        unsigned int gt_clk_cpul            :  1;
+        unsigned int gt_clk_dsu             :  1;
+        unsigned int gt_clk_logic_cpub_pll  :  1;
+        unsigned int gt_clk_logic_cpub_pll1 :  1;
+        unsigned int gt_clk_logic_cpum_pll0 :  1;
+        unsigned int gt_clk_logic_cpum_pll1 :  1;
+        unsigned int gt_clk_logic_cpul_pll  :  1;
+        unsigned int gt_clk_logic_dsu_pll   :  1;
+        unsigned int gt_clk_onsys_vmin_ctrl :  1;
+        unsigned int reserved_0             : 21;
+    } reg;
+} cpu_crg_clkgt0_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0             :  2;
+        unsigned int st_clk_cpul            :  1;
+        unsigned int st_clk_dsu             :  1;
+        unsigned int st_clk_logic_cpub_pll  :  1;
+        unsigned int st_clk_logic_cpub_pll1 :  1;
+        unsigned int st_clk_logic_cpum_pll0 :  1;
+        unsigned int st_clk_logic_cpum_pll1 :  1;
+        unsigned int st_clk_logic_cpul_pll  :  1;
+        unsigned int st_clk_logic_dsu_pll   :  1;
+        unsigned int st_clk_onsys_vmin_ctrl :  1;
+        unsigned int reserved_1             : 21;
+    } reg;
+} cpu_crg_clkst0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_ssmod_cpub_pll_n  :  1;
+        unsigned int ip_rst_ssmod_cpub_pll1_n :  1;
+        unsigned int ip_rst_ssmod_cpum_pll0_n :  1;
+        unsigned int ip_rst_ssmod_cpul_pll_n  :  1;
+        unsigned int ip_rst_ssmod_dsu_pll_n   :  1;
+        unsigned int ip_rst_logic_cpub_pll_n  :  1;
+        unsigned int ip_rst_logic_cpub_pll1_n :  1;
+        unsigned int ip_rst_logic_cpum_pll0_n :  1;
+        unsigned int ip_rst_logic_cpum_pll1_n :  1;
+        unsigned int ip_rst_logic_cpul_pll_n  :  1;
+        unsigned int ip_rst_logic_dsu_pll_n   :  1;
+        unsigned int ip_rst_cpub_vdcs_n       :  1;
+        unsigned int ip_rst_cpub_vd_n         :  1;
+        unsigned int ip_rst_cpub_cs_n         :  1;
+        unsigned int ip_rst_cpum_vdcs_n       :  1;
+        unsigned int ip_rst_cpum_vd_n         :  1;
+        unsigned int ip_rst_cpum_cs_n         :  1;
+        unsigned int ip_rst_cpul_vdcs_n       :  1;
+        unsigned int ip_rst_cpul_vd_n         :  1;
+        unsigned int ip_rst_cpul_cs_n         :  1;
+        unsigned int ip_rst_dsu_vdcs_n        :  1;
+        unsigned int ip_rst_dsu_vd_n          :  1;
+        unsigned int ip_rst_dsu_cs_n          :  1;
+        unsigned int ip_rst_onsys_vmin_ctrl_n :  1;
+        unsigned int reserved_0               :  8;
+    } reg;
+} cpu_crg_rst0_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_ssmod_cpub_pll_n  :  1;
+        unsigned int ip_rst_ssmod_cpub_pll1_n :  1;
+        unsigned int ip_rst_ssmod_cpum_pll0_n :  1;
+        unsigned int ip_rst_ssmod_cpul_pll_n  :  1;
+        unsigned int ip_rst_ssmod_dsu_pll_n   :  1;
+        unsigned int ip_rst_logic_cpub_pll_n  :  1;
+        unsigned int ip_rst_logic_cpub_pll1_n :  1;
+        unsigned int ip_rst_logic_cpum_pll0_n :  1;
+        unsigned int ip_rst_logic_cpum_pll1_n :  1;
+        unsigned int ip_rst_logic_cpul_pll_n  :  1;
+        unsigned int ip_rst_logic_dsu_pll_n   :  1;
+        unsigned int ip_rst_cpub_vdcs_n       :  1;
+        unsigned int ip_rst_cpub_vd_n         :  1;
+        unsigned int ip_rst_cpub_cs_n         :  1;
+        unsigned int ip_rst_cpum_vdcs_n       :  1;
+        unsigned int ip_rst_cpum_vd_n         :  1;
+        unsigned int ip_rst_cpum_cs_n         :  1;
+        unsigned int ip_rst_cpul_vdcs_n       :  1;
+        unsigned int ip_rst_cpul_vd_n         :  1;
+        unsigned int ip_rst_cpul_cs_n         :  1;
+        unsigned int ip_rst_dsu_vdcs_n        :  1;
+        unsigned int ip_rst_dsu_vd_n          :  1;
+        unsigned int ip_rst_dsu_cs_n          :  1;
+        unsigned int ip_rst_onsys_vmin_ctrl_n :  1;
+        unsigned int reserved_0               :  8;
+    } reg;
+} cpu_crg_rst0_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_ssmod_cpub_pll_n  :  1;
+        unsigned int ip_rst_ssmod_cpub_pll1_n :  1;
+        unsigned int ip_rst_ssmod_cpum_pll0_n :  1;
+        unsigned int ip_rst_ssmod_cpul_pll_n  :  1;
+        unsigned int ip_rst_ssmod_dsu_pll_n   :  1;
+        unsigned int ip_rst_logic_cpub_pll_n  :  1;
+        unsigned int ip_rst_logic_cpub_pll1_n :  1;
+        unsigned int ip_rst_logic_cpum_pll0_n :  1;
+        unsigned int ip_rst_logic_cpum_pll1_n :  1;
+        unsigned int ip_rst_logic_cpul_pll_n  :  1;
+        unsigned int ip_rst_logic_dsu_pll_n   :  1;
+        unsigned int ip_rst_cpub_vdcs_n       :  1;
+        unsigned int ip_rst_cpub_vd_n         :  1;
+        unsigned int ip_rst_cpub_cs_n         :  1;
+        unsigned int ip_rst_cpum_vdcs_n       :  1;
+        unsigned int ip_rst_cpum_vd_n         :  1;
+        unsigned int ip_rst_cpum_cs_n         :  1;
+        unsigned int ip_rst_cpul_vdcs_n       :  1;
+        unsigned int ip_rst_cpul_vd_n         :  1;
+        unsigned int ip_rst_cpul_cs_n         :  1;
+        unsigned int ip_rst_dsu_vdcs_n        :  1;
+        unsigned int ip_rst_dsu_vd_n          :  1;
+        unsigned int ip_rst_dsu_cs_n          :  1;
+        unsigned int ip_rst_onsys_vmin_ctrl_n :  1;
+        unsigned int reserved_0               :  8;
+    } reg;
+} cpu_crg_rst0_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0              :  2;
+        unsigned int gt_auto_clk_cpul_bypass :  1;
+        unsigned int gt_auto_clk_dsu_bypass  :  1;
+        unsigned int reserved_1              : 28;
+    } reg;
+} cpu_crg_autosctrl0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0 : 32;
+    } reg;
+} cpu_crg_perictrl0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int clkrst_flag_cpu_nn_bypass         :  1;
+        unsigned int reserved_0                        :  5;
+        unsigned int clkrst_flag_cpu_mbw_bypass        :  1;
+        unsigned int clkrst_flag_cpu_fastwakeup_bypass :  1;
+        unsigned int clkrst_flag_cpu_cbqc_bypass       :  1;
+        unsigned int clkrst_flag_cpu_mcm_bypass        :  1;
+        unsigned int clkrst_flag_cpu_apbring_bypass    :  1;
+        unsigned int clkrst_flag_ub_aa_slv_bypass      :  1;
+        unsigned int reserved_1                        : 20;
+    } reg;
+} cpu_crg_perictrl1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_done_clk_cpul :  1;
+        unsigned int div_done_clk_dsu  :  1;
+        unsigned int cpub_load         :  1;
+        unsigned int cpum_load         :  1;
+        unsigned int cpul_load         :  1;
+        unsigned int dsu_load          :  1;
+        unsigned int reserved_0        :  2;
+        unsigned int sw_ack_clk_cpub   :  2;
+        unsigned int sw_ack_clk_cpum   :  2;
+        unsigned int sw_ack_clk_cpul   :  2;
+        unsigned int sw_ack_clk_dsu    :  2;
+        unsigned int reserved_1        : 16;
+    } reg;
+} cpu_crg_peristat0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_cpu_apbring_n    :  1;
+        unsigned int ip_rst_cpu_mcm_n        :  1;
+        unsigned int ip_rst_cpu_cbqc_n       :  1;
+        unsigned int ip_rst_cpu_fastwakeup_n :  1;
+        unsigned int ip_rst_cpu_mbw_n        :  1;
+        unsigned int ip_rst_cpu_acm_n        :  1;
+        unsigned int ip_rst_ub_aa_slv_n      :  1;
+        unsigned int reserved_0              :  4;
+        unsigned int ip_rst_cpu_nn_n         :  1;
+        unsigned int reserved_1              : 20;
+    } reg;
+} cpu_crg_rst1_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_cpu_apbring_n    :  1;
+        unsigned int ip_rst_cpu_mcm_n        :  1;
+        unsigned int ip_rst_cpu_cbqc_n       :  1;
+        unsigned int ip_rst_cpu_fastwakeup_n :  1;
+        unsigned int ip_rst_cpu_mbw_n        :  1;
+        unsigned int ip_rst_cpu_acm_n        :  1;
+        unsigned int ip_rst_ub_aa_slv_n      :  1;
+        unsigned int reserved_0              :  4;
+        unsigned int ip_rst_cpu_nn_n         :  1;
+        unsigned int reserved_1              : 20;
+    } reg;
+} cpu_crg_rst1_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_cpu_apbring_n    :  1;
+        unsigned int ip_rst_cpu_mcm_n        :  1;
+        unsigned int ip_rst_cpu_cbqc_n       :  1;
+        unsigned int ip_rst_cpu_fastwakeup_n :  1;
+        unsigned int ip_rst_cpu_mbw_n        :  1;
+        unsigned int ip_rst_cpu_acm_n        :  1;
+        unsigned int ip_rst_ub_aa_slv_n      :  1;
+        unsigned int reserved_0              :  4;
+        unsigned int ip_rst_cpu_nn_n         :  1;
+        unsigned int reserved_1              : 20;
+    } reg;
+} cpu_crg_rst1_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_fsm_bypass     :  1;
+        unsigned int cpub_pll_lock_timeout   :  9;
+        unsigned int cpub_pll_retry_time_cfg :  3;
+        unsigned int cpub_pll_fsm_en         :  1;
+        unsigned int cpub_pll_cfg_rsv0       : 18;
+    } reg;
+} cpu_crg_cpub_pll_vote_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_press_test_en    :  1;
+        unsigned int cpub_pll_press_test_times : 24;
+        unsigned int cpub_pll_cfg_rsv1         :  7;
+    } reg;
+} cpu_crg_cpub_pll_press_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_hw_vote_mask :  8;
+        unsigned int cpub_pll_cfg_rsv2     : 24;
+    } reg;
+} cpu_crg_cpub_pll_vote_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_err_boot_cnt   : 24;
+        unsigned int cpub_pll_press_test_end :  1;
+        unsigned int reserved_0              :  7;
+    } reg;
+} cpu_crg_cpub_pll_err_boot_cnt_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_ssmod_en   :  1;
+        unsigned int cpub_pll_divval     :  6;
+        unsigned int cpub_pll_spread     :  5;
+        unsigned int cpub_pll_downspread :  1;
+        unsigned int cpub_pll_cfg_rsv3   : 19;
+    } reg;
+} cpu_crg_cpub_pll_ssmod_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpu_pll_offsetcalbyp   :  1;
+        unsigned int cpub_pll_offsetcalcnt  :  3;
+        unsigned int cpub_pll_offsetcalen   :  1;
+        unsigned int cpub_pll_offsetcalin   : 12;
+        unsigned int cpub_pll_offsetcalrstn :  1;
+        unsigned int cpub_pll_offsetfastcal :  1;
+        unsigned int cpub_pll_cfg_rsv4      : 13;
+    } reg;
+} cpu_crg_cpub_pll_debug_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll_en_state        :  1;
+        unsigned int cpub_pll_offsetcalout    : 12;
+        unsigned int cpub_pll_offsetcallock   :  1;
+        unsigned int cpub_pll_offsetcalovf    :  1;
+        unsigned int cpub_pll_fsm_cur_state   :  4;
+        unsigned int cpub_pll_retry_times_cnt :  3;
+        unsigned int st_clk_cpub_pll          :  1;
+        unsigned int reserved_0               :  9;
+    } reg;
+} cpu_crg_cpub_pll_debug_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll1_fsm_bypass     :  1;
+        unsigned int cpub_pll1_lock_timeout   :  9;
+        unsigned int cpub_pll1_retry_time_cfg :  3;
+        unsigned int cpub_pll1_fsm_en         :  1;
+        unsigned int cpub_pll1_cfg_rsv0       : 18;
+    } reg;
+} cpu_crg_cpub_pll1_vote_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll1_press_test_en    :  1;
+        unsigned int cpub_pll1_press_test_times : 24;
+        unsigned int cpub_pll1_cfg_rsv1         :  7;
+    } reg;
+} cpu_crg_cpub_pll1_press_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll1_err_boot_cnt   : 24;
+        unsigned int cpub_pll1_press_test_end :  1;
+        unsigned int reserved_0               :  7;
+    } reg;
+} cpu_crg_cpub_pll1_err_boot_cnt_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll1_hw_vote_mask :  8;
+        unsigned int cpub_pll1_cfg_rsv2     : 24;
+    } reg;
+} cpu_crg_cpub_pll1_vote_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll1_ssmod_en   :  1;
+        unsigned int cpub_pll1_divval     :  6;
+        unsigned int cpub_pll1_spread     :  5;
+        unsigned int cpub_pll1_downspread :  1;
+        unsigned int cpub_pll1_cfg_rsv3   : 19;
+    } reg;
+} cpu_crg_cpub_pll1_ssmod_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpu_pll1_offsetcalbyp   :  1;
+        unsigned int cpub_pll1_offsetcalcnt  :  3;
+        unsigned int cpub_pll1_offsetcalen   :  1;
+        unsigned int cpub_pll1_offsetcalin   : 12;
+        unsigned int cpub_pll1_offsetcalrstn :  1;
+        unsigned int cpub_pll1_offsetfastcal :  1;
+        unsigned int cpub_pll1_cfg_rsv4      : 13;
+    } reg;
+} cpu_crg_cpub_pll1_debug_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_pll1_en_state        :  1;
+        unsigned int cpub_pll1_offsetcalout    : 12;
+        unsigned int cpub_pll1_offsetcallock   :  1;
+        unsigned int cpub_pll1_offsetcalovf    :  1;
+        unsigned int cpub_pll1_fsm_cur_state   :  4;
+        unsigned int cpub_pll1_retry_times_cnt :  3;
+        unsigned int st_clk_cpub_pll1          :  1;
+        unsigned int reserved_0                :  9;
+    } reg;
+} cpu_crg_cpub_pll1_debug_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_fsm_bypass     :  1;
+        unsigned int cpum_pll0_lock_timeout   :  9;
+        unsigned int cpum_pll0_retry_time_cfg :  3;
+        unsigned int cpum_pll0_fsm_en         :  1;
+        unsigned int cpum_pll0_cfg_rsv0       : 18;
+    } reg;
+} cpu_crg_cpum_pll0_vote_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_press_test_en    :  1;
+        unsigned int cpum_pll0_press_test_times : 24;
+        unsigned int cpum_pll0_cfg_rsv1         :  7;
+    } reg;
+} cpu_crg_cpum_pll0_press_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_hw_vote_mask :  8;
+        unsigned int cpum_pll0_cfg_rsv2     : 24;
+    } reg;
+} cpu_crg_cpum_pll0_vote_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_err_boot_cnt   : 24;
+        unsigned int cpum_pll0_press_test_end :  1;
+        unsigned int reserved_0               :  7;
+    } reg;
+} cpu_crg_cpum_pll0_err_boot_cnt_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_ssmod_en   :  1;
+        unsigned int cpum_pll0_divval     :  6;
+        unsigned int cpum_pll0_spread     :  5;
+        unsigned int cpum_pll0_downspread :  1;
+        unsigned int cpum_pll0_cfg_rsv3   : 19;
+    } reg;
+} cpu_crg_cpum_pll0_ssmod_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_offsetcalbyp  :  1;
+        unsigned int cpum_pll0_offsetcalcnt  :  3;
+        unsigned int cpum_pll0_offsetcalen   :  1;
+        unsigned int cpum_pll0_offsetcalin   : 12;
+        unsigned int cpum_pll0_offsetcalrstn :  1;
+        unsigned int cpum_pll0_offsetfastcal :  1;
+        unsigned int cpum_pll0_cfg_rsv4      : 13;
+    } reg;
+} cpu_crg_cpum_pll0_debug_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll0_en_state        :  1;
+        unsigned int cpum_pll0_offsetcalout    : 12;
+        unsigned int cpum_pll0_offsetcallock   :  1;
+        unsigned int cpum_pll0_offsetcalovf    :  1;
+        unsigned int cpum_pll0_fsm_cur_state   :  4;
+        unsigned int cpum_pll0_retry_times_cnt :  3;
+        unsigned int st_clk_cpum_pll0          :  1;
+        unsigned int reserved_0                :  9;
+    } reg;
+} cpu_crg_cpum_pll0_debug_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll1_fsm_bypass     :  1;
+        unsigned int cpum_pll1_lock_timeout   :  9;
+        unsigned int cpum_pll1_retry_time_cfg :  3;
+        unsigned int cpum_pll1_fsm_en         :  1;
+        unsigned int cpum_pll1_cfg_rsv0       : 18;
+    } reg;
+} cpu_crg_cpum_pll1_vote_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll1_press_test_en    :  1;
+        unsigned int cpum_pll1_press_test_times : 24;
+        unsigned int cpum_pll1_cfg_rsv1         :  7;
+    } reg;
+} cpu_crg_cpum_pll1_press_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll1_hw_vote_mask :  8;
+        unsigned int cpum_pll1_cfg_rsv2     : 24;
+    } reg;
+} cpu_crg_cpum_pll1_vote_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll1_err_boot_cnt   : 24;
+        unsigned int cpum_pll1_press_test_end :  1;
+        unsigned int reserved_0               :  7;
+    } reg;
+} cpu_crg_cpum_pll1_err_boot_cnt_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_pll1_en_state        :  1;
+        unsigned int reserved_0                : 14;
+        unsigned int cpum_pll1_fsm_cur_state   :  4;
+        unsigned int cpum_pll1_retry_times_cnt :  3;
+        unsigned int st_clk_cpum_pll1          :  1;
+        unsigned int reserved_1                :  9;
+    } reg;
+} cpu_crg_cpum_pll1_debug_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_fsm_bypass     :  1;
+        unsigned int cpul_pll_lock_timeout   :  9;
+        unsigned int cpul_pll_retry_time_cfg :  3;
+        unsigned int cpul_pll_fsm_en         :  1;
+        unsigned int cpul_pll_cfg_rsv0       : 18;
+    } reg;
+} cpu_crg_cpul_pll_vote_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_press_test_en    :  1;
+        unsigned int cpul_pll_press_test_times : 24;
+        unsigned int cpul_pll1_cfg_rsv1        :  7;
+    } reg;
+} cpu_crg_cpul_pll_press_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_hw_vote_mask :  8;
+        unsigned int cpul_pll_cfg_rsv2     : 24;
+    } reg;
+} cpu_crg_cpul_pll_vote_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_err_boot_cnt   : 24;
+        unsigned int cpul_pll_press_test_end :  1;
+        unsigned int reserved_0              :  7;
+    } reg;
+} cpu_crg_cpul_pll_err_boot_cnt_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_ssmod_en   :  1;
+        unsigned int cpul_pll_divval     :  6;
+        unsigned int cpul_pll_spread     :  5;
+        unsigned int cpul_pll_downspread :  1;
+        unsigned int cpul_pll_cfg_rsv3   : 19;
+    } reg;
+} cpu_crg_cpul_pll_ssmod_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_offsetcalbyp  :  1;
+        unsigned int cpul_pll_offsetcalcnt  :  3;
+        unsigned int cpul_pll_offsetcalen   :  1;
+        unsigned int cpul_pll_offsetcalin   : 12;
+        unsigned int cpul_pll_offsetcalrstn :  1;
+        unsigned int cpul_pll_offsetfastcal :  1;
+        unsigned int cpul_pll_cfg_rsv4      : 13;
+    } reg;
+} cpu_crg_cpul_pll_debug_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_pll_en_state        :  1;
+        unsigned int cpul_pll_offsetcalout    : 12;
+        unsigned int cpul_pll_offsetcallock   :  1;
+        unsigned int cpul_pll_offsetcalovf    :  1;
+        unsigned int cpul_pll_fsm_cur_state   :  4;
+        unsigned int cpul_pll_retry_times_cnt :  3;
+        unsigned int st_clk_cpul_pll          :  1;
+        unsigned int reserved_0               :  9;
+    } reg;
+} cpu_crg_cpul_pll_debug_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_fsm_bypass     :  1;
+        unsigned int dsu_pll_lock_timeout   :  9;
+        unsigned int dsu_pll_retry_time_cfg :  3;
+        unsigned int dsu_pll_fsm_en         :  1;
+        unsigned int dsu_pll_cfg_rsv0       : 18;
+    } reg;
+} cpu_crg_dsu_pll_vote_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_press_test_en    :  1;
+        unsigned int dsu_pll_press_test_times : 24;
+        unsigned int dsu_pll1_cfg_rsv1        :  7;
+    } reg;
+} cpu_crg_dsu_pll_press_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_hw_vote_mask :  8;
+        unsigned int dsu_pll_cfg_rsv2     : 24;
+    } reg;
+} cpu_crg_dsu_pll_vote_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_err_boot_cnt   : 24;
+        unsigned int dsu_pll_press_test_end :  1;
+        unsigned int reserved_0             :  7;
+    } reg;
+} cpu_crg_dsu_pll_err_boot_cnt_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_ssmod_en   :  1;
+        unsigned int dsu_pll_divval     :  6;
+        unsigned int dsu_pll_spread     :  5;
+        unsigned int dsu_pll_downspread :  1;
+        unsigned int dsu_pll_cfg_rsv3   : 19;
+    } reg;
+} cpu_crg_dsu_pll_ssmod_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_offsetcalbyp  :  1;
+        unsigned int dsu_pll_offsetcalcnt  :  3;
+        unsigned int dsu_pll_offsetcalen   :  1;
+        unsigned int dsu_pll_offsetcalin   : 12;
+        unsigned int dsu_pll_offsetcalrstn :  1;
+        unsigned int dsu_pll_offsetfastcal :  1;
+        unsigned int dsu_pll_cfg_rsv4      : 13;
+    } reg;
+} cpu_crg_dsu_pll_debug_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_pll_en_state        :  1;
+        unsigned int dsu_pll_offsetcalout    : 12;
+        unsigned int dsu_pll_offsetcallock   :  1;
+        unsigned int dsu_pll_offsetcalovf    :  1;
+        unsigned int dsu_pll_fsm_cur_state   :  4;
+        unsigned int dsu_pll_retry_times_cnt :  3;
+        unsigned int st_clk_dsu_pll          :  1;
+        unsigned int reserved_0              :  9;
+    } reg;
+} cpu_crg_dsu_pll_debug_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_cpub_pll_test    :  6;
+        unsigned int sc_gt_clk_cpub_pll_test  :  1;
+        unsigned int div_clk_cpub_pll1_test   :  6;
+        unsigned int sc_gt_clk_cpub_pll1_test :  1;
+        unsigned int reserved_0               :  2;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_iptest_clkdiv0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_cpum_pll0_test   :  6;
+        unsigned int sc_gt_clk_cpum_pll0_test :  1;
+        unsigned int div_clk_cpum_pll1_test   :  6;
+        unsigned int sc_gt_clk_cpum_pll1_test :  1;
+        unsigned int reserved_0               :  2;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_iptest_clkdiv1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_cpul_pll_test   :  6;
+        unsigned int sc_gt_clk_cpul_pll_test :  1;
+        unsigned int div_clk_dsu_pll_test    :  6;
+        unsigned int sc_gt_clk_dsu_pll_test  :  1;
+        unsigned int reserved_0              :  2;
+        unsigned int _bm_                    : 16;
+    } reg;
+} cpu_crg_iptest_clkdiv2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                :  7;
+        unsigned int sel_clk_cpu2peri_pll_test :  4;
+        unsigned int reserved_1                :  5;
+        unsigned int _bm_                      : 16;
+    } reg;
+} cpu_crg_cpu2peri_test_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_time_cnt_h : 16;
+        unsigned int reserved_0           : 16;
+    } reg;
+} cpu_crg_cpub_vdcs_debug_0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_time_cnt_l : 32;
+    } reg;
+} cpu_crg_cpub_vdcs_debug_1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_time_cnt_h : 16;
+        unsigned int reserved_0           : 16;
+    } reg;
+} cpu_crg_cpum_vdcs_debug_0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_time_cnt_l : 32;
+    } reg;
+} cpu_crg_cpum_vdcs_debug_1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_timer_en  :  1;
+        unsigned int cpub_vdcs_timer_clr :  1;
+        unsigned int cpum_vdcs_timer_en  :  1;
+        unsigned int cpum_vdcs_timer_clr :  1;
+        unsigned int reserved_0          : 28;
+    } reg;
+} cpu_crg_cpu_vdcs_debug_ctrl_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_cpub_vdcs_test   :  6;
+        unsigned int sc_gt_clk_cpub_vdcs_test :  1;
+        unsigned int reserved_0               :  9;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_iptest_clkdiv0_vdcs_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_cpum_vdcs_test   :  6;
+        unsigned int sc_gt_clk_cpum_vdcs_test :  1;
+        unsigned int reserved_0               :  9;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_iptest_clkdiv1_vdcs_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_cpul_vdcs_test   :  6;
+        unsigned int sc_gt_clk_cpul_vdcs_test :  1;
+        unsigned int div_clk_dsu_vdcs_test    :  6;
+        unsigned int sc_gt_clk_dsu_vdcs_test  :  1;
+        unsigned int reserved_0               :  2;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_iptest_clkdiv2_vdcs_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_drop_exit_hold   : 10;
+        unsigned int cpub_vdcs_vdcs_bps         :  1;
+        unsigned int cpub_vdcs_lock_bps         :  1;
+        unsigned int cpub_vdcs_gt_clk_vdcs_bps  :  1;
+        unsigned int cpub_vdcs_cpu_wfx_bps      :  1;
+        unsigned int cpub_vdcs_l2_idle_bps      :  1;
+        unsigned int cpub_vdcs_dvfs_en_bps      :  1;
+        unsigned int cpub_vdcs_cpu_load_bps     :  1;
+        unsigned int cpub_vdcs_vbat_protect_bps :  1;
+        unsigned int cpub_vdcs_aftc_dn_bps      :  1;
+        unsigned int cpub_vdcs_aftc_div_bps     :  1;
+        unsigned int cpub_vdcs_aftc_dn_sel_bps  :  1;
+        unsigned int cpub_vdcs_pcd_dn_bps       :  1;
+        unsigned int cpub_vdcs_ocot_dn_bps      :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv0_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv1_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv2_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv3_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv4_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv5_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv6_bps :  1;
+        unsigned int cpub_vdcs_freq_dn_rsv7_bps :  1;
+        unsigned int cpub_vdcs_pcd_div_bps      :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl0_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_vdcs_en_hold            : 10;
+        unsigned int cpub_vdcs_vbat_ecall_div_ratio    :  6;
+        unsigned int cpub_vdcs_wfx_core_num            :  2;
+        unsigned int cpub_vdcs_ocot_div_bps            :  1;
+        unsigned int cpub_vdcs_ecall_freq_dn_bps       :  1;
+        unsigned int cpub_vdcs_ecall_mode_sel          :  1;
+        unsigned int cpub_vdcs_smooth_freq_scaling_bps :  1;
+        unsigned int cpub_cpm_en_hold_threshold        : 10;
+    } reg;
+} cpu_crg_vdcs_ctrl1_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_cs_filtersel       :  3;
+        unsigned int cpub_vdcs_cs_lockdet_counter :  2;
+        unsigned int cpub_vdcs_cs_icpsel          :  2;
+        unsigned int cpub_vdcs_cs_freqsel         :  3;
+        unsigned int cpub_cs_reserved2            :  6;
+        unsigned int cpub_vdcs_lockdet_delay      :  2;
+        unsigned int cpub_vdcs_lockdet_path       :  2;
+        unsigned int cpub_vdcs_cs_biassel         :  3;
+        unsigned int cpub_vdcs_cs_delayline_res   :  4;
+        unsigned int cpub_vdcs_cs_init_sel        :  2;
+        unsigned int cpub_vdcs_cs_enable          :  1;
+        unsigned int cpub_vdcs_cs_clk_gating      :  1;
+        unsigned int cpub_reserved2               :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl2_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_reserved3 : 32;
+    } reg;
+} cpu_crg_vdcs_ctrl3_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_vd_clk_drive_en :  1;
+        unsigned int cpub_vdcs_vd_clk_gating   :  1;
+        unsigned int cpub_cap_sel              :  2;
+        unsigned int cpub_cdl_cap_sel          :  1;
+        unsigned int cpub_cpm_debug_en         :  1;
+        unsigned int cpub_debug_thermo_sel     :  1;
+        unsigned int cpub_reserved4            :  9;
+        unsigned int cpub_cs_clk_en_time       : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl4_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_div2_state_time : 12;
+        unsigned int cpub_vdcs_divn_state_time : 12;
+        unsigned int cpub_cpm_en_hold_bps      :  1;
+        unsigned int cpub_reserved5            :  7;
+    } reg;
+} cpu_crg_vdcs_ctrl5_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_vdcs_threshold :  5;
+        unsigned int cpub_vdcs_freq_dn_sel    :  1;
+        unsigned int cpub_vdcs_vd_div_en      :  1;
+        unsigned int cpub_vdcs_code_pg        :  2;
+        unsigned int cpub_vdcs_code_rst       :  2;
+        unsigned int cpub_vdcs_freq_dn_soft   :  1;
+        unsigned int cpub_vdcs_freq_div_soft  :  1;
+        unsigned int cpub_reserved6           :  3;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl6_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_vdcs_vd_out             :  6;
+        unsigned int cpub_vdcs_clock_stretch_flag :  2;
+        unsigned int cpub_vdcs_drop_detect        :  1;
+        unsigned int cpub_vdcs_vdcs_lock          :  1;
+        unsigned int cpub_vdcs_vdcs_over          :  1;
+        unsigned int cpub_vdcs_vdcs_under         :  1;
+        unsigned int cpub_vdcs_st_clk_vdcs        :  1;
+        unsigned int cpub_vdcs_wfx_state          :  4;
+        unsigned int cpub_vdcs_l2_idle_state      :  1;
+        unsigned int cpub_vdcs_dvfs_en_state      :  1;
+        unsigned int cpub_vdcs_cpu_load_state     :  1;
+        unsigned int cpub_vdcs_core_idle_state    :  1;
+        unsigned int cpub_vdcs_vbat_protect_state :  1;
+        unsigned int cpub_aftc_en_state           :  3;
+        unsigned int cpub_pcd_en_state            :  2;
+        unsigned int cpub_ocot_en_state           :  1;
+        unsigned int cpub_reserved_state0         :  4;
+    } reg;
+} cpu_crg_vdcs_state0_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_cpmout_thermo : 32;
+    } reg;
+} cpu_crg_vdcs_state1_cpub_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_drop_exit_hold   : 10;
+        unsigned int cpum_vdcs_vdcs_bps         :  1;
+        unsigned int cpum_vdcs_lock_bps         :  1;
+        unsigned int cpum_vdcs_gt_clk_vdcs_bps  :  1;
+        unsigned int cpum_vdcs_cpu_wfx_bps      :  1;
+        unsigned int cpum_vdcs_l2_idle_bps      :  1;
+        unsigned int cpum_vdcs_dvfs_en_bps      :  1;
+        unsigned int cpum_vdcs_cpu_load_bps     :  1;
+        unsigned int cpum_vdcs_vbat_protect_bps :  1;
+        unsigned int cpum_vdcs_aftc_dn_bps      :  1;
+        unsigned int cpum_vdcs_aftc_div_bps     :  1;
+        unsigned int cpum_vdcs_aftc_dn_sel_bps  :  1;
+        unsigned int cpum_vdcs_pcd_dn_bps       :  1;
+        unsigned int cpum_vdcs_ocot_dn_bps      :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv0_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv1_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv2_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv3_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv4_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv5_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv6_bps :  1;
+        unsigned int cpum_vdcs_freq_dn_rsv7_bps :  1;
+        unsigned int cpum_vdcs_pcd_div_bps      :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl0_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_vdcs_en_hold            : 10;
+        unsigned int cpum_vdcs_vbat_ecall_div_ratio    :  6;
+        unsigned int cpum_vdcs_wfx_core_num            :  2;
+        unsigned int cpum_vdcs_ocot_div_bps            :  1;
+        unsigned int cpum_vdcs_ecall_freq_dn_bps       :  1;
+        unsigned int cpum_vdcs_ecall_mode_sel          :  1;
+        unsigned int cpum_vdcs_smooth_freq_scaling_bps :  1;
+        unsigned int cpum_cpm_en_hold_threshold        : 10;
+    } reg;
+} cpu_crg_vdcs_ctrl1_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_cs_filtersel       :  3;
+        unsigned int cpum_vdcs_cs_lockdet_counter :  2;
+        unsigned int cpum_vdcs_cs_icpsel          :  2;
+        unsigned int cpum_vdcs_cs_freqsel         :  3;
+        unsigned int cpum_cs_reserved2            :  6;
+        unsigned int cpum_vdcs_lockdet_delay      :  2;
+        unsigned int cpum_vdcs_lockdet_path       :  2;
+        unsigned int cpum_vdcs_cs_biassel         :  3;
+        unsigned int cpum_vdcs_cs_delayline_res   :  4;
+        unsigned int cpum_vdcs_cs_init_sel        :  2;
+        unsigned int cpum_vdcs_cs_enable          :  1;
+        unsigned int cpum_vdcs_cs_clk_gating      :  1;
+        unsigned int cpum_reserved2               :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl2_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_reserved3 : 32;
+    } reg;
+} cpu_crg_vdcs_ctrl3_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_vd_clk_drive_en :  1;
+        unsigned int cpum_vdcs_vd_clk_gating   :  1;
+        unsigned int cpum_cap_sel              :  2;
+        unsigned int cpum_cdl_cap_sel          :  1;
+        unsigned int cpum_cpm_debug_en         :  1;
+        unsigned int cpum_debug_thermo_sel     :  1;
+        unsigned int cpum_reserved4            :  9;
+        unsigned int cpum_cs_clk_en_time       : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl4_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_div2_state_time : 12;
+        unsigned int cpum_vdcs_divn_state_time : 12;
+        unsigned int cpum_cpm_en_hold_bps      :  1;
+        unsigned int cpum_reserved5            :  7;
+    } reg;
+} cpu_crg_vdcs_ctrl5_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_vdcs_threshold :  5;
+        unsigned int cpum_vdcs_freq_dn_sel    :  1;
+        unsigned int cpum_vdcs_vd_div_en      :  1;
+        unsigned int cpum_vdcs_code_pg        :  2;
+        unsigned int cpum_vdcs_code_rst       :  2;
+        unsigned int cpum_vdcs_freq_dn_soft   :  1;
+        unsigned int cpum_vdcs_freq_div_soft  :  1;
+        unsigned int cpum_reserved6           :  3;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl6_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_vdcs_vd_out             :  6;
+        unsigned int cpum_vdcs_clock_stretch_flag :  2;
+        unsigned int cpum_vdcs_drop_detect        :  1;
+        unsigned int cpum_vdcs_vdcs_lock          :  1;
+        unsigned int cpum_vdcs_vdcs_over          :  1;
+        unsigned int cpum_vdcs_vdcs_under         :  1;
+        unsigned int cpum_vdcs_st_clk_vdcs        :  1;
+        unsigned int cpum_vdcs_wfx_state          :  4;
+        unsigned int cpum_vdcs_l2_idle_state      :  1;
+        unsigned int cpum_vdcs_dvfs_en_state      :  1;
+        unsigned int cpum_vdcs_cpu_load_state     :  1;
+        unsigned int cpum_vdcs_core_idle_state    :  1;
+        unsigned int cpum_vdcs_vbat_protect_state :  1;
+        unsigned int cpum_aftc_en_state           :  3;
+        unsigned int cpum_pcd_en_state            :  2;
+        unsigned int cpum_ocot_en_state           :  1;
+        unsigned int cpum_reserved_state0         :  4;
+    } reg;
+} cpu_crg_vdcs_state0_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_cpmout_thermo : 32;
+    } reg;
+} cpu_crg_vdcs_state1_cpum_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_drop_exit_hold   : 10;
+        unsigned int cpul_vdcs_vdcs_bps         :  1;
+        unsigned int cpul_vdcs_lock_bps         :  1;
+        unsigned int cpul_vdcs_gt_clk_vdcs_bps  :  1;
+        unsigned int cpul_vdcs_cpu_wfx_bps      :  1;
+        unsigned int cpul_vdcs_l2_idle_bps      :  1;
+        unsigned int cpul_vdcs_dvfs_en_bps      :  1;
+        unsigned int cpul_vdcs_cpu_load_bps     :  1;
+        unsigned int cpul_vdcs_vbat_protect_bps :  1;
+        unsigned int cpul_vdcs_aftc_dn_bps      :  1;
+        unsigned int cpul_vdcs_aftc_div_bps     :  1;
+        unsigned int cpul_vdcs_aftc_dn_sel_bps  :  1;
+        unsigned int cpul_vdcs_pcd_dn_bps       :  1;
+        unsigned int cpul_vdcs_ocot_dn_bps      :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv0_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv1_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv2_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv3_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv4_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv5_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv6_bps :  1;
+        unsigned int cpul_vdcs_freq_dn_rsv7_bps :  1;
+        unsigned int cpul_vdcs_pcd_div_bps      :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl0_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_vdcs_en_hold            : 10;
+        unsigned int cpul_vdcs_vbat_ecall_div_ratio    :  6;
+        unsigned int cpul_vdcs_wfx_core_num            :  2;
+        unsigned int cpul_vdcs_ocot_div_bps            :  1;
+        unsigned int cpul_vdcs_ecall_freq_dn_bps       :  1;
+        unsigned int cpul_vdcs_ecall_mode_sel          :  1;
+        unsigned int cpul_vdcs_smooth_freq_scaling_bps :  1;
+        unsigned int cpul_cpm_en_hold_threshold        : 10;
+    } reg;
+} cpu_crg_vdcs_ctrl1_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_cs_filtersel       :  3;
+        unsigned int cpul_vdcs_cs_lockdet_counter :  2;
+        unsigned int cpul_vdcs_cs_icpsel          :  2;
+        unsigned int cpul_vdcs_cs_freqsel         :  3;
+        unsigned int cpul_cs_reserved2            :  6;
+        unsigned int cpul_vdcs_lockdet_delay      :  2;
+        unsigned int cpul_vdcs_lockdet_path       :  2;
+        unsigned int cpul_vdcs_cs_biassel         :  3;
+        unsigned int cpul_vdcs_cs_delayline_res   :  4;
+        unsigned int cpul_vdcs_cs_init_sel        :  2;
+        unsigned int cpul_vdcs_cs_enable          :  1;
+        unsigned int cpul_vdcs_cs_clk_gating      :  1;
+        unsigned int cpul_reserved2               :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl2_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_reserved3 : 32;
+    } reg;
+} cpu_crg_vdcs_ctrl3_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_vd_clk_drive_en :  1;
+        unsigned int cpul_vdcs_vd_clk_gating   :  1;
+        unsigned int cpul_cap_sel              :  2;
+        unsigned int cpul_cdl_cap_sel          :  1;
+        unsigned int cpul_cpm_debug_en         :  1;
+        unsigned int cpul_debug_thermo_sel     :  1;
+        unsigned int cpul_reserved4            :  9;
+        unsigned int cpul_cs_clk_en_time       : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl4_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_div2_state_time : 12;
+        unsigned int cpul_vdcs_divn_state_time : 12;
+        unsigned int cpul_cpm_en_hold_bps      :  1;
+        unsigned int cpul_reserved5            :  7;
+    } reg;
+} cpu_crg_vdcs_ctrl5_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_vdcs_threshold :  5;
+        unsigned int cpul_vdcs_freq_dn_sel    :  1;
+        unsigned int cpul_vdcs_vd_div_en      :  1;
+        unsigned int cpul_vdcs_code_pg        :  2;
+        unsigned int cpul_vdcs_code_rst       :  2;
+        unsigned int cpul_vdcs_freq_dn_soft   :  1;
+        unsigned int cpul_vdcs_freq_div_soft  :  1;
+        unsigned int cpul_reserved6           :  3;
+        unsigned int _bm_                     : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl6_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_vdcs_vd_out             :  6;
+        unsigned int cpul_vdcs_clock_stretch_flag :  2;
+        unsigned int cpul_vdcs_drop_detect        :  1;
+        unsigned int cpul_vdcs_vdcs_lock          :  1;
+        unsigned int cpul_vdcs_vdcs_over          :  1;
+        unsigned int cpul_vdcs_vdcs_under         :  1;
+        unsigned int cpul_vdcs_st_clk_vdcs        :  1;
+        unsigned int cpul_vdcs_wfx_state          :  4;
+        unsigned int cpul_vdcs_l2_idle_state      :  1;
+        unsigned int cpul_vdcs_dvfs_en_state      :  1;
+        unsigned int cpul_vdcs_cpu_load_state     :  1;
+        unsigned int cpul_vdcs_core_idle_state    :  1;
+        unsigned int cpul_vdcs_vbat_protect_state :  1;
+        unsigned int cpul_aftc_en_state           :  3;
+        unsigned int cpul_pcd_en_state            :  2;
+        unsigned int cpul_ocot_en_state           :  1;
+        unsigned int cpul_reserved_state0         :  4;
+    } reg;
+} cpu_crg_vdcs_state0_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_cpmout_thermo : 32;
+    } reg;
+} cpu_crg_vdcs_state1_cpul_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_drop_exit_hold   : 10;
+        unsigned int dsu_vdcs_vdcs_bps         :  1;
+        unsigned int dsu_vdcs_lock_bps         :  1;
+        unsigned int dsu_vdcs_gt_clk_vdcs_bps  :  1;
+        unsigned int dsu_vdcs_cpu_wfx_bps      :  1;
+        unsigned int dsu_vdcs_l2_idle_bps      :  1;
+        unsigned int dsu_vdcs_dvfs_en_bps      :  1;
+        unsigned int dsu_vdcs_cpu_load_bps     :  1;
+        unsigned int dsu_vdcs_vbat_protect_bps :  1;
+        unsigned int dsu_vdcs_aftc_dn_bps      :  1;
+        unsigned int dsu_vdcs_aftc_div_bps     :  1;
+        unsigned int dsu_vdcs_aftc_dn_sel_bps  :  1;
+        unsigned int dsu_vdcs_pcd_dn_bps       :  1;
+        unsigned int dsu_vdcs_ocot_dn_bps      :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv0_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv1_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv2_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv3_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv4_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv5_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv6_bps :  1;
+        unsigned int dsu_vdcs_freq_dn_rsv7_bps :  1;
+        unsigned int dsu_vdcs_pcd_div_bps      :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl0_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_vdcs_en_hold            : 10;
+        unsigned int dsu_vdcs_vbat_ecall_div_ratio    :  6;
+        unsigned int dsu_vdcs_wfx_core_num            :  2;
+        unsigned int dsu_vdcs_ocot_div_bps            :  1;
+        unsigned int dsu_vdcs_ecall_freq_dn_bps       :  1;
+        unsigned int dsu_vdcs_ecall_mode_sel          :  1;
+        unsigned int dsu_vdcs_smooth_freq_scaling_bps :  1;
+        unsigned int dsu_cpm_en_hold_threshold        : 10;
+    } reg;
+} cpu_crg_vdcs_ctrl1_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_cs_filtersel       :  3;
+        unsigned int dsu_vdcs_cs_lockdet_counter :  2;
+        unsigned int dsu_vdcs_cs_icpsel          :  2;
+        unsigned int dsu_vdcs_cs_freqsel         :  3;
+        unsigned int dsu_cs_reserved2            :  6;
+        unsigned int dsu_vdcs_lockdet_delay      :  2;
+        unsigned int dsu_vdcs_lockdet_path       :  2;
+        unsigned int dsu_vdcs_cs_biassel         :  3;
+        unsigned int dsu_vdcs_cs_delayline_res   :  4;
+        unsigned int dsu_vdcs_cs_init_sel        :  2;
+        unsigned int dsu_vdcs_cs_enable          :  1;
+        unsigned int dsu_vdcs_cs_clk_gating      :  1;
+        unsigned int dsu_reserved2               :  1;
+    } reg;
+} cpu_crg_vdcs_ctrl2_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_reserved3 : 32;
+    } reg;
+} cpu_crg_vdcs_ctrl3_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_vd_clk_drive_en :  1;
+        unsigned int dsu_vdcs_vd_clk_gating   :  1;
+        unsigned int dsu_cap_sel              :  2;
+        unsigned int dsu_cdl_cap_sel          :  1;
+        unsigned int dsu_cpm_debug_en         :  1;
+        unsigned int dsu_debug_thermo_sel     :  1;
+        unsigned int dsu_reserved4            :  9;
+        unsigned int dsu_cs_clk_en_time       : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl4_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_div2_state_time : 12;
+        unsigned int dsu_vdcs_divn_state_time : 12;
+        unsigned int dsu_cpm_en_hold_bps      :  1;
+        unsigned int dsu_reserved5            :  7;
+    } reg;
+} cpu_crg_vdcs_ctrl5_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_vdcs_threshold :  5;
+        unsigned int dsu_vdcs_freq_dn_sel    :  1;
+        unsigned int dsu_vdcs_vd_div_en      :  1;
+        unsigned int dsu_vdcs_code_pg        :  2;
+        unsigned int dsu_vdcs_code_rst       :  2;
+        unsigned int dsu_vdcs_freq_dn_soft   :  1;
+        unsigned int dsu_vdcs_freq_div_soft  :  1;
+        unsigned int dsu_reserved6           :  3;
+        unsigned int _bm_                    : 16;
+    } reg;
+} cpu_crg_vdcs_ctrl6_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_vdcs_vd_out             :  6;
+        unsigned int dsu_vdcs_clock_stretch_flag :  2;
+        unsigned int dsu_vdcs_drop_detect        :  1;
+        unsigned int dsu_vdcs_vdcs_lock          :  1;
+        unsigned int dsu_vdcs_vdcs_over          :  1;
+        unsigned int dsu_vdcs_vdcs_under         :  1;
+        unsigned int dsu_vdcs_st_clk_vdcs        :  1;
+        unsigned int dsu_vdcs_wfx_state          :  4;
+        unsigned int dsu_vdcs_l2_idle_state      :  1;
+        unsigned int dsu_vdcs_dvfs_en_state      :  1;
+        unsigned int dsu_vdcs_cpu_load_state     :  1;
+        unsigned int dsu_vdcs_core_idle_state    :  1;
+        unsigned int dsu_vdcs_vbat_protect_state :  1;
+        unsigned int dsu_aftc_en_state           :  3;
+        unsigned int dsu_pcd_en_state            :  2;
+        unsigned int dsu_ocot_en_state           :  1;
+        unsigned int dsu_reserved_state0         :  4;
+    } reg;
+} cpu_crg_vdcs_state0_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dsu_cpmout_thermo : 32;
+    } reg;
+} cpu_crg_vdcs_state1_dsu_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int onsys_avs_en           :  1;
+        unsigned int vmin_dn2avs_cnt_bypass :  1;
+        unsigned int load_cnt_cfg           :  3;
+        unsigned int reserved_0             : 27;
+    } reg;
+} cpu_crg_perictrl2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int time_cnt_cfg :  8;
+        unsigned int cnt_1ms_cfg  : 17;
+        unsigned int reserved_0   :  7;
+    } reg;
+} cpu_crg_perictrl3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int vmin_up_cfg : 24;
+        unsigned int reserved_0  :  8;
+    } reg;
+} cpu_crg_perictrl4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int vmin_dn_cfg : 24;
+        unsigned int reserved_0  :  8;
+    } reg;
+} cpu_crg_perictrl5_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int slide_cnt_cfg_dn : 20;
+        unsigned int reserved_0       : 12;
+    } reg;
+} cpu_crg_perictrl6_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int slide_cnt_cfg_up : 20;
+        unsigned int reserved_0       : 12;
+    } reg;
+} cpu_crg_perictrl7_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int st_vmin_dn2avs     :  1;
+        unsigned int st_vmin_up2avs     :  1;
+        unsigned int dn2avs_timeout_cnt :  8;
+        unsigned int up2avs_timeout_cnt :  8;
+        unsigned int reserved_0         : 14;
+    } reg;
+} cpu_crg_perictrl8_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_on_sys_avs_ctrl :  2;
+        unsigned int reserved_0           : 14;
+        unsigned int _bm_                 : 16;
+    } reg;
+} cpu_crg_perictrl9_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpu_crg_reg_rsv_in : 32;
+    } reg;
+} cpu_crg_rsv_in_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpu_crg_reg_rsv_out : 32;
+    } reg;
+} cpu_crg_rsv_out_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int version_tatl : 32;
+    } reg;
+} cpu_crg_version_tail_t;
+
+#endif

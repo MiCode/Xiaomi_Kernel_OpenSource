@@ -1,0 +1,45 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+local_shub_boot_srcs = [
+    "shub_boot_drv.c",
+    "shub_time_sync.c",
+]
+
+local_shub_boot_deps = [
+    "//xring-modules:xring_modules_headers",
+    "//xring-modules/drivers/sensorhub/dfx:shub_dfx_priv_header",
+]
+
+local_shub_boot_module_deps = [
+    "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+    "//xring-modules/drivers/sensorhub/dfx:shub_dfx",
+    "//xring-modules/drivers/sensorhub/firq:xr_firq",
+    "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+    "//xring-modules/drivers/timestamp:xr_timestamp",
+    "//xring-modules/drivers/dfx:xr_dfx",
+]
+
+xring_ddk_module(
+    name = "shub_boot",
+    srcs = local_shub_boot_srcs,
+    copts = [
+    ],
+    conditional_srcs = {
+    },
+    deps = local_shub_boot_deps,
+    module_deps = [
+        "//xring-modules/drivers/display/dpu:xring-drm", # for dsi panel event notify
+    ] + local_shub_boot_module_deps,
+)
+
+xring_ddk_module(
+    name = "shub_boot_v2",
+    srcs = local_shub_boot_srcs,
+    copts = [
+    ],
+    conditional_srcs = {
+    },
+    deps = local_shub_boot_deps,
+    module_deps = local_shub_boot_module_deps, # without dsi panel event notify
+)

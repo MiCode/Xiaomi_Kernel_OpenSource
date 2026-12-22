@@ -1,0 +1,48 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2026 - 2027, X-Ring, Inc.
+ */
+
+&csi_power {
+    vote-mng-extra_msg = <MPMIC_ULLDO2>;
+};
+
+&buckboost1 {
+	status = "okay";
+};
+
+&buckboost2 {
+	status = "okay";
+};
+
+&hldo1 {
+	vin-supply = <&buckboost1>;
+};
+
+&hldo2 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo3 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo4 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo5 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo6 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo7 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo8 {
+	vin-supply = <&buckboost2>;
+};

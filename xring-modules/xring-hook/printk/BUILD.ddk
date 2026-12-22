@@ -1,0 +1,16 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_vh_printk",
+    srcs = glob(["*.c", "*.h"]),
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [ "//xring-modules/drivers/timestamp:xr_timestamp" ],
+)
+

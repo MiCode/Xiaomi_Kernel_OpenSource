@@ -1,0 +1,7 @@
+obj-$(CONFIG_XRING_SPMI) := xr-spmi-controller.o
+xr-spmi-controller-objs := xr_spmi_controller.o
+xr-spmi-controller-$(CONFIG_XRING_SPMI_O1) += xring_o1/spmi_controller.o
+xr-spmi-controller-$(CONFIG_XRING_SPMI_O3) += xring_o3/spmi_controller.o
+
+ccflags-$(CONFIG_XRING_SPMI_O1) += -I$(KERNEL_SRC)/../xring-modules/drivers/spmi/xring_o1
+ccflags-$(CONFIG_XRING_SPMI_O3) += -I$(KERNEL_SRC)/../xring-modules/drivers/spmi/xring_o3

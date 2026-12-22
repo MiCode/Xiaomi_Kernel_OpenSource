@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2026 - 2027, X-Ring, Inc.
+ */
+
+&pmic {
+    product_type = "pad";
+
+    /* vsys uv threshold, unit(mv), available param: 1900, 2000, 2100, 2200 */
+    uvl_thresh = <2100>;
+};
+
+&pmic_coul_defense {
+    status = "disabled";
+};

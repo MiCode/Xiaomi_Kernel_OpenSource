@@ -1,0 +1,86 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Copyright (c) 2023-2023 XRing Technologies Co., Ltd.
+ *
+ * This software is licensed under the terms of the GNU General Public
+ * License version 2, as published by the Free Software Foundation, and
+ * may be copied, distributed, and modified under those terms.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ */
+/* Copyright (c) 2015-2018, The Linux Foundation. All rights reserved. */
+
+#ifndef _DPU_HW_PRE_DE_H_
+#define _DPU_HW_PRE_DE_H_
+
+#include "osal.h"
+#include "dpu_hw_common.h"
+#include "dpu_hw_cap.h"
+#include "dpu_color_internal.h"
+
+struct plane_color;
+/**
+ * dpu_hw_pre_de_ops - the external interface of de
+ */
+struct dpu_hw_pre_de_ops {
+	/**
+	 * enable - enable or disable de
+	 * @hw: the de hardware pointer
+	 * @enable: true for enabling or false for disabling
+	 */
+	void (*enable)(struct dpu_hw_blk *hw, bool enable);
+
+	/**
+	 * set - set de cfg
+	 * @hw: the de hardware pointer
+	 * @hw_cfg: pointer to de_hw_cfg
+	 */
+	void (*set)(struct dpu_hw_blk *hw,
+		struct prepq_hw_cfg *hw_cfg);
+
+	/**
+	 * flush - flush module configurations
+	 * @hw: the de hardware pointer
+	 */
+	void (*flush)(struct dpu_hw_blk *hw);
+};
+
+/**
+ * dpu_hw_pre_de - de hardware object
+ * @hw: the de hardware info
+ * @blk_cap: the de hardware resource and capability
+ * @ops: the de function table
+ */
+struct dpu_hw_pre_de {
+	struct dpu_hw_blk hw;
+	const struct dpu_hw_base *blk_cap;
+	struct dpu_hw_pre_de_ops ops;
+};
+
+static inline struct dpu_hw_pre_de *to_dpu_hw_pre_de(
+		struct dpu_hw_blk *hw)
+{
+	return container_of(hw, struct dpu_hw_pre_de, hw);
+}
+
+/**
+ * dpu_hw_pre_de_init - init de hw block with its capability
+ * @base: the de capability pointer to indicate the capability
+ * @base_mem: dpu base memory info
+ *
+ * Return: valid hw block pointer on success, error pointer on failure
+ */
+struct dpu_hw_blk *dpu_hw_pre_de_init(struct dpu_cap *dpu_cap, uint32_t cap_idx);
+
+/**
+ * dpu_hw_pre_de_deinit - deinit de hw block with base hw block pointer
+ * @hw: base hw block pointer
+ */
+void dpu_hw_pre_de_deinit(struct dpu_hw_blk *hw);
+
+void dpu_pre_de_commit(struct plane_color *color,
+		struct prepq_hw_cfg *hw_cfg);
+#endif /* _DPU_HW_TM_H_ */

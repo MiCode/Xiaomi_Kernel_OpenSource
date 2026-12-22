@@ -1,0 +1,20 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "nfc_ese",
+    out = "nfc_ese.ko",
+    srcs = [
+            "nfc_ese_driver.c",
+            "nfc_ese_driver.h",
+            ],
+    copts = [
+        "-DDYNAMIC_DEBUG_MODULE",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+)

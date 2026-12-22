@@ -1,0 +1,28 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+ddk_headers(
+    name = "fingerprint_drivers_headers",
+    hdrs = glob([
+            "fp_driver.h",
+            "fp_ultra.h"
+        ]
+    )
+)
+
+print("fingerprint_drivers_headers")
+
+config_setting(
+    name = "factory_build_v1",
+        values = {
+        "define": "FACTORY_BUILD=1",
+    },
+)
+
+load(":target.bzl", "define_fingerprint_target")
+define_fingerprint_target()

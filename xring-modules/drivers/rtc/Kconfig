@@ -1,0 +1,20 @@
+menu "XRING RTC Driver"
+
+config XRING_RTC
+	tristate "support kernel RTC"
+	help
+	  Say yes here to support kernel RTC
+
+config XRING_RTC_O1
+	tristate "support adapt O1 kernel RTC"
+	depends on XRING_RTC
+	help
+	  Say yes here to support to adapt O1 kernel RTC
+
+config XRING_RTC_O3
+	tristate "support adapt O3 kernel RTC"
+	depends on XRING_RTC
+	help
+	  Say yes here to support to adapt O3 kernel RTC
+
+endmenu

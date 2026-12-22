@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-2.0
+#include "powerinsight_hashtable.h"
+
+#include "linux/slab.h"
+
+#include "powerinsight_utils.h"
+
+struct powerinsight_dynamic_hashtable *powerinsight_alloc_dynamic_hashtable(uint32_t bits)
+{
+	size_t size, hash_size;
+	struct powerinsight_dynamic_hashtable *htable = NULL;
+
+	if (bits > 20)
+		return NULL;
+
+	htable = kzalloc(sizeof(struct powerinsight_dynamic_hashtable), GFP_ATOMIC);
+	if (!htable)
+		return htable;
+
+	htable->bits = bits;
+	hash_size = BIT(bits);
+	size = sizeof(struct hlist_head) * hash_size;
+	htable->head = kzalloc(size, GFP_ATOMIC);
+	if (!htable->head) {
+		kfree(htable);
+		htable = NULL;
+		return htable;
+	}
+	__hash_init(htable->head, hash_size);
+
+	return htable;
+}
+
+void powerinsight_free_dynamic_hashtable(struct powerinsight_dynamic_hashtable *htable)
+{
+	if (!htable)
+		return;
+
+	kfree(htable->head);
+	kfree(htable);
+}

@@ -1,0 +1,9 @@
+ccflags-y += -I$(KERNEL_SRC)/kernel/sched
+
+# XRing CPU Idle Governor
+obj-$(CONFIG_XRING_CPUIDLE) := xr_cpuidle.o
+
+xr_cpuidle-objs := custom_sysfs.o custom_util.o xring_gov.o
+xr_cpuidle-$(CONFIG_XRING_CPUIDLE_MENU_GOVERNOR) += menu.o
+xr_cpuidle-$(CONFIG_XRING_CPUIDLE_MAPE_GOVERNOR) += mape.o mape_agent.o mape_timer.o mape_sysfs.o
+xr_cpuidle-$(CONFIG_XRING_CPUIDLE_DOMAIN_GOVERNOR) += domain.o

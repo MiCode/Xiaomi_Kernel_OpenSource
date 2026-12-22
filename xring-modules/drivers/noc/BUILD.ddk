@@ -1,0 +1,78 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring-noc",
+    srcs = glob([
+        "noc.c",
+        "noc.h",
+        "noc_plat.h",
+    ]),
+
+    conditional_srcs = {
+        "CONFIG_XRING_NOC_O3": {
+            True: [
+                "noc_bus_info_o3.c",
+                "noc_plat_o3.c",
+            ],
+        },
+        "CONFIG_XRING_NOC_STATISTIC": {
+            True: [
+                "noc_statistic.c",
+            ],
+        },
+        "CONFIG_XRING_NOC_TRACE": {
+            True: [
+                "noc_trace.c",
+                "noc_trace.h",
+            ],
+        },
+        "CONFIG_XRING_NOC_EXCEPTION_PROCESS": {
+            True: [
+                "noc_exception.c",
+                "noc_exception.h",
+            ],
+        },
+    },
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_hwid_headers",
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/dfx:xr_dfx",
+    ],
+)
+
+xring_ddk_module(
+    name = "xring-ub",
+
+    srcs = [
+        "ub.c",
+        "ub.h",
+    ],
+
+    conditional_srcs = {
+        "CONFIG_XRING_UB_EXCEPTION_PROCESS": {
+            True: [
+                "ub_exception.c",
+                "ub_exception.h",
+            ],
+        },
+    },
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/dfx:xr_dfx",
+    ],
+)
+

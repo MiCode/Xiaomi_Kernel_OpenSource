@@ -1,0 +1,64 @@
+config XRING_DFX
+	tristate "Support for XRing dfx"
+
+config XRING_TRACE_HOOK
+	tristate "Support for XRing hook"
+
+config XRING_SMC_TRACE_TEST
+	tristate "Support for XRing smc trace test"
+
+config XRING_DFX_SWITCH
+	tristate "Support kernel dfx_switch"
+	help
+	  Say yes here to support kernel dfx_switch
+
+config XRING_DFX_SWITCH_RW
+	tristate "Support for kernel dfx_switch node read and write"
+	depends on XRING_NV
+	default n
+
+config XRING_MDR
+	tristate "Support for XRing mdr"
+	help
+	  mdr module is design for subsystem to register reset and logdump callback
+
+config XRING_MDR_IP_MNTN_SLC
+	bool "Support mdr ip mntn slc api"
+	help
+	  Say yes here to support ip mntn slc api
+
+config XRING_MDR_EL1_NOTIFY_M3_NMI
+	bool "notify m3 nmi in el1"
+	default n
+	help
+	  Say yes here to support notify m3 nmi in el1
+
+config XRING_MDR_LOGBUF_GUARDER
+	bool "Enable logbuf guarder of dfx memory"
+	help
+	  Say yes here to enable logbuf guarder
+
+config XRING_MDRDUMP_NODE
+	bool "Support mdrdump node"
+	default n
+	help
+	  Say yes here to support mdrdump node
+
+config XRING_REBOOT_REASON
+	tristate "Support for reboot reason"
+	depends on XRING_MDR
+	default m
+
+config XRING_FASTBOOTLOG_SAVE
+	tristate "Support for XRing fastbootlog save"
+
+config XRING_MEMDUMP
+	tristate "Support for XRing memory dump"
+
+config XRING_MEMDUMP_TEST
+	tristate "Support for XRing memory dump test"
+	depends on XRING_MEMDUMP
+
+config XRING_MDR_TEST
+	bool "Support for XRing mdr test"
+	depends on XRING_MDR

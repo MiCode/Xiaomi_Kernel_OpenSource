@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Clock specification for X-Ring Franklin
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ * Wengjinfei <wengjinfei@xiaomi.com>
+ */
+
+#include <dt-bindings/xring/common/reset/xr_reset_common.h>
+#include <dt-bindings/xring/platform-specific/xr_reset_resource.h>
+
+/ {
+	peri_rst: peri_rst {
+		compatible = "xring,peri_reset";
+		reg = <0x00 0xDE850000 0x00 0x4000>;
+		#reset-cells = <1>;
+		rst_id = <XR_RESET_ID_PERI>;
+		opcode = <XR_RST_METHOD_SCR>;
+		status = "okay";
+	};
+
+	lpis_rst: lpis_rst {
+		compatible = "xring,lpis_reset";
+		reg = <0x00 0xCF1FC000 0x00 0x4000>;
+		#reset-cells = <1>;
+		rst_id = <XR_RESET_ID_LPIS>;
+		opcode = <XR_RST_METHOD_SCR>;
+		status = "okay";
+	};
+
+	lms_rst: lms_rst {
+		compatible = "xring,lms_reset";
+		reg = <0x00 0xCF030000 0x00 0x4000>;
+		#reset-cells = <1>;
+		rst_id = <XR_RESET_ID_LMS>;
+		opcode = <XR_RST_METHOD_SCR>;
+		status = "okay";
+	};
+
+	hss2_rst: hss2_rst {
+		compatible = "xring,hss2_subcrg_reset";
+		reg = <0x00 0xCA910000 0x00 0x4000>;
+		#reset-cells = <1>;
+		rst_id = <XR_RESET_ID_HSS2>;
+		opcode = <XR_RST_METHOD_SCR>;
+		status = "okay";
+	};
+};

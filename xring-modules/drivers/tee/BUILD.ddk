@@ -1,0 +1,40 @@
+load("@kleaf//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+# mitee.ko
+xring_ddk_module(
+    name = "mitee",
+    srcs = glob (
+        include = [
+            "mitee/mitee/*.c",
+            "mitee/mitee/*.h",
+            "mitee/mitee/tee/*.c",
+            "mitee/mitee/tee/*.h",
+        ],
+        exclude = [
+            "mitee/mitee/smc_abi.c",
+        ],
+    ),
+    copts = [
+        "-DENHENCE_SMC_TRACE",
+    ],
+    hdrs = [
+        "mitee/mitee/tee/tee_drv.h",
+        "mitee/mitee/mitee_smc_notify.h",
+        "mitee/mitee/optee_msg.h",
+    ],
+    includes = [
+        "mitee/mitee",
+        "mitee/mitee/tee",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_arm_ffa:xr_ffa-module",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/miev:miev",
+    ],
+)

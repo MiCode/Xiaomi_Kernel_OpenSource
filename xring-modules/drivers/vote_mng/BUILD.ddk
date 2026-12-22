@@ -1,0 +1,14 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_vote_mng",
+    srcs = glob(["*.c", "*.h"]),
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers"
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+    ],
+    kconfig = "Kconfig",
+)

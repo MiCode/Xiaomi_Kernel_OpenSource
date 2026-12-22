@@ -1,0 +1,36 @@
+config XRING_BIGDATA
+	tristate "X-Ring Bigdata Driver"
+	default n
+	help
+	  This driver provides sysfs interface to query LPIS and PERI
+	  timestamp statistics for different voltage levels.
+	  It uses VoteMNG mode1 channel to communicate with lpctrl and
+	  retrieve timestamp data.
+
+	  Sysfs nodes:
+	  - /sys/class/xr_bigdata/bigdata/lpis_time/lpis/volt[0-2]
+	  - /sys/class/xr_bigdata/bigdata/lpis_time/sensorhub/volt[0-2]
+	  - /sys/class/xr_bigdata/bigdata/lpis_time/adsp/volt[0-2]
+	  - /sys/class/xr_bigdata/bigdata/peri_time/peri/volt[0-3]
+	  - /sys/class/xr_bigdata/bigdata/peri_time/mainbus/volt[0-3]
+	  - /sys/class/xr_bigdata/bigdata/peri_time/isp/volt[0-3]
+	  - /sys/class/xr_bigdata/bigdata/peri_time/venc/volt[0-3]
+	  - /sys/class/xr_bigdata/bigdata/peri_time/vdec/volt[0-3]
+	  - /sys/class/xr_bigdata/bigdata/peri_time/dpu/volt[0-3]
+	  - /sys/class/xr_bigdata/bigdata/data_reset/time_reset
+
+	  To use this driver, ensure that the lpctrl driver is properly
+	  configured and the VoteMNG channel is available.
+
+	  If unsure, say N.
+
+if XRING_BIGDATA
+
+config XRING_BIGDATA_DEBUG
+	bool "Enable debug features for bigdata"
+	default n
+	help
+	  Enable time_reset write operation for debugging.
+	  Disable in userroot builds for security.
+
+endif # XRING_BIGDATA

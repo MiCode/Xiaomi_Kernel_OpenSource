@@ -1,0 +1,51 @@
+menuconfig XRING_CPU_HOTPLUG_VOTE
+    tristate "CPU Hotplug Vote Support"
+    depends on HOTPLUG_CPU && SYSFS
+    default n
+    help
+      This driver provides a multi-voter CPU hotplug control mechanism.
+      Multiple kernel modules (thermal, bcl, kernel) and userspace can
+      vote for CPU cores to be online or offline.
+
+      Say Y or M here to enable CPU hotplug vote support.
+
+if XRING_CPU_HOTPLUG_VOTE
+
+config XRING_CPU_HOTPLUG_VOTE_DEBUG
+    bool "Enable debug logging for CPU Hotplug Vote"
+    default n
+    help
+      Enable verbose debug logging for the CPU hotplug vote module.
+      This will generate additional log messages for debugging purposes.
+
+config XRING_IDLE_WA
+	bool "bcpu idle workaround"
+	default n
+	help
+	  This feature will enable bcpu idle workaround.
+
+endif # XRING_CPU_HOTPLUG_VOTE
+
+
+config XRING_BCL
+	tristate "Xring Battery Current Limit (BCL) Driver"
+	depends on PM_DEVFREQ && CPU_FREQ && PM
+  default n
+	help
+	  This driver monitors battery power capability and applies
+	  frequency capping and core hotplug policies for CPU, GPU, NPU
+	  based on pre-defined power levels. Policies are configurable
+	  via device tree.
+
+	  Say Y or M here to enable the BCL driver.
+
+if XRING_BCL
+
+config XRING_BCL_DEBUG
+    bool "Enable debug logging for BCL"
+    default n
+    help
+      Enable verbose debug logging for the BCL module.
+      This will generate additional log messages for debugging purposes.
+
+endif # XRING_BCL

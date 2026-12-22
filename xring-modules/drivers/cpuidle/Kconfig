@@ -1,0 +1,47 @@
+# CPU Idle Configuration
+menu "xring cpuidle"
+
+config XRING_CPUIDLE
+	tristate "XRing CPU Idle Governor"
+	depends on CPU_IDLE
+	default n
+	help
+	  This configraution enables all the fundemental functions of
+	  XRing cpuidle governor, which enables the monitoring of IPI
+	  events and adds the user configuration to change the idle
+	  depth of each CPU.
+
+config XRING_CPUIDLE_MENU_GOVERNOR
+	bool "MENU governor"
+	depends on XRING_CPUIDLE
+	default n
+	help
+	  This enables the XRing improved MENU governor, which has a
+	  priority of 50. The governor adds an extra phase after the
+	  Menu idle selection, which will further evaluates the prediction
+	  by the load of tasks and the prediction accuracy.
+
+config XRING_CPUIDLE_MAPE_GOVERNOR
+	bool "MAPE governor"
+	depends on XRING_CPUIDLE
+	default n
+	help
+	  This enables the Multi-Agent Prediction & Evaluation (MAPE)
+	  Governor, whose priority is 40. This governor includes the
+	  prediction from multiple sources, and does evaluation before
+	  making the final decision.
+
+config XRING_CPUIDLE_DOMAIN_GOVERNOR
+	bool "PSCI OSI Domain governor"
+	depends on XRING_CPUIDLE
+	depends on PM_GENERIC_DOMAINS
+	depends on ARM_PSCI_FW
+	default n
+	help
+	  Implements an OS-Initiated (OSI) PSCI power domain governor for
+	  ARM CPU clusters.  A virtual device is registered under each CPU
+	  cluster's generic power domain (genpd).  A custom dev_power_governor
+	  whose power_down_ok() callback embeds cluster-wide wakeup-timer and
+	  history-based sleep-duration analysis is installed on each genpd.
+
+endmenu

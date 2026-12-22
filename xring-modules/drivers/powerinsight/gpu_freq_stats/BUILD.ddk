@@ -1,0 +1,27 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_powerinsight_gpu_freq_stats",
+    out = "xr_powerinsight_gpu_freq_stats.ko",
+    srcs = [
+        "gpu_freq_stats.c",
+        "powerinsight_gpu_freq.c",
+        "powerinsight_gpu_freq.h",
+    ],
+    copts = [
+        "-I$(KERNEL_SRC)/drivers/powerinsight/gpu_freq_stats",
+        "-I$(KERNEL_SRC)/drivers/powerinsight/common",
+        "-I$(KERNEL_SRC)/drivers/powerinsight/gpu_stats",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/powerinsight/common:powerinsight_common_hdrs",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/powerinsight/common:xr_powerinsight",
+        "//xring-modules/drivers/powerinsight/gpu_stats:xr_powerinsight_gpu_stats",
+    ],
+    kconfig = "Kconfig",
+)

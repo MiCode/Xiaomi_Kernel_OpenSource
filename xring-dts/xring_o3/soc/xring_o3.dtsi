@@ -1,0 +1,184 @@
+#include <dt-bindings/xring/platform-specific/hwlock/spin_lock_id.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include "xring_o3_cpu.dtsi"
+#include "xring_o3_clock.dtsi"
+#include "xring_o3_dvfs_gov.dtsi"
+#include "xring_o3_reset.dtsi"
+#include <dt-bindings/xring/platform-specific/fcm_acpu_address_map.h>
+#include <dt-bindings/xring/platform-specific/dfx_memory_layout.h>
+
+/ {
+    interrupt-parent = <&gic>;
+    #size-cells = <0x02>;
+    #address-cells = <0x02>;
+
+    mdr_memdump: memory_dump@0 {
+        compatible = "xring,memory_dump";
+        memory-region = <&memdump_reserve>;
+        status = "okay";
+    };
+
+    dfx_switch: dfx_switch {
+        compatible = "xring,dfx-switch";
+        switch_value = "000011111110110110000000000000100100";
+        status = "disabled";
+    };
+
+    xr_kdump: xr_kdump {
+        compatible = "xring,kdump";
+        file-path = "/data/xring/acpu/xr_kdump.bin";
+        mem_info = <0x40C 0x800>;
+        status = "okay";
+    };
+
+    mdr: mdr{
+        compatible = "xring,mdr";
+        fpga_flag = <0>;
+        reset_reg_addr = <REBOOT_REASON_ADDR>;
+        sub_reset_reg_addr = <SUB_REBOOT_REASON_ADDR>;
+        bootup_keypoint_addr = <BOOT_UP_ADDR>;
+        wdt_exe_keypoint_addr = <WDT_IRQ_STATUS_ADDR>;
+        lpcore_nmi_addr = <0xcf201014>;
+        mdr_phymem_addr = <DFX_RESERVED_MEM_ADDR>;
+        mdr_phymem_size = <DFX_RESERVED_MEM_SIZE>;
+        status = "okay";
+    };
+
+    soc_bus: soc {
+        compatible = "simple-bus";
+        #address-cells = <0x02>;
+        #size-cells = <0x02>;
+        ranges;
+
+        timestamp: timestamp@CF028000 {
+            compatible = "xring,xr-timestamp";
+            reg = <0x00 0xCF028000 0x00 0x8000>;
+            frequency = <2730375>; /* 2.73MHz */
+            status = "okay";
+        };
+
+        hwlock: hwspinlock@DE818000 {
+            compatible = "xring,hwspinlock";
+            ip_num = <2>;
+            reg = <0x00 0xDE818000 0x00 0x4000>,
+                  <0x00 0xCF244000 0x00 0x4000>;
+            hwlock_num = <PERI_LOCK_TOTAL_NUM>,
+                         <LPIS_LOCK_TOTAL_NUM>;
+            #hwlock-cells = <1>;
+            masterid = <SPIN_LOCK_MASTER_ACPU_KERNEL>;
+            status = "okay";
+        };
+
+        dw_wdt: watchdog@DE808000 {
+            compatible = "snps,dw-wdt";
+            reg = <0x0 0xDE808000 0x0 0x20>;
+            interrupts = <GIC_SPI 0x6E IRQ_TYPE_LEVEL_HIGH>;
+            pctrl_wdt_debug = <0xDE840018>;
+            peri_crg_reg = <ACPU_PERI_CRG>;
+            clk_mask = <0x240>;
+            rst_mask = <0x14>;
+            clk_set = <0x0000>; // PERI_CRG_CLKGT0_SET
+            clk_clr = <0x0004>; // PERI_CRG_CLKGT0_CLR
+            rst_set = <0x0100>; // PERI_CRG_RST0_SET
+            rst_clr = <0x0104>; // PERI_CRG_RST0_CLR
+            top_time = <0xb>;
+            top_init_time = <0xb>;
+            restart_time = <3000>;
+            status = "okay";
+        };
+
+        perf_mon: perf_monitor@0xDEE14000 {
+            compatible = "xring,perf_monitor";
+            reg = <0x0 0xDEE14000 0x0 0x4000>;
+            interrupts = <GIC_SPI 0xAA IRQ_TYPE_LEVEL_HIGH>;
+            iommus = <&peri_smmu 0x2 0x11 0x0>;
+            smmu_stage1_stage2;
+            acpu_lpis_actrl = <0xCF200000 0x1000>;
+            perfstat-reset-reg = <0xDE850100 0x1000000>;
+            controller-reset = <0xDE851100 0x1000>;
+            controller-clk = <0xDE851000 0x30000000>;
+            urgg = <0xDFDD8000 0x4000>;
+
+            status = "disabled";
+
+            // Reserve iova to avoid dynamic allocation of cfg space.
+            iova-info {
+                iova-reserve = /bits/ 64 <0xa0000000 0x60000000>;
+            };
+        };
+
+        pwm0: pwm@DEA64000 {
+            compatible = "xring,pwm";
+            reg = <0x00 0xDEA64000 0x00 0x4000>;
+            interrupts = <GIC_SPI 487 IRQ_TYPE_LEVEL_HIGH>;
+            clocks = <&xr_clk XR_PCLK_PWM0>, <&xr_clk XR_CLK_PWM0>;
+            clock-names = "pclk_pwm0", "clk_pwm0";
+            resets = <&peri_rst XR_PERI_RST_PWM0>;
+            reset-names = "rst";
+            #pwm-cells = <2>;
+            dmas = <&dmac1 16 18>;
+            dma-names = "pwmtx";
+            has-ir-mode;
+            status = "disabled";
+        };
+
+        pwm1: pwm@DEA68000 {
+            compatible = "xring,pwm";
+            reg = <0x00 0xDEA68000 0x00 0x4000>;
+            clocks = <&xr_clk XR_PCLK_PWM1>, <&xr_clk XR_CLK_PWM1>;
+            clock-names = "pclk_pwm1", "clk_pwm1";
+            resets = <&peri_rst XR_PERI_RST_PWM1>;
+            reset-names = "rst";
+            #pwm-cells = <2>;
+            status = "disabled";
+        };
+
+        hss1crg_syscon: hss1crg_syscon@0xCC004000 {
+            compatible = "xring,hss1crg-syscon", "syscon";
+            reg = <0x00 ACPU_HSS1_CRG 0x00 ACPU_HSS1_CRG_SIZE>;
+        };
+
+        lmscrg_syscon: lmscrg_syscon@0xCF030000 {
+            compatible = "xring,lmscrg-syscon", "syscon";
+            reg = <0x00 ACPU_LMS_CRG 0x00 ACPU_LMS_CRG_SIZE>;
+        };
+
+        lms_sysctrl_syscon: lms_sysctrl_syscon@0xCF044000 {
+            compatible = "xring,lmscrg-syscon", "syscon";
+            reg = <0x00 ACPU_LMS_SYS_CTRL 0x00 ACPU_LMS_SYS_CTRL_SIZE>;
+        };
+
+        pericrg_syscon: pericrg_syscon@0xDE850000 {
+            compatible = "xring,pericrg_syscon", "syscon";
+            reg = <0x00 ACPU_PERI_CRG 0x00 ACPU_PERI_CRG_SIZE>;
+        };
+
+        lpis_actrl_syscon: lpis_actrl_syscon@0xCF200000 {
+            compatible = "xring,lpis_actrl_syscon", "syscon";
+            reg = <0x00 ACPU_LPIS_ACTRL 0x00 ACPU_LPIS_ACTRL_SIZE>;
+        };
+    };
+
+    perf_flowctrl: perf_flowctrl{
+        compatible = "xring,perf_flowctrl";
+        ub_paxc_sys = <0xDFDD0000 0x4000>;
+        ub_paxc_m1 = <0xD1D5C000 0x4000>;
+        ub_paxc_m2_0 = <0xD5508000 0x4000>;
+        ub_paxc_m2_1 = <0xD550C000 0x4000>;
+        usa_base = <0xDF418000 0xDF498000 0xDF518000 0xDF598000>;
+        uha_base = <0xDF400000 0xDF480000 0xDF500000 0xDF580000>;
+        cpu_base = <0xDF428000 0xDF4A8000 0xDF528000 0xDF5A8000>;
+        urgg = <0xDFDD8000 0x4000>;
+        m1-supply = <&media1_subsys>;
+        m2-supply = <&media2_subsys>;
+        status = "okay";
+    };
+
+    flowctrl_vote: flowctrl_vote{
+        compatible = "xring,flowctrl_vote";
+        uha_base = <0xDF400000 0xDF480000 0xDF500000 0xDF580000>;
+        status = "okay";
+    };
+
+
+};

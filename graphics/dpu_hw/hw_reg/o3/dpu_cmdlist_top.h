@@ -1,0 +1,3739 @@
+/*
+ * Copyright (C) 2024~2025, X-Ring technologies Inc., All rights reserved.
+ *
+ * Description: head file for dpu_cmdlist_top
+ *
+ * ToolsVersion : reggen v2.1.0 (2024-10-31) (command 'regen -rn' for all release-notes information)
+ * maxMemSize   : 2KiB
+ * GenerateDate : 2024-12-19 19:27:16
+ * author/date  : 2024.6.13/XZY
+ * Reg Interface C-Header [AUTOGENERATE by SpinalHDL]
+ */
+
+#ifndef __DPU_CMDLIST_TOP_REGIF_H__
+#define __DPU_CMDLIST_TOP_REGIF_H__
+
+#define DPU_CMDLIST_TOP_REG_DEFAULT_NS                                      0x0000
+#define DPU_CMDLIST_TOP_REG_DEFAULT_NS_REG_DEFAULT_NS_SHIFT                                        0 /* reg_default_ns, W1P, 1 bit */
+#define DPU_CMDLIST_TOP_REG_DEFAULT_SE                                      0x0004
+#define DPU_CMDLIST_TOP_REG_DEFAULT_SE_REG_DEFAULT_SE_SHIFT                                        0 /* reg_default_se, W1P, 1 bit */
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS                                        0x000c
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS_FORCE_UPDATE_EN_SHIFT                                         0
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS_FORCE_UPDATE_EN_MASK                                          0x00000001 /* force_update_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS_VSYNC_UPDATE_EN_SHIFT                                         1
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS_VSYNC_UPDATE_EN_MASK                                          0x00000002 /* vsync_update_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS_SHADOW_READ_EN_SHIFT                                          2
+#define DPU_CMDLIST_TOP_RELOAD_EN_NS_SHADOW_READ_EN_MASK                                           0x00000004 /* shadow_read_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE                                        0x0010
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE_FORCE_UPDATE_EN_SE_SHIFT                                      0
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE_FORCE_UPDATE_EN_SE_MASK                                       0x00000001 /* force_update_en_se, RW, 1 bit */
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE_VSYNC_UPDATE_EN_SE_SHIFT                                      1
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE_VSYNC_UPDATE_EN_SE_MASK                                       0x00000002 /* vsync_update_en_se, RW, 1 bit */
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE_SHADOW_READ_EN_SE_SHIFT                                       2
+#define DPU_CMDLIST_TOP_RELOAD_EN_SE_SHADOW_READ_EN_SE_MASK                                        0x00000004 /* shadow_read_en_se, RW, 1 bit */
+#define DPU_CMDLIST_TOP_FORCE_PULSE                                         0x0014
+#define DPU_CMDLIST_TOP_FORCE_PULSE_FORCE_UPDATE_PULSE_SHIFT                                       0 /* force_update_pulse, W1P, 1 bit */
+#define DPU_CMDLIST_TOP_FORCE_PULSE_SE                                      0x0018
+#define DPU_CMDLIST_TOP_FORCE_PULSE_SE_FORCE_UPDATE_PULSE_SE_SHIFT                                 0 /* force_update_pulse_se, W1P, 1 bit */
+#define DPU_CMDLIST_TOP_SECU_EN                                             0x001c
+#define DPU_CMDLIST_TOP_SECU_EN_SECU_EN_SHIFT                                                      0
+#define DPU_CMDLIST_TOP_SECU_EN_SECU_EN_MASK                                                       0x00000001 /* secu_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_RAW                                0x0020
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_RAW_LBUS_ERR_INT_RAW_SHIFT                                0 /* lbus_err_int_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_FORCE                              0x0024
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_FORCE_LBUS_ERR_INT_RAW_SHIFT                              0 /* lbus_err_int_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_MASK                               0x0028
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_MASK_LBUS_ERR_INT_MASK_SHIFT                              0
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_MASK_LBUS_ERR_INT_MASK_MASK                               0x00000001 /* lbus_err_int_mask, RW, 1 bit */
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_STATUS                             0x002c
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_STATUS_LBUS_ERR_INT_STATUS_SHIFT                          0
+#define DPU_CMDLIST_TOP_LBUS_ERR_IRQ_INT_STATUS_LBUS_ERR_INT_STATUS_MASK                           0x00000001 /* lbus_err_int_status, RO, 1 bit */
+#define DPU_CMDLIST_TOP_LBUS_ERR_INT_ADDR                                   0x0030
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRL_SEC                       0x0040
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRL_SEC_CMDLIST_CH0_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRL_SEC_CMDLIST_CH0_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch0_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRL_SEC                       0x0044
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRL_SEC_CMDLIST_CH1_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRL_SEC_CMDLIST_CH1_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch1_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRL_SEC                       0x0048
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRL_SEC_CMDLIST_CH2_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRL_SEC_CMDLIST_CH2_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch2_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRL_SEC                       0x004c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRL_SEC_CMDLIST_CH3_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRL_SEC_CMDLIST_CH3_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch3_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRL_SEC                       0x0050
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRL_SEC_CMDLIST_CH4_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRL_SEC_CMDLIST_CH4_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch4_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRL_SEC                       0x0054
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRL_SEC_CMDLIST_CH5_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRL_SEC_CMDLIST_CH5_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch5_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRL_SEC                       0x0058
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRL_SEC_CMDLIST_CH6_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRL_SEC_CMDLIST_CH6_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch6_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRL_SEC                       0x005c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRL_SEC_CMDLIST_CH7_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRL_SEC_CMDLIST_CH7_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch7_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRL_SEC                       0x0060
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRL_SEC_CMDLIST_CH8_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRL_SEC_CMDLIST_CH8_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch8_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRL_SEC                       0x0064
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRL_SEC_CMDLIST_CH9_START_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRL_SEC_CMDLIST_CH9_START_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch9_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRL_SEC                      0x0068
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRL_SEC_CMDLIST_CH10_START_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRL_SEC_CMDLIST_CH10_START_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch10_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRL_SEC                      0x006c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRL_SEC_CMDLIST_CH11_START_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRL_SEC_CMDLIST_CH11_START_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch11_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRL_SEC                      0x0070
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRL_SEC_CMDLIST_CH12_START_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRL_SEC_CMDLIST_CH12_START_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch12_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRL_SEC                      0x0074
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRL_SEC_CMDLIST_CH13_START_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRL_SEC_CMDLIST_CH13_START_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch13_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRL_SEC                      0x0078
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRL_SEC_CMDLIST_CH14_START_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRL_SEC_CMDLIST_CH14_START_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch14_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRL_SEC                      0x007c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRL_SEC_CMDLIST_CH15_START_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRL_SEC_CMDLIST_CH15_START_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch15_start_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRH_SEC                       0x0080
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRH_SEC_CMDLIST_CH0_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRH_SEC_CMDLIST_CH0_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch0_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRH_SEC                       0x0084
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRH_SEC_CMDLIST_CH1_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRH_SEC_CMDLIST_CH1_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch1_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRH_SEC                       0x0088
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRH_SEC_CMDLIST_CH2_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRH_SEC_CMDLIST_CH2_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch2_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRH_SEC                       0x008c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRH_SEC_CMDLIST_CH3_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRH_SEC_CMDLIST_CH3_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch3_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRH_SEC                       0x0090
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRH_SEC_CMDLIST_CH4_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRH_SEC_CMDLIST_CH4_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch4_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRH_SEC                       0x0094
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRH_SEC_CMDLIST_CH5_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRH_SEC_CMDLIST_CH5_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch5_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRH_SEC                       0x0098
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRH_SEC_CMDLIST_CH6_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRH_SEC_CMDLIST_CH6_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch6_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRH_SEC                       0x009c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRH_SEC_CMDLIST_CH7_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRH_SEC_CMDLIST_CH7_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch7_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRH_SEC                       0x00a0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRH_SEC_CMDLIST_CH8_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRH_SEC_CMDLIST_CH8_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch8_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRH_SEC                       0x00a4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRH_SEC_CMDLIST_CH9_START_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRH_SEC_CMDLIST_CH9_START_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch9_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRH_SEC                      0x00a8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRH_SEC_CMDLIST_CH10_START_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRH_SEC_CMDLIST_CH10_START_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch10_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRH_SEC                      0x00ac
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRH_SEC_CMDLIST_CH11_START_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRH_SEC_CMDLIST_CH11_START_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch11_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRH_SEC                      0x00b0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRH_SEC_CMDLIST_CH12_START_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRH_SEC_CMDLIST_CH12_START_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch12_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRH_SEC                      0x00b4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRH_SEC_CMDLIST_CH13_START_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRH_SEC_CMDLIST_CH13_START_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch13_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRH_SEC                      0x00b8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRH_SEC_CMDLIST_CH14_START_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRH_SEC_CMDLIST_CH14_START_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch14_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRH_SEC                      0x00bc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRH_SEC_CMDLIST_CH15_START_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRH_SEC_CMDLIST_CH15_START_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch15_start_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN0                             0x00c0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN0_CMDLIST_CH0_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN0_CMDLIST_CH0_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch0_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN0_CMDLIST_CH0_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN0_CMDLIST_CH0_USER_ID_MASK                           0x0000fffe /* cmdlist_ch0_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN1                             0x00c4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN1_CMDLIST_CH1_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN1_CMDLIST_CH1_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch1_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN1_CMDLIST_CH1_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN1_CMDLIST_CH1_USER_ID_MASK                           0x0000fffe /* cmdlist_ch1_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN2                             0x00c8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN2_CMDLIST_CH2_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN2_CMDLIST_CH2_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch2_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN2_CMDLIST_CH2_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN2_CMDLIST_CH2_USER_ID_MASK                           0x0000fffe /* cmdlist_ch2_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN3                             0x00cc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN3_CMDLIST_CH3_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN3_CMDLIST_CH3_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch3_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN3_CMDLIST_CH3_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN3_CMDLIST_CH3_USER_ID_MASK                           0x0000fffe /* cmdlist_ch3_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN4                             0x00d0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN4_CMDLIST_CH4_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN4_CMDLIST_CH4_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch4_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN4_CMDLIST_CH4_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN4_CMDLIST_CH4_USER_ID_MASK                           0x0000fffe /* cmdlist_ch4_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN5                             0x00d4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN5_CMDLIST_CH5_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN5_CMDLIST_CH5_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch5_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN5_CMDLIST_CH5_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN5_CMDLIST_CH5_USER_ID_MASK                           0x0000fffe /* cmdlist_ch5_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN6                             0x00d8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN6_CMDLIST_CH6_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN6_CMDLIST_CH6_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch6_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN6_CMDLIST_CH6_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN6_CMDLIST_CH6_USER_ID_MASK                           0x0000fffe /* cmdlist_ch6_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN7                             0x00dc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN7_CMDLIST_CH7_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN7_CMDLIST_CH7_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch7_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN7_CMDLIST_CH7_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN7_CMDLIST_CH7_USER_ID_MASK                           0x0000fffe /* cmdlist_ch7_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN8                             0x00e0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN8_CMDLIST_CH8_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN8_CMDLIST_CH8_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch8_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN8_CMDLIST_CH8_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN8_CMDLIST_CH8_USER_ID_MASK                           0x0000fffe /* cmdlist_ch8_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN9                             0x00e4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN9_CMDLIST_CH9_SEC_NOD_EN_SHIFT                       0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN9_CMDLIST_CH9_SEC_NOD_EN_MASK                        0x00000001 /* cmdlist_ch9_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN9_CMDLIST_CH9_USER_ID_SHIFT                          1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN9_CMDLIST_CH9_USER_ID_MASK                           0x0000fffe /* cmdlist_ch9_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN10                            0x00e8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN10_CMDLIST_CH10_SEC_NOD_EN_SHIFT                     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN10_CMDLIST_CH10_SEC_NOD_EN_MASK                      0x00000001 /* cmdlist_ch10_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN10_CMDLIST_CH10_USER_ID_SHIFT                        1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN10_CMDLIST_CH10_USER_ID_MASK                         0x0000fffe /* cmdlist_ch10_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN11                            0x00ec
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN11_CMDLIST_CH11_SEC_NOD_EN_SHIFT                     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN11_CMDLIST_CH11_SEC_NOD_EN_MASK                      0x00000001 /* cmdlist_ch11_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN11_CMDLIST_CH11_USER_ID_SHIFT                        1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN11_CMDLIST_CH11_USER_ID_MASK                         0x0000fffe /* cmdlist_ch11_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN12                            0x00f0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN12_CMDLIST_CH12_SEC_NOD_EN_SHIFT                     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN12_CMDLIST_CH12_SEC_NOD_EN_MASK                      0x00000001 /* cmdlist_ch12_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN12_CMDLIST_CH12_USER_ID_SHIFT                        1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN12_CMDLIST_CH12_USER_ID_MASK                         0x0000fffe /* cmdlist_ch12_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN13                            0x00f4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN13_CMDLIST_CH13_SEC_NOD_EN_SHIFT                     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN13_CMDLIST_CH13_SEC_NOD_EN_MASK                      0x00000001 /* cmdlist_ch13_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN13_CMDLIST_CH13_USER_ID_SHIFT                        1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN13_CMDLIST_CH13_USER_ID_MASK                         0x0000fffe /* cmdlist_ch13_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN14                            0x00f8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN14_CMDLIST_CH14_SEC_NOD_EN_SHIFT                     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN14_CMDLIST_CH14_SEC_NOD_EN_MASK                      0x00000001 /* cmdlist_ch14_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN14_CMDLIST_CH14_USER_ID_SHIFT                        1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN14_CMDLIST_CH14_USER_ID_MASK                         0x0000fffe /* cmdlist_ch14_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN15                            0x00fc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN15_CMDLIST_CH15_SEC_NOD_EN_SHIFT                     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN15_CMDLIST_CH15_SEC_NOD_EN_MASK                      0x00000001 /* cmdlist_ch15_sec_nod_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN15_CMDLIST_CH15_USER_ID_SHIFT                        1
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_SEC_NOD_EN15_CMDLIST_CH15_USER_ID_MASK                         0x0000fffe /* cmdlist_ch15_user_id, RW, 15 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRL_NML                       0x0180
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRL_NML_CMDLIST_CH0_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRL_NML_CMDLIST_CH0_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch0_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRL_NML                       0x0184
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRL_NML_CMDLIST_CH1_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRL_NML_CMDLIST_CH1_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch1_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRL_NML                       0x0188
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRL_NML_CMDLIST_CH2_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRL_NML_CMDLIST_CH2_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch2_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRL_NML                       0x018c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRL_NML_CMDLIST_CH3_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRL_NML_CMDLIST_CH3_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch3_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRL_NML                       0x0190
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRL_NML_CMDLIST_CH4_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRL_NML_CMDLIST_CH4_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch4_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRL_NML                       0x0194
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRL_NML_CMDLIST_CH5_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRL_NML_CMDLIST_CH5_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch5_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRL_NML                       0x0198
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRL_NML_CMDLIST_CH6_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRL_NML_CMDLIST_CH6_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch6_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRL_NML                       0x019c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRL_NML_CMDLIST_CH7_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRL_NML_CMDLIST_CH7_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch7_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRL_NML                       0x01a0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRL_NML_CMDLIST_CH8_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRL_NML_CMDLIST_CH8_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch8_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRL_NML                       0x01a4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRL_NML_CMDLIST_CH9_START_ADDRL_NML_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRL_NML_CMDLIST_CH9_START_ADDRL_NML_MASK             0xfffffff0 /* cmdlist_ch9_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRL_NML                      0x01a8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRL_NML_CMDLIST_CH10_START_ADDRL_NML_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRL_NML_CMDLIST_CH10_START_ADDRL_NML_MASK           0xfffffff0 /* cmdlist_ch10_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRL_NML                      0x01ac
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRL_NML_CMDLIST_CH11_START_ADDRL_NML_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRL_NML_CMDLIST_CH11_START_ADDRL_NML_MASK           0xfffffff0 /* cmdlist_ch11_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRL_NML                      0x01b0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRL_NML_CMDLIST_CH12_START_ADDRL_NML_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRL_NML_CMDLIST_CH12_START_ADDRL_NML_MASK           0xfffffff0 /* cmdlist_ch12_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRL_NML                      0x01b4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRL_NML_CMDLIST_CH13_START_ADDRL_NML_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRL_NML_CMDLIST_CH13_START_ADDRL_NML_MASK           0xfffffff0 /* cmdlist_ch13_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRL_NML                      0x01b8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRL_NML_CMDLIST_CH14_START_ADDRL_NML_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRL_NML_CMDLIST_CH14_START_ADDRL_NML_MASK           0xfffffff0 /* cmdlist_ch14_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRL_NML                      0x01bc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRL_NML_CMDLIST_CH15_START_ADDRL_NML_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRL_NML_CMDLIST_CH15_START_ADDRL_NML_MASK           0xfffffff0 /* cmdlist_ch15_start_addrl_nml, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRH_NML                       0x01c0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRH_NML_CMDLIST_CH0_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_STA_ADDRH_NML_CMDLIST_CH0_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch0_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRH_NML                       0x01c4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRH_NML_CMDLIST_CH1_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_STA_ADDRH_NML_CMDLIST_CH1_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch1_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRH_NML                       0x01c8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRH_NML_CMDLIST_CH2_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_STA_ADDRH_NML_CMDLIST_CH2_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch2_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRH_NML                       0x01cc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRH_NML_CMDLIST_CH3_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_STA_ADDRH_NML_CMDLIST_CH3_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch3_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRH_NML                       0x01d0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRH_NML_CMDLIST_CH4_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_STA_ADDRH_NML_CMDLIST_CH4_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch4_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRH_NML                       0x01d4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRH_NML_CMDLIST_CH5_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_STA_ADDRH_NML_CMDLIST_CH5_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch5_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRH_NML                       0x01d8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRH_NML_CMDLIST_CH6_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_STA_ADDRH_NML_CMDLIST_CH6_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch6_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRH_NML                       0x01dc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRH_NML_CMDLIST_CH7_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_STA_ADDRH_NML_CMDLIST_CH7_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch7_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRH_NML                       0x01e0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRH_NML_CMDLIST_CH8_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_STA_ADDRH_NML_CMDLIST_CH8_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch8_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRH_NML                       0x01e4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRH_NML_CMDLIST_CH9_START_ADDRH_NML_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_STA_ADDRH_NML_CMDLIST_CH9_START_ADDRH_NML_MASK             0x0000007f /* cmdlist_ch9_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRH_NML                      0x01e8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRH_NML_CMDLIST_CH10_START_ADDRH_NML_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_STA_ADDRH_NML_CMDLIST_CH10_START_ADDRH_NML_MASK           0x0000007f /* cmdlist_ch10_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRH_NML                      0x01ec
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRH_NML_CMDLIST_CH11_START_ADDRH_NML_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_STA_ADDRH_NML_CMDLIST_CH11_START_ADDRH_NML_MASK           0x0000007f /* cmdlist_ch11_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRH_NML                      0x01f0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRH_NML_CMDLIST_CH12_START_ADDRH_NML_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_STA_ADDRH_NML_CMDLIST_CH12_START_ADDRH_NML_MASK           0x0000007f /* cmdlist_ch12_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRH_NML                      0x01f4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRH_NML_CMDLIST_CH13_START_ADDRH_NML_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_STA_ADDRH_NML_CMDLIST_CH13_START_ADDRH_NML_MASK           0x0000007f /* cmdlist_ch13_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRH_NML                      0x01f8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRH_NML_CMDLIST_CH14_START_ADDRH_NML_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_STA_ADDRH_NML_CMDLIST_CH14_START_ADDRH_NML_MASK           0x0000007f /* cmdlist_ch14_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRH_NML                      0x01fc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRH_NML_CMDLIST_CH15_START_ADDRH_NML_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_STA_ADDRH_NML_CMDLIST_CH15_START_ADDRH_NML_MASK           0x0000007f /* cmdlist_ch15_start_addrh_nml, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0                             0x0200
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch0_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch0_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch0_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch0_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN0_CMDLIST_CH0_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch0_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1                             0x0204
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch1_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch1_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch1_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch1_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN1_CMDLIST_CH1_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch1_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2                             0x0208
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch2_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch2_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch2_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch2_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN2_CMDLIST_CH2_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch2_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3                             0x020c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch3_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch3_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch3_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch3_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN3_CMDLIST_CH3_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch3_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4                             0x0210
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch4_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch4_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch4_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch4_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN4_CMDLIST_CH4_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch4_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5                             0x0214
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch5_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch5_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch5_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch5_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN5_CMDLIST_CH5_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch5_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6                             0x0218
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch6_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch6_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch6_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch6_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN6_CMDLIST_CH6_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch6_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7                             0x021c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch7_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch7_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch7_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch7_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN7_CMDLIST_CH7_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch7_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8                             0x0220
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch8_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch8_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch8_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch8_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN8_CMDLIST_CH8_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch8_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9                             0x0224
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_SLC_1ST_NML_SHIFT                      0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_SLC_1ST_NML_MASK                       0x00000001 /* cmdlist_ch9_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_GROUP_SEL_SHIFT                        2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_GROUP_SEL_MASK                         0x00000004 /* cmdlist_ch9_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_Y_FIRST_SHIFT                          3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_Y_FIRST_MASK                           0x000ffff8 /* cmdlist_ch9_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_PARTID_DDR_SHIFT                       20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_PARTID_DDR_MASK                        0x01f00000 /* cmdlist_ch9_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_PARTID_SLC_SHIFT                       25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN9_CMDLIST_CH9_PARTID_SLC_MASK                        0x3e000000 /* cmdlist_ch9_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10                            0x0228
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_SLC_1ST_NML_SHIFT                    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_SLC_1ST_NML_MASK                     0x00000001 /* cmdlist_ch10_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_GROUP_SEL_SHIFT                      2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_GROUP_SEL_MASK                       0x00000004 /* cmdlist_ch10_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_Y_FIRST_SHIFT                        3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_Y_FIRST_MASK                         0x000ffff8 /* cmdlist_ch10_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_PARTID_DDR_SHIFT                     20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_PARTID_DDR_MASK                      0x01f00000 /* cmdlist_ch10_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_PARTID_SLC_SHIFT                     25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN10_CMDLIST_CH10_PARTID_SLC_MASK                      0x3e000000 /* cmdlist_ch10_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11                            0x022c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_SLC_1ST_NML_SHIFT                    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_SLC_1ST_NML_MASK                     0x00000001 /* cmdlist_ch11_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_GROUP_SEL_SHIFT                      2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_GROUP_SEL_MASK                       0x00000004 /* cmdlist_ch11_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_Y_FIRST_SHIFT                        3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_Y_FIRST_MASK                         0x000ffff8 /* cmdlist_ch11_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_PARTID_DDR_SHIFT                     20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_PARTID_DDR_MASK                      0x01f00000 /* cmdlist_ch11_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_PARTID_SLC_SHIFT                     25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN11_CMDLIST_CH11_PARTID_SLC_MASK                      0x3e000000 /* cmdlist_ch11_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12                            0x0230
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_SLC_1ST_NML_SHIFT                    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_SLC_1ST_NML_MASK                     0x00000001 /* cmdlist_ch12_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_GROUP_SEL_SHIFT                      2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_GROUP_SEL_MASK                       0x00000004 /* cmdlist_ch12_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_Y_FIRST_SHIFT                        3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_Y_FIRST_MASK                         0x000ffff8 /* cmdlist_ch12_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_PARTID_DDR_SHIFT                     20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_PARTID_DDR_MASK                      0x01f00000 /* cmdlist_ch12_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_PARTID_SLC_SHIFT                     25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN12_CMDLIST_CH12_PARTID_SLC_MASK                      0x3e000000 /* cmdlist_ch12_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13                            0x0234
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_SLC_1ST_NML_SHIFT                    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_SLC_1ST_NML_MASK                     0x00000001 /* cmdlist_ch13_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_GROUP_SEL_SHIFT                      2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_GROUP_SEL_MASK                       0x00000004 /* cmdlist_ch13_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_Y_FIRST_SHIFT                        3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_Y_FIRST_MASK                         0x000ffff8 /* cmdlist_ch13_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_PARTID_DDR_SHIFT                     20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_PARTID_DDR_MASK                      0x01f00000 /* cmdlist_ch13_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_PARTID_SLC_SHIFT                     25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN13_CMDLIST_CH13_PARTID_SLC_MASK                      0x3e000000 /* cmdlist_ch13_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14                            0x0238
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_SLC_1ST_NML_SHIFT                    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_SLC_1ST_NML_MASK                     0x00000001 /* cmdlist_ch14_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_GROUP_SEL_SHIFT                      2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_GROUP_SEL_MASK                       0x00000004 /* cmdlist_ch14_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_Y_FIRST_SHIFT                        3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_Y_FIRST_MASK                         0x000ffff8 /* cmdlist_ch14_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_PARTID_DDR_SHIFT                     20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_PARTID_DDR_MASK                      0x01f00000 /* cmdlist_ch14_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_PARTID_SLC_SHIFT                     25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN14_CMDLIST_CH14_PARTID_SLC_MASK                      0x3e000000 /* cmdlist_ch14_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15                            0x023c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_SLC_1ST_NML_SHIFT                    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_SLC_1ST_NML_MASK                     0x00000001 /* cmdlist_ch15_slc_1st_nml, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_GROUP_SEL_SHIFT                      2
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_GROUP_SEL_MASK                       0x00000004 /* cmdlist_ch15_group_sel, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_Y_FIRST_SHIFT                        3
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_Y_FIRST_MASK                         0x000ffff8 /* cmdlist_ch15_y_first, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_PARTID_DDR_SHIFT                     20
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_PARTID_DDR_MASK                      0x01f00000 /* cmdlist_ch15_partid_ddr, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_PARTID_SLC_SHIFT                     25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_NML_NOD_EN15_CMDLIST_CH15_PARTID_SLC_MASK                      0x3e000000 /* cmdlist_ch15_partid_slc, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE                             0x0240
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_ARCACHE_MASK                           0x0000000f /* cmdlist_ch0_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_ARQOS_MASK                             0x000000f0 /* cmdlist_ch0_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_ARREGION_MASK                          0x00000f00 /* cmdlist_ch0_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_FEATURE_CMDLIST_CH0_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch0_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE                             0x0244
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_ARCACHE_MASK                           0x0000000f /* cmdlist_ch1_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_ARQOS_MASK                             0x000000f0 /* cmdlist_ch1_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_ARREGION_MASK                          0x00000f00 /* cmdlist_ch1_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_FEATURE_CMDLIST_CH1_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch1_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE                             0x0248
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_ARCACHE_MASK                           0x0000000f /* cmdlist_ch2_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_ARQOS_MASK                             0x000000f0 /* cmdlist_ch2_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_ARREGION_MASK                          0x00000f00 /* cmdlist_ch2_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_FEATURE_CMDLIST_CH2_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch2_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE                             0x024c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_ARCACHE_MASK                           0x0000000f /* cmdlist_ch3_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_ARQOS_MASK                             0x000000f0 /* cmdlist_ch3_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_ARREGION_MASK                          0x00000f00 /* cmdlist_ch3_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_FEATURE_CMDLIST_CH3_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch3_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE                             0x0250
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_ARCACHE_MASK                           0x0000000f /* cmdlist_ch4_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_ARQOS_MASK                             0x000000f0 /* cmdlist_ch4_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_ARREGION_MASK                          0x00000f00 /* cmdlist_ch4_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_FEATURE_CMDLIST_CH4_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch4_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE                             0x0254
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_ARCACHE_MASK                           0x0000000f /* cmdlist_ch5_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_ARQOS_MASK                             0x000000f0 /* cmdlist_ch5_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_ARREGION_MASK                          0x00000f00 /* cmdlist_ch5_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_FEATURE_CMDLIST_CH5_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch5_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE                             0x0258
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_ARCACHE_MASK                           0x0000000f /* cmdlist_ch6_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_ARQOS_MASK                             0x000000f0 /* cmdlist_ch6_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_ARREGION_MASK                          0x00000f00 /* cmdlist_ch6_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_FEATURE_CMDLIST_CH6_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch6_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE                             0x025c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_ARCACHE_MASK                           0x0000000f /* cmdlist_ch7_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_ARQOS_MASK                             0x000000f0 /* cmdlist_ch7_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_ARREGION_MASK                          0x00000f00 /* cmdlist_ch7_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_FEATURE_CMDLIST_CH7_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch7_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE                             0x0260
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_ARCACHE_MASK                           0x0000000f /* cmdlist_ch8_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_ARQOS_MASK                             0x000000f0 /* cmdlist_ch8_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_ARREGION_MASK                          0x00000f00 /* cmdlist_ch8_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_FEATURE_CMDLIST_CH8_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch8_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE                             0x0264
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_ARCACHE_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_ARCACHE_MASK                           0x0000000f /* cmdlist_ch9_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_ARQOS_SHIFT                            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_ARQOS_MASK                             0x000000f0 /* cmdlist_ch9_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_ARREGION_SHIFT                         8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_ARREGION_MASK                          0x00000f00 /* cmdlist_ch9_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_OSD_DEP_SHIFT                          25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_FEATURE_CMDLIST_CH9_OSD_DEP_MASK                           0x1e000000 /* cmdlist_ch9_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE                            0x0268
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_ARCACHE_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_ARCACHE_MASK                         0x0000000f /* cmdlist_ch10_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_ARQOS_SHIFT                          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_ARQOS_MASK                           0x000000f0 /* cmdlist_ch10_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_ARREGION_SHIFT                       8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_ARREGION_MASK                        0x00000f00 /* cmdlist_ch10_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_OSD_DEP_SHIFT                        25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_FEATURE_CMDLIST_CH10_OSD_DEP_MASK                         0x1e000000 /* cmdlist_ch10_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE                            0x026c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_ARCACHE_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_ARCACHE_MASK                         0x0000000f /* cmdlist_ch11_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_ARQOS_SHIFT                          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_ARQOS_MASK                           0x000000f0 /* cmdlist_ch11_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_ARREGION_SHIFT                       8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_ARREGION_MASK                        0x00000f00 /* cmdlist_ch11_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_OSD_DEP_SHIFT                        25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_FEATURE_CMDLIST_CH11_OSD_DEP_MASK                         0x1e000000 /* cmdlist_ch11_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE                            0x0270
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_ARCACHE_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_ARCACHE_MASK                         0x0000000f /* cmdlist_ch12_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_ARQOS_SHIFT                          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_ARQOS_MASK                           0x000000f0 /* cmdlist_ch12_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_ARREGION_SHIFT                       8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_ARREGION_MASK                        0x00000f00 /* cmdlist_ch12_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_OSD_DEP_SHIFT                        25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_FEATURE_CMDLIST_CH12_OSD_DEP_MASK                         0x1e000000 /* cmdlist_ch12_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE                            0x0274
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_ARCACHE_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_ARCACHE_MASK                         0x0000000f /* cmdlist_ch13_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_ARQOS_SHIFT                          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_ARQOS_MASK                           0x000000f0 /* cmdlist_ch13_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_ARREGION_SHIFT                       8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_ARREGION_MASK                        0x00000f00 /* cmdlist_ch13_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_OSD_DEP_SHIFT                        25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_FEATURE_CMDLIST_CH13_OSD_DEP_MASK                         0x1e000000 /* cmdlist_ch13_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE                            0x0278
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_ARCACHE_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_ARCACHE_MASK                         0x0000000f /* cmdlist_ch14_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_ARQOS_SHIFT                          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_ARQOS_MASK                           0x000000f0 /* cmdlist_ch14_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_ARREGION_SHIFT                       8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_ARREGION_MASK                        0x00000f00 /* cmdlist_ch14_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_OSD_DEP_SHIFT                        25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_FEATURE_CMDLIST_CH14_OSD_DEP_MASK                         0x1e000000 /* cmdlist_ch14_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE                            0x027c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_ARCACHE_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_ARCACHE_MASK                         0x0000000f /* cmdlist_ch15_arcache, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_ARQOS_SHIFT                          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_ARQOS_MASK                           0x000000f0 /* cmdlist_ch15_arqos, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_ARREGION_SHIFT                       8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_ARREGION_MASK                        0x00000f00 /* cmdlist_ch15_arregion, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_OSD_DEP_SHIFT                        25
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_FEATURE_CMDLIST_CH15_OSD_DEP_MASK                         0x1e000000 /* cmdlist_ch15_osd_dep, RW, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_Y_OTHER                             0x0300
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_Y_OTHER_CMDLIST_CH0_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_Y_OTHER_CMDLIST_CH0_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch0_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_Y_OTHER                             0x0304
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_Y_OTHER_CMDLIST_CH1_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_Y_OTHER_CMDLIST_CH1_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch1_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_Y_OTHER                             0x0308
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_Y_OTHER_CMDLIST_CH2_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_Y_OTHER_CMDLIST_CH2_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch2_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_Y_OTHER                             0x030c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_Y_OTHER_CMDLIST_CH3_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_Y_OTHER_CMDLIST_CH3_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch3_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_Y_OTHER                             0x0310
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_Y_OTHER_CMDLIST_CH4_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_Y_OTHER_CMDLIST_CH4_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch4_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_Y_OTHER                             0x0314
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_Y_OTHER_CMDLIST_CH5_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_Y_OTHER_CMDLIST_CH5_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch5_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_Y_OTHER                             0x0318
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_Y_OTHER_CMDLIST_CH6_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_Y_OTHER_CMDLIST_CH6_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch6_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_Y_OTHER                             0x031c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_Y_OTHER_CMDLIST_CH7_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_Y_OTHER_CMDLIST_CH7_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch7_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_Y_OTHER                             0x0320
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_Y_OTHER_CMDLIST_CH8_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_Y_OTHER_CMDLIST_CH8_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch8_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_Y_OTHER                             0x0324
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_Y_OTHER_CMDLIST_CH9_Y_OTHER_SHIFT                          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_Y_OTHER_CMDLIST_CH9_Y_OTHER_MASK                           0x0001ffff /* cmdlist_ch9_y_other, RW, 17 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE                         0x0340
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_CMDLIST_BURST_LEN_SHIFT                        0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_CMDLIST_BURST_LEN_MASK                         0x0000001f /* cmdlist_burst_len, RW, 5 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_AXI_PORT_SEL_SHIFT                             5
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_AXI_PORT_SEL_MASK                              0x00000060 /* axi_port_sel, RW, 2 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_ONL_ARB_RATIO_SHIFT                            7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_ONL_ARB_RATIO_MASK                             0x00000380 /* onl_arb_ratio, RW, 3 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_REORDER_BURST_SPLIT_EN_SHIFT                   10
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_REORDER_BURST_SPLIT_EN_MASK                    0x00000400 /* reorder_burst_split_en, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_REORDER_BURST_SPLIT_MODE_SHIFT                 11
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_REORDER_BURST_SPLIT_MODE_MASK                  0x00000800 /* reorder_burst_split_mode, RW, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_REORDER_OSD_NUM_SHIFT                          12
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_AXI_BUS_FEATURE_REORDER_OSD_NUM_MASK                           0x0003f000 /* reorder_osd_num, RW, 6 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CLR_TIMEOUT_TH                          0x0344
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CLR_TIMEOUT_TH_CMDLIST_CLR_TIMEOUT_TH_SHIFT                    16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CLR_TIMEOUT_TH_CMDLIST_CLR_TIMEOUT_TH_MASK                     0xffff0000 /* cmdlist_clr_timeout_th, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRL_SEC                      0x0570
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRL_SEC_CMDLIST_CH0_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRL_SEC_CMDLIST_CH0_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch0_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRL_SEC                      0x0574
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRL_SEC_CMDLIST_CH1_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRL_SEC_CMDLIST_CH1_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch1_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRL_SEC                      0x0578
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRL_SEC_CMDLIST_CH2_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRL_SEC_CMDLIST_CH2_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch2_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRL_SEC                      0x057c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRL_SEC_CMDLIST_CH3_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRL_SEC_CMDLIST_CH3_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch3_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRL_SEC                      0x0580
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRL_SEC_CMDLIST_CH4_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRL_SEC_CMDLIST_CH4_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch4_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRL_SEC                      0x0584
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRL_SEC_CMDLIST_CH5_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRL_SEC_CMDLIST_CH5_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch5_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRL_SEC                      0x0588
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRL_SEC_CMDLIST_CH6_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRL_SEC_CMDLIST_CH6_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch6_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRL_SEC                      0x058c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRL_SEC_CMDLIST_CH7_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRL_SEC_CMDLIST_CH7_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch7_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRL_SEC                      0x0590
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRL_SEC_CMDLIST_CH8_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRL_SEC_CMDLIST_CH8_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch8_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRL_SEC                      0x0594
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRL_SEC_CMDLIST_CH9_BASE_ADDRL_SEC_SHIFT            4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRL_SEC_CMDLIST_CH9_BASE_ADDRL_SEC_MASK             0xfffffff0 /* cmdlist_ch9_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRL_SEC                     0x0598
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRL_SEC_CMDLIST_CH10_BASE_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRL_SEC_CMDLIST_CH10_BASE_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch10_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRL_SEC                     0x059c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRL_SEC_CMDLIST_CH11_BASE_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRL_SEC_CMDLIST_CH11_BASE_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch11_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRL_SEC                     0x05a0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRL_SEC_CMDLIST_CH12_BASE_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRL_SEC_CMDLIST_CH12_BASE_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch12_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRL_SEC                     0x05a4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRL_SEC_CMDLIST_CH13_BASE_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRL_SEC_CMDLIST_CH13_BASE_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch13_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRL_SEC                     0x05a8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRL_SEC_CMDLIST_CH14_BASE_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRL_SEC_CMDLIST_CH14_BASE_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch14_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRL_SEC                     0x05ac
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRL_SEC_CMDLIST_CH15_BASE_ADDRL_SEC_SHIFT          4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRL_SEC_CMDLIST_CH15_BASE_ADDRL_SEC_MASK           0xfffffff0 /* cmdlist_ch15_base_addrl_sec, RW, 28 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRH_SEC                      0x05b0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRH_SEC_CMDLIST_CH0_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRH_SEC_CMDLIST_CH0_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch0_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRH_SEC_CMDLIST_CH0_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH0_BASE_ADDRH_SEC_CMDLIST_CH0_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch0_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRH_SEC                      0x05b4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRH_SEC_CMDLIST_CH1_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRH_SEC_CMDLIST_CH1_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch1_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRH_SEC_CMDLIST_CH1_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH1_BASE_ADDRH_SEC_CMDLIST_CH1_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch1_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRH_SEC                      0x05b8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRH_SEC_CMDLIST_CH2_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRH_SEC_CMDLIST_CH2_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch2_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRH_SEC_CMDLIST_CH2_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH2_BASE_ADDRH_SEC_CMDLIST_CH2_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch2_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRH_SEC                      0x05bc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRH_SEC_CMDLIST_CH3_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRH_SEC_CMDLIST_CH3_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch3_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRH_SEC_CMDLIST_CH3_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH3_BASE_ADDRH_SEC_CMDLIST_CH3_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch3_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRH_SEC                      0x05c0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRH_SEC_CMDLIST_CH4_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRH_SEC_CMDLIST_CH4_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch4_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRH_SEC_CMDLIST_CH4_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH4_BASE_ADDRH_SEC_CMDLIST_CH4_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch4_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRH_SEC                      0x05c4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRH_SEC_CMDLIST_CH5_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRH_SEC_CMDLIST_CH5_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch5_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRH_SEC_CMDLIST_CH5_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH5_BASE_ADDRH_SEC_CMDLIST_CH5_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch5_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRH_SEC                      0x05c8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRH_SEC_CMDLIST_CH6_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRH_SEC_CMDLIST_CH6_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch6_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRH_SEC_CMDLIST_CH6_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH6_BASE_ADDRH_SEC_CMDLIST_CH6_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch6_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRH_SEC                      0x05cc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRH_SEC_CMDLIST_CH7_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRH_SEC_CMDLIST_CH7_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch7_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRH_SEC_CMDLIST_CH7_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH7_BASE_ADDRH_SEC_CMDLIST_CH7_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch7_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRH_SEC                      0x05d0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRH_SEC_CMDLIST_CH8_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRH_SEC_CMDLIST_CH8_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch8_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRH_SEC_CMDLIST_CH8_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH8_BASE_ADDRH_SEC_CMDLIST_CH8_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch8_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRH_SEC                      0x05d4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRH_SEC_CMDLIST_CH9_BASE_ADDRH_SEC_SHIFT            0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRH_SEC_CMDLIST_CH9_BASE_ADDRH_SEC_MASK             0x0000007f /* cmdlist_ch9_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRH_SEC_CMDLIST_CH9_ADDR_OFFSET_SEC_SHIFT           7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH9_BASE_ADDRH_SEC_CMDLIST_CH9_ADDR_OFFSET_SEC_MASK            0xffffff80 /* cmdlist_ch9_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRH_SEC                     0x05d8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRH_SEC_CMDLIST_CH10_BASE_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRH_SEC_CMDLIST_CH10_BASE_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch10_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRH_SEC_CMDLIST_CH10_ADDR_OFFSET_SEC_SHIFT         7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH10_BASE_ADDRH_SEC_CMDLIST_CH10_ADDR_OFFSET_SEC_MASK          0xffffff80 /* cmdlist_ch10_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRH_SEC                     0x05dc
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRH_SEC_CMDLIST_CH11_BASE_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRH_SEC_CMDLIST_CH11_BASE_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch11_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRH_SEC_CMDLIST_CH11_ADDR_OFFSET_SEC_SHIFT         7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH11_BASE_ADDRH_SEC_CMDLIST_CH11_ADDR_OFFSET_SEC_MASK          0xffffff80 /* cmdlist_ch11_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRH_SEC                     0x05e0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRH_SEC_CMDLIST_CH12_BASE_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRH_SEC_CMDLIST_CH12_BASE_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch12_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRH_SEC_CMDLIST_CH12_ADDR_OFFSET_SEC_SHIFT         7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH12_BASE_ADDRH_SEC_CMDLIST_CH12_ADDR_OFFSET_SEC_MASK          0xffffff80 /* cmdlist_ch12_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRH_SEC                     0x05e4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRH_SEC_CMDLIST_CH13_BASE_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRH_SEC_CMDLIST_CH13_BASE_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch13_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRH_SEC_CMDLIST_CH13_ADDR_OFFSET_SEC_SHIFT         7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH13_BASE_ADDRH_SEC_CMDLIST_CH13_ADDR_OFFSET_SEC_MASK          0xffffff80 /* cmdlist_ch13_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRH_SEC                     0x05e8
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRH_SEC_CMDLIST_CH14_BASE_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRH_SEC_CMDLIST_CH14_BASE_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch14_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRH_SEC_CMDLIST_CH14_ADDR_OFFSET_SEC_SHIFT         7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH14_BASE_ADDRH_SEC_CMDLIST_CH14_ADDR_OFFSET_SEC_MASK          0xffffff80 /* cmdlist_ch14_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRH_SEC                     0x05ec
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRH_SEC_CMDLIST_CH15_BASE_ADDRH_SEC_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRH_SEC_CMDLIST_CH15_BASE_ADDRH_SEC_MASK           0x0000007f /* cmdlist_ch15_base_addrh_sec, RW, 7 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRH_SEC_CMDLIST_CH15_ADDR_OFFSET_SEC_SHIFT         7
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH15_BASE_ADDRH_SEC_CMDLIST_CH15_ADDR_OFFSET_SEC_MASK          0xffffff80 /* cmdlist_ch15_addr_offset_sec, RW, 25 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_RAW                        0x0610
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_RAW_CMDLIST_NOD_STRB_ERR_INTS_RAW_SHIFT           0 /* cmdlist_nod_strb_err_ints_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_RAW_CMDLIST_CH_CLR_TIMEOUT_INTS_RAW_SHIFT         16 /* cmdlist_ch_clr_timeout_ints_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_FORCE                      0x0614
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_FORCE_CMDLIST_NOD_STRB_ERR_INTS_RAW_SHIFT         0 /* cmdlist_nod_strb_err_ints_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_FORCE_CMDLIST_CH_CLR_TIMEOUT_INTS_RAW_SHIFT       16 /* cmdlist_ch_clr_timeout_ints_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_MASK                       0x0618
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_MASK_CMDLIST_NOD_STRB_ERR_INTS_MASK_SHIFT         0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_MASK_CMDLIST_NOD_STRB_ERR_INTS_MASK_MASK          0x0000ffff /* cmdlist_nod_strb_err_ints_mask, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_MASK_CMDLIST_CH_CLR_TIMEOUT_INTS_MASK_SHIFT       16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_MASK_CMDLIST_CH_CLR_TIMEOUT_INTS_MASK_MASK        0xffff0000 /* cmdlist_ch_clr_timeout_ints_mask, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_STATUS                     0x061c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_STATUS_CMDLIST_NOD_STRB_ERR_INTS_STATUS_SHIFT     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_STATUS_CMDLIST_NOD_STRB_ERR_INTS_STATUS_MASK      0x0000ffff /* cmdlist_nod_strb_err_ints_status, RO, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_STATUS_CMDLIST_CH_CLR_TIMEOUT_INTS_STATUS_SHIFT   16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT0_INT_STATUS_CMDLIST_CH_CLR_TIMEOUT_INTS_STATUS_MASK    0xffff0000 /* cmdlist_ch_clr_timeout_ints_status, RO, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_RAW                        0x0620
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_RAW_CMDLIST_NOD_BURST_LEN_ERR_INTS_RAW_SHIFT      0 /* cmdlist_nod_burst_len_err_ints_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_RAW_CMDLIST_NOD_TYPE_ERR_INTS_RAW_SHIFT           16 /* cmdlist_nod_type_err_ints_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_FORCE                      0x0624
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_FORCE_CMDLIST_NOD_BURST_LEN_ERR_INTS_RAW_SHIFT    0 /* cmdlist_nod_burst_len_err_ints_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_FORCE_CMDLIST_NOD_TYPE_ERR_INTS_RAW_SHIFT         16 /* cmdlist_nod_type_err_ints_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_MASK                       0x0628
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_MASK_CMDLIST_NOD_BURST_LEN_ERR_INTS_MASK_SHIFT    0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_MASK_CMDLIST_NOD_BURST_LEN_ERR_INTS_MASK_MASK     0x0000ffff /* cmdlist_nod_burst_len_err_ints_mask, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_MASK_CMDLIST_NOD_TYPE_ERR_INTS_MASK_SHIFT         16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_MASK_CMDLIST_NOD_TYPE_ERR_INTS_MASK_MASK          0xffff0000 /* cmdlist_nod_type_err_ints_mask, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_STATUS                     0x062c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_STATUS_CMDLIST_NOD_BURST_LEN_ERR_INTS_STATUS_SHIFT 0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_STATUS_CMDLIST_NOD_BURST_LEN_ERR_INTS_STATUS_MASK  0x0000ffff /* cmdlist_nod_burst_len_err_ints_status, RO, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_STATUS_CMDLIST_NOD_TYPE_ERR_INTS_STATUS_SHIFT     16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT1_INT_STATUS_CMDLIST_NOD_TYPE_ERR_INTS_STATUS_MASK      0xffff0000 /* cmdlist_nod_type_err_ints_status, RO, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_RAW                        0x0630
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_RAW_CMDLIST_NOD_ADDR_ERR_INTS_RAW_SHIFT           0 /* cmdlist_nod_addr_err_ints_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_RAW_CMDLIST_NXT_SECU_ADDR_ERR_INTS_RAW_SHIFT      16 /* cmdlist_nxt_secu_addr_err_ints_raw, W1C, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_FORCE                      0x0634
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_FORCE_CMDLIST_NOD_ADDR_ERR_INTS_RAW_SHIFT         0 /* cmdlist_nod_addr_err_ints_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_FORCE_CMDLIST_NXT_SECU_ADDR_ERR_INTS_RAW_SHIFT    16 /* cmdlist_nxt_secu_addr_err_ints_raw, W1S, 1 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_MASK                       0x0638
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_MASK_CMDLIST_NOD_ADDR_ERR_INTS_MASK_SHIFT         0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_MASK_CMDLIST_NOD_ADDR_ERR_INTS_MASK_MASK          0x0000ffff /* cmdlist_nod_addr_err_ints_mask, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_MASK_CMDLIST_NXT_SECU_ADDR_ERR_INTS_MASK_SHIFT    16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_MASK_CMDLIST_NXT_SECU_ADDR_ERR_INTS_MASK_MASK     0xffff0000 /* cmdlist_nxt_secu_addr_err_ints_mask, RW, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_STATUS                     0x063c
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_STATUS_CMDLIST_NOD_ADDR_ERR_INTS_STATUS_SHIFT     0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_STATUS_CMDLIST_NOD_ADDR_ERR_INTS_STATUS_MASK      0x0000ffff /* cmdlist_nod_addr_err_ints_status, RO, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_STATUS_CMDLIST_NXT_SECU_ADDR_ERR_INTS_STATUS_SHIFT 16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_ERR_INT2_INT_STATUS_CMDLIST_NXT_SECU_ADDR_ERR_INTS_STATUS_MASK  0xffff0000 /* cmdlist_nxt_secu_addr_err_ints_status, RO, 16 bit */
+#define DPU_CMDLIST_TOP_CH_DBG                                              0x0650
+#define DPU_CMDLIST_TOP_DBG                                                 0x0670
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG                                   0x0680
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG                                   0x06C0
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG                                   0x0700
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG                                   0x0740
+#define DPU_CMDLIST_TOP_EVENT_NO_GET_DBG                                    0x0780
+
+
+/* part 'dpu_cmdlist_cont_addrh_sec' declare --> */
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_0   0x140
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_1   0x144
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_2   0x148
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_3   0x14c
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_4   0x150
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_5   0x154
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_6   0x158
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_7   0x15c
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_8   0x160
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_9   0x164
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_10  0x168
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_11  0x16c
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_12  0x170
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_13  0x174
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_14  0x178
+#define DPU_CMDLIST_CONT_ADDRH_SEC_BASE_15  0x17c
+/* part 'dpu_cmdlist_cont_addrh_sec' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRH_SEC_7(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRH_SEC_7_CMDLIST_CH_CONT_ADDRH_SEC_7_SHIFT 0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRH_SEC_7_CMDLIST_CH_CONT_ADDRH_SEC_7_MASK  0x0000007f /* cmdlist_ch_cont_addrh_sec_7, RW, 7 bit */
+/* <--- part 'dpu_cmdlist_cont_addrh_sec' declare */
+
+/* part 'dpu_cmdlist_ch_dbg' declare --> */
+#define DPU_CMDLIST_CH_DBG_BASE_0  0x650
+#define DPU_CMDLIST_CH_DBG_BASE_1  0x654
+#define DPU_CMDLIST_CH_DBG_BASE_2  0x658
+#define DPU_CMDLIST_CH_DBG_BASE_3  0x65c
+#define DPU_CMDLIST_CH_DBG_BASE_4  0x660
+#define DPU_CMDLIST_CH_DBG_BASE_5  0x664
+#define DPU_CMDLIST_CH_DBG_BASE_6  0x668
+#define DPU_CMDLIST_CH_DBG_BASE_7  0x66c
+/* part 'dpu_cmdlist_ch_dbg' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH_DBG_4(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH_DBG_4_CMDLIST_CH_DBG0_4_SHIFT 0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH_DBG_4_CMDLIST_CH_DBG0_4_MASK  0x0000ffff /* cmdlist_ch_dbg0_4, RO, 16 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH_DBG_4_CMDLIST_CH_DBG1_4_SHIFT 16
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CH_DBG_4_CMDLIST_CH_DBG1_4_MASK  0xffff0000 /* cmdlist_ch_dbg1_4, RO, 16 bit */
+/* <--- part 'dpu_cmdlist_ch_dbg' declare */
+
+/* part 'dpu_cmdlist_cur_nod_addrh_sec_dbg' declare --> */
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_0   0x740
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_1   0x744
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_2   0x748
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_3   0x74c
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_4   0x750
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_5   0x754
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_6   0x758
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_7   0x75c
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_8   0x760
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_9   0x764
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_10  0x768
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_11  0x76c
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_12  0x770
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_13  0x774
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_14  0x778
+#define DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_BASE_15  0x77c
+/* part 'dpu_cmdlist_cur_nod_addrh_sec_dbg' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_SHIFT 0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_CMDLIST_CUR_NOD_ADDRH_SEC_DBG_MASK  0x0000007f /* cmdlist_cur_nod_addrh_sec_dbg, RO, 7 bit */
+/* <--- part 'dpu_cmdlist_cur_nod_addrh_sec_dbg' declare */
+
+/* part 'dpu_cmdlist_cont_addrl_sec' declare --> */
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_0   0x100
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_1   0x104
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_2   0x108
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_3   0x10c
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_4   0x110
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_5   0x114
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_6   0x118
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_7   0x11c
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_8   0x120
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_9   0x124
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_10  0x128
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_11  0x12c
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_12  0x130
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_13  0x134
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_14  0x138
+#define DPU_CMDLIST_CONT_ADDRL_SEC_BASE_15  0x13c
+/* part 'dpu_cmdlist_cont_addrl_sec' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRL_SEC_4(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRL_SEC_4_CMDLIST_CH_CONT_ADDRL_SEC_4_SHIFT 4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRL_SEC_4_CMDLIST_CH_CONT_ADDRL_SEC_4_MASK  0xfffffff0 /* cmdlist_ch_cont_addrl_sec_4, RW, 28 bit */
+/* <--- part 'dpu_cmdlist_cont_addrl_sec' declare */
+
+/* part 'dpu_cmdlist_cur_nod_addrl_sec_dbg' declare --> */
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_0   0x700
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_1   0x704
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_2   0x708
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_3   0x70c
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_4   0x710
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_5   0x714
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_6   0x718
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_7   0x71c
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_8   0x720
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_9   0x724
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_10  0x728
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_11  0x72c
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_12  0x730
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_13  0x734
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_14  0x738
+#define DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_BASE_15  0x73c
+/* part 'dpu_cmdlist_cur_nod_addrl_sec_dbg' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_1(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_1_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_1_SHIFT 4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_1_CMDLIST_CUR_NOD_ADDRL_SEC_DBG_1_MASK  0xfffffff0 /* cmdlist_cur_nod_addrl_sec_dbg_1, RO, 28 bit */
+/* <--- part 'dpu_cmdlist_cur_nod_addrl_sec_dbg' declare */
+
+/* part 'dpu_cmdlist_cur_nod_addrl_nml_dbg' declare --> */
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_0   0x680
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_1   0x684
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_2   0x688
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_3   0x68c
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_4   0x690
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_5   0x694
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_6   0x698
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_7   0x69c
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_8   0x6a0
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_9   0x6a4
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_10  0x6a8
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_11  0x6ac
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_12  0x6b0
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_13  0x6b4
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_14  0x6b8
+#define DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_BASE_15  0x6bc
+/* part 'dpu_cmdlist_cur_nod_addrl_nml_dbg' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10_CMDLIST_NOD_CNT_DBG_10_SHIFT          0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10_CMDLIST_NOD_CNT_DBG_10_MASK           0x0000000f /* cmdlist_nod_cnt_dbg_10, RO, 4 bit */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10_SHIFT 4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10_CMDLIST_CUR_NOD_ADDRL_NML_DBG_10_MASK  0xfffffff0 /* cmdlist_cur_nod_addrl_nml_dbg_10, RO, 28 bit */
+/* <--- part 'dpu_cmdlist_cur_nod_addrl_nml_dbg' declare */
+
+/* part 'dpu_cmdlist_event_noget_dbg' declare --> */
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_0   0x780
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_1   0x784
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_2   0x788
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_3   0x78c
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_4   0x790
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_5   0x794
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_6   0x798
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_7   0x79c
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_8   0x7a0
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_9   0x7a4
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_10  0x7a8
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_11  0x7ac
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_12  0x7b0
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_13  0x7b4
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_14  0x7b8
+#define DPU_CMDLIST_EVENT_NOGET_DBG_BASE_15  0x7bc
+/* part 'dpu_cmdlist_event_noget_dbg' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_EVENT_NOGET_DBG_1(base)                 base + 0x00
+/* <--- part 'dpu_cmdlist_event_noget_dbg' declare */
+
+/* part 'dpu_cmdlist_cont_addrl_nml' declare --> */
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_0   0x280
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_1   0x284
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_2   0x288
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_3   0x28c
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_4   0x290
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_5   0x294
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_6   0x298
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_7   0x29c
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_8   0x2a0
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_9   0x2a4
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_10  0x2a8
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_11  0x2ac
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_12  0x2b0
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_13  0x2b4
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_14  0x2b8
+#define DPU_CMDLIST_CONT_ADDRL_NML_BASE_15  0x2bc
+/* part 'dpu_cmdlist_cont_addrl_nml' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRL_NML_9(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRL_NML_9_CMDLIST_CH_CONT_ADDRL_NML_9_SHIFT 4
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRL_NML_9_CMDLIST_CH_CONT_ADDRL_NML_9_MASK  0xfffffff0 /* cmdlist_ch_cont_addrl_nml_9, RW, 28 bit */
+/* <--- part 'dpu_cmdlist_cont_addrl_nml' declare */
+
+/* part 'dpu_cmdlist_cur_nod_addrh_nml_dbg' declare --> */
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_0   0x6c0
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_1   0x6c4
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_2   0x6c8
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_3   0x6cc
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_4   0x6d0
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_5   0x6d4
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_6   0x6d8
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_7   0x6dc
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_8   0x6e0
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_9   0x6e4
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_10  0x6e8
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_11  0x6ec
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_12  0x6f0
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_13  0x6f4
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_14  0x6f8
+#define DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_BASE_15  0x6fc
+/* part 'dpu_cmdlist_cur_nod_addrh_nml_dbg' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_4(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_4_CMDLIST_CUR_NOD_ADDRH_NML_DBG_4_SHIFT 0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CUR_NOD_ADDRH_NML_DBG_4_CMDLIST_CUR_NOD_ADDRH_NML_DBG_4_MASK  0x0000007f /* cmdlist_cur_nod_addrh_nml_dbg_4, RO, 7 bit */
+/* <--- part 'dpu_cmdlist_cur_nod_addrh_nml_dbg' declare */
+
+/* part 'dpu_cmdlist_cont_addrh_nml' declare --> */
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_0   0x2c0
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_1   0x2c4
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_2   0x2c8
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_3   0x2cc
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_4   0x2d0
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_5   0x2d4
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_6   0x2d8
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_7   0x2dc
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_8   0x2e0
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_9   0x2e4
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_10  0x2e8
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_11  0x2ec
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_12  0x2f0
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_13  0x2f4
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_14  0x2f8
+#define DPU_CMDLIST_CONT_ADDRH_NML_BASE_15  0x2fc
+/* part 'dpu_cmdlist_cont_addrh_nml' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRH_NML_7(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRH_NML_7_CMDLIST_CH_CONT_ADDRH_NML_7_SHIFT 0
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_CONT_ADDRH_NML_7_CMDLIST_CH_CONT_ADDRH_NML_7_MASK  0x0000007f /* cmdlist_ch_cont_addrh_nml_7, RW, 7 bit */
+/* <--- part 'dpu_cmdlist_cont_addrh_nml' declare */
+
+/* part 'dpu_cmdlist_pend_clr_sec' declare --> */
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_0   0x4f0
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_1   0x4f4
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_2   0x4f8
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_3   0x4fc
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_4   0x500
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_5   0x504
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_6   0x508
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_7   0x50c
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_8   0x510
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_9   0x514
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_10  0x518
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_11  0x51c
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_12  0x520
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_13  0x524
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_14  0x528
+#define DPU_CMDLIST_PEND_CLR_SEC_BASE_15  0x52c
+/* part 'dpu_cmdlist_pend_clr_sec' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_PEND_CLR_SEC_4(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_PEND_CLR_SEC_4_CMDLIST_PEND_CLR_SEC_4_SHIFT 0 /* cmdlist_pend_clr_sec_4, W1P, 1 bit */
+/* <--- part 'dpu_cmdlist_pend_clr_sec' declare */
+
+/* part 'dpu_cmdlist_pend_clr_nml' declare --> */
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_0   0x530
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_1   0x534
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_2   0x538
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_3   0x53c
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_4   0x540
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_5   0x544
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_6   0x548
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_7   0x54c
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_8   0x550
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_9   0x554
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_10  0x558
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_11  0x55c
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_12  0x560
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_13  0x564
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_14  0x568
+#define DPU_CMDLIST_PEND_CLR_NML_BASE_15  0x56c
+/* part 'dpu_cmdlist_pend_clr_nml' defines */
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_PEND_CLR_NML_7(base)                 base + 0x00
+#define DPU_CMDLIST_TOP_DPU_CMDLIST_PEND_CLR_NML_7_CMDLIST_PEND_CLR_NML_7_SHIFT 0 /* cmdlist_pend_clr_nml_7, W1P, 1 bit */
+/* <--- part 'dpu_cmdlist_pend_clr_nml' declare */
+
+
+/**
+  * @union       dpu_cmdlist_top_reg_default_ns_t
+  * @address     0x0000
+  * @brief       reg default non-secure
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reg_default_ns :  1; /* W1P, reset: 0x0, Write 1 clr all NS reg */
+        unsigned int reserved_0     : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_reg_default_ns_t;
+/**
+  * @union       dpu_cmdlist_top_reg_default_se_t
+  * @address     0x0004
+  * @brief       reg default secure
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reg_default_se :  1; /* W1P, reset: 0x0, Write 1 clr all AS/CS reg */
+        unsigned int reserved_0     : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_reg_default_se_t;
+/**
+  * @union       dpu_cmdlist_top_reload_en_ns_t
+  * @address     0x000c
+  * @brief       shadow enable reg,NS
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int force_update_en :  1; /* RW, reset: 0x0, force realod register,for debug */
+        unsigned int vsync_update_en :  1; /* RW, reset: 0x1, reaload register once a frame */
+        unsigned int shadow_read_en  :  1; /* RW, reset: 0x0, read shadow register sel */
+        unsigned int reserved_0      : 29; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_reload_en_ns_t;
+/**
+  * @union       dpu_cmdlist_top_reload_en_se_t
+  * @address     0x0010
+  * @brief       sdw_enable_reg,AS
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int force_update_en_se :  1; /* RW, reset: 0x0, force realod as/cs register,for debug */
+        unsigned int vsync_update_en_se :  1; /* RW, reset: 0x1, reaload as/cs register once a frame */
+        unsigned int shadow_read_en_se  :  1; /* RW, reset: 0x0, read as/cs shadow register sel */
+        unsigned int reserved_0         : 29; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_reload_en_se_t;
+/**
+  * @union       dpu_cmdlist_top_force_pulse_t
+  * @address     0x0014
+  * @brief       force update pulse,NS
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int force_update_pulse :  1; /* W1P, reset: 0x0, pulse.force reload ns register */
+        unsigned int reserved_0         : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_force_pulse_t;
+/**
+  * @union       dpu_cmdlist_top_force_pulse_se_t
+  * @address     0x0018
+  * @brief       force update pulse,AS
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int force_update_pulse_se :  1; /* W1P, reset: 0x0, pulse.force reload cs/as register */
+        unsigned int reserved_0            : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_force_pulse_se_t;
+/**
+  * @union       dpu_cmdlist_top_secu_en_t
+  * @address     0x001c
+  * @brief       CS secure enable
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int secu_en    :  1; /* RW, reset: 0x0, CS寄存器切换安全bit位 */
+        unsigned int reserved_0 : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_secu_en_t;
+/**
+  * @union       dpu_cmdlist_top_lbus_err_irq_int_raw_t
+  * @address     0x0020
+  * @brief       一级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x20:lbus_err_irq_raw,W1C，复位值为0 0x24:lbus_err_irq_force,W1P，复位值为0 0x28:lbus_err_irq_mask,RW，复位值为1 0x2c:lbus_err_irq_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步； RFMS4-Raw status Register\n set when event \n clear raw when write 1
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int lbus_err_int_raw :  1; /* W1C, reset: 0x0, 非安全访问安全寄存器的lbus error中断 raw, default 0 */
+        unsigned int reserved_0       : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_lbus_err_irq_int_raw_t;
+/**
+  * @union       dpu_cmdlist_top_lbus_err_irq_int_force_t
+  * @address     0x0024
+  * @brief       一级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x20:lbus_err_irq_raw,W1C，复位值为0 0x24:lbus_err_irq_force,W1P，复位值为0 0x28:lbus_err_irq_mask,RW，复位值为1 0x2c:lbus_err_irq_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步； RFMS4-Force Register\n for SW debug use \n write 1 set raw
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int lbus_err_int_raw :  1; /* W1S, reset: 0x0, 非安全访问安全寄存器的lbus error中断 force, write 1 set, debug use */
+        unsigned int reserved_0       : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_lbus_err_irq_int_force_t;
+/**
+  * @union       dpu_cmdlist_top_lbus_err_irq_int_mask_t
+  * @address     0x0028
+  * @brief       一级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x20:lbus_err_irq_raw,W1C，复位值为0 0x24:lbus_err_irq_force,W1P，复位值为0 0x28:lbus_err_irq_mask,RW，复位值为1 0x2c:lbus_err_irq_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步； RFMS4-Mask Register\n1: int off\n0: int open\n default 1, int off
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int lbus_err_int_mask :  1; /* RW, reset: 0x1, 非安全访问安全寄存器的lbus error中断 mask, default 1, int off */
+        unsigned int reserved_0        : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_lbus_err_irq_int_mask_t;
+/**
+  * @union       dpu_cmdlist_top_lbus_err_irq_int_status_t
+  * @address     0x002c
+  * @brief       一级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x20:lbus_err_irq_raw,W1C，复位值为0 0x24:lbus_err_irq_force,W1P，复位值为0 0x28:lbus_err_irq_mask,RW，复位值为1 0x2c:lbus_err_irq_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步； RFMS4-status Register\n status = raw && (!mask)
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int lbus_err_int_status :  1; /* RO, reset: 0x0, 非安全访问安全寄存器的lbus error中断 stauts default 0 */
+        unsigned int reserved_0          : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_lbus_err_irq_int_status_t;
+/**
+  * @union       dpu_cmdlist_top_lbus_err_int_addr_t
+  * @address     0x0030
+  * @brief       首次lbus_err中断触发时记录的错误地址
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int lbus_err_int_addr : 32; /* HSRW, reset: 0x00000000, 首次lbus_err中断触发时记录的错误地址,\n仅记录cmdlist的第一次访问错误 */
+    } reg;
+} dpu_cmdlist_top_lbus_err_int_addr_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrl_sec_t
+  * @address     0x0040
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch0_start_addrl_sec : 28; /* RW, reset: 0x0000000, 安全\ncmdlist通道的存储命令数据的起始地址bit31~bit4(低4bit固定为0)\n读取shadow寄存器时，在工作过程中是指正在读取的地址，而不是一开始配置的基地址\n生效位置会在对应scene_clt reload时硬件内部寄存 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrl_sec_t
+  * @address     0x0044
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch1_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrl_sec_t
+  * @address     0x0048
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch2_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrl_sec_t
+  * @address     0x004c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch3_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrl_sec_t
+  * @address     0x0050
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch4_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrl_sec_t
+  * @address     0x0054
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch5_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrl_sec_t
+  * @address     0x0058
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch6_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrl_sec_t
+  * @address     0x005c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch7_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrl_sec_t
+  * @address     0x0060
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch8_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrl_sec_t
+  * @address     0x0064
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch9_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrl_sec_t
+  * @address     0x0068
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch10_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrl_sec_t
+  * @address     0x006c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch11_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrl_sec_t
+  * @address     0x0070
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch12_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrl_sec_t
+  * @address     0x0074
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch13_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrl_sec_t
+  * @address     0x0078
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch14_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrl_sec_t
+  * @address     0x007c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch15_start_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrh_sec_t
+  * @address     0x0080
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_start_addrh_sec :  7; /* RW, reset: 0x00, 安全\ncmdlist通道的存储命令数据的起始地址高7bit\n生效位置会在对应scene_clt reload时硬件内部寄存 */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrh_sec_t
+  * @address     0x0084
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrh_sec_t
+  * @address     0x0088
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrh_sec_t
+  * @address     0x008c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrh_sec_t
+  * @address     0x0090
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrh_sec_t
+  * @address     0x0094
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrh_sec_t
+  * @address     0x0098
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrh_sec_t
+  * @address     0x009c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrh_sec_t
+  * @address     0x00a0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrh_sec_t
+  * @address     0x00a4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrh_sec_t
+  * @address     0x00a8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch10_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrh_sec_t
+  * @address     0x00ac
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch11_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrh_sec_t
+  * @address     0x00b0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch12_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrh_sec_t
+  * @address     0x00b4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch13_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrh_sec_t
+  * @address     0x00b8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch14_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrh_sec_t
+  * @address     0x00bc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch15_start_addrh_sec :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en0_t
+  * @address     0x00c0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_sec_nod_en :  1; /* RW, reset: 0x0, [0]指示当前帧cmdlist通道第一个节点为安全nod节点 */
+        unsigned int cmdlist_ch0_user_id    : 15; /* RW, reset: 0x0000, [15:3] rsvd\n[2]安全nod访问SLC空间还是DDR空间(也指示第一个nod为安全时的存放位置特性)约束安全nod仅可单独存储在SLC/DDR内，不可SLC和DDR同时存储\n   为1访问SLC\n   为0访问DDR\n[1]rsvd tid 0 nd */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en0_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en1_t
+  * @address     0x00c4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch1_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en1_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en2_t
+  * @address     0x00c8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch2_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en2_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en3_t
+  * @address     0x00cc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch3_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en3_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en4_t
+  * @address     0x00d0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch4_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en4_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en5_t
+  * @address     0x00d4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch5_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en5_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en6_t
+  * @address     0x00d8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch6_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en6_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en7_t
+  * @address     0x00dc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch7_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en7_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en8_t
+  * @address     0x00e0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch8_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en8_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en9_t
+  * @address     0x00e4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch9_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0             : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en9_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en10_t
+  * @address     0x00e8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch10_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch10_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0              : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en10_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en11_t
+  * @address     0x00ec
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch11_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch11_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0              : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en11_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en12_t
+  * @address     0x00f0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch12_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch12_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0              : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en12_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en13_t
+  * @address     0x00f4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch13_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch13_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0              : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en13_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en14_t
+  * @address     0x00f8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch14_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch14_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0              : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en14_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_sec_nod_en15_t
+  * @address     0x00fc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch15_sec_nod_en :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch15_user_id    : 15; /* RW, reset: 0x0000,  */
+        unsigned int reserved_0              : 16; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_sec_nod_en15_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrl_nml_t
+  * @address     0x0180
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch0_start_addrl_nml : 28; /* RW, reset: 0x0000000, 非安全\ncmdlist通道的存储命令数据的起始地址bit31~bit4(低4bit固定为0)\n读取shadow寄存器时，在工作过程中是指正在读取的地址，而不是一开始配置的基地址\n生效位置会在对应scene_clt reload时硬件内部寄存 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrl_nml_t
+  * @address     0x0184
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch1_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrl_nml_t
+  * @address     0x0188
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch2_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrl_nml_t
+  * @address     0x018c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch3_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrl_nml_t
+  * @address     0x0190
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch4_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrl_nml_t
+  * @address     0x0194
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch5_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrl_nml_t
+  * @address     0x0198
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch6_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrl_nml_t
+  * @address     0x019c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch7_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrl_nml_t
+  * @address     0x01a0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch8_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrl_nml_t
+  * @address     0x01a4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch9_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrl_nml_t
+  * @address     0x01a8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch10_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrl_nml_t
+  * @address     0x01ac
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch11_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrl_nml_t
+  * @address     0x01b0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch12_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrl_nml_t
+  * @address     0x01b4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch13_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrl_nml_t
+  * @address     0x01b8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch14_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrl_nml_t
+  * @address     0x01bc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                   :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch15_start_addrl_nml : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrl_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrh_nml_t
+  * @address     0x01c0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_start_addrh_nml :  7; /* RW, reset: 0x00, 非安全\ncmdlist通道的存储命令数据的起始地址高7bit\n生效位置会在对应scene_clt reload时硬件内部寄存 */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrh_nml_t
+  * @address     0x01c4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrh_nml_t
+  * @address     0x01c8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrh_nml_t
+  * @address     0x01cc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrh_nml_t
+  * @address     0x01d0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrh_nml_t
+  * @address     0x01d4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrh_nml_t
+  * @address     0x01d8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrh_nml_t
+  * @address     0x01dc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrh_nml_t
+  * @address     0x01e0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrh_nml_t
+  * @address     0x01e4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                  : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrh_nml_t
+  * @address     0x01e8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch10_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrh_nml_t
+  * @address     0x01ec
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch11_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrh_nml_t
+  * @address     0x01f0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch12_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrh_nml_t
+  * @address     0x01f4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch13_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrh_nml_t
+  * @address     0x01f8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch14_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrh_nml_t
+  * @address     0x01fc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch15_start_addrh_nml :  7; /* RW, reset: 0x00,  */
+        unsigned int reserved_0                   : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_sta_addrh_nml_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en0_t
+  * @address     0x0200
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_slc_1st_nml :  1; /* RW, reset: 0x0, 指示第一个nod为非安全时的存放位置特性\n   为1访问SLC\n   为0访问DDR */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch0_group_sel   :  1; /* RW, reset: 0x0, 软件分配当前cmdlist配置通道数据那组\n1:group1\n0:gropu0 */
+        unsigned int cmdlist_ch0_y_first     : 17; /* RW, reset: 0x00000, 第0图层左上角起始Y坐标（cpu配置）\ncmps的起始点为0,作为第一级仲裁固定优先级 */
+        unsigned int cmdlist_ch0_partid_ddr  :  5; /* RW, reset: 0x00, [4:0]访问ddr时的partid，[4]必须tid为1 */
+        unsigned int cmdlist_ch0_partid_slc  :  5; /* RW, reset: 0x00, [4:0]访问slc时的partid，[4]必须tid为1 */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en0_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en1_t
+  * @address     0x0204
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch1_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch1_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch1_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch1_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en1_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en2_t
+  * @address     0x0208
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch2_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch2_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch2_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch2_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en2_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en3_t
+  * @address     0x020c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch3_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch3_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch3_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch3_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en3_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en4_t
+  * @address     0x0210
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch4_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch4_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch4_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch4_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en4_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en5_t
+  * @address     0x0214
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch5_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch5_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch5_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch5_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en5_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en6_t
+  * @address     0x0218
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch6_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch6_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch6_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch6_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en6_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en7_t
+  * @address     0x021c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch7_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch7_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch7_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch7_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en7_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en8_t
+  * @address     0x0220
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch8_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch8_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch8_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch8_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en8_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en9_t
+  * @address     0x0224
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0              :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch9_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch9_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch9_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch9_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1              :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en9_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en10_t
+  * @address     0x0228
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch10_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0               :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch10_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch10_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch10_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch10_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1               :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en10_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en11_t
+  * @address     0x022c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch11_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0               :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch11_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch11_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch11_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch11_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1               :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en11_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en12_t
+  * @address     0x0230
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch12_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0               :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch12_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch12_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch12_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch12_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1               :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en12_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en13_t
+  * @address     0x0234
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch13_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0               :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch13_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch13_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch13_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch13_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1               :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en13_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en14_t
+  * @address     0x0238
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch14_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0               :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch14_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch14_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch14_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch14_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1               :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en14_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_nml_nod_en15_t
+  * @address     0x023c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch15_slc_1st_nml :  1; /* RW, reset: 0x0,  */
+        unsigned int reserved_0               :  1; /* NA, Reserved */
+        unsigned int cmdlist_ch15_group_sel   :  1; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch15_y_first     : 17; /* RW, reset: 0x00000,  */
+        unsigned int cmdlist_ch15_partid_ddr  :  5; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch15_partid_slc  :  5; /* RW, reset: 0x00,  */
+        unsigned int reserved_1               :  2; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_nml_nod_en15_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_feature_t
+  * @address     0x0240
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_arcache  :  4; /* RW, reset: 0x0, cmdlist channel archache */
+        unsigned int cmdlist_ch0_arqos    :  4; /* RW, reset: 0xe, cmdlist channel arqos */
+        unsigned int cmdlist_ch0_arregion :  4; /* RW, reset: 0x0, cmdlist channel arregion */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch0_osd_dep  :  4; /* RW, reset: 0xf, cmdlist channel outstanding depth */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_feature_t
+  * @address     0x0244
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch1_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch1_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch1_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_feature_t
+  * @address     0x0248
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch2_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch2_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch2_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_feature_t
+  * @address     0x024c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch3_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch3_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch3_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_feature_t
+  * @address     0x0250
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch4_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch4_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch4_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_feature_t
+  * @address     0x0254
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch5_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch5_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch5_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_feature_t
+  * @address     0x0258
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch6_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch6_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch6_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_feature_t
+  * @address     0x025c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch7_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch7_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch7_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_feature_t
+  * @address     0x0260
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch8_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch8_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch8_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_feature_t
+  * @address     0x0264
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch9_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch9_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0           : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch9_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1           :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_feature_t
+  * @address     0x0268
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch10_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch10_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch10_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0            : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch10_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1            :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_feature_t
+  * @address     0x026c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch11_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch11_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch11_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0            : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch11_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1            :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_feature_t
+  * @address     0x0270
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch12_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch12_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch12_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0            : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch12_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1            :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_feature_t
+  * @address     0x0274
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch13_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch13_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch13_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0            : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch13_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1            :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_feature_t
+  * @address     0x0278
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch14_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch14_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch14_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0            : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch14_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1            :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_feature_t
+  * @address     0x027c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch15_arcache  :  4; /* RW, reset: 0x0,  */
+        unsigned int cmdlist_ch15_arqos    :  4; /* RW, reset: 0xe,  */
+        unsigned int cmdlist_ch15_arregion :  4; /* RW, reset: 0x0,  */
+        unsigned int reserved_0            : 13; /* NA, Reserved */
+        unsigned int cmdlist_ch15_osd_dep  :  4; /* RW, reset: 0xf,  */
+        unsigned int reserved_1            :  3; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_y_other_t
+  * @address     0x0300
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_y_other : 17; /* RW, reset: 0x00000, 除第0图层后的其他图层左上角Y坐标(需要一个图层一个nod)，cmdlist配置 */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_y_other_t
+  * @address     0x0304
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_y_other_t
+  * @address     0x0308
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_y_other_t
+  * @address     0x030c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_y_other_t
+  * @address     0x0310
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_y_other_t
+  * @address     0x0314
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_y_other_t
+  * @address     0x0318
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_y_other_t
+  * @address     0x031c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_y_other_t
+  * @address     0x0320
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_y_other_t
+  * @address     0x0324
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_y_other : 17; /* RW, reset: 0x00000,  */
+        unsigned int reserved_0          : 15; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_y_other_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_axi_bus_feature_t
+  * @address     0x0340
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_burst_len        :  5; /* RW, reset: 0x07, burstLen-1 */
+        unsigned int axi_port_sel             :  2; /* RW, reset: 0x0, 只用axi0，此bit实际在硬件中没用 */
+        unsigned int onl_arb_ratio            :  3; /* RW, reset: 0x0, 当online请求和offline请求同时有效时，两者授权比例\n0: onl : offl = 1:1\n1: onl : offl = 2:1\n2：onl ：offl = 3:1\n…\n7: onl: offl = 8:1 */
+        unsigned int reorder_burst_split_en   :  1; /* RW, reset: 0x1, 0：关闭burst请求拆分；1：使能burst请求拆分 */
+        unsigned int reorder_burst_split_mode :  1; /* RW, reset: 0x0, 0:128byte为边界拆分；1:256byte为边界还分 */
+        unsigned int reorder_osd_num          :  6; /* RW, reset: 0x1f, 经split后的osd：0~31,为实际osd减1（低5bit有效） */
+        unsigned int reserved_0               : 14; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_axi_bus_feature_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_clr_timeout_th_t
+  * @address     0x0344
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0             : 16; /* NA, Reserved */
+        unsigned int cmdlist_clr_timeout_th : 16; /* RW, reset: 0x3fff, cmdlist_clr_timeout 阈值 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_clr_timeout_th_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_base_addrl_sec_t
+  * @address     0x0570
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch0_base_addrl_sec : 28; /* RW, reset: 0x0000000, 安全\ncmdlist通道的存储命令数据的起始地址bit31~bit4(低4bit固定为0)\n读取shadow寄存器时，在工作过程中是指正在读取的地址，而不是一开始配置的基地址\n生效位置会在对应scene_clt reload时硬件内部寄存 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_base_addrl_sec_t
+  * @address     0x0574
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch1_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_base_addrl_sec_t
+  * @address     0x0578
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch2_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_base_addrl_sec_t
+  * @address     0x057c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch3_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_base_addrl_sec_t
+  * @address     0x0580
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch4_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_base_addrl_sec_t
+  * @address     0x0584
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch5_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_base_addrl_sec_t
+  * @address     0x0588
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch6_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_base_addrl_sec_t
+  * @address     0x058c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch7_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_base_addrl_sec_t
+  * @address     0x0590
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch8_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_base_addrl_sec_t
+  * @address     0x0594
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                 :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch9_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_base_addrl_sec_t
+  * @address     0x0598
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch10_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_base_addrl_sec_t
+  * @address     0x059c
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch11_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_base_addrl_sec_t
+  * @address     0x05a0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch12_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_base_addrl_sec_t
+  * @address     0x05a4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch13_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_base_addrl_sec_t
+  * @address     0x05a8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch14_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_base_addrl_sec_t
+  * @address     0x05ac
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                  :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch15_base_addrl_sec : 28; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_base_addrl_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch0_base_addrh_sec_t
+  * @address     0x05b0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch0_base_addrh_sec  :  7; /* RW, reset: 0x00, 安全寄存器存储空间的base地址 */
+        unsigned int cmdlist_ch0_addr_offset_sec : 25; /* RW, reset: 0x0000000, 安全寄存器存储空间的offset，16B对齐，每笔单位16B,最大偏移空间为32M */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch0_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch1_base_addrh_sec_t
+  * @address     0x05b4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch1_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch1_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch1_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch2_base_addrh_sec_t
+  * @address     0x05b8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch2_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch2_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch2_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch3_base_addrh_sec_t
+  * @address     0x05bc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch3_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch3_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch3_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch4_base_addrh_sec_t
+  * @address     0x05c0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch4_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch4_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch4_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch5_base_addrh_sec_t
+  * @address     0x05c4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch5_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch5_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch5_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch6_base_addrh_sec_t
+  * @address     0x05c8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch6_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch6_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch6_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch7_base_addrh_sec_t
+  * @address     0x05cc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch7_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch7_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch7_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch8_base_addrh_sec_t
+  * @address     0x05d0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch8_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch8_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch8_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch9_base_addrh_sec_t
+  * @address     0x05d4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch9_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch9_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch9_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch10_base_addrh_sec_t
+  * @address     0x05d8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch10_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch10_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch10_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch11_base_addrh_sec_t
+  * @address     0x05dc
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch11_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch11_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch11_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch12_base_addrh_sec_t
+  * @address     0x05e0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch12_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch12_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch12_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch13_base_addrh_sec_t
+  * @address     0x05e4
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch13_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch13_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch13_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch14_base_addrh_sec_t
+  * @address     0x05e8
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch14_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch14_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch14_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch15_base_addrh_sec_t
+  * @address     0x05ec
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch15_base_addrh_sec  :  7; /* RW, reset: 0x00,  */
+        unsigned int cmdlist_ch15_addr_offset_sec : 25; /* RW, reset: 0x0000000,  */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch15_base_addrh_sec_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int0_int_raw_t
+  * @address     0x0610
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Raw status Register\n set when event \n clear raw when write 1
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_strb_err_ints_raw   : 16; /* W1C, reset: 0x0000, [15:2]rsvd\n[1]传输到group1的cmdlist通道中 nod strb设置错误\n[0]传输到group0的cmdlist通道中 nod strb设置错误 raw, default 0 */
+        unsigned int cmdlist_ch_clr_timeout_ints_raw : 16; /* W1C, reset: 0x0000, cmdlist channel clear timeout raw, default 0 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int0_int_raw_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int0_int_force_t
+  * @address     0x0614
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Force Register\n for SW debug use \n write 1 set raw
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_strb_err_ints_raw   : 16; /* W1S, reset: 0x0000, [15:2]rsvd\n[1]传输到group1的cmdlist通道中 nod strb设置错误\n[0]传输到group0的cmdlist通道中 nod strb设置错误 force, write 1 set, debug use */
+        unsigned int cmdlist_ch_clr_timeout_ints_raw : 16; /* W1S, reset: 0x0000, cmdlist channel clear timeout force, write 1 set, debug use */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int0_int_force_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int0_int_mask_t
+  * @address     0x0618
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Mask Register\n1: int off\n0: int open\n default 1, int off
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_strb_err_ints_mask   : 16; /* RW, reset: 0xffff, [15:2]rsvd\n[1]传输到group1的cmdlist通道中 nod strb设置错误\n[0]传输到group0的cmdlist通道中 nod strb设置错误 mask, default 1, int off */
+        unsigned int cmdlist_ch_clr_timeout_ints_mask : 16; /* RW, reset: 0xffff, cmdlist channel clear timeout mask, default 1, int off */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int0_int_mask_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int0_int_status_t
+  * @address     0x061c
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-status Register\n status = raw && (!mask)
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_strb_err_ints_status   : 16; /* RO, reset: 0x0000, [15:2]rsvd\n[1]传输到group1的cmdlist通道中 nod strb设置错误\n[0]传输到group0的cmdlist通道中 nod strb设置错误 stauts default 0 */
+        unsigned int cmdlist_ch_clr_timeout_ints_status : 16; /* RO, reset: 0x0000, cmdlist channel clear timeout stauts default 0 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int0_int_status_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int1_int_raw_t
+  * @address     0x0620
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Raw status Register\n set when event \n clear raw when write 1
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_burst_len_err_ints_raw : 16; /* W1C, reset: 0x0000, burst_len配置错误 raw, default 0 */
+        unsigned int cmdlist_nod_type_err_ints_raw      : 16; /* W1C, reset: 0x0000, nod_type错误 raw, default 0 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int1_int_raw_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int1_int_force_t
+  * @address     0x0624
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Force Register\n for SW debug use \n write 1 set raw
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_burst_len_err_ints_raw : 16; /* W1S, reset: 0x0000, burst_len配置错误 force, write 1 set, debug use */
+        unsigned int cmdlist_nod_type_err_ints_raw      : 16; /* W1S, reset: 0x0000, nod_type错误 force, write 1 set, debug use */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int1_int_force_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int1_int_mask_t
+  * @address     0x0628
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Mask Register\n1: int off\n0: int open\n default 1, int off
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_burst_len_err_ints_mask : 16; /* RW, reset: 0xffff, burst_len配置错误 mask, default 1, int off */
+        unsigned int cmdlist_nod_type_err_ints_mask      : 16; /* RW, reset: 0xffff, nod_type错误 mask, default 1, int off */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int1_int_mask_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int1_int_status_t
+  * @address     0x062c
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-status Register\n status = raw && (!mask)
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_burst_len_err_ints_status : 16; /* RO, reset: 0x0000, burst_len配置错误 stauts default 0 */
+        unsigned int cmdlist_nod_type_err_ints_status      : 16; /* RO, reset: 0x0000, nod_type错误 stauts default 0 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int1_int_status_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int2_int_raw_t
+  * @address     0x0630
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Raw status Register\n set when event \n clear raw when write 1
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_addr_err_ints_raw      : 16; /* W1C, reset: 0x0000, 未按16B对齐 raw, default 0 */
+        unsigned int cmdlist_nxt_secu_addr_err_ints_raw : 16; /* W1C, reset: 0x0000, 下个nod为安全节点时，设置的nod addr超出安全地址空间，报错，或设置访问的scl_sel不符合安全节点存储位置。 raw, default 0 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int2_int_raw_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int2_int_force_t
+  * @address     0x0634
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Force Register\n for SW debug use \n write 1 set raw
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_addr_err_ints_raw      : 16; /* W1S, reset: 0x0000, 未按16B对齐 force, write 1 set, debug use */
+        unsigned int cmdlist_nxt_secu_addr_err_ints_raw : 16; /* W1S, reset: 0x0000, 下个nod为安全节点时，设置的nod addr超出安全地址空间，报错，或设置访问的scl_sel不符合安全节点存储位置。 force, write 1 set, debug use */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int2_int_force_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int2_int_mask_t
+  * @address     0x0638
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-Mask Register\n1: int off\n0: int open\n default 1, int off
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_addr_err_ints_mask      : 16; /* RW, reset: 0xffff, 未按16B对齐 mask, default 1, int off */
+        unsigned int cmdlist_nxt_secu_addr_err_ints_mask : 16; /* RW, reset: 0xffff, 下个nod为安全节点时，设置的nod addr超出安全地址空间，报错，或设置访问的scl_sel不符合安全节点存储位置。 mask, default 1, int off */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int2_int_mask_t;
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_err_int2_int_status_t
+  * @address     0x063c
+  * @brief        二级中断EINTR4，会自动生成int_raw、int_force、int_mask、int_status寄存器 0x0:rdma_dbg_int_raw,W1C，复位值为0 0x4:rdma_dbg_int_force,W1P，复位值为0 0x8:rdma_dbg_int_mask,RW，复位值为1 0xc:rdma_dbg_int_status,RO，复位值为0 int_force和int_raw同时操作一个raw寄存器； int_mask为1为关闭中断，为0为打开中断 一级中断输入信号为脉冲，且域regfile的时钟域和复位域同步；  RFMS4-status Register\n status = raw && (!mask)
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_addr_err_ints_status      : 16; /* RO, reset: 0x0000, 未按16B对齐 stauts default 0 */
+        unsigned int cmdlist_nxt_secu_addr_err_ints_status : 16; /* RO, reset: 0x0000, 下个nod为安全节点时，设置的nod addr超出安全地址空间，报错，或设置访问的scl_sel不符合安全节点存储位置。 stauts default 0 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_err_int2_int_status_t;
+/**
+  * @union       dpu_cmdlist_top_dbg_t
+  * @address     0x0670
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_top_dbg : 32; /* RO, reset: 0x00000331, [11:10]almost1_full,almost0_full,group ram数据将满指示\n[9:8]almost1_empty,almost0_empty,group ram数据将空指示\n[7:6]afifo1_full,afifo0_full,group afifo数据满指示\n[5:4]afifo1_empty,afifo0_empty,group afifo数据空指示\n[3:2]cmdlist_lbus_ce,cmdlist_lbus_ack ,LBUS配置口握手\n[1:0]cmdlist_arvalid,cmdlist_arready  ,总线请求握手信号 */
+    } reg;
+} dpu_cmdlist_top_dbg_t;
+
+/*part 'dpu_cmdlist_cont_addrh_sec' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cont_addrh_sec_t
+  * @address     0x0140
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch_cont_addrh_sec :  7; /* RW, reset: 0x00, 安全，cmdlist ch的continue地址的高位 */
+        unsigned int reserved_0                : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cont_addrh_sec_t;
+/*<-- part 'dpu_cmdlist_cont_addrh_sec' end*/
+
+/*part 'dpu_cmdlist_ch_dbg' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_ch_dbg_t
+  * @address     0x0650
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch_dbg0 : 16; /* RO, reset: 0x0011, ch0-2-4-6-8-10-12-14\n[15]nml_nod_rd 1:正在读取非安全节点，0：正在读取安全节点\n[14:11]osd_cnt[3:0], 当前通道osd值\n[10]ch_clr,      当前ch清零请求\n[9]ch_clr_ack,  当前ch清零应答\n[8]last_nod,   最后一个节点指示\n[7:4]  nod_cs[3:0],节点内读取阶段状态\n            1：IDLE状态\n           10：读取第一笔数据状态\n          100：读取非第一笔数据状态\n         1000：等待osd空间释放读取下一笔数据状态\n[3:0]\n       ch_cs[3:0]}对应ch内部状态机的状态，\n           1：IDLE状态，\n          10：读节点数据状态，\n         100：等待事件状态，\n        1000：pend节点到来状态 */
+        unsigned int cmdlist_ch_dbg1 : 16; /* RO, reset: 0x0011, ch1-3-5-7-9-11-13-15\n[15]nml_nod_rd 1:正在读取非安全节点，0：正在读取安全节点\n[14：11]osd_cnt[3:0], 当前通道osd值\n[10]ch_clr,      当前ch清零请求\n[9]ch_clr_ack,  当前ch清零应答\n[8]last_nod,   最后一个节点指示\n[7:4]  nod_cs[3:0],节点内读取阶段状态\n            1：IDLE状态\n           10：读取第一笔数据状态\n          100：读取非第一笔数据状态\n         1000：等待osd空间释放读取下一笔数据状态\n[3:0]\n       ch_cs[3:0]}对应ch内部状态机的状态，\n           1：IDLE状态，\n          10：读节点数据状态，\n         100：等待事件状态，\n        1000：pend节点到来状态 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_ch_dbg_t;
+/*<-- part 'dpu_cmdlist_ch_dbg' end*/
+
+/*part 'dpu_cmdlist_cur_nod_addrh_sec_dbg' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrh_sec_dbg_t
+  * @address     0x0740
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_cur_nod_addrh_sec_dbg :  7; /* RO, reset: 0x00, 当前通道正在读取nod的addr地址 */
+        unsigned int reserved_0                    : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrh_sec_dbg_t;
+/*<-- part 'dpu_cmdlist_cur_nod_addrh_sec_dbg' end*/
+
+/*part 'dpu_cmdlist_cont_addrl_sec' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cont_addrl_sec_t
+  * @address     0x0100
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch_cont_addrl_sec : 28; /* RW, reset: 0x0000000, 安全，cmdlist ch的continue节点地址 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cont_addrl_sec_t;
+/*<-- part 'dpu_cmdlist_cont_addrl_sec' end*/
+
+/*part 'dpu_cmdlist_cur_nod_addrl_sec_dbg' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrl_sec_dbg_t
+  * @address     0x0700
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                    :  4; /* NA, Reserved */
+        unsigned int cmdlist_cur_nod_addrl_sec_dbg : 28; /* RO, reset: 0x0000000, 当前通道正在读取nod的addr地址 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrl_sec_dbg_t;
+/*<-- part 'dpu_cmdlist_cur_nod_addrl_sec_dbg' end*/
+
+/*part 'dpu_cmdlist_cur_nod_addrl_nml_dbg' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrl_nml_dbg_t
+  * @address     0x0680
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_nod_cnt_dbg           :  4; /* RO, reset: 0x0, 当前通道正在完成第几个nod的读取(安全nod和非安全nod的串联个数)，从0开始计数，下帧开始时清除，或者表示已经完成几个nod的读取 */
+        unsigned int cmdlist_cur_nod_addrl_nml_dbg : 28; /* RO, reset: 0x0000000, 当前通道正在读取nod的addr地址 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrl_nml_dbg_t;
+/*<-- part 'dpu_cmdlist_cur_nod_addrl_nml_dbg' end*/
+
+/*part 'dpu_cmdlist_event_noget_dbg' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_event_noget_dbg_t
+  * @address     0x0780
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_event_noget_dbg : 32; /* RO, reset: 0x00000000, 当前ch，当前nod正在等待的事件尚未等到的指示 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_event_noget_dbg_t;
+/*<-- part 'dpu_cmdlist_event_noget_dbg' end*/
+
+/*part 'dpu_cmdlist_cont_addrl_nml' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cont_addrl_nml_t
+  * @address     0x0280
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0                :  4; /* NA, Reserved */
+        unsigned int cmdlist_ch_cont_addrl_nml : 28; /* RW, reset: 0x0000000, 非安全，cmdlist ch的continue节点地址 */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cont_addrl_nml_t;
+/*<-- part 'dpu_cmdlist_cont_addrl_nml' end*/
+
+/*part 'dpu_cmdlist_cur_nod_addrh_nml_dbg' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrh_nml_dbg_t
+  * @address     0x06c0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_cur_nod_addrh_nml_dbg :  7; /* RO, reset: 0x00, 当前通道正在读取nod的addr地址 */
+        unsigned int reserved_0                    : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrh_nml_dbg_t;
+/*<-- part 'dpu_cmdlist_cur_nod_addrh_nml_dbg' end*/
+
+/*part 'dpu_cmdlist_cont_addrh_nml' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_cont_addrh_nml_t
+  * @address     0x02c0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_ch_cont_addrh_nml :  7; /* RW, reset: 0x00, 非安全，cmdlist ch的continue地址的高位 */
+        unsigned int reserved_0                : 25; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_cont_addrh_nml_t;
+/*<-- part 'dpu_cmdlist_cont_addrh_nml' end*/
+
+/*part 'dpu_cmdlist_pend_clr_sec' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_pend_clr_sec_t
+  * @address     0x04f0
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_pend_clr_sec :  1; /* W1P, reset: 0x0, 清除pending状态，当软件收到pend中断后配置cont_addr寄存器后，配置clr */
+        unsigned int reserved_0           : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_pend_clr_sec_t;
+/*<-- part 'dpu_cmdlist_pend_clr_sec' end*/
+
+/*part 'dpu_cmdlist_pend_clr_nml' start --> */
+/**
+  * @union       dpu_cmdlist_top_dpu_cmdlist_pend_clr_nml_t
+  * @address     0x0530
+  * @brief
+  */
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cmdlist_pend_clr_nml :  1; /* W1P, reset: 0x0, 清除pending状态，当软件收到pend中断后配置cont_addr寄存器后，配置clr */
+        unsigned int reserved_0           : 31; /* NA, reserved */
+    } reg;
+} dpu_cmdlist_top_dpu_cmdlist_pend_clr_nml_t;
+/*<-- part 'dpu_cmdlist_pend_clr_nml' end*/
+
+struct dpu_hw_cmdlist_top_common {
+  dpu_cmdlist_top_reg_default_ns_t def_ns;
+  dpu_cmdlist_top_reg_default_se_t def_se;
+  dpu_cmdlist_top_reload_en_ns_t reload_en_ns;
+  dpu_cmdlist_top_reload_en_se_t reload_en_se;
+  dpu_cmdlist_top_force_pulse_t force_pulse;
+  dpu_cmdlist_top_force_pulse_se_t force_pulse_se;
+  dpu_cmdlist_top_secu_en_t secu_en;
+};
+
+struct dpu_hw_cmdlist_top_func {
+  dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrl_sec_t cmdlist_ch_sta_addrl_sec[16];
+  dpu_cmdlist_top_dpu_cmdlist_ch0_sta_addrh_sec_t cmdlist_ch_sta_addrh_sec[16];
+  dpu_cmdlist_top_dpu_cmdlist_sec_nod_en0_t cmdlist_sec_nod_en[16];
+  dpu_cmdlist_top_dpu_cmdlist_ch0_feature_t cmdlist_ch_feature[16];
+  dpu_cmdlist_top_dpu_cmdlist_cont_addrl_nml_t cmdlist_cont_addrl_nml[16];
+  dpu_cmdlist_top_dpu_cmdlist_cont_addrh_nml_t cmdlist_cont_addrh_nml[16];
+  dpu_cmdlist_top_dpu_cmdlist_ch0_y_other_t cmdlist_ch_y_other[16];
+
+  dpu_cmdlist_top_dpu_cmdlist_axi_bus_feature_t cmdlist_axi_bus_feature;
+  dpu_cmdlist_top_dpu_cmdlist_clr_timeout_th_t cmdlist_clr_timeout_th;
+
+  dpu_cmdlist_top_dpu_cmdlist_pend_clr_sec_t cmdlist_pend_clr_sec[16];
+  dpu_cmdlist_top_dpu_cmdlist_pend_clr_nml_t cmdlist_pend_clr_nml[16];
+
+  dpu_cmdlist_top_dpu_cmdlist_ch0_base_addrl_sec_t cmdlist_ch_base_addrl_sec[16];
+  dpu_cmdlist_top_dpu_cmdlist_ch0_base_addrh_sec_t cmdlist_ch_base_addrh_sec[16];
+};
+
+struct dpu_hw_cmdlist_top_err_int0 {
+  dpu_cmdlist_top_dpu_cmdlist_err_int0_int_raw_t int_raw;
+  dpu_cmdlist_top_dpu_cmdlist_err_int0_int_force_t int_force;
+  dpu_cmdlist_top_dpu_cmdlist_err_int0_int_mask_t int_mask;
+  dpu_cmdlist_top_dpu_cmdlist_err_int0_int_status_t int_status;
+};
+
+struct dpu_hw_cmdlist_top_err_int1 {
+  dpu_cmdlist_top_dpu_cmdlist_err_int1_int_raw_t int_raw;
+  dpu_cmdlist_top_dpu_cmdlist_err_int1_int_force_t int_force;
+  dpu_cmdlist_top_dpu_cmdlist_err_int1_int_mask_t int_mask;
+  dpu_cmdlist_top_dpu_cmdlist_err_int1_int_status_t int_status;
+};
+
+struct dpu_hw_cmdlist_top_err_int2 {
+  dpu_cmdlist_top_dpu_cmdlist_err_int2_int_raw_t int_raw;
+  dpu_cmdlist_top_dpu_cmdlist_err_int2_int_force_t int_force;
+  dpu_cmdlist_top_dpu_cmdlist_err_int2_int_mask_t int_mask;
+  dpu_cmdlist_top_dpu_cmdlist_err_int2_int_status_t int_status;
+};
+
+struct dpu_hw_cmdlist_top_int {
+  struct dpu_hw_cmdlist_top_err_int0 err_int0;
+  struct dpu_hw_cmdlist_top_err_int1 err_int1;
+  struct dpu_hw_cmdlist_top_err_int2 err_int2;
+};
+
+struct dpu_hw_cmdlist_top_dbg {
+  dpu_cmdlist_top_dpu_cmdlist_ch_dbg_t ch_debug[8];
+  dpu_cmdlist_top_dbg_t top_dbg;
+  dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrl_nml_dbg_t cur_nod_addrl_nml_dbg[16];
+  dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrh_nml_dbg_t cur_nod_addrh_nml_dbg[16];
+  dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrl_sec_dbg_t cur_nod_addrl_sec_dbg[16];
+  dpu_cmdlist_top_dpu_cmdlist_cur_nod_addrh_sec_dbg_t cur_nod_addrh_sec_dbg[16];
+
+  dpu_cmdlist_top_dpu_cmdlist_event_noget_dbg_t event_noget_dbg[16];
+};
+
+struct dpu_hw_cmdlist_top_config {
+  struct dpu_hw_cmdlist_top_common common;
+
+  struct dpu_hw_cmdlist_top_func func;
+
+  struct dpu_hw_cmdlist_top_int interrupt;
+  struct dpu_hw_cmdlist_top_dbg cmdlist_top_debug;
+};
+
+#endif /* __DPU_CMDLIST_TOP_REGIF_H__ */

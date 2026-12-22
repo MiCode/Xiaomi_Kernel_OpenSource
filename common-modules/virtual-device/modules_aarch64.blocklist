@@ -1,0 +1,5 @@
+# ptp_kvm.ko should only load when the kvm hypervisor is available on the target
+blocklist ptp_kvm.ko
+blocklist vkms.ko
+# vivid should only be loaded when it needs to be used
+blocklist vivid.ko

@@ -1,0 +1,18 @@
+menu "CPU & SCHED"
+
+source "../xring-modules/drivers/cpu_sched/amu/Kconfig"
+source "../xring-modules/drivers/cpu_sched/avs/Kconfig"
+source "../xring-modules/drivers/cpu_sched/cpucfg/Kconfig"
+source "../xring-modules/drivers/cpu_sched/pmt/Kconfig"
+source "../xring-modules/drivers/cpu_sched/pmu_partid/Kconfig"
+source "../xring-modules/drivers/cpu_sched/ras/Kconfig"
+source "../xring-modules/drivers/cpu_sched/xiaomi_sched/Kconfig"
+source "../xring-modules/drivers/cpu_sched/walt/Kconfig"
+source "../xring-modules/drivers/cpu_sched/dvfs_gov/Kconfig"
+source "../xring-modules/drivers/cpu_sched/qis/Kconfig"
+source "../xring-modules/drivers/cpu_sched/mpam/Kconfig"
+source "../xring-modules/drivers/cpu_sched/touch_boost/Kconfig"
+source "../xring-modules/drivers/cpu_sched/gic_routing/Kconfig"
+source "../xring-modules/drivers/cpu_sched/lbmnt/Kconfig"
+
+endmenu

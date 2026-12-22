@@ -1,0 +1,13 @@
+obj-$(CONFIG_XRING_DW_AXI_DMA) += xring_axi_dmac.o
+
+xring_axi_dmac-objs += xring_axi_dmac_plat.o xring_dmac_dbg.o
+
+ifeq ($(CONFIG_XRING_DMA_V1), m)
+xring_axi_dmac-objs += axi_dma_v1/xring_dmac.o
+endif
+
+ifeq ($(CONFIG_XRING_DMA_V2), m)
+xring_axi_dmac-objs += axi_dma_v2/xring_dmac.o
+endif
+
+ccflags-y += -I$(KERNEL_SRC)/drivers/dma

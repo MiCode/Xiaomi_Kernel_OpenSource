@@ -1,0 +1,138 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Clock specification for X-Ring O3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ * Zhengshaobo <zhengshaobo1@xiaomi.com>
+ * Shushuai <shushuai@xiaomi.com>
+ */
+
+#include "xring_o3_vote_mng.dtsi"
+#include <dt-bindings/xring/xr-o3-clock.h>
+
+/ {
+	xr_clk: xr_clk {
+		compatible = "xring,xr-o3-ccm";
+		reg = <0x0 0xDE850000 0x0 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	peri_crgctrl: peri_crgctrl {
+		compatible = "xring,clk_peri_crgctrl";
+		reg = <0x00 0xDE850000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	hss1_crgctrl: hss1_crgctrl {
+		compatible = "xring,clk_hss1_crgctrl";
+		reg = <0x00 0xCC004000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	hss2_crgctrl: hss2_crgctrl {
+		compatible = "xring,clk_hss2_crgctrl";
+		reg = <0x00 0xC8F00000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	hss2_sub_crgctrl: hss2_sub_crgctrl {
+		compatible = "xring,clk_hss2_sub_crgctrl";
+		reg = <0x00 0xCA910000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	media1_crgctrl: media1_crgctrl {
+		compatible = "xring,clk_media1_crgctrl";
+		reg = <0x00 0xD1D84000 0x00 0x4000>;
+		#clock-cells = <1>;
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH2>;
+		vote-mng-names = "m1_mng_media1_subsys";
+		status = "disabled";
+	};
+
+	media1_ctrl: media1_ctrl {
+		compatible = "xring,clk_media1_ctrl";
+		reg = <0x00 0xD1E00000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "disabled";
+	};
+
+	media2_subchip_crgctrl: media2_subchip_crgctrl {
+		compatible = "xring,clk_m2_subchip_crgctrl";
+		reg = <0x00 0xD5F00000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "disabled";
+	};
+
+	media2_crgctrl: media2_crgctrl {
+		compatible = "xring,clk_media2_crgctrl";
+		reg = <0x00 0xD5800000 0x00 0x4000>;
+		#clock-cells = <1>;
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH2>;
+		vote-mng-names = "m1_mng_media2_subsys";
+		status = "disabled";
+	};
+
+	lms_crgctrl: lms_crgctrl {
+		compatible = "xring,clk_lms_crgctrl";
+		reg = <0x00 0xCF030000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	lpisactrl_crgctrl: lpisactrl_crgctrl {
+		compatible = "xring,clk_lpisactrl_crgctrl";
+		reg = <0x00 0xCF200000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	lpis_crgctrl: lpis_crgctrl {
+		compatible = "xring,lpis_crgctrl";
+		reg = <0x00 0xCF1FC000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	dvs_media_crgctrl: dvs_media_crgctrl {
+		compatible = "xring,clk_dvs_media_crgctrl";
+		reg = <0x00 0xDC034000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "okay";
+	};
+
+	clk_pm_monitor: clk_pm_monitor {
+		compatible = "xring,clk-pm-monitor";
+		clocks = <&xr_clk XR_CLK_PPLL0_FAKE>, <&xr_clk XR_CLK_PPLL1_FAKE>,
+			<&xr_clk XR_CLK_PPLL2_FAKE>, <&xr_clk XR_CLK_PPLL3_FAKE>,
+			<&xr_clk XR_CLK_DSI_SYS_INI>, <&xr_clk XR_CLK_PCIE_PLL>,
+			//media1_crg clocks(4)
+			<&xr_clk XR_CLK_DPU_VEU>, <&xr_clk XR_CLK_VDEC_CORE>,
+			<&xr_clk XR_CLK_MEDIA1_NOC_DATA>, <&xr_clk XR_PCLK_MEDIA1_SYS_CFG>,
+			//media2_crg clocks(7)
+			<&xr_clk XR_CLK_ISP_FUNC1_INI>, <&xr_clk XR_CLK_ISP_FUNC2_INI>,
+			<&xr_clk XR_CLK_ISP_FUNC3_INI>, <&xr_clk XR_CLK_ISP_MCU_FUNC_INI>,
+			<&xr_clk XR_CLK_M2NUB_DATA>, <&xr_clk XR_CLK_VENC_CORE>,
+			<&xr_clk XR_CLK_MEDIA2_NOC_CFG>;
+		clock-names =
+			//peri_crg clocks(6)
+			"clk_ppll0_fake", "clk_ppll1_fake",
+			"clk_ppll2_fake", "clk_ppll3_fake",
+			"clk_dsi_sys", "clk_pcie_pll",
+			//media1_crg clocks(4)
+			"clk_dpu_veu", "clk_vdec_core",
+			"aclk_media1_bus_ini", "pclk_media1_cfg_ini",
+			//media2_crg clocks(7)
+			"clk_isp_func1_ini", "clk_isp_func2_ini",
+			"clk_isp_func3_ini", "clk_isp_mcu_func_ini",
+			"clk_m2nub_data", "clk_venc_core",
+			"clk_media2_noc_cfg";
+		status = "okay";
+	};
+};

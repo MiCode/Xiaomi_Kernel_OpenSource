@@ -1,0 +1,391 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+* Copyright 2023 XiaoMi
+*
+*/
+
+#include "xring_o3.dtsi"
+#include "xring_o3_clock.dtsi"
+#include "xring_o3_reset.dtsi"
+
+#include <dt-bindings/xring/xr-o3-clock.h>
+
+&soc_bus{
+    dw_i2c0: i2c@DEA14000 {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA14000 0x0 0x4000>;
+        interrupts = <GIC_SPI 127 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C0>, <&xr_clk XR_CLK_I2C0>;
+        clock-names = "pclk_i2c0", "clk_i2c0";
+        resets = <&peri_rst XR_PERI_PRST_I2C0>, <&peri_rst XR_PERI_RST_I2C0>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c1: i2c@DEA18000 {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA18000 0x0 0x4000>;
+        interrupts = <GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C1>, <&xr_clk XR_CLK_I2C1>;
+        clock-names = "pclk_i2c1", "clk_i2c1";
+        resets = <&peri_rst XR_PERI_PRST_I2C1>, <&peri_rst XR_PERI_RST_I2C1>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c2: i2c@DEA1C000 {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA1C000 0x0 0x4000>;
+        interrupts = <GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C2>, <&xr_clk XR_CLK_I2C2>;
+        clock-names = "pclk_i2c2", "clk_i2c2";
+        resets = <&peri_rst XR_PERI_PRST_I2C2>, <&peri_rst XR_PERI_RST_I2C2>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c3: i2c@DEA20000 {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA20000 0x0 0x4000>;
+        interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C3>, <&xr_clk XR_CLK_I2C3>;
+        clock-names = "pclk_i2c3", "clk_i2c3";
+        resets = <&peri_rst XR_PERI_PRST_I2C3>, <&peri_rst XR_PERI_RST_I2C3>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c4: i2c@DEA24000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA24000 0x0 0x4000>;
+        interrupts = <GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C4>, <&xr_clk XR_CLK_I2C4>;
+        clock-names = "pclk_i2c4", "clk_i2c4";
+        resets = <&peri_rst XR_PERI_PRST_I2C4>, <&peri_rst XR_PERI_RST_I2C4>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c5: i2c@DEA28000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA28000 0x0 0x4000>;
+        interrupts = <GIC_SPI 132 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C5>, <&xr_clk XR_CLK_I2C5>;
+        clock-names = "pclk_i2c5", "clk_i2c5";
+        resets = <&peri_rst XR_PERI_PRST_I2C5>, <&peri_rst XR_PERI_RST_I2C5>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c6: i2c@DEA2C000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA2C000 0x0 0x4000>;
+        interrupts = <GIC_SPI 133 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <1000000>;
+        clocks = <&xr_clk XR_PCLK_I2C6>, <&xr_clk XR_CLK_I2C6>;
+        clock-names = "pclk_i2c6", "clk_i2c6";
+        resets = <&peri_rst XR_PERI_PRST_I2C6>, <&peri_rst XR_PERI_RST_I2C6>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c7: i2c@DEA30000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA30000 0x0 0x4000>;
+        interrupts = <GIC_SPI 92 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C7>, <&xr_clk XR_CLK_I2C7>;
+        clock-names = "pclk_i2c7", "clk_i2c7";
+        resets = <&peri_rst XR_PERI_PRST_I2C7>, <&peri_rst XR_PERI_RST_I2C7>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c8: i2c@DEA34000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA34000 0x0 0x4000>;
+        interrupts = <GIC_SPI 93 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <1000000>;
+        clocks = <&xr_clk XR_PCLK_I2C8>, <&xr_clk XR_CLK_I2C8>;
+        clock-names = "pclk_i2c8", "clk_i2c8";
+        resets = <&peri_rst XR_PERI_PRST_I2C8>, <&peri_rst XR_PERI_RST_I2C8>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c9: i2c@DEA38000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA38000 0x0 0x4000>;
+        interrupts = <GIC_SPI 137 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C9>, <&xr_clk XR_CLK_I2C9>;
+        clock-names = "pclk_i2c9", "clk_i2c9";
+        resets = <&peri_rst XR_PERI_PRST_I2C9>, <&peri_rst XR_PERI_RST_I2C9>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c10: i2c@DEA3C000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA3C000 0x0 0x4000>;
+        interrupts = <GIC_SPI 138 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C10>, <&xr_clk XR_CLK_I2C10>;
+        clock-names = "pclk_i2c10", "clk_i2c10";
+        resets = <&peri_rst XR_PERI_PRST_I2C10>, <&peri_rst XR_PERI_RST_I2C10>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c11: i2c@DEA40000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA40000 0x0 0x4000>;
+        interrupts = <GIC_SPI 139 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C11>, <&xr_clk XR_CLK_I2C11>;
+        clock-names = "pclk_i2c11", "clk_i2c11";
+        resets = <&peri_rst XR_PERI_PRST_I2C11>, <&peri_rst XR_PERI_RST_I2C11>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c12: i2c@DEA44000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA44000 0x0 0x4000>;
+        interrupts = <GIC_SPI 140 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C12>, <&xr_clk XR_CLK_I2C12>;
+        clock-names = "pclk_i2c12", "clk_i2c12";
+        resets = <&peri_rst XR_PERI_PRST_I2C12>, <&peri_rst XR_PERI_RST_I2C12>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c13: i2c@DEA48000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA48000 0x0 0x4000>;
+        interrupts = <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C13>, <&xr_clk XR_CLK_I2C13>;
+        clock-names = "pclk_i2c13", "clk_i2c13";
+        resets = <&peri_rst XR_PERI_PRST_I2C13>, <&peri_rst XR_PERI_RST_I2C13>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c14: i2c@DEA4C000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA4C000 0x0 0x4000>;
+        interrupts = <GIC_SPI 94 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C14>, <&xr_clk XR_CLK_I2C14>;
+        clock-names = "pclk_i2c14", "clk_i2c14";
+        resets = <&peri_rst XR_PERI_PRST_I2C14>, <&peri_rst XR_PERI_RST_I2C14>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c15: i2c@DEA50000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA50000 0x0 0x4000>;
+        interrupts = <GIC_SPI 95 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C15>, <&xr_clk XR_CLK_I2C15>;
+        clock-names = "pclk_i2c15", "clk_i2c15";
+        resets = <&peri_rst XR_PERI_PRST_I2C15>, <&peri_rst XR_PERI_RST_I2C15>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        hw-spinlock = <37>;
+        status = "disabled";
+    };
+
+    dw_i2c16: i2c@DEA54000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA54000 0x0 0x4000>;
+        interrupts = <GIC_SPI 96 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C16>, <&xr_clk XR_CLK_I2C16>;
+        clock-names = "pclk_i2c16", "clk_i2c16";
+        resets = <&peri_rst XR_PERI_PRST_I2C16>, <&peri_rst XR_PERI_RST_I2C16>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c17: i2c@DEA58000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA58000 0x0 0x4000>;
+        interrupts = <GIC_SPI 97 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C17>, <&xr_clk XR_CLK_I2C17>;
+        clock-names = "pclk_i2c17", "clk_i2c17";
+        resets = <&peri_rst XR_PERI_PRST_I2C17>, <&peri_rst XR_PERI_RST_I2C17>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        hw-spinlock = <32>;
+        status = "disabled";
+    };
+
+    dw_i2c18: i2c@DEA5C000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA5C000 0x0 0x4000>;
+        interrupts = <GIC_SPI 98 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C18>, <&xr_clk XR_CLK_I2C18>;
+        clock-names = "pclk_i2c18", "clk_i2c18";
+        resets = <&peri_rst XR_PERI_PRST_I2C18>, <&peri_rst XR_PERI_RST_I2C18>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c19: i2c@DEA60000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEA60000 0x0 0x4000>;
+        interrupts = <GIC_SPI 99 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C19>, <&xr_clk XR_CLK_I2C19>;
+        clock-names = "pclk_i2c19", "clk_i2c19";
+        resets = <&peri_rst XR_PERI_PRST_I2C19>, <&peri_rst XR_PERI_RST_I2C19>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 240 60 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 240 80 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        status = "disabled";
+    };
+
+    dw_i2c28: i2c@CF254000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xCF254000 0x0 0x4000>;
+        interrupts = <GIC_SPI 344 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C28>, <&xr_clk XR_CLK_I2C28>;
+        clock-names = "pclk_i2c28", "clk_i2c28";
+        resets = <&lpis_rst XR_LPIS_PRST_I2C28>, <&lpis_rst XR_LPIS_RST_I2C28>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 280 90 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 280 90 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        hw-spinlock = <82>;
+        status = "disabled";
+    };
+
+    dw_i2c29: i2c@CF258000  {
+        compatible = "snps,designware-i2c";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        reg = <0x0 0xCF258000 0x0 0x4000>;
+        interrupts = <GIC_SPI 345 IRQ_TYPE_LEVEL_HIGH>;
+        clock-frequency = <400000>;
+        clocks = <&xr_clk XR_PCLK_I2C29>, <&xr_clk XR_CLK_I2C29>;
+        clock-names = "pclk_i2c29", "clk_i2c29";
+        resets = <&lpis_rst XR_LPIS_PRST_I2C29>, <&lpis_rst XR_LPIS_RST_I2C29>;
+        reset-names = "prst", "rst";
+        i2c-scl-falling-time-ns = <300 280 90 10>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz */
+        i2c-sda-falling-time-ns = <300 280 90 50>;
+        tHD,DAT = <400 400 160 0>; /* 4 modes: 100KHz, 400KHz, 1MHz, 3.4MHz. 0-default */
+        hw-spinlock = <85>;
+        status = "disabled";
+    };
+};

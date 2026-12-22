@@ -1,0 +1,59 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+# xr_regulator.ko
+xring_ddk_module(
+    name = "xr_regulator",
+    srcs = [
+        "xr_regulator_main.c",
+    ] + glob(["*.h"]),
+    copts = [
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_IP_REGULATOR": {
+            True: ["xr_ip_regulator_core.c"],
+        },
+        "CONFIG_XRING_BOB_REGULATOR": {
+            True: ["xr_bob_regulator.c"],
+        },
+        "CONFIG_XRING_PMIC_REGULATOR": {
+            True: ["xr_pmic_regulator.c"],
+        },
+        "CONFIG_XRING_VIRT_REGULATOR": {
+            True: ["xr_virt_regulator.c"],
+        },
+        "CONFIG_XRING_REGULATOR_O3": {
+            True: [
+                "xring_o3/xr_regulator_platform.c",
+                "xring_o3/xr_ip_regulator_gpc.c",
+                "xring_o3/xr_ip_regulator_apsw.c",
+                "xring_o3/power_flow.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+        "//xring-modules/drivers/pmic:xr_pmic",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/dfx:xr_dfx",
+    ],
+    kconfig = "Kconfig",
+)
+
+# xr_volt_switch_mng.ko
+xring_ddk_module(
+    name = "xr_volt_switch_mng",
+    srcs = [
+        "volt_switch_mng.c",
+    ],
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    kconfig = "Kconfig",
+)

@@ -1,0 +1,152 @@
+config XRING_CLK_COMMON
+	tristate "Support for XRing Clock Common Logic"
+	depends on OF
+	default m
+
+config XRING_CLK
+	tristate "Support for XRing clock"
+	depends on OF
+	select XRING_CLK_COMMON
+
+if XRING_CLK
+
+config XRING_CLK_ALWAYS_ON
+	bool "XRing Clock Alwayson Feature"
+	default n
+	help
+	  Support for clocks always on.
+	  Say Y if you want to the clock will not be turned off.
+
+endif
+
+config XRING_CLK_O1
+	tristate "Support for XRing O1 clock"
+	depends on OF
+	select XRING_CLK
+	help
+		Build the driver for XRing O1 Clock Driver
+
+config XRING_CLK_O3
+	tristate "Support for XRing O3 clock"
+	depends on OF
+	select XRING_CLK
+	help
+		Build the driver for XRing O3 Clock Driver
+
+
+config XRING_CLK_PM_MONITOR
+	bool "Support for XRing clock pm monitor"
+	depends on XRING_CLK
+	help
+	  Build the driver for XRing Clock Pm Monitor.
+	  this module check clocks before system suspend,if the Clock
+	  that we care is enabled, we would print the clocks name.
+
+	  To compile this driver as a module, choose y here.
+
+config XRING_CLK_PM_RESET_SYS
+	bool "XRing Clock Pm monitor reset system"
+	depends on XRING_CLK_PM_MONITOR
+	default n
+	help
+	  Support for clk pm monitor reset system.
+	  this config may influence the system
+	  stability, please consider it carefully.
+
+	  Say Y if you want to reset system when find clock enabled.
+
+config XRING_CLK_PMDVFS_BASIC
+	tristate "Support for XRing DVFS basic driver"
+	select XRING_CLK_COMMON
+	help
+		Build the DVFS basic driver for XRing Clock Driver
+
+config XRING_CLK_PMDVFS_BASIC_O1
+	tristate "Support for XRing DVFS basic driver"
+	select XRING_CLK_COMMON
+	help
+		Build the DVFS basic driver for XRing Clock Driver
+
+config XRING_CLK_PMDVFS_BASIC_O3
+	tristate "Support for XRing DVFS basic driver"
+	select XRING_CLK_COMMON
+	help
+		Build the DVFS basic driver for XRing Clock Driver
+
+config XRING_CLK_VOTE_MEDIA
+	bool "Support for XRing Clock Vote Media Power"
+	#depends on XRING_VOTE_MNG
+	default n
+	help
+		Support for clocks vote media power.
+		Say Y if you want to the clock set rate safely.
+
+config XRING_CLK_MEDIADVFS
+	tristate "Support for XRing Media DVFS"
+	depends on OF && XRING_CLK_PMDVFS_BASIC
+	select XRING_CLK_COMMON
+	help
+		Build the Media DVFS driver for XRing Clock Driver
+
+config XRING_CLK_PERIDVFS
+	tristate "Support for XRing Peri DVFS"
+	depends on OF && XRING_CLK_PMDVFS_BASIC
+	select XRING_CLK_COMMON
+	help
+		Build the Peri DVFS driver for XRing Clock Driver
+
+config XRING_CLK_DVFS_MNTN
+	bool "Support for XRing Franklin CLK DVFS MNTN"
+	depends on OF && XRING_CLK_PMDVFS_BASIC
+	select XRING_CLK_COMMON
+	help
+		Build the CLK DVFS MNTN driver for XRing Franklin Clock Driver
+
+config XRING_CLK_FAST_DFS
+	bool "Support for XRing Fast DFS Clock"
+	default n
+	help
+		Support for clocks run fast dfs logic.
+		Say Y if you want to the clock set rate safely.
+
+# Debug configurations from debug/Kconfig
+config XRING_CLK_DEBUG_O1
+	tristate "Support for XRing Debug clock"
+	depends on XRING_CLK
+	depends on DEBUG_FS
+	help
+		Build the driver for XRing Debug Clock Driver
+
+config XRING_CLK_DEBUG_O3
+	tristate "Support for XRing Debug clock"
+	depends on XRING_CLK
+	depends on DEBUG_FS
+	help
+		Build the driver for XRing Debug Clock Driver
+
+config XRING_CLK_DEBUG
+	tristate "Support for XRing Debug clock"
+	depends on XRING_CLK
+	depends on DEBUG_FS
+	help
+		Build the driver for XRing Debug Clock Driver
+
+config XRING_CLK_TRACE
+	bool "Support for XRing Clock TRACE"
+	depends on XRING_TRACE_HOOK
+	depends on XRING_CLK_DEBUG
+	default n
+
+config XRING_DVFS_TRACE
+	bool "Support for XRing DVFS TRACE"
+	depends on XRING_CLK_DEBUG
+	depends on XRING_TRACE_HOOK && (XRING_CLK_MEDIADVFS || XRING_CLK_PERIDVFS)
+	default n
+
+config XRING_CLOCK_TRACE
+	bool "Clock Trace for Xring Modules"
+	default n
+
+config XRING_CLK_DIAG
+	bool "Clock module diagnostic mechanism"
+	default n

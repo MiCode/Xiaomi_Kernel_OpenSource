@@ -1,0 +1,33 @@
+config XRING_ENC_PM_ENABLE
+	bool "Encoder Power Management"
+	default n
+	help
+	  Enable power management for encoder.
+
+config XRING_ENC_CM_RUNTIME
+	bool "Encoder Runtime Clock Management"
+	default n
+	help
+	  Enable runtime clock management for encoder.
+
+config XRING_ENC_MDR_ENABLE
+	bool "Encoder MDR Support"
+	depends on XRING_DFX
+	default n
+	help
+	  Enable MDR support for encoder.
+
+config XRING_ENC_WFD_ENABLE
+	bool "Encoder WFD Support"
+	depends on XRING_VPU_WFD
+	default n
+	help
+	  Enable WFD support for encoder.
+
+config XRING_ENC_NOC_ENABLE
+	bool "Encoder NOC Support"
+	depends on XRING_NOC_CB
+	default n
+	help
+	  Enable NOC callback support for encoder.
+

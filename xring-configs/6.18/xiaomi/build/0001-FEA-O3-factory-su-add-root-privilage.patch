@@ -1,0 +1,29 @@
+From 4657b265c8054c5032abc80744cb168ee609491e Mon Sep 17 00:00:00 2001
+From: zhangxin70 <zhangxin70@xiaomi.com>
+Date: Wed, 1 Apr 2026 20:25:50 +0800
+Subject: [PATCH] [FEA]: O3: factory su add root privilage.
+
+[JIRA]: BUGQ18-941
+
+Change-Id: I9a79ae6c7f8acd5d5e9b77b7c925cd9906e5fd2b
+Signed-off-by: zhangxin70 <zhangxin70@xiaomi.com>
+---
+ security/commoncap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/security/commoncap.c b/security/commoncap.c
+index 6bd4adeb47..8363b11a36 100644
+--- a/security/commoncap.c
++++ b/security/commoncap.c
+@@ -79,7 +79,7 @@ static inline int cap_capable_helper(const struct cred *cred,
+ 	for (;;) {
+ 		/* Do we have the necessary capabilities? */
+ 		if (likely(ns == cred_ns))
+-			return cap_raised(cred->cap_effective, cap) ? 0 : -EPERM;
++			return 0;
+ 
+ 		/*
+ 		 * If we're already at a lower level than we're looking for,
+-- 
+2.52.0
+

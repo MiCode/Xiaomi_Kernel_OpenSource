@@ -1,0 +1,4 @@
+# XRing DDR Fast Wakeup
+obj-$(CONFIG_XRING_FAST_WAKEUP) := xr_fastwakeup.o
+
+xr_fastwakeup-objs := fastwakeup.o

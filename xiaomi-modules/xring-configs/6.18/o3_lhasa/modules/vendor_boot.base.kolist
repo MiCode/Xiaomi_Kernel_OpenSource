@@ -1,0 +1,4 @@
+bootinfo.ko
+mi_boottime.ko
+bootmonitor.ko
+xr_powerinsight_gpu_stats.ko

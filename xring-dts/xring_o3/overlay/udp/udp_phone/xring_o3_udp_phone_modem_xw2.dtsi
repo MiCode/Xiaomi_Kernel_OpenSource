@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ */
+
+&{/} {
+	modem_cs6610: modem_cs6610 {
+		compatible = "cygnusemi,cs6610-modem-sdio";
+		spl-fw-name = "modem/spl_nosec.bin";
+		ps-fw-name  = "modem/cs_ps_u900_all.bin";
+		l1c-fw-name = "modem/cs_phy_bx2_all.bin";
+		rpm-fw-name = "modem/rpm_ram.bin";
+		rpm-ddr-fw-name = "modem/rpm_ddr.bin";
+		rpm-ddr-fw-address = <0x7f00000>;
+		calibration-fw-name = "modem/ul_testData.bin";
+		calibration-fw-address = <0x06000000>;
+		amt-fw-name = "modem/amt.bin";
+		nv-fw-name  = "modem/nv.bin";
+		sdio_host = <&dw_sdio 0x48 0>;	/*host node, offsetof(struct dw_mci, slot), slot->mmc. drvdata of platform is dw_mci's pointer */
+		status = "disabled";
+	};
+};

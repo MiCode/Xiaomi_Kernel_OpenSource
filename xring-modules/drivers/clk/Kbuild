@@ -1,0 +1,67 @@
+obj-$(CONFIG_XRING_CLK) += xr-clk.o
+
+#clk basic driver
+xr-clk-y := xr-clk-fixed-rate.o \
+		xr-clk-gate.o \
+		xr-clk-scgate.o \
+		xr-clk-divider.o \
+		xr-clk-mux.o \
+		xr-clk-pll.o \
+		xr-clk-pmu.o \
+		xr-clk-fast-dfs.o \
+		clk.o \
+
+PLATFORM_DIR := xring_o1
+ifeq ($(CONFIG_XRING_CLK_O3), m)
+PLATFORM_DIR := xring_o3
+endif
+
+#peri media dvfs basic driver
+xr-clk-$(CONFIG_XRING_CLK_PMDVFS_BASIC) += platform/$(PLATFORM_DIR)/xr-dvs-cfg.o
+xr-clk-$(CONFIG_XRING_CLK_PMDVFS_BASIC) += xr-clk-dvfs.o
+xr-clk-$(CONFIG_XRING_CLK_PMDVFS_BASIC) += xr-dvfs-vote.o
+xr-clk-$(CONFIG_XRING_CLK_PMDVFS_BASIC) += dvfs/xr-common-hw-dvs.o
+xr-clk-$(CONFIG_XRING_CLK_DVFS_MNTN) += dvfs/xr-dvfs-mntn.o
+
+#clk common dependences
+xr-clk-$(CONFIG_XRING_CLK_COMMON) += xr-clk-common.o
+#clk debug files
+xr-clk-$(CONFIG_XRING_CLK_TRACE) += debug/trace/clk_trace.o
+xr-clk-$(CONFIG_XRING_DVFS_TRACE) += debug/trace/dvfs_trace.o
+
+
+ifeq ($(CONFIG_XRING_CLK_DEBUG),m)
+    ifeq ($(CONFIG_XRING_CLK_O1),m)
+        xr-clk-y += debug/clk-traverse-o1.o
+    endif
+    ifeq ($(CONFIG_XRING_CLK_O3),m)
+        xr-clk-y += debug/clk-traverse-o3.o
+    endif
+endif
+
+xr-clk-$(CONFIG_XRING_CLK_DEBUG) += debug/xr-clk-test.o
+xr-clk-$(CONFIG_XRING_CLK_DEBUG) += debug/xr-clk-debug.o
+xr-clk-$(CONFIG_XRING_CLK_PM_MONITOR) += xr-clk-pm-monitor.o
+#clk platform relative driver
+xr-clk-$(CONFIG_XRING_CLK_O1) += platform/xring_o1/clk-xring-cfg.o
+xr-clk-$(CONFIG_XRING_CLK_O3) += platform/xring_o3/clk-xring-cfg.o
+
+media-dvfs-objs += dvfs/xr-media-hw-dvs.o
+obj-$(CONFIG_XRING_CLK_MEDIADVFS) += media-dvfs.o
+
+peri-dvfs-objs += dvfs/xr-peri-hw-dvs.o
+obj-$(CONFIG_XRING_CLK_PERIDVFS) += peri-dvfs.o
+
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xsp
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/clk
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/clk/dvfs
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/clk/debug
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/clk/platform/$(PLATFORM_DIR)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/clk/include/$(PLATFORM_DIR)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/pmu/include/$(PLATFORM_DIR)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/ddr/include/$(PLATFORM_DIR)

@@ -1,0 +1,6 @@
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/ \
+	     -DDEBUG
+
+obj-$(CONFIG_XRING_ISP_FLASH) += xrisp_flash.o
+obj-$(CONFIG_XRING_FLASH_SGM37864) += sgm37864.o
+

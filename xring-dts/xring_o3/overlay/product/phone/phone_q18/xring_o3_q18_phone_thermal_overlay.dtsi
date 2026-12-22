@@ -1,0 +1,203 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * thermal subsystem specification for X-Ring
+ *
+ * (C) Copyright 2024 - 2025, X-Ring, Inc.
+ *
+ */
+#include <dt-bindings/thermal/thermal.h>
+
+&ntc_sensor {
+    status = "okay";
+};
+
+&sc6611_vadc_tsbus {
+    status = "okay";
+};
+
+&thermal_zones {
+    quiet_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 0>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    cpu_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 1>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    charger_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 2>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    wifi_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 3>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    flash_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 4>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    pa_therm0 {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 5>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    pa_therm1 {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 6>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    wireless_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 7>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    subpmic_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 8>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    display_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 9>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    sub_display_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 10>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    conn_therm2 {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&ntc_sensor 11>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+    conn_therm {
+        polling-delay = <0>;
+        polling-delay-passive = <10>;
+        thermal-sensors = <&sc6611_vadc_tsbus 0>;
+        trips {
+            trippoint1 {
+                temperature = <100000>;
+                hysteresis = <1000>;
+                type = "passive";
+            };
+        };
+    };
+
+    shell-thermal {
+        cooling-maps {
+            map1 {
+                trip = <&shell_target>;
+                cooling-device = <&CPU0 THERMAL_NO_LIMIT 5
+                                  &CPU4 THERMAL_NO_LIMIT 13>;
+                contribution = <2048>;
+            };
+            map2 {
+                trip = <&shell_target>;
+                cooling-device = <&CPU8 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+                contribution = <1024>;
+            };
+            map3 {
+                trip = <&shell_target>;
+                cooling-device = <&gpufreq_core THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
+                contribution = <1024>;
+            };
+        };
+    };
+};
+
+&{/} {
+	thermal-message {
+ 		board-sensor = "VIRTUAL-SENSOR0";
+		ipa-virtual-sensor = "shell-thermal";
+	};
+};

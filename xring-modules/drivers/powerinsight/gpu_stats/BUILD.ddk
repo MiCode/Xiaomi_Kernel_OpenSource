@@ -1,0 +1,19 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_powerinsight_gpu_stats",
+    out = "xr_powerinsight_gpu_stats.ko",
+    srcs = [
+        "gpu_stats.c",
+        "gpu_stats.h",
+    ],
+    copts = [
+        "-I$(KERNEL_SRC)/drivers/powerinsight/gpu_stats",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    kconfig = "Kconfig",
+)

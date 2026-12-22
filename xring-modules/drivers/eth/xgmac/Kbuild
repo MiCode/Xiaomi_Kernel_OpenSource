@@ -1,0 +1,18 @@
+obj-$(CONFIG_XRING_XGMAC) += dwmac_xring.o
+dwmac_xring-objs := dwmac-xring.o dwmac-plat.o dwmac-ipc.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific \
+             -I$(KERNEL_SRC)/../xring-modules/drivers/eth/stmmac \
+             -I$(KERNEL_SRC)/../xring-modules/drivers/eth/xpcs \
+             -I$(KERNEL_SRC)/../xring-modules/drivers/eth/xring_stmmac \
+             -I$(KERNEL_SRC)/../xring-modules/drivers/eth/xring_xpcs \
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include
+
+ifeq ($(CONFIG_XRING_SND_SOC_V1_0),y)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include/V1
+endif
+
+ifeq ($(CONFIG_XRING_SND_SOC_V3_0),y)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include/V3
+endif

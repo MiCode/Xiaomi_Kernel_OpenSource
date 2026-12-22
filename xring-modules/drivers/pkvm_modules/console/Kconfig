@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config PKVM_CONSOLE
+	tristate "Protected KVM CONSOLE"
+	depends on ARM64
+	depends on KVM

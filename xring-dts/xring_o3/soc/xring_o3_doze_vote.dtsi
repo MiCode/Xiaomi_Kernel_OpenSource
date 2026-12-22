@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * DOZE_VOTE specification for X-Ring Franklin
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+/ {
+	doze_vote: doze_vote {
+		xring,doze_enable = <1>;
+		compatible = "xring,doze_vote";
+		reg = <0x0 0xCF044000 0x0 0x4>,
+			<0x00 0xCF0462ac 0x0 0x4>,
+			<0x00 0xCF0462a8 0x0 0x4>;
+	};
+};

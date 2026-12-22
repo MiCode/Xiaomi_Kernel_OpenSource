@@ -1,0 +1,1790 @@
+/*
+ * Copyright (C) 2025-2026 XiaoMi, Inc.
+ *
+ * Description: head file for deoc_cpu
+ *
+ */
+
+#ifndef __DEOC_CPU_REGIF_H__
+#define __DEOC_CPU_REGIF_H__
+
+#define DEOC_CPU_DEOC_EN                                     0x1000
+#define DEOC_CPU_DEOC_EN_DEOC_EN_SHIFT                                                  0
+#define DEOC_CPU_DEOC_EN_DEOC_EN_MASK                                                   0x00000001
+#define DEOC_CPU_DEOC_EN_ONLINE_SAMP_MODE_SHIFT                                         1
+#define DEOC_CPU_DEOC_EN_ONLINE_SAMP_MODE_MASK                                          0x00000002
+#define DEOC_CPU_DEOC_EN_DEOC_PWR_SFT_REQ_SHIFT                                         2
+#define DEOC_CPU_DEOC_EN_DEOC_PWR_SFT_REQ_MASK                                          0x00000004
+#define DEOC_CPU_DEOC_AUTO_GATE                              0x1004
+#define DEOC_CPU_DEOC_AUTO_GATE_BYPASS_AUTO_GATE_SHIFT                                  0
+#define DEOC_CPU_DEOC_AUTO_GATE_BYPASS_AUTO_GATE_MASK                                   0x00000001
+#define DEOC_CPU_DEOC_AUTO_GATE_AUTOGT_DEOC_SHIFT                                       1
+#define DEOC_CPU_DEOC_AUTO_GATE_AUTOGT_DEOC_MASK                                        0x00000002
+#define DEOC_CPU_SAMP_CFG                                    0x1008
+#define DEOC_CPU_SAMP_CFG_SAMP_TIME_CFG_SHIFT                                           0
+#define DEOC_CPU_SAMP_CFG_SAMP_TIME_CFG_MASK                                            0x000000ff
+#define DEOC_CPU_SAMP_CFG_SAMP_NUM_CFG_SHIFT                                            8
+#define DEOC_CPU_SAMP_CFG_SAMP_NUM_CFG_MASK                                             0x00000f00
+#define DEOC_CPU_SAMP_CFG_MAX_WINDOW_NUM_CFG_SHIFT                                      12
+#define DEOC_CPU_SAMP_CFG_MAX_WINDOW_NUM_CFG_MASK                                       0x0003f000
+#define DEOC_CPU_SAMP_CFG_WINDOW_NUM_CFG_SHIFT                                          18
+#define DEOC_CPU_SAMP_CFG_WINDOW_NUM_CFG_MASK                                           0x00fc0000
+#define DEOC_CPU_TIMEOUT_CFG                                 0x100c
+#define DEOC_CPU_TIMEOUT_CFG_APB_TIMEOUT_CFG_SHIFT                                      0
+#define DEOC_CPU_TIMEOUT_CFG_APB_TIMEOUT_CFG_MASK                                       0x000000ff
+#define DEOC_CPU_TIMEOUT_CFG_SAMP_ACK_TIMEOUT_CFG_SHIFT                                 8
+#define DEOC_CPU_TIMEOUT_CFG_SAMP_ACK_TIMEOUT_CFG_MASK                                  0x0000ff00
+#define DEOC_CPU_TIMEOUT_CFG_DDR_DVFS_TIMEOUT_CFG_SHIFT                                 16
+#define DEOC_CPU_TIMEOUT_CFG_DDR_DVFS_TIMEOUT_CFG_MASK                                  0x00ff0000
+#define DEOC_CPU_TIMEOUT_CFG_EXPAND_CFG_SHIFT                                           24
+#define DEOC_CPU_TIMEOUT_CFG_EXPAND_CFG_MASK                                            0x0f000000
+#define DEOC_CPU_INITIAL_PROFILE                             0x1010
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_PROFILE_VOL_EN_SHIFT                           0
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_PROFILE_VOL_EN_MASK                            0x00000001
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_CPUB_PROFILE_SHIFT                             1
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_CPUB_PROFILE_MASK                              0x0000003e
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_CPUM_PROFILE_SHIFT                             6
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_CPUM_PROFILE_MASK                              0x000007c0
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_CPUL_PROFILE_SHIFT                             11
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_CPUL_PROFILE_MASK                              0x0000f800
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_DSU_PROFILE_SHIFT                              16
+#define DEOC_CPU_INITIAL_PROFILE_INITIAL_DSU_PROFILE_MASK                               0x001f0000
+#define DEOC_CPU_INITIAL_VOLTAGE                             0x1014
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_CPUB_VOL_SHIFT                                 0
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_CPUB_VOL_MASK                                  0x000000ff
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_CPUM_VOL_SHIFT                                 8
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_CPUM_VOL_MASK                                  0x0000ff00
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_CPUL_VOL_SHIFT                                 16
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_CPUL_VOL_MASK                                  0x00ff0000
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_DSU_VOL_SHIFT                                  24
+#define DEOC_CPU_INITIAL_VOLTAGE_INITIAL_DSU_VOL_MASK                                   0xff000000
+#define DEOC_CPU_DDR_ADDR_CFG0                               0x1044
+#define DEOC_CPU_DDR_ADDR_CFG1                               0x1048
+#define DEOC_CPU_RTS_SEL_CFG0                                0x104c
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG0_SHIFT                                        0
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG0_MASK                                         0x0000003f
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG1_SHIFT                                        6
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG1_MASK                                         0x00000fc0
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG2_SHIFT                                        12
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG2_MASK                                         0x0003f000
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG3_SHIFT                                        18
+#define DEOC_CPU_RTS_SEL_CFG0_RTS_SEL_CFG3_MASK                                         0x00fc0000
+#define DEOC_CPU_DDR_PROFILE                                 0x1050
+#define DEOC_CPU_DDR_PROFILE_PROFILE_DDR_OUT_SHIFT                                      0
+#define DEOC_CPU_DDR_PROFILE_PROFILE_DDR_OUT_MASK                                       0x0000001f
+#define DEOC_CPU_LOWEST_PROFILE_CFG                          0x1054
+#define DEOC_CPU_LOWEST_PROFILE_CFG_CPUB_LOWEST_PROFILE_CFG_SHIFT                       0
+#define DEOC_CPU_LOWEST_PROFILE_CFG_CPUB_LOWEST_PROFILE_CFG_MASK                        0x0000001f
+#define DEOC_CPU_LOWEST_PROFILE_CFG_CPUM_LOWEST_PROFILE_CFG_SHIFT                       5
+#define DEOC_CPU_LOWEST_PROFILE_CFG_CPUM_LOWEST_PROFILE_CFG_MASK                        0x000003e0
+#define DEOC_CPU_LOWEST_PROFILE_CFG_CPUL_LOWEST_PROFILE_CFG_SHIFT                       10
+#define DEOC_CPU_LOWEST_PROFILE_CFG_CPUL_LOWEST_PROFILE_CFG_MASK                        0x00007c00
+#define DEOC_CPU_LOWEST_PROFILE_CFG_DSU_LOWEST_PROFILE_CFG_SHIFT                        15
+#define DEOC_CPU_LOWEST_PROFILE_CFG_DSU_LOWEST_PROFILE_CFG_MASK                         0x000f8000
+#define DEOC_CPU_LOWEST_PROFILE_CFG_DDR_LOWEST_PROFILE_CFG_SHIFT                        20
+#define DEOC_CPU_LOWEST_PROFILE_CFG_DDR_LOWEST_PROFILE_CFG_MASK                         0x01f00000
+#define DEOC_CPU_PROFILE_CFG0                                0x1058
+#define DEOC_CPU_PROFILE_CFG0_CPUB_PROFILE0_CFG_SHIFT                                   0
+#define DEOC_CPU_PROFILE_CFG0_CPUB_PROFILE0_CFG_MASK                                    0x0000001f
+#define DEOC_CPU_PROFILE_CFG0_CPUM_PROFILE0_CFG_SHIFT                                   5
+#define DEOC_CPU_PROFILE_CFG0_CPUM_PROFILE0_CFG_MASK                                    0x000003e0
+#define DEOC_CPU_PROFILE_CFG0_CPUL_PROFILE0_CFG_SHIFT                                   10
+#define DEOC_CPU_PROFILE_CFG0_CPUL_PROFILE0_CFG_MASK                                    0x00007c00
+#define DEOC_CPU_PROFILE_CFG0_DSU_PROFILE0_CFG_SHIFT                                    15
+#define DEOC_CPU_PROFILE_CFG0_DSU_PROFILE0_CFG_MASK                                     0x000f8000
+#define DEOC_CPU_PROFILE_CFG0_DDR_PROFILE0_CFG_SHIFT                                    20
+#define DEOC_CPU_PROFILE_CFG0_DDR_PROFILE0_CFG_MASK                                     0x01f00000
+#define DEOC_CPU_PROFILE_CFG0_PROFILE0_WINDOW_NUM_CFG_SHIFT                             25
+#define DEOC_CPU_PROFILE_CFG0_PROFILE0_WINDOW_NUM_CFG_MASK                              0x7e000000
+#define DEOC_CPU_PROFILE_CFG1                                0x105c
+#define DEOC_CPU_PROFILE_CFG1_CPUB_PROFILE1_CFG_SHIFT                                   0
+#define DEOC_CPU_PROFILE_CFG1_CPUB_PROFILE1_CFG_MASK                                    0x0000001f
+#define DEOC_CPU_PROFILE_CFG1_CPUM_PROFILE1_CFG_SHIFT                                   5
+#define DEOC_CPU_PROFILE_CFG1_CPUM_PROFILE1_CFG_MASK                                    0x000003e0
+#define DEOC_CPU_PROFILE_CFG1_CPUL_PROFILE1_CFG_SHIFT                                   10
+#define DEOC_CPU_PROFILE_CFG1_CPUL_PROFILE1_CFG_MASK                                    0x00007c00
+#define DEOC_CPU_PROFILE_CFG1_DSU_PROFILE1_CFG_SHIFT                                    15
+#define DEOC_CPU_PROFILE_CFG1_DSU_PROFILE1_CFG_MASK                                     0x000f8000
+#define DEOC_CPU_PROFILE_CFG1_DDR_PROFILE1_CFG_SHIFT                                    20
+#define DEOC_CPU_PROFILE_CFG1_DDR_PROFILE1_CFG_MASK                                     0x01f00000
+#define DEOC_CPU_PROFILE_CFG1_PROFILE1_WINDOW_NUM_CFG_SHIFT                             25
+#define DEOC_CPU_PROFILE_CFG1_PROFILE1_WINDOW_NUM_CFG_MASK                              0x7e000000
+#define DEOC_CPU_PROFILE_CFG2                                0x1060
+#define DEOC_CPU_PROFILE_CFG2_CPUB_PROFILE2_CFG_SHIFT                                   0
+#define DEOC_CPU_PROFILE_CFG2_CPUB_PROFILE2_CFG_MASK                                    0x0000001f
+#define DEOC_CPU_PROFILE_CFG2_CPUM_PROFILE2_CFG_SHIFT                                   5
+#define DEOC_CPU_PROFILE_CFG2_CPUM_PROFILE2_CFG_MASK                                    0x000003e0
+#define DEOC_CPU_PROFILE_CFG2_CPUL_PROFILE2_CFG_SHIFT                                   10
+#define DEOC_CPU_PROFILE_CFG2_CPUL_PROFILE2_CFG_MASK                                    0x00007c00
+#define DEOC_CPU_PROFILE_CFG2_DSU_PROFILE2_CFG_SHIFT                                    15
+#define DEOC_CPU_PROFILE_CFG2_DSU_PROFILE2_CFG_MASK                                     0x000f8000
+#define DEOC_CPU_PROFILE_CFG2_DDR_PROFILE2_CFG_SHIFT                                    20
+#define DEOC_CPU_PROFILE_CFG2_DDR_PROFILE2_CFG_MASK                                     0x01f00000
+#define DEOC_CPU_PROFILE_CFG2_PROFILE2_WINDOW_NUM_CFG_SHIFT                             25
+#define DEOC_CPU_PROFILE_CFG2_PROFILE2_WINDOW_NUM_CFG_MASK                              0x7e000000
+#define DEOC_CPU_PROFILE_CFG3                                0x1064
+#define DEOC_CPU_PROFILE_CFG3_CPUB_PROFILE3_CFG_SHIFT                                   0
+#define DEOC_CPU_PROFILE_CFG3_CPUB_PROFILE3_CFG_MASK                                    0x0000001f
+#define DEOC_CPU_PROFILE_CFG3_CPUM_PROFILE3_CFG_SHIFT                                   5
+#define DEOC_CPU_PROFILE_CFG3_CPUM_PROFILE3_CFG_MASK                                    0x000003e0
+#define DEOC_CPU_PROFILE_CFG3_CPUL_PROFILE3_CFG_SHIFT                                   10
+#define DEOC_CPU_PROFILE_CFG3_CPUL_PROFILE3_CFG_MASK                                    0x00007c00
+#define DEOC_CPU_PROFILE_CFG3_DSU_PROFILE3_CFG_SHIFT                                    15
+#define DEOC_CPU_PROFILE_CFG3_DSU_PROFILE3_CFG_MASK                                     0x000f8000
+#define DEOC_CPU_PROFILE_CFG3_DDR_PROFILE3_CFG_SHIFT                                    20
+#define DEOC_CPU_PROFILE_CFG3_DDR_PROFILE3_CFG_MASK                                     0x01f00000
+#define DEOC_CPU_PROFILE_CFG3_PROFILE3_WINDOW_NUM_CFG_SHIFT                             25
+#define DEOC_CPU_PROFILE_CFG3_PROFILE3_WINDOW_NUM_CFG_MASK                              0x7e000000
+#define DEOC_CPU_PROFILE_CFG4                                0x1068
+#define DEOC_CPU_PROFILE_CFG4_CPUB_PROFILE4_CFG_SHIFT                                   0
+#define DEOC_CPU_PROFILE_CFG4_CPUB_PROFILE4_CFG_MASK                                    0x0000001f
+#define DEOC_CPU_PROFILE_CFG4_CPUM_PROFILE4_CFG_SHIFT                                   5
+#define DEOC_CPU_PROFILE_CFG4_CPUM_PROFILE4_CFG_MASK                                    0x000003e0
+#define DEOC_CPU_PROFILE_CFG4_CPUL_PROFILE4_CFG_SHIFT                                   10
+#define DEOC_CPU_PROFILE_CFG4_CPUL_PROFILE4_CFG_MASK                                    0x00007c00
+#define DEOC_CPU_PROFILE_CFG4_DSU_PROFILE4_CFG_SHIFT                                    15
+#define DEOC_CPU_PROFILE_CFG4_DSU_PROFILE4_CFG_MASK                                     0x000f8000
+#define DEOC_CPU_PROFILE_CFG4_DDR_PROFILE4_CFG_SHIFT                                    20
+#define DEOC_CPU_PROFILE_CFG4_DDR_PROFILE4_CFG_MASK                                     0x01f00000
+#define DEOC_CPU_PROFILE_CFG4_PROFILE4_WINDOW_NUM_CFG_SHIFT                             25
+#define DEOC_CPU_PROFILE_CFG4_PROFILE4_WINDOW_NUM_CFG_MASK                              0x7e000000
+#define DEOC_CPU_CPUB_BOOSTUP_THD_CFG0                       0x106c
+#define DEOC_CPU_CPUB_BOOSTDN_THD_CFG0                       0x1070
+#define DEOC_CPU_CPUM_BOOSTUP_THD_CFG0                       0x1074
+#define DEOC_CPU_CPUM_BOOSTDN_THD_CFG0                       0x1078
+#define DEOC_CPU_CPUL_BOOSTUP_THD_CFG0                       0x107c
+#define DEOC_CPU_CPUL_BOOSTDN_THD_CFG0                       0x1080
+#define DEOC_CPU_BOOST_PROFILE_CFG0                          0x1084
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUB_BOOST_PROFILE_UP_CFG0_SHIFT                    0
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUB_BOOST_PROFILE_UP_CFG0_MASK                     0x0000001f
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUB_BOOST_PROFILE_DN_CFG0_SHIFT                    5
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUB_BOOST_PROFILE_DN_CFG0_MASK                     0x000003e0
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUM_BOOST_PROFILE_UP_CFG0_SHIFT                    10
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUM_BOOST_PROFILE_UP_CFG0_MASK                     0x00007c00
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUM_BOOST_PROFILE_DN_CFG0_SHIFT                    15
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUM_BOOST_PROFILE_DN_CFG0_MASK                     0x000f8000
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUL_BOOST_PROFILE_UP_CFG0_SHIFT                    20
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUL_BOOST_PROFILE_UP_CFG0_MASK                     0x01f00000
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUL_BOOST_PROFILE_DN_CFG0_SHIFT                    25
+#define DEOC_CPU_BOOST_PROFILE_CFG0_CPUL_BOOST_PROFILE_DN_CFG0_MASK                     0x3e000000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0                      0x1088
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUB_BOOST_DDR_PROFILE_CFG0_SHIFT               0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUB_BOOST_DDR_PROFILE_CFG0_MASK                0x0000001f
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUM_BOOST_DDR_PROFILE_CFG0_SHIFT               5
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUM_BOOST_DDR_PROFILE_CFG0_MASK                0x000003e0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUL_BOOST_DDR_PROFILE_CFG0_SHIFT               10
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUL_BOOST_DDR_PROFILE_CFG0_MASK                0x00007c00
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUB_BOOST_DSU_PROFILE_CFG0_SHIFT               15
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUB_BOOST_DSU_PROFILE_CFG0_MASK                0x000f8000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUM_BOOST_DSU_PROFILE_CFG0_SHIFT               20
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUM_BOOST_DSU_PROFILE_CFG0_MASK                0x01f00000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUL_BOOST_DSU_PROFILE_CFG0_SHIFT               25
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG0_CPUL_BOOST_DSU_PROFILE_CFG0_MASK                0x3e000000
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG0                       0x108c
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG0_NO_BOOST_DDR_PROFILE_CFG0_SHIFT                  0
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG0_NO_BOOST_DDR_PROFILE_CFG0_MASK                   0x0000001f
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG0_NO_BOOST_DSU_PROFILE_CFG0_SHIFT                  5
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG0_NO_BOOST_DSU_PROFILE_CFG0_MASK                   0x000003e0
+#define DEOC_CPU_BOOST_WINDOW_CFG0                           0x1090
+#define DEOC_CPU_BOOST_WINDOW_CFG0_BOOST_WINDOW_NUM_CFG0_SHIFT                          0
+#define DEOC_CPU_BOOST_WINDOW_CFG0_BOOST_WINDOW_NUM_CFG0_MASK                           0x0000003f
+#define DEOC_CPU_BOOST_PROFILE_CFG1                          0x10ac
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUB_BOOST_PROFILE_UP_CFG1_SHIFT                    0
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUB_BOOST_PROFILE_UP_CFG1_MASK                     0x0000001f
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUB_BOOST_PROFILE_DN_CFG1_SHIFT                    5
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUB_BOOST_PROFILE_DN_CFG1_MASK                     0x000003e0
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUM_BOOST_PROFILE_UP_CFG1_SHIFT                    10
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUM_BOOST_PROFILE_UP_CFG1_MASK                     0x00007c00
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUM_BOOST_PROFILE_DN_CFG1_SHIFT                    15
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUM_BOOST_PROFILE_DN_CFG1_MASK                     0x000f8000
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUL_BOOST_PROFILE_UP_CFG1_SHIFT                    20
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUL_BOOST_PROFILE_UP_CFG1_MASK                     0x01f00000
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUL_BOOST_PROFILE_DN_CFG1_SHIFT                    25
+#define DEOC_CPU_BOOST_PROFILE_CFG1_CPUL_BOOST_PROFILE_DN_CFG1_MASK                     0x3e000000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1                      0x10b0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUB_BOOST_DDR_PROFILE_CFG1_SHIFT               0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUB_BOOST_DDR_PROFILE_CFG1_MASK                0x0000001f
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUM_BOOST_DDR_PROFILE_CFG1_SHIFT               5
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUM_BOOST_DDR_PROFILE_CFG1_MASK                0x000003e0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUL_BOOST_DDR_PROFILE_CFG1_SHIFT               10
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUL_BOOST_DDR_PROFILE_CFG1_MASK                0x00007c00
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUB_BOOST_DSU_PROFILE_CFG1_SHIFT               15
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUB_BOOST_DSU_PROFILE_CFG1_MASK                0x000f8000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUM_BOOST_DSU_PROFILE_CFG1_SHIFT               20
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUM_BOOST_DSU_PROFILE_CFG1_MASK                0x01f00000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUL_BOOST_DSU_PROFILE_CFG1_SHIFT               25
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG1_CPUL_BOOST_DSU_PROFILE_CFG1_MASK                0x3e000000
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG1                       0x10b4
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG1_NO_BOOST_DDR_PROFILE_CFG1_SHIFT                  0
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG1_NO_BOOST_DDR_PROFILE_CFG1_MASK                   0x0000001f
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG1_NO_BOOST_DSU_PROFILE_CFG1_SHIFT                  5
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG1_NO_BOOST_DSU_PROFILE_CFG1_MASK                   0x000003e0
+#define DEOC_CPU_BOOST_WINDOW_CFG1                           0x10b8
+#define DEOC_CPU_BOOST_WINDOW_CFG1_BOOST_WINDOW_NUM_CFG1_SHIFT                          0
+#define DEOC_CPU_BOOST_WINDOW_CFG1_BOOST_WINDOW_NUM_CFG1_MASK                           0x0000003f
+#define DEOC_CPU_BOOST_PROFILE_CFG2                          0x10d4
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUB_BOOST_PROFILE_UP_CFG2_SHIFT                    0
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUB_BOOST_PROFILE_UP_CFG2_MASK                     0x0000001f
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUB_BOOST_PROFILE_DN_CFG2_SHIFT                    5
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUB_BOOST_PROFILE_DN_CFG2_MASK                     0x000003e0
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUM_BOOST_PROFILE_UP_CFG2_SHIFT                    10
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUM_BOOST_PROFILE_UP_CFG2_MASK                     0x00007c00
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUM_BOOST_PROFILE_DN_CFG2_SHIFT                    15
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUM_BOOST_PROFILE_DN_CFG2_MASK                     0x000f8000
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUL_BOOST_PROFILE_UP_CFG2_SHIFT                    20
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUL_BOOST_PROFILE_UP_CFG2_MASK                     0x01f00000
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUL_BOOST_PROFILE_DN_CFG2_SHIFT                    25
+#define DEOC_CPU_BOOST_PROFILE_CFG2_CPUL_BOOST_PROFILE_DN_CFG2_MASK                     0x3e000000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2                      0x10d8
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUB_BOOST_DDR_PROFILE_CFG2_SHIFT               0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUB_BOOST_DDR_PROFILE_CFG2_MASK                0x0000001f
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUM_BOOST_DDR_PROFILE_CFG2_SHIFT               5
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUM_BOOST_DDR_PROFILE_CFG2_MASK                0x000003e0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUL_BOOST_DDR_PROFILE_CFG2_SHIFT               10
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUL_BOOST_DDR_PROFILE_CFG2_MASK                0x00007c00
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUB_BOOST_DSU_PROFILE_CFG2_SHIFT               15
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUB_BOOST_DSU_PROFILE_CFG2_MASK                0x000f8000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUM_BOOST_DSU_PROFILE_CFG2_SHIFT               20
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUM_BOOST_DSU_PROFILE_CFG2_MASK                0x01f00000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUL_BOOST_DSU_PROFILE_CFG2_SHIFT               25
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG2_CPUL_BOOST_DSU_PROFILE_CFG2_MASK                0x3e000000
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG2                       0x10dc
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG2_NO_BOOST_DDR_PROFILE_CFG2_SHIFT                  0
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG2_NO_BOOST_DDR_PROFILE_CFG2_MASK                   0x0000001f
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG2_NO_BOOST_DSU_PROFILE_CFG2_SHIFT                  5
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG2_NO_BOOST_DSU_PROFILE_CFG2_MASK                   0x000003e0
+#define DEOC_CPU_BOOST_WINDOW_CFG2                           0x10e0
+#define DEOC_CPU_BOOST_WINDOW_CFG2_BOOST_WINDOW_NUM_CFG2_SHIFT                          0
+#define DEOC_CPU_BOOST_WINDOW_CFG2_BOOST_WINDOW_NUM_CFG2_MASK                           0x0000003f
+#define DEOC_CPU_BOOST_PROFILE_CFG3                          0x10fc
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUB_BOOST_PROFILE_UP_CFG3_SHIFT                    0
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUB_BOOST_PROFILE_UP_CFG3_MASK                     0x0000001f
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUB_BOOST_PROFILE_DN_CFG3_SHIFT                    5
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUB_BOOST_PROFILE_DN_CFG3_MASK                     0x000003e0
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUM_BOOST_PROFILE_UP_CFG3_SHIFT                    10
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUM_BOOST_PROFILE_UP_CFG3_MASK                     0x00007c00
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUM_BOOST_PROFILE_DN_CFG3_SHIFT                    15
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUM_BOOST_PROFILE_DN_CFG3_MASK                     0x000f8000
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUL_BOOST_PROFILE_UP_CFG3_SHIFT                    20
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUL_BOOST_PROFILE_UP_CFG3_MASK                     0x01f00000
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUL_BOOST_PROFILE_DN_CFG3_SHIFT                    25
+#define DEOC_CPU_BOOST_PROFILE_CFG3_CPUL_BOOST_PROFILE_DN_CFG3_MASK                     0x3e000000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3                      0x1100
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUB_BOOST_DDR_PROFILE_CFG3_SHIFT               0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUB_BOOST_DDR_PROFILE_CFG3_MASK                0x0000001f
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUM_BOOST_DDR_PROFILE_CFG3_SHIFT               5
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUM_BOOST_DDR_PROFILE_CFG3_MASK                0x000003e0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUL_BOOST_DDR_PROFILE_CFG3_SHIFT               10
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUL_BOOST_DDR_PROFILE_CFG3_MASK                0x00007c00
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUB_BOOST_DSU_PROFILE_CFG3_SHIFT               15
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUB_BOOST_DSU_PROFILE_CFG3_MASK                0x000f8000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUM_BOOST_DSU_PROFILE_CFG3_SHIFT               20
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUM_BOOST_DSU_PROFILE_CFG3_MASK                0x01f00000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUL_BOOST_DSU_PROFILE_CFG3_SHIFT               25
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG3_CPUL_BOOST_DSU_PROFILE_CFG3_MASK                0x3e000000
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG3                       0x1104
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG3_NO_BOOST_DDR_PROFILE_CFG3_SHIFT                  0
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG3_NO_BOOST_DDR_PROFILE_CFG3_MASK                   0x0000001f
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG3_NO_BOOST_DSU_PROFILE_CFG3_SHIFT                  5
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG3_NO_BOOST_DSU_PROFILE_CFG3_MASK                   0x000003e0
+#define DEOC_CPU_BOOST_WINDOW_CFG3                           0x1108
+#define DEOC_CPU_BOOST_WINDOW_CFG3_BOOST_WINDOW_NUM_CFG3_SHIFT                          0
+#define DEOC_CPU_BOOST_WINDOW_CFG3_BOOST_WINDOW_NUM_CFG3_MASK                           0x0000003f
+#define DEOC_CPU_BOOST_PROFILE_CFG4                          0x1124
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUB_BOOST_PROFILE_UP_CFG4_SHIFT                    0
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUB_BOOST_PROFILE_UP_CFG4_MASK                     0x0000001f
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUB_BOOST_PROFILE_DN_CFG4_SHIFT                    5
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUB_BOOST_PROFILE_DN_CFG4_MASK                     0x000003e0
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUM_BOOST_PROFILE_UP_CFG4_SHIFT                    10
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUM_BOOST_PROFILE_UP_CFG4_MASK                     0x00007c00
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUM_BOOST_PROFILE_DN_CFG4_SHIFT                    15
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUM_BOOST_PROFILE_DN_CFG4_MASK                     0x000f8000
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUL_BOOST_PROFILE_UP_CFG4_SHIFT                    20
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUL_BOOST_PROFILE_UP_CFG4_MASK                     0x01f00000
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUL_BOOST_PROFILE_DN_CFG4_SHIFT                    25
+#define DEOC_CPU_BOOST_PROFILE_CFG4_CPUL_BOOST_PROFILE_DN_CFG4_MASK                     0x3e000000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4                      0x1128
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUB_BOOST_DDR_PROFILE_CFG4_SHIFT               0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUB_BOOST_DDR_PROFILE_CFG4_MASK                0x0000001f
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUM_BOOST_DDR_PROFILE_CFG4_SHIFT               5
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUM_BOOST_DDR_PROFILE_CFG4_MASK                0x000003e0
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUL_BOOST_DDR_PROFILE_CFG4_SHIFT               10
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUL_BOOST_DDR_PROFILE_CFG4_MASK                0x00007c00
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUB_BOOST_DSU_PROFILE_CFG4_SHIFT               15
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUB_BOOST_DSU_PROFILE_CFG4_MASK                0x000f8000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUM_BOOST_DSU_PROFILE_CFG4_SHIFT               20
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUM_BOOST_DSU_PROFILE_CFG4_MASK                0x01f00000
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUL_BOOST_DSU_PROFILE_CFG4_SHIFT               25
+#define DEOC_CPU_BOOST_DDR_PROFILE_CFG4_CPUL_BOOST_DSU_PROFILE_CFG4_MASK                0x3e000000
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG4                       0x112c
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG4_NO_BOOST_DDR_PROFILE_CFG4_SHIFT                  0
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG4_NO_BOOST_DDR_PROFILE_CFG4_MASK                   0x0000001f
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG4_NO_BOOST_DSU_PROFILE_CFG4_SHIFT                  5
+#define DEOC_CPU_NO_BOOST_PROFILE_CFG4_NO_BOOST_DSU_PROFILE_CFG4_MASK                   0x000003e0
+#define DEOC_CPU_BOOST_WINDOW_CFG4                           0x1130
+#define DEOC_CPU_BOOST_WINDOW_CFG4_BOOST_WINDOW_NUM_CFG4_SHIFT                          0
+#define DEOC_CPU_BOOST_WINDOW_CFG4_BOOST_WINDOW_NUM_CFG4_MASK                           0x0000003f
+#define DEOC_CPU_DPP_OT_TRSH                                 0x1134
+#define DEOC_CPU_DPP_OT_TRSH_SCFG_OT_TRSH_SHIFT                                         0
+#define DEOC_CPU_DPP_OT_TRSH_SCFG_OT_TRSH_MASK                                          0x000000ff
+#define DEOC_CPU_COUNTER_SEL_CFG                             0x1138
+#define DEOC_CPU_COUNTER_SEL_CFG_CPUB_COUNTER_SEL_CFG_SHIFT                             0
+#define DEOC_CPU_COUNTER_SEL_CFG_CPUB_COUNTER_SEL_CFG_MASK                              0x0000007f
+#define DEOC_CPU_COUNTER_SEL_CFG_CPUM_COUNTER_SEL_CFG_SHIFT                             7
+#define DEOC_CPU_COUNTER_SEL_CFG_CPUM_COUNTER_SEL_CFG_MASK                              0x00003f80
+#define DEOC_CPU_COUNTER_SEL_CFG_CPUL_COUNTER_SEL_CFG_SHIFT                             14
+#define DEOC_CPU_COUNTER_SEL_CFG_CPUL_COUNTER_SEL_CFG_MASK                              0x001fc000
+#define DEOC_CPU_FRAME_END_IND                               0x113c
+#define DEOC_CPU_FRAME_END_IND_FRAME_END_TRIG_SHIFT                                     0
+#define DEOC_CPU_CORE0_THREAD_IND                            0x1140
+#define DEOC_CPU_CORE0_THREAD_IND_CORE0_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE0_THREAD_IND_CORE0_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE0_THREAD_IND_CORE0_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE0_THREAD_IND_CORE0_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE0_THREAD_IND_CORE0_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE0_THREAD_IND_CORE0_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE1_THREAD_IND                            0x1144
+#define DEOC_CPU_CORE1_THREAD_IND_CORE1_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE1_THREAD_IND_CORE1_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE1_THREAD_IND_CORE1_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE1_THREAD_IND_CORE1_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE1_THREAD_IND_CORE1_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE1_THREAD_IND_CORE1_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE2_THREAD_IND                            0x1148
+#define DEOC_CPU_CORE2_THREAD_IND_CORE2_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE2_THREAD_IND_CORE2_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE2_THREAD_IND_CORE2_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE2_THREAD_IND_CORE2_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE2_THREAD_IND_CORE2_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE2_THREAD_IND_CORE2_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE3_THREAD_IND                            0x114c
+#define DEOC_CPU_CORE3_THREAD_IND_CORE3_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE3_THREAD_IND_CORE3_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE3_THREAD_IND_CORE3_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE3_THREAD_IND_CORE3_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE3_THREAD_IND_CORE3_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE3_THREAD_IND_CORE3_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE4_THREAD_IND                            0x1150
+#define DEOC_CPU_CORE4_THREAD_IND_CORE4_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE4_THREAD_IND_CORE4_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE4_THREAD_IND_CORE4_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE4_THREAD_IND_CORE4_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE4_THREAD_IND_CORE4_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE4_THREAD_IND_CORE4_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE5_THREAD_IND                            0x1154
+#define DEOC_CPU_CORE5_THREAD_IND_CORE5_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE5_THREAD_IND_CORE5_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE5_THREAD_IND_CORE5_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE5_THREAD_IND_CORE5_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE5_THREAD_IND_CORE5_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE5_THREAD_IND_CORE5_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE6_THREAD_IND                            0x1158
+#define DEOC_CPU_CORE6_THREAD_IND_CORE6_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE6_THREAD_IND_CORE6_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE6_THREAD_IND_CORE6_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE6_THREAD_IND_CORE6_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE6_THREAD_IND_CORE6_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE6_THREAD_IND_CORE6_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE7_THREAD_IND                            0x115c
+#define DEOC_CPU_CORE7_THREAD_IND_CORE7_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE7_THREAD_IND_CORE7_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE7_THREAD_IND_CORE7_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE7_THREAD_IND_CORE7_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE7_THREAD_IND_CORE7_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE7_THREAD_IND_CORE7_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE8_THREAD_IND                            0x1160
+#define DEOC_CPU_CORE8_THREAD_IND_CORE8_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE8_THREAD_IND_CORE8_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE8_THREAD_IND_CORE8_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE8_THREAD_IND_CORE8_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE8_THREAD_IND_CORE8_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE8_THREAD_IND_CORE8_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_CORE9_THREAD_IND                            0x1164
+#define DEOC_CPU_CORE9_THREAD_IND_CORE9_THREAD0_WAKE_SHIFT                              0
+#define DEOC_CPU_CORE9_THREAD_IND_CORE9_THREAD1_WAKE_SHIFT                              1
+#define DEOC_CPU_CORE9_THREAD_IND_CORE9_THREAD2_WAKE_SHIFT                              2
+#define DEOC_CPU_CORE9_THREAD_IND_CORE9_THREAD0_STOP_SHIFT                              3
+#define DEOC_CPU_CORE9_THREAD_IND_CORE9_THREAD1_STOP_SHIFT                              4
+#define DEOC_CPU_CORE9_THREAD_IND_CORE9_THREAD2_STOP_SHIFT                              5
+#define DEOC_CPU_AXI_GM_CFG                                  0x1168
+#define DEOC_CPU_AXI_GM_CFG_MQOS_SHIFT                                                  0
+#define DEOC_CPU_AXI_GM_CFG_MQOS_MASK                                                   0x0000000f
+#define DEOC_CPU_AXI_GM_CFG_MCACHE_SHIFT                                                4
+#define DEOC_CPU_AXI_GM_CFG_MCACHE_MASK                                                 0x000000f0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_RAW             0x116c
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_RAW_DDR_DVFS_TRIG_RAW_SHIFT                0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_FORCE           0x1170
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_FORCE_DDR_DVFS_TRIG_RAW_SHIFT              0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_MASK            0x1174
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_MASK_DDR_DVFS_TRIG_MASK_SHIFT              0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_MASK_DDR_DVFS_TRIG_MASK_MASK               0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_STATUS          0x1178
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_STATUS_DDR_DVFS_TRIG_STATUS_SHIFT          0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_DDR_INT_STATUS_DDR_DVFS_TRIG_STATUS_MASK           0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_RAW                 0x117c
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_RAW_DDR_DVFS_TIMEOUT_TRIG0_RAW_SHIFT           0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_FORCE               0x1180
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_FORCE_DDR_DVFS_TIMEOUT_TRIG0_RAW_SHIFT         0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_MASK                0x1184
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_MASK_DDR_DVFS_TIMEOUT_TRIG0_MASK_SHIFT         0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_MASK_DDR_DVFS_TIMEOUT_TRIG0_MASK_MASK          0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_STATUS              0x1188
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_STATUS_DDR_DVFS_TIMEOUT_TRIG0_STATUS_SHIFT     0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU0_INT_STATUS_DDR_DVFS_TIMEOUT_TRIG0_STATUS_MASK      0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_RAW                 0x118c
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_RAW_WIN_NUM_MAX_TRIG0_RAW_SHIFT                0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_FORCE               0x1190
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_FORCE_WIN_NUM_MAX_TRIG0_RAW_SHIFT              0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_MASK                0x1194
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_MASK_WIN_NUM_MAX_TRIG0_MASK_SHIFT              0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_MASK_WIN_NUM_MAX_TRIG0_MASK_MASK               0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_STATUS              0x1198
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_STATUS_WIN_NUM_MAX_TRIG0_STATUS_SHIFT          0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU1_INT_STATUS_WIN_NUM_MAX_TRIG0_STATUS_MASK           0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_RAW                 0x119c
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_RAW_APB_TIMEOUT_TRIG0_RAW_SHIFT                0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_RAW_DPP_REQ_TIMEOUT_TRIG0_RAW_SHIFT            1
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_RAW_AXI_ERR_TRIG0_RAW_SHIFT                    2
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_RAW_PSLVERR_TRIG0_RAW_SHIFT                    3
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_RAW_CPU_SAMP_TIMEOUT0_RAW_SHIFT                4
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_FORCE               0x11a0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_FORCE_APB_TIMEOUT_TRIG0_RAW_SHIFT              0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_FORCE_DPP_REQ_TIMEOUT_TRIG0_RAW_SHIFT          1
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_FORCE_AXI_ERR_TRIG0_RAW_SHIFT                  2
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_FORCE_PSLVERR_TRIG0_RAW_SHIFT                  3
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_FORCE_CPU_SAMP_TIMEOUT0_RAW_SHIFT              4
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK                0x11a4
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_APB_TIMEOUT_TRIG0_MASK_SHIFT              0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_APB_TIMEOUT_TRIG0_MASK_MASK               0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_DPP_REQ_TIMEOUT_TRIG0_MASK_SHIFT          1
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_DPP_REQ_TIMEOUT_TRIG0_MASK_MASK           0x00000002
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_AXI_ERR_TRIG0_MASK_SHIFT                  2
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_AXI_ERR_TRIG0_MASK_MASK                   0x00000004
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_PSLVERR_TRIG0_MASK_SHIFT                  3
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_PSLVERR_TRIG0_MASK_MASK                   0x00000008
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_CPU_SAMP_TIMEOUT0_MASK_SHIFT              4
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_MASK_CPU_SAMP_TIMEOUT0_MASK_MASK               0x00000010
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS              0x11a8
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_APB_TIMEOUT_TRIG0_STATUS_SHIFT          0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_APB_TIMEOUT_TRIG0_STATUS_MASK           0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_DPP_REQ_TIMEOUT_TRIG0_STATUS_SHIFT      1
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_DPP_REQ_TIMEOUT_TRIG0_STATUS_MASK       0x00000002
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_AXI_ERR_TRIG0_STATUS_SHIFT              2
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_AXI_ERR_TRIG0_STATUS_MASK               0x00000004
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_PSLVERR_TRIG0_STATUS_SHIFT              3
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_PSLVERR_TRIG0_STATUS_MASK               0x00000008
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_CPU_SAMP_TIMEOUT0_STATUS_SHIFT          4
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU2_INT_STATUS_CPU_SAMP_TIMEOUT0_STATUS_MASK           0x00000010
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_RAW                 0x11ac
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_RAW_BOOST_TRIG0_RAW_SHIFT                      0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_FORCE               0x11b0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_FORCE_BOOST_TRIG0_RAW_SHIFT                    0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_MASK                0x11b4
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_MASK_BOOST_TRIG0_MASK_SHIFT                    0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_MASK_BOOST_TRIG0_MASK_MASK                     0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_STATUS              0x11b8
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_STATUS_BOOST_TRIG0_STATUS_SHIFT                0
+#define DEOC_CPU_INTR_CPU_DEOC_ACPU3_INT_STATUS_BOOST_TRIG0_STATUS_MASK                 0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_RAW            0x11bc
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_RAW_DDR_DVFS_TIMEOUT_TRIG1_RAW_SHIFT      0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_FORCE          0x11c0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_FORCE_DDR_DVFS_TIMEOUT_TRIG1_RAW_SHIFT    0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_MASK           0x11c4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_MASK_DDR_DVFS_TIMEOUT_TRIG1_MASK_SHIFT    0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_MASK_DDR_DVFS_TIMEOUT_TRIG1_MASK_MASK     0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_STATUS         0x11c8
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_STATUS_DDR_DVFS_TIMEOUT_TRIG1_STATUS_SHIFT 0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU0_INT_STATUS_DDR_DVFS_TIMEOUT_TRIG1_STATUS_MASK  0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_RAW            0x11cc
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_RAW_WIN_NUM_MAX_TRIG1_RAW_SHIFT           0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_FORCE          0x11d0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_FORCE_WIN_NUM_MAX_TRIG1_RAW_SHIFT         0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_MASK           0x11d4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_MASK_WIN_NUM_MAX_TRIG1_MASK_SHIFT         0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_MASK_WIN_NUM_MAX_TRIG1_MASK_MASK          0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_STATUS         0x11d8
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_STATUS_WIN_NUM_MAX_TRIG1_STATUS_SHIFT     0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU1_INT_STATUS_WIN_NUM_MAX_TRIG1_STATUS_MASK      0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_RAW            0x11dc
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_RAW_APB_TIMEOUT_TRIG1_RAW_SHIFT           0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_RAW_DPP_REQ_TIMEOUT_TRIG1_RAW_SHIFT       1
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_RAW_AXI_ERR_TRIG1_RAW_SHIFT               2
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_RAW_PSLVERR_TRIG1_RAW_SHIFT               3
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_RAW_CPU_SAMP_TIMEOUT1_RAW_SHIFT           4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_FORCE          0x11e0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_FORCE_APB_TIMEOUT_TRIG1_RAW_SHIFT         0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_FORCE_DPP_REQ_TIMEOUT_TRIG1_RAW_SHIFT     1
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_FORCE_AXI_ERR_TRIG1_RAW_SHIFT             2
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_FORCE_PSLVERR_TRIG1_RAW_SHIFT             3
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_FORCE_CPU_SAMP_TIMEOUT1_RAW_SHIFT         4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK           0x11e4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_APB_TIMEOUT_TRIG1_MASK_SHIFT         0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_APB_TIMEOUT_TRIG1_MASK_MASK          0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_DPP_REQ_TIMEOUT_TRIG1_MASK_SHIFT     1
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_DPP_REQ_TIMEOUT_TRIG1_MASK_MASK      0x00000002
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_AXI_ERR_TRIG1_MASK_SHIFT             2
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_AXI_ERR_TRIG1_MASK_MASK              0x00000004
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_PSLVERR_TRIG1_MASK_SHIFT             3
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_PSLVERR_TRIG1_MASK_MASK              0x00000008
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_CPU_SAMP_TIMEOUT1_MASK_SHIFT         4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_MASK_CPU_SAMP_TIMEOUT1_MASK_MASK          0x00000010
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS         0x11e8
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_APB_TIMEOUT_TRIG1_STATUS_SHIFT     0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_APB_TIMEOUT_TRIG1_STATUS_MASK      0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_DPP_REQ_TIMEOUT_TRIG1_STATUS_SHIFT 1
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_DPP_REQ_TIMEOUT_TRIG1_STATUS_MASK  0x00000002
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_AXI_ERR_TRIG1_STATUS_SHIFT         2
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_AXI_ERR_TRIG1_STATUS_MASK          0x00000004
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_PSLVERR_TRIG1_STATUS_SHIFT         3
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_PSLVERR_TRIG1_STATUS_MASK          0x00000008
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_CPU_SAMP_TIMEOUT1_STATUS_SHIFT     4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU2_INT_STATUS_CPU_SAMP_TIMEOUT1_STATUS_MASK      0x00000010
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_RAW            0x11ec
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_RAW_BOOST_TRIG1_RAW_SHIFT                 0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_FORCE          0x11f0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_FORCE_BOOST_TRIG1_RAW_SHIFT               0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_MASK           0x11f4
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_MASK_BOOST_TRIG1_MASK_SHIFT               0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_MASK_BOOST_TRIG1_MASK_MASK                0x00000001
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_STATUS         0x11f8
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_STATUS_BOOST_TRIG1_STATUS_SHIFT           0
+#define DEOC_CPU_INTR_CPU_DEOC_XCTRL_CPU3_INT_STATUS_BOOST_TRIG1_STATUS_MASK            0x00000001
+#define DEOC_CPU_WIN_NUM_RO                                  0x11fc
+#define DEOC_CPU_WIN_NUM_RO_WINDOW_NUM_RO_SHIFT                                         0
+#define DEOC_CPU_WIN_NUM_RO_WINDOW_NUM_RO_MASK                                          0x0000003f
+#define DEOC_CPU_WIN_NUM_RO_WR_DONE_WIN_NUM_SHIFT                                       6
+#define DEOC_CPU_WIN_NUM_RO_WR_DONE_WIN_NUM_MASK                                        0x00000fc0
+#define DEOC_CPU_DEOC_CTRL_FSM_STATE                         0x1200
+#define DEOC_CPU_DEOC_CTRL_FSM_STATE_CUR_CTRL_STATE_SHIFT                               0
+#define DEOC_CPU_DEOC_CTRL_FSM_STATE_CUR_CTRL_STATE_MASK                                0x0000003f
+#define DEOC_CPU_DEOC_CTRL_FSM_STATE_NXT_CTRL_STATE_SHIFT                               6
+#define DEOC_CPU_DEOC_CTRL_FSM_STATE_NXT_CTRL_STATE_MASK                                0x00000fc0
+#define DEOC_CPU_DEOC_APB_FSM_STATE                          0x1208
+#define DEOC_CPU_DEOC_APB_FSM_STATE_CUR_APB_STATE_SHIFT                                 0
+#define DEOC_CPU_DEOC_APB_FSM_STATE_CUR_APB_STATE_MASK                                  0x00000007
+#define DEOC_CPU_DEOC_APB_FSM_STATE_NXT_APB_STATE_SHIFT                                 3
+#define DEOC_CPU_DEOC_APB_FSM_STATE_NXT_APB_STATE_MASK                                  0x00000038
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE                      0x1210
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_STATE_CPUB_SHIFT                            0
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_STATE_CPUB_MASK                             0x00000007
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_STATE_CPUB_SHIFT                            3
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_STATE_CPUB_MASK                             0x00000038
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_STATE_CPUM_SHIFT                            6
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_STATE_CPUM_MASK                             0x000001c0
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_STATE_CPUM_SHIFT                            9
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_STATE_CPUM_MASK                             0x00000e00
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_STATE_CPUL_SHIFT                            12
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_STATE_CPUL_MASK                             0x00007000
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_STATE_CPUL_SHIFT                            15
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_STATE_CPUL_MASK                             0x00038000
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_PROFILE_STATE_SHIFT                         18
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_CUR_PROFILE_STATE_MASK                          0x001c0000
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_PROFILE_STATE_SHIFT                         21
+#define DEOC_CPU_CORE_PROFILE_FSM_STATE_NXT_PROFILE_STATE_MASK                          0x00e00000
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE                   0x1214
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_CUR_STATE_DSU_SHIFT                          0
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_CUR_STATE_DSU_MASK                           0x00000007
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_NXT_STATE_DSU_SHIFT                          3
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_NXT_STATE_DSU_MASK                           0x00000038
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_CUR_STATE_DDR_SHIFT                          6
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_CUR_STATE_DDR_MASK                           0x000001c0
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_NXT_STATE_DDR_SHIFT                          9
+#define DEOC_CPU_DDR_DSU_PROFILE_FSM_STATE_NXT_STATE_DDR_MASK                           0x00000e00
+#define DEOC_CPU_AXI_FSM_STATE                               0x1218
+#define DEOC_CPU_AXI_FSM_STATE_CUR_AXI_STATE_SHIFT                                      0
+#define DEOC_CPU_AXI_FSM_STATE_CUR_AXI_STATE_MASK                                       0x00000007
+#define DEOC_CPU_AXI_FSM_STATE_NXT_AXI_STATE_SHIFT                                      3
+#define DEOC_CPU_AXI_FSM_STATE_NXT_AXI_STATE_MASK                                       0x00000038
+#define DEOC_CPU_DEBUG_INFO0                                 0x121c
+#define DEOC_CPU_DEBUG_INFO0_DBG_DPP_SAMP_REQ_SHIFT                                     0
+#define DEOC_CPU_DEBUG_INFO0_DBG_DPP_SAMP_REQ_MASK                                      0x00000001
+#define DEOC_CPU_DEBUG_INFO1                                 0x1220
+#define DEOC_CPU_DEBUG_INFO1_DBG_MWITE_WAIT_SHIFT                                       1
+#define DEOC_CPU_DEBUG_INFO1_DBG_MWITE_WAIT_MASK                                        0x00000002
+#define DEOC_CPU_DEBUG_INFO1_DBG_FIRST_SAMP_SHIFT                                       2
+#define DEOC_CPU_DEBUG_INFO1_DBG_FIRST_SAMP_MASK                                        0x00000004
+#define DEOC_CPU_DEBUG_INFO1_DBG_FRM_RUNNING_SHIFT                                      3
+#define DEOC_CPU_DEBUG_INFO1_DBG_FRM_RUNNING_MASK                                       0x00000008
+#define DEOC_CPU_DEBUG_INFO2                                 0x1224
+#define DEOC_CPU_INTF_DEBUG_INFO0                            0x1228
+#define DEOC_CPU_INTF_DEBUG_INFO0_DEOC_PWR_REQ_SHIFT                                    0
+#define DEOC_CPU_INTF_DEBUG_INFO0_DEOC_PWR_REQ_MASK                                     0x00000001
+#define DEOC_CPU_INTF_DEBUG_INFO0_TEMP_EN_VLD_SHIFT                                     1
+#define DEOC_CPU_INTF_DEBUG_INFO0_TEMP_EN_VLD_MASK                                      0x00000002
+#define DEOC_CPU_INTF_DEBUG_INFO0_TEMP_RTS_ID_SHIFT                                     2
+#define DEOC_CPU_INTF_DEBUG_INFO0_TEMP_RTS_ID_MASK                                      0x000000fc
+#define DEOC_CPU_INTF_DEBUG_INFO0_TEMP_DATA_SHIFT                                       8
+#define DEOC_CPU_INTF_DEBUG_INFO0_TEMP_DATA_MASK                                        0x0001ff00
+#define DEOC_CPU_INTF_DEBUG_INFO0_PMU_SAMP_REQ_SHIFT                                    17
+#define DEOC_CPU_INTF_DEBUG_INFO0_PMU_SAMP_REQ_MASK                                     0x00020000
+#define DEOC_CPU_INTF_DEBUG_INFO0_PMU_SAMP_ACK_SHIFT                                    18
+#define DEOC_CPU_INTF_DEBUG_INFO0_PMU_SAMP_ACK_MASK                                     0x00040000
+#define DEOC_CPU_INTF_DEBUG_INFO0_DOZE_ENTER_REQ_SHIFT                                  19
+#define DEOC_CPU_INTF_DEBUG_INFO0_DOZE_ENTER_REQ_MASK                                   0x00080000
+#define DEOC_CPU_INTF_DEBUG_INFO0_DEOC_DOZE_REQ_SHIFT                                   20
+#define DEOC_CPU_INTF_DEBUG_INFO0_DEOC_DOZE_REQ_MASK                                    0x00100000
+#define DEOC_CPU_INTF_DEBUG_INFO0_CORE_RST_N_SHIFT                                      21
+#define DEOC_CPU_INTF_DEBUG_INFO0_CORE_RST_N_MASK                                       0x7fe00000
+#define DEOC_CPU_INTF_DEBUG_INFO0_DEOC_FRM_HEAD_SHIFT                                   31
+#define DEOC_CPU_INTF_DEBUG_INFO0_DEOC_FRM_HEAD_MASK                                    0x80000000
+#define DEOC_CPU_INTF_DEBUG_INFO1                            0x122c
+#define DEOC_CPU_INTF_DEBUG_INFO1_PDVFS_DATA_SHIFT                                      0
+#define DEOC_CPU_INTF_DEBUG_INFO1_PDVFS_DATA_MASK                                       0x000fffff
+#define DEOC_CPU_INTF_DEBUG_INFO1_PDVFS_DVLD_SHIFT                                      20
+#define DEOC_CPU_INTF_DEBUG_INFO1_PDVFS_DVLD_MASK                                       0x00f00000
+#define DEOC_CPU_INTF_DEBUG_INFO1_PDVFS_ACK_SHIFT                                       24
+#define DEOC_CPU_INTF_DEBUG_INFO1_PDVFS_ACK_MASK                                        0x0f000000
+#define DEOC_CPU_INTF_DEBUG_INFO2                            0x1230
+#define DEOC_CPU_INTF_DEBUG_INFO2_DEOC_DATA_SHIFT                                       0
+#define DEOC_CPU_INTF_DEBUG_INFO2_DEOC_DATA_MASK                                        0x000fffff
+#define DEOC_CPU_INTF_DEBUG_INFO2_DEOC_DVLD_SHIFT                                       20
+#define DEOC_CPU_INTF_DEBUG_INFO2_DEOC_DVLD_MASK                                        0x00f00000
+#define DEOC_CPU_INTF_DEBUG_INFO2_DEOC_ACK_SHIFT                                        24
+#define DEOC_CPU_INTF_DEBUG_INFO2_DEOC_ACK_MASK                                         0x0f000000
+#define DEOC_CPU_INTF_DEBUG_INFO3                            0x1234
+#define DEOC_CPU_INTF_DEBUG_INFO4                            0x1238
+#define DEOC_CPU_INTF_DEBUG_INFO4_VOL_DATA_DVLD_SHIFT                                   0
+#define DEOC_CPU_INTF_DEBUG_INFO4_VOL_DATA_DVLD_MASK                                    0x0000000f
+#define DEOC_CPU_INTF_DEBUG_INFO4_VOL_PER_ACK_SHIFT                                     4
+#define DEOC_CPU_INTF_DEBUG_INFO4_VOL_PER_ACK_MASK                                      0x000000f0
+#define DEOC_CPU_INTF_DEBUG_INFO4_ERROR_FLAG_IN_SHIFT                                   8
+#define DEOC_CPU_INTF_DEBUG_INFO4_ERROR_FLAG_IN_MASK                                    0x0000ff00
+#define DEOC_CPU_US_CFG                                      0x123c
+#define DEOC_CPU_US_CFG_US_CFG_SHIFT                                                    0
+#define DEOC_CPU_US_CFG_US_CFG_MASK                                                     0x000003ff
+#define DEOC_CPU_DEBOUNCE_CFG                                0x1240
+#define DEOC_CPU_DEBOUNCE_CFG_DEBOUNCE_IN_CFG_SHIFT                                     0
+#define DEOC_CPU_DEBOUNCE_CFG_DEBOUNCE_IN_CFG_MASK                                      0x0000000f
+#define DEOC_CPU_DEBOUNCE_CFG_DEBOUNCE_OUT_CFG_SHIFT                                    4
+#define DEOC_CPU_DEBOUNCE_CFG_DEBOUNCE_OUT_CFG_MASK                                     0x000000f0
+#define DEOC_CPU_DEBOUNCE_CFG_DEBOUNCE_BYPASS_SHIFT                                     8
+#define DEOC_CPU_DEBOUNCE_CFG_DEBOUNCE_BYPASS_MASK                                      0x00000100
+#define DEOC_CPU_PWRDN_CODE_CFG                              0x1244
+#define DEOC_CPU_DEOC_RSV0                                   0x1300
+#define DEOC_CPU_DEOC_RSV1                                   0x1304
+#define DEOC_CPU_VERSION                                     0x3ffc
+
+#define ADDR_CFG_BASE_0   0x1018
+#define ADDR_CFG_BASE_1   0x101c
+#define ADDR_CFG_BASE_2   0x1020
+#define ADDR_CFG_BASE_3   0x1024
+#define ADDR_CFG_BASE_4   0x1028
+#define ADDR_CFG_BASE_5   0x102c
+#define ADDR_CFG_BASE_6   0x1030
+#define ADDR_CFG_BASE_7   0x1034
+#define ADDR_CFG_BASE_8   0x1038
+#define ADDR_CFG_BASE_9   0x103c
+#define ADDR_CFG_BASE_10  0x1040
+
+#define DEOC_CPU_ADDR_CFG_4(base)          base + 0x00
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int deoc_en          :  1;
+        unsigned int online_samp_mode :  1;
+        unsigned int deoc_pwr_sft_req :  1;
+        unsigned int reserved_0       : 29;
+    } reg;
+} deoc_cpu_deoc_en_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int bypass_auto_gate :  1;
+        unsigned int autogt_deoc      :  1;
+        unsigned int reserved_0       : 30;
+    } reg;
+} deoc_cpu_deoc_auto_gate_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int samp_time_cfg      :  8;
+        unsigned int samp_num_cfg       :  4;
+        unsigned int max_window_num_cfg :  6;
+        unsigned int window_num_cfg     :  6;
+        unsigned int reserved_0         :  8;
+    } reg;
+} deoc_cpu_samp_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_cfg      :  8;
+        unsigned int samp_ack_timeout_cfg :  8;
+        unsigned int ddr_dvfs_timeout_cfg :  8;
+        unsigned int expand_cfg           :  4;
+        unsigned int reserved_0           :  4;
+    } reg;
+} deoc_cpu_timeout_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int initial_profile_vol_en :  1;
+        unsigned int initial_cpub_profile   :  5;
+        unsigned int initial_cpum_profile   :  5;
+        unsigned int initial_cpul_profile   :  5;
+        unsigned int initial_dsu_profile    :  5;
+        unsigned int reserved_0             : 11;
+    } reg;
+} deoc_cpu_initial_profile_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int initial_cpub_vol :  8;
+        unsigned int initial_cpum_vol :  8;
+        unsigned int initial_cpul_vol :  8;
+        unsigned int initial_dsu_vol  :  8;
+    } reg;
+} deoc_cpu_initial_voltage_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_addr_msb_cfg : 32;
+    } reg;
+} deoc_cpu_ddr_addr_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_addr_lsb_cfg : 32;
+    } reg;
+} deoc_cpu_ddr_addr_cfg1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rts_sel_cfg0 :  6;
+        unsigned int rts_sel_cfg1 :  6;
+        unsigned int rts_sel_cfg2 :  6;
+        unsigned int rts_sel_cfg3 :  6;
+        unsigned int reserved_0   :  8;
+    } reg;
+} deoc_cpu_rts_sel_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int profile_ddr_out :  5;
+        unsigned int reserved_0      : 27;
+    } reg;
+} deoc_cpu_ddr_profile_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_lowest_profile_cfg :  5;
+        unsigned int cpum_lowest_profile_cfg :  5;
+        unsigned int cpul_lowest_profile_cfg :  5;
+        unsigned int dsu_lowest_profile_cfg  :  5;
+        unsigned int ddr_lowest_profile_cfg  :  5;
+        unsigned int reserved_0              :  7;
+    } reg;
+} deoc_cpu_lowest_profile_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_profile0_cfg       :  5;
+        unsigned int cpum_profile0_cfg       :  5;
+        unsigned int cpul_profile0_cfg       :  5;
+        unsigned int dsu_profile0_cfg        :  5;
+        unsigned int ddr_profile0_cfg        :  5;
+        unsigned int profile0_window_num_cfg :  6;
+        unsigned int reserved_0              :  1;
+    } reg;
+} deoc_cpu_profile_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_profile1_cfg       :  5;
+        unsigned int cpum_profile1_cfg       :  5;
+        unsigned int cpul_profile1_cfg       :  5;
+        unsigned int dsu_profile1_cfg        :  5;
+        unsigned int ddr_profile1_cfg        :  5;
+        unsigned int profile1_window_num_cfg :  6;
+        unsigned int reserved_0              :  1;
+    } reg;
+} deoc_cpu_profile_cfg1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_profile2_cfg       :  5;
+        unsigned int cpum_profile2_cfg       :  5;
+        unsigned int cpul_profile2_cfg       :  5;
+        unsigned int dsu_profile2_cfg        :  5;
+        unsigned int ddr_profile2_cfg        :  5;
+        unsigned int profile2_window_num_cfg :  6;
+        unsigned int reserved_0              :  1;
+    } reg;
+} deoc_cpu_profile_cfg2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_profile3_cfg       :  5;
+        unsigned int cpum_profile3_cfg       :  5;
+        unsigned int cpul_profile3_cfg       :  5;
+        unsigned int dsu_profile3_cfg        :  5;
+        unsigned int ddr_profile3_cfg        :  5;
+        unsigned int profile3_window_num_cfg :  6;
+        unsigned int reserved_0              :  1;
+    } reg;
+} deoc_cpu_profile_cfg3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_profile4_cfg       :  5;
+        unsigned int cpum_profile4_cfg       :  5;
+        unsigned int cpul_profile4_cfg       :  5;
+        unsigned int dsu_profile4_cfg        :  5;
+        unsigned int ddr_profile4_cfg        :  5;
+        unsigned int profile4_window_num_cfg :  6;
+        unsigned int reserved_0              :  1;
+    } reg;
+} deoc_cpu_profile_cfg4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boostup_thd_cfg : 32;
+    } reg;
+} deoc_cpu_cpub_boostup_thd_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boostdn_thd_cfg : 32;
+    } reg;
+} deoc_cpu_cpub_boostdn_thd_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_boostup_thd_cfg : 32;
+    } reg;
+} deoc_cpu_cpum_boostup_thd_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpum_boostdn_thd_cfg : 32;
+    } reg;
+} deoc_cpu_cpum_boostdn_thd_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_boostup_thd_cfg : 32;
+    } reg;
+} deoc_cpu_cpul_boostup_thd_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpul_boostdn_thd_cfg : 32;
+    } reg;
+} deoc_cpu_cpul_boostdn_thd_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_profile_up_cfg0 :  5;
+        unsigned int cpub_boost_profile_dn_cfg0 :  5;
+        unsigned int cpum_boost_profile_up_cfg0 :  5;
+        unsigned int cpum_boost_profile_dn_cfg0 :  5;
+        unsigned int cpul_boost_profile_up_cfg0 :  5;
+        unsigned int cpul_boost_profile_dn_cfg0 :  5;
+        unsigned int reserved_0                 :  2;
+    } reg;
+} deoc_cpu_boost_profile_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_ddr_profile_cfg0 :  5;
+        unsigned int cpum_boost_ddr_profile_cfg0 :  5;
+        unsigned int cpul_boost_ddr_profile_cfg0 :  5;
+        unsigned int cpub_boost_dsu_profile_cfg0 :  5;
+        unsigned int cpum_boost_dsu_profile_cfg0 :  5;
+        unsigned int cpul_boost_dsu_profile_cfg0 :  5;
+        unsigned int reserved_0                  :  2;
+    } reg;
+} deoc_cpu_boost_ddr_profile_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int no_boost_ddr_profile_cfg0 :  5;
+        unsigned int no_boost_dsu_profile_cfg0 :  5;
+        unsigned int reserved_0                : 22;
+    } reg;
+} deoc_cpu_no_boost_profile_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_window_num_cfg0 :  6;
+        unsigned int reserved_0            : 26;
+    } reg;
+} deoc_cpu_boost_window_cfg0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_profile_up_cfg1 :  5;
+        unsigned int cpub_boost_profile_dn_cfg1 :  5;
+        unsigned int cpum_boost_profile_up_cfg1 :  5;
+        unsigned int cpum_boost_profile_dn_cfg1 :  5;
+        unsigned int cpul_boost_profile_up_cfg1 :  5;
+        unsigned int cpul_boost_profile_dn_cfg1 :  5;
+        unsigned int reserved_0                 :  2;
+    } reg;
+} deoc_cpu_boost_profile_cfg1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_ddr_profile_cfg1 :  5;
+        unsigned int cpum_boost_ddr_profile_cfg1 :  5;
+        unsigned int cpul_boost_ddr_profile_cfg1 :  5;
+        unsigned int cpub_boost_dsu_profile_cfg1 :  5;
+        unsigned int cpum_boost_dsu_profile_cfg1 :  5;
+        unsigned int cpul_boost_dsu_profile_cfg1 :  5;
+        unsigned int reserved_0                  :  2;
+    } reg;
+} deoc_cpu_boost_ddr_profile_cfg1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int no_boost_ddr_profile_cfg1 :  5;
+        unsigned int no_boost_dsu_profile_cfg1 :  5;
+        unsigned int reserved_0                : 22;
+    } reg;
+} deoc_cpu_no_boost_profile_cfg1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_window_num_cfg1 :  6;
+        unsigned int reserved_0            : 26;
+    } reg;
+} deoc_cpu_boost_window_cfg1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_profile_up_cfg2 :  5;
+        unsigned int cpub_boost_profile_dn_cfg2 :  5;
+        unsigned int cpum_boost_profile_up_cfg2 :  5;
+        unsigned int cpum_boost_profile_dn_cfg2 :  5;
+        unsigned int cpul_boost_profile_up_cfg2 :  5;
+        unsigned int cpul_boost_profile_dn_cfg2 :  5;
+        unsigned int reserved_0                 :  2;
+    } reg;
+} deoc_cpu_boost_profile_cfg2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_ddr_profile_cfg2 :  5;
+        unsigned int cpum_boost_ddr_profile_cfg2 :  5;
+        unsigned int cpul_boost_ddr_profile_cfg2 :  5;
+        unsigned int cpub_boost_dsu_profile_cfg2 :  5;
+        unsigned int cpum_boost_dsu_profile_cfg2 :  5;
+        unsigned int cpul_boost_dsu_profile_cfg2 :  5;
+        unsigned int reserved_0                  :  2;
+    } reg;
+} deoc_cpu_boost_ddr_profile_cfg2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int no_boost_ddr_profile_cfg2 :  5;
+        unsigned int no_boost_dsu_profile_cfg2 :  5;
+        unsigned int reserved_0                : 22;
+    } reg;
+} deoc_cpu_no_boost_profile_cfg2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_window_num_cfg2 :  6;
+        unsigned int reserved_0            : 26;
+    } reg;
+} deoc_cpu_boost_window_cfg2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_profile_up_cfg3 :  5;
+        unsigned int cpub_boost_profile_dn_cfg3 :  5;
+        unsigned int cpum_boost_profile_up_cfg3 :  5;
+        unsigned int cpum_boost_profile_dn_cfg3 :  5;
+        unsigned int cpul_boost_profile_up_cfg3 :  5;
+        unsigned int cpul_boost_profile_dn_cfg3 :  5;
+        unsigned int reserved_0                 :  2;
+    } reg;
+} deoc_cpu_boost_profile_cfg3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_ddr_profile_cfg3 :  5;
+        unsigned int cpum_boost_ddr_profile_cfg3 :  5;
+        unsigned int cpul_boost_ddr_profile_cfg3 :  5;
+        unsigned int cpub_boost_dsu_profile_cfg3 :  5;
+        unsigned int cpum_boost_dsu_profile_cfg3 :  5;
+        unsigned int cpul_boost_dsu_profile_cfg3 :  5;
+        unsigned int reserved_0                  :  2;
+    } reg;
+} deoc_cpu_boost_ddr_profile_cfg3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int no_boost_ddr_profile_cfg3 :  5;
+        unsigned int no_boost_dsu_profile_cfg3 :  5;
+        unsigned int reserved_0                : 22;
+    } reg;
+} deoc_cpu_no_boost_profile_cfg3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_window_num_cfg3 :  6;
+        unsigned int reserved_0            : 26;
+    } reg;
+} deoc_cpu_boost_window_cfg3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_profile_up_cfg4 :  5;
+        unsigned int cpub_boost_profile_dn_cfg4 :  5;
+        unsigned int cpum_boost_profile_up_cfg4 :  5;
+        unsigned int cpum_boost_profile_dn_cfg4 :  5;
+        unsigned int cpul_boost_profile_up_cfg4 :  5;
+        unsigned int cpul_boost_profile_dn_cfg4 :  5;
+        unsigned int reserved_0                 :  2;
+    } reg;
+} deoc_cpu_boost_profile_cfg4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_boost_ddr_profile_cfg4 :  5;
+        unsigned int cpum_boost_ddr_profile_cfg4 :  5;
+        unsigned int cpul_boost_ddr_profile_cfg4 :  5;
+        unsigned int cpub_boost_dsu_profile_cfg4 :  5;
+        unsigned int cpum_boost_dsu_profile_cfg4 :  5;
+        unsigned int cpul_boost_dsu_profile_cfg4 :  5;
+        unsigned int reserved_0                  :  2;
+    } reg;
+} deoc_cpu_boost_ddr_profile_cfg4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int no_boost_ddr_profile_cfg4 :  5;
+        unsigned int no_boost_dsu_profile_cfg4 :  5;
+        unsigned int reserved_0                : 22;
+    } reg;
+} deoc_cpu_no_boost_profile_cfg4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_window_num_cfg4 :  6;
+        unsigned int reserved_0            : 26;
+    } reg;
+} deoc_cpu_boost_window_cfg4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int scfg_ot_trsh :  8;
+        unsigned int reserved_0   : 24;
+    } reg;
+} deoc_cpu_dpp_ot_trsh_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cpub_counter_sel_cfg :  7;
+        unsigned int cpum_counter_sel_cfg :  7;
+        unsigned int cpul_counter_sel_cfg :  7;
+        unsigned int reserved_0           : 11;
+    } reg;
+} deoc_cpu_counter_sel_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int frame_end_trig :  1;
+        unsigned int reserved_0     : 31;
+    } reg;
+} deoc_cpu_frame_end_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core0_thread0_wake :  1;
+        unsigned int core0_thread1_wake :  1;
+        unsigned int core0_thread2_wake :  1;
+        unsigned int core0_thread0_stop :  1;
+        unsigned int core0_thread1_stop :  1;
+        unsigned int core0_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core0_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core1_thread0_wake :  1;
+        unsigned int core1_thread1_wake :  1;
+        unsigned int core1_thread2_wake :  1;
+        unsigned int core1_thread0_stop :  1;
+        unsigned int core1_thread1_stop :  1;
+        unsigned int core1_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core1_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core2_thread0_wake :  1;
+        unsigned int core2_thread1_wake :  1;
+        unsigned int core2_thread2_wake :  1;
+        unsigned int core2_thread0_stop :  1;
+        unsigned int core2_thread1_stop :  1;
+        unsigned int core2_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core2_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core3_thread0_wake :  1;
+        unsigned int core3_thread1_wake :  1;
+        unsigned int core3_thread2_wake :  1;
+        unsigned int core3_thread0_stop :  1;
+        unsigned int core3_thread1_stop :  1;
+        unsigned int core3_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core3_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core4_thread0_wake :  1;
+        unsigned int core4_thread1_wake :  1;
+        unsigned int core4_thread2_wake :  1;
+        unsigned int core4_thread0_stop :  1;
+        unsigned int core4_thread1_stop :  1;
+        unsigned int core4_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core4_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core5_thread0_wake :  1;
+        unsigned int core5_thread1_wake :  1;
+        unsigned int core5_thread2_wake :  1;
+        unsigned int core5_thread0_stop :  1;
+        unsigned int core5_thread1_stop :  1;
+        unsigned int core5_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core5_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core6_thread0_wake :  1;
+        unsigned int core6_thread1_wake :  1;
+        unsigned int core6_thread2_wake :  1;
+        unsigned int core6_thread0_stop :  1;
+        unsigned int core6_thread1_stop :  1;
+        unsigned int core6_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core6_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core7_thread0_wake :  1;
+        unsigned int core7_thread1_wake :  1;
+        unsigned int core7_thread2_wake :  1;
+        unsigned int core7_thread0_stop :  1;
+        unsigned int core7_thread1_stop :  1;
+        unsigned int core7_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core7_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core8_thread0_wake :  1;
+        unsigned int core8_thread1_wake :  1;
+        unsigned int core8_thread2_wake :  1;
+        unsigned int core8_thread0_stop :  1;
+        unsigned int core8_thread1_stop :  1;
+        unsigned int core8_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core8_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int core9_thread0_wake :  1;
+        unsigned int core9_thread1_wake :  1;
+        unsigned int core9_thread2_wake :  1;
+        unsigned int core9_thread0_stop :  1;
+        unsigned int core9_thread1_stop :  1;
+        unsigned int core9_thread2_stop :  1;
+        unsigned int reserved_0         : 26;
+    } reg;
+} deoc_cpu_core9_thread_ind_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int mqos       :  4;
+        unsigned int mcache     :  4;
+        unsigned int reserved_0 : 24;
+    } reg;
+} deoc_cpu_axi_gm_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_trig_raw :  1;
+        unsigned int reserved_0        : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_ddr_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_trig_raw :  1;
+        unsigned int reserved_0        : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_ddr_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_trig_mask :  1;
+        unsigned int reserved_0         : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_ddr_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_trig_status :  1;
+        unsigned int reserved_0           : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_ddr_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig0_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu0_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig0_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu0_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig0_mask :  1;
+        unsigned int reserved_0                  : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu0_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig0_status :  1;
+        unsigned int reserved_0                    : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu0_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig0_raw :  1;
+        unsigned int reserved_0            : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu1_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig0_raw :  1;
+        unsigned int reserved_0            : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu1_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig0_mask :  1;
+        unsigned int reserved_0             : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu1_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig0_status :  1;
+        unsigned int reserved_0               : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu1_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig0_raw     :  1;
+        unsigned int dpp_req_timeout_trig0_raw :  1;
+        unsigned int axi_err_trig0_raw         :  1;
+        unsigned int pslverr_trig0_raw         :  1;
+        unsigned int cpu_samp_timeout0_raw     :  1;
+        unsigned int reserved_0                : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu2_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig0_raw     :  1;
+        unsigned int dpp_req_timeout_trig0_raw :  1;
+        unsigned int axi_err_trig0_raw         :  1;
+        unsigned int pslverr_trig0_raw         :  1;
+        unsigned int cpu_samp_timeout0_raw     :  1;
+        unsigned int reserved_0                : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu2_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig0_mask     :  1;
+        unsigned int dpp_req_timeout_trig0_mask :  1;
+        unsigned int axi_err_trig0_mask         :  1;
+        unsigned int pslverr_trig0_mask         :  1;
+        unsigned int cpu_samp_timeout0_mask     :  1;
+        unsigned int reserved_0                 : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu2_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig0_status     :  1;
+        unsigned int dpp_req_timeout_trig0_status :  1;
+        unsigned int axi_err_trig0_status         :  1;
+        unsigned int pslverr_trig0_status         :  1;
+        unsigned int cpu_samp_timeout0_status     :  1;
+        unsigned int reserved_0                   : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu2_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig0_raw :  1;
+        unsigned int reserved_0      : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu3_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig0_raw :  1;
+        unsigned int reserved_0      : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu3_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig0_mask :  1;
+        unsigned int reserved_0       : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu3_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig0_status :  1;
+        unsigned int reserved_0         : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_acpu3_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig1_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu0_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig1_raw :  1;
+        unsigned int reserved_0                 : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu0_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig1_mask :  1;
+        unsigned int reserved_0                  : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu0_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ddr_dvfs_timeout_trig1_status :  1;
+        unsigned int reserved_0                    : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu0_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig1_raw :  1;
+        unsigned int reserved_0            : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu1_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig1_raw :  1;
+        unsigned int reserved_0            : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu1_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig1_mask :  1;
+        unsigned int reserved_0             : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu1_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int win_num_max_trig1_status :  1;
+        unsigned int reserved_0               : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu1_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig1_raw     :  1;
+        unsigned int dpp_req_timeout_trig1_raw :  1;
+        unsigned int axi_err_trig1_raw         :  1;
+        unsigned int pslverr_trig1_raw         :  1;
+        unsigned int cpu_samp_timeout1_raw     :  1;
+        unsigned int reserved_0                : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu2_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig1_raw     :  1;
+        unsigned int dpp_req_timeout_trig1_raw :  1;
+        unsigned int axi_err_trig1_raw         :  1;
+        unsigned int pslverr_trig1_raw         :  1;
+        unsigned int cpu_samp_timeout1_raw     :  1;
+        unsigned int reserved_0                : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu2_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig1_mask     :  1;
+        unsigned int dpp_req_timeout_trig1_mask :  1;
+        unsigned int axi_err_trig1_mask         :  1;
+        unsigned int pslverr_trig1_mask         :  1;
+        unsigned int cpu_samp_timeout1_mask     :  1;
+        unsigned int reserved_0                 : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu2_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int apb_timeout_trig1_status     :  1;
+        unsigned int dpp_req_timeout_trig1_status :  1;
+        unsigned int axi_err_trig1_status         :  1;
+        unsigned int pslverr_trig1_status         :  1;
+        unsigned int cpu_samp_timeout1_status     :  1;
+        unsigned int reserved_0                   : 27;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu2_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig1_raw :  1;
+        unsigned int reserved_0      : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu3_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig1_raw :  1;
+        unsigned int reserved_0      : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu3_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig1_mask :  1;
+        unsigned int reserved_0       : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu3_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int boost_trig1_status :  1;
+        unsigned int reserved_0         : 31;
+    } reg;
+} deoc_cpu_intr_cpu_deoc_xctrl_cpu3_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int window_num_ro   :  6;
+        unsigned int wr_done_win_num :  6;
+        unsigned int reserved_0      : 20;
+    } reg;
+} deoc_cpu_win_num_ro_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_ctrl_state :  6;
+        unsigned int nxt_ctrl_state :  6;
+        unsigned int reserved_0     : 20;
+    } reg;
+} deoc_cpu_deoc_ctrl_fsm_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_apb_state :  3;
+        unsigned int nxt_apb_state :  3;
+        unsigned int reserved_0    : 26;
+    } reg;
+} deoc_cpu_deoc_apb_fsm_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_state_cpub    :  3;
+        unsigned int nxt_state_cpub    :  3;
+        unsigned int cur_state_cpum    :  3;
+        unsigned int nxt_state_cpum    :  3;
+        unsigned int cur_state_cpul    :  3;
+        unsigned int nxt_state_cpul    :  3;
+        unsigned int cur_profile_state :  3;
+        unsigned int nxt_profile_state :  3;
+        unsigned int reserved_0        :  8;
+    } reg;
+} deoc_cpu_core_profile_fsm_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_state_dsu :  3;
+        unsigned int nxt_state_dsu :  3;
+        unsigned int cur_state_ddr :  3;
+        unsigned int nxt_state_ddr :  3;
+        unsigned int reserved_0    : 20;
+    } reg;
+} deoc_cpu_ddr_dsu_profile_fsm_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_axi_state :  3;
+        unsigned int nxt_axi_state :  3;
+        unsigned int reserved_0    : 26;
+    } reg;
+} deoc_cpu_axi_fsm_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dbg_dpp_samp_req :  1;
+        unsigned int reserved_0       : 31;
+    } reg;
+} deoc_cpu_debug_info0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0      :  1;
+        unsigned int dbg_mwite_wait  :  1;
+        unsigned int dbg_first_samp  :  1;
+        unsigned int dbg_frm_running :  1;
+        unsigned int reserved_1      : 28;
+    } reg;
+} deoc_cpu_debug_info1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int dbg_apb_err_addr : 32;
+    } reg;
+} deoc_cpu_debug_info2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int deoc_pwr_req   :  1;
+        unsigned int temp_en_vld    :  1;
+        unsigned int temp_rts_id    :  6;
+        unsigned int temp_data      :  9;
+        unsigned int pmu_samp_req   :  1;
+        unsigned int pmu_samp_ack   :  1;
+        unsigned int doze_enter_req :  1;
+        unsigned int deoc_doze_req  :  1;
+        unsigned int core_rst_n     : 10;
+        unsigned int deoc_frm_head  :  1;
+    } reg;
+} deoc_cpu_intf_debug_info0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pdvfs_data : 20;
+        unsigned int pdvfs_dvld :  4;
+        unsigned int pdvfs_ack  :  4;
+        unsigned int reserved_0 :  4;
+    } reg;
+} deoc_cpu_intf_debug_info1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int deoc_data  : 20;
+        unsigned int deoc_dvld  :  4;
+        unsigned int deoc_ack   :  4;
+        unsigned int reserved_0 :  4;
+    } reg;
+} deoc_cpu_intf_debug_info2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int vol_data_in : 32;
+    } reg;
+} deoc_cpu_intf_debug_info3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int vol_data_dvld :  4;
+        unsigned int vol_per_ack   :  4;
+        unsigned int error_flag_in :  8;
+        unsigned int reserved_0    : 16;
+    } reg;
+} deoc_cpu_intf_debug_info4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int us_cfg     : 10;
+        unsigned int reserved_0 : 22;
+    } reg;
+} deoc_cpu_us_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int debounce_in_cfg  :  4;
+        unsigned int debounce_out_cfg :  4;
+        unsigned int debounce_bypass  :  1;
+        unsigned int reserved_0       : 23;
+    } reg;
+} deoc_cpu_debounce_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pwrdn_code : 32;
+    } reg;
+} deoc_cpu_pwrdn_code_cfg_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int deoc_rsv0  : 32;
+    } reg;
+} deoc_cpu_deoc_rsv0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int deoc_rsv1  : 32;
+    } reg;
+} deoc_cpu_deoc_rsv1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_version : 32;
+    } reg;
+} deoc_cpu_version_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int init_addr_cfg0 : 32;
+    } reg;
+} deoc_cpu_addr_cfg_t;
+
+#endif

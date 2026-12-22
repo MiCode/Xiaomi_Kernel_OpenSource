@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2022 XiaoMi
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+
+/ {
+    eadvfs: eadvfs {
+        compatible = "xring,eadvfs";
+        status = "okay";
+        eadvfs_rule0 {
+            up_limit;
+            enable_default;
+            level_num = <2>;
+            slave_num = <1>;
+            master = <&CPU8 &CPU9>;
+            master_freq = <1113600 2553600>;
+            slave0 = <&CPU4 &CPU5 &CPU6 &CPU7>;
+            slave0_freq = <2668800 3148800>;
+        };
+        eadvfs_rule1 {
+            up_limit;
+            enable_default;
+            level_num = <1>;
+            slave_num = <1>;
+            master = <&CPU4 &CPU5 &CPU6 &CPU7>;
+            master_freq = <1651200>;
+            slave0 = <&CPU0 &CPU1 &CPU2 &CPU3>;
+            slave0_freq = <2899200>;
+        };
+    };
+};

@@ -1,0 +1,13 @@
+
+# load wwan driver
+# 默认路径加载 (4k 模式)
+on early-boot && property:ro.boot.hardware.cpu.pagesize=4096
+    insmod /vendor/lib/modules/wwan_gpio_pwrctl.ko
+    insmod /vendor/lib/modules/mtk_common.ko brom_dl_flag=1 flashless_hs_flow=1
+    insmod /vendor/lib/modules/mtk_pcie.ko
+
+# 16k 路径加载
+on early-boot && property:ro.boot.hardware.cpu.pagesize=16384
+    insmod /vendor/lib/modules/16k-mode/wwan_gpio_pwrctl.ko
+    insmod /vendor/lib/modules/16k-mode/mtk_common.ko brom_dl_flag=1 flashless_hs_flow=1
+    insmod /vendor/lib/modules/16k-mode/mtk_pcie.ko

@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * modem subsystem specification for X-Ring
+ * Copyright 2023 XiaoMi
+ */
+
+&{/} {
+    pwrctl {
+        compatible = "mediatek,wwan_pwrctl";
+        pmic-en-gpio         = <&dw_gpio4 14 0>;     // GPIO_123
+        pmic-reset-gpio      = <&dw_gpio7 25 0>;     // GPIO_200
+        pmic-faultb-gpio     = <&dw_gpio2 20 0>;     // GPIO_084
+        reboot-int-b-gpio    = <&dw_gpio2 31 0>;     // GPIO_095
+        mddump-gpio          = <&dw_gpio5 6 0>;      // GPIO_147
+        aee-reboot-h-gpio    = <&dw_gpio10 4 0>;     // GPIO_231
+        pcie-wake-gpio       = <&dw_gpio2 10 0>;     // GPIO_074
+        uart-ctrl-pins       = <&dw_gpio6 1 0>,      // GPIO_174
+                               <&dw_gpio7 27 0>;     // GPIO_202
+        pinctrl-names   = "default";
+        pinctrl-0 = <&gpio_123_default>,
+                    <&gpio_200_default>,
+                    <&gpio_084_default>,
+                    <&gpio_095_default>,
+                    <&gpio_147_default>,
+                    <&gpio_231_default>,
+                    <&gpio_074_default>;
+    };
+
+    gpio_sap_ctrl: gpio-sap-ctrl {
+        compatible = "mediatek,gpio_sap_ctrl";
+        pinctrl-names = "sap_off",
+                    "sap_working_pd",
+                    "sap_working_pu",
+                    "sap_working_nopull",
+                    "sap_working_out_0",
+                    "sap_working_out_1";
+        /* uart10_4_txd GPIO_101 */
+        /* uart10_4_rxd GPIO_102 */
+        /* uart8_4_txd GPIO_097 */
+        /* uart8_4_rxd GPIO_098 */
+        /* sap_off */
+        pinctrl-0 = <&uart10_4_txd_init>,
+                    <&uart10_4_rxd_init>,
+                    <&uart8_4_txd_init>,
+                    <&uart8_4_rxd_init>;
+        /* sap_working_pd */
+        pinctrl-1 = <>;
+        /* sap_working_pu */
+        pinctrl-2 = <&uart10_4_rxd_default>,
+                    <&uart8_4_rxd_default>;
+        /* sap_working_nopull */
+        pinctrl-3 = <&uart10_4_txd_default>,
+                    <&uart8_4_txd_default>;
+        /* sap_working_out_0 */
+        pinctrl-4 = <>;
+        /* sap_working_out_1 */
+        pinctrl-5 = <>;
+    };
+
+};

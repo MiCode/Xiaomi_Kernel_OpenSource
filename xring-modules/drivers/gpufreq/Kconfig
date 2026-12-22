@@ -1,0 +1,13 @@
+config XRING_GPU_DEVFREQ
+	tristate "support kernel gpufreq"
+	default n
+	help
+	  Say yes here to support kernel gpu devfreq
+
+config XRING_GPU_DEVFREQ_O1
+	bool "Support for XRing gpufreq o1"
+	depends on XRING_GPU_DEVFREQ
+
+config GPUFREQ_HISPEED_TIME_POLICY
+	bool "Support for XR gpufreq hispeed time policy control"
+	depends on XRING_GPU_DEVFREQ

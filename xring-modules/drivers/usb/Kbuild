@@ -1,0 +1,26 @@
+obj-$(CONFIG_XRING_USB) := xring_usb.o
+xring_usb-y := xr-usb-core.o xr-usb-gadget-ops.o xr-usb-pm-override.o xr-usb-monitor.o
+xring_usb-$(CONFIG_XRING_USB_O3) += xr-usb-o3.o
+xring_usb-$(CONFIG_XRING_USB_SUBSYS) += xr-usbdp-subsys.o
+xring_usb-$(CONFIG_XRING_USB_SMMU) += xr-usb-smmu-config.o
+
+obj-$(CONFIG_XRING_USB_RESET) += xring_usb_reset.o
+xring_usb_reset-y := xr-usb-reset.o
+
+obj-$(CONFIG_XRING_USB_REPEATER) += xring_usb_repeater.o
+xring_usb_repeater-y := xr-usb-repeater.o
+
+obj-$(CONFIG_XRING_USB_PHY) += xring_usb_phy.o
+xring_usb_phy-y := xr-usb-phy.o
+xring_usb_phy-$(CONFIG_XRING_USB_O3) += xr-usb-hsphy-o3.o xr-usb-combophy-o3.o
+
+obj-y += adsp/
+obj-y += gadget-function/
+
+ifneq ($(CONFIG_MCA_XRING),)
+	ccflags-y += -I$(KERNEL_SRC)/../xring-modules/mca
+else
+	ccflags-y += -I$(KERNEL_SRC)/../xring-modules/mca_common/driver/mca
+endif
+
+ccflags-y += -I$(KERNEL_SRC)/drivers/usb

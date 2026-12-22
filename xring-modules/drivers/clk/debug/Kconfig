@@ -1,0 +1,32 @@
+config XRING_CLK_DEBUG_O1
+	tristate "Support for XRing Debug clock"
+	depends on XRING_CLK
+	depends on DEBUG_FS
+	help
+		Build the driver for XRing Debug Clock Driver
+
+config XRING_CLK_DEBUG_O3
+	tristate "Support for XRing Debug clock"
+	depends on XRING_CLK
+	depends on DEBUG_FS
+	help
+		Build the driver for XRing Debug Clock Driver
+
+config XRING_CLK_DEBUG
+	tristate "Support for XRing Debug clock"
+	depends on XRING_CLK
+	depends on DEBUG_FS
+	help
+		Build the driver for XRing Debug Clock Driver
+
+config XRING_CLK_TRACE
+	bool "Support for XRing Clock TRACE"
+	depends on XRING_TRACE_HOOK
+	depends on XRING_CLK_DEBUG
+	default n
+
+config XRING_DVFS_TRACE
+	bool "Support for XRing DVFS TRACE"
+	depends on XRING_CLK_DEBUG
+	depends on XRING_TRACE_HOOK && (XRING_CLK_MEDIADVFS || XRING_CLK_PERIDVFS)
+	default n

@@ -1,0 +1,286 @@
+dsi-panel-off-command = [
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F 05
+    15 00 00 00 00 00 02 BE 00
+    05 00 00 00 14 00 01 28
+    05 00 00 00 78 00 01 10
+];
+dsi-panel-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dimmingon-command = [
+	15 00 00 00 00 00 02 53 28
+];
+mi,dsi-panel-dimmingon-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dimmingoff-command = [
+	15 00 00 00 00 00 02 53 20
+];
+mi,dsi-panel-dimmingoff-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-hbm-on-command = [
+    39 00 00 00 00 00 03 51 34 58
+];
+mi,dsi-panel-hbm-on-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-hbm-off-command = [
+    39 00 00 00 00 00 03 51 34 58
+];
+/* <mipi_address  update_index  update_length> */
+mi,dsi-panel-hbm-off-command-update = <0x51 0 2>;
+mi,dsi-panel-hbm-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-round-corner-on-command = [
+    39 00 00 40 00 00 06 F0 55 AA 52 08 07
+    15 00 00 00 00 00 02 C0 07
+];
+mi,dsi-panel-round-corner-on-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-round-corner-off-command = [
+    39 00 00 40 00 00 06 F0 55 AA 52 08 07
+    15 00 00 00 00 00 02 C0 00
+];
+mi,dsi-panel-round-corner-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dc-on-command = [
+    /* DC Mode */
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F B8
+    39 00 00 40 00 00 09 BA 21 11 11 11 11 11 11 11
+    15 00 00 40 00 00 02 6F C0
+    39 00 00 40 00 00 09 BA 21 11 11 11 11 11 11 11
+    15 00 00 40 00 00 02 6F 5A
+    39 00 00 40 00 00 09 D1 21 11 11 11 11 11 11 11
+    15 00 00 40 00 00 02 2F 31
+    39 00 00 40 00 00 06 F0 55 AA 52 08 01
+    15 00 00 40 00 00 02 6F 03
+    39 00 00 40 00 00 06 BA 20 22 22 22 00
+    15 00 00 40 00 00 02 6F 6F
+    39 00 00 40 00 00 05 B9 3F 94 99 99
+    15 00 00 40 00 00 02 6F 7F
+    39 00 00 40 00 00 05 B9 3F 94 99 99
+    15 00 00 40 00 00 02 6F 73
+    39 00 00 40 00 00 05 B9 3F A5 AA AA
+    15 00 00 40 00 00 02 6F 83
+    39 00 00 40 00 00 05 B9 3F A5 AA AA
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F DD
+    15 00 00 40 00 00 02 BA 02
+    39 00 00 40 00 00 06 F0 55 AA 52 08 01
+    15 00 00 40 00 00 02 6F A8
+    39 00 00 40 00 00 03 E7 00 00
+    15 00 00 40 00 00 02 6F CE
+    15 00 00 40 00 00 02 E2 11
+    15 00 00 40 00 00 02 6F D3
+    15 00 00 40 00 00 02 E2 11
+    15 00 00 40 00 00 02 6F D8
+    15 00 00 40 00 00 02 E2 11
+    15 00 00 40 00 00 02 6F 01
+    15 00 00 40 00 00 02 E5 80
+    15 00 00 40 00 00 02 6F 23
+    15 00 00 40 00 00 02 E5 80
+    15 00 00 40 00 00 02 6F 45
+    15 00 00 40 00 00 02 E5 80
+    15 00 00 40 00 00 02 6F 02
+    15 00 00 40 00 00 02 E5 04
+    15 00 00 40 00 00 02 6F 03
+    39 00 00 40 00 00 21 E5 82 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F 24
+    15 00 00 40 00 00 02 E5 04
+    15 00 00 40 00 00 02 6F 25
+    39 00 00 40 00 00 21 E5 8A 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F 46
+    15 00 00 40 00 00 02 E5 04
+    15 00 00 40 00 00 02 6F 47
+    39 00 00 40 00 00 21 E5 8A 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F CD
+    39 00 00 40 00 00 18 E5 FF FF FF FF FF FF FF FF CC CC CC CC CC CC 66 66 66 66 66 66 66 66 66
+    15 00 00 40 00 00 02 6F E4
+    39 00 00 40 00 00 18 E5 FF FF FF FF FF FF FF FF CC CC CC CC CC CC 66 66 66 66 66 66 66 66 66
+    15 00 00 40 00 00 02 6F DD
+    15 00 00 00 00 00 02 E2 00
+];
+mi,dsi-panel-dc-on-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dc-off-command = [
+    /* PWM Mode */
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F B8
+    39 00 00 40 00 00 09 BA 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F C0
+    39 00 00 40 00 00 09 BA 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F 5A
+    39 00 00 40 00 00 09 D1 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 2F 30
+    39 00 00 40 00 00 06 F0 55 AA 52 08 01
+    15 00 00 40 00 00 02 6F 03
+    39 00 00 40 00 00 06 BA 20 22 22 22 00
+    15 00 00 40 00 00 02 6F 6F
+    39 00 00 40 00 00 05 B9 3F 74 77 77
+    15 00 00 40 00 00 02 6F 7F
+    39 00 00 40 00 00 05 B9 3F 74 77 77
+    15 00 00 40 00 00 02 6F 73
+    39 00 00 40 00 00 05 B9 3F 85 88 88
+    15 00 00 40 00 00 02 6F 83
+    39 00 00 40 00 00 05 B9 3F 85 88 88
+    15 00 00 40 00 00 02 6F CD
+    39 00 00 40 00 00 18 E5 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF
+    15 00 00 40 00 00 02 6F E4
+    39 00 00 00 00 00 18 E5 00 00 00 00 00 00 00 00 00 00 00 FF FF FF FF FF FF FF FF FF FF FF FF
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F DD
+    15 00 00 40 00 00 02 BA 00
+    39 00 00 40 00 00 06 F0 55 AA 52 08 01
+    15 00 00 40 00 00 02 6F CE
+    39 00 00 40 00 00 10 E2 55 55 55 55 55 55 55 55 55 55 55 55 55 55 55
+    15 00 00 40 00 00 02 6F 01
+    15 00 00 40 00 00 02 E5 00
+    15 00 00 40 00 00 02 6F 23
+    15 00 00 40 00 00 02 E5 00
+    15 00 00 40 00 00 02 6F 45
+    15 00 00 40 00 00 02 E5 00
+    15 00 00 40 00 00 02 6F 02
+    15 00 00 40 00 00 02 E5 04
+    15 00 00 40 00 00 02 6F 03
+    39 00 00 40 00 00 21 E5 28 88 88 88 88 88 28 88 88 88 88 88 28 88 88 88 88 88 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F 24
+    15 00 00 40 00 00 02 E5 04
+    15 00 00 40 00 00 02 6F 25
+    39 00 00 40 00 00 21 E5 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F 46
+    15 00 00 40 00 00 02 E5 04
+    15 00 00 40 00 00 02 6F 47
+    39 00 00 40 00 00 21 E5 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F CD
+    39 00 00 40 00 00 18 E5 9C 9C 9C 5E 5E 5E 5E 16 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F E4
+    39 00 00 40 00 00 18 E5 9C 9C 9C 5E 5E 5E 5E 16 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+    15 00 00 40 00 00 02 6F DD
+    15 00 00 00 00 00 02 E2 01
+];
+mi,dsi-panel-dc-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-hbm-command = [
+];
+mi,dsi-panel-doze-hbm-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-lbm-command = [
+];
+mi,dsi-panel-doze-lbm-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-hbm-nolp-command = [
+    //exit AOD ESD detect 0A
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F 19
+    39 00 00 40 00 00 05 BE 10 0A 00 9C
+    //exit AOD
+    05 00 00 40 00 00 01 38
+    39 00 00 00 00 00 03 51 03 CB
+];
+mi,dsi-panel-doze-hbm-nolp-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-lbm-nolp-command = [
+    //exit AOD ESD detect 0A
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F 19
+    39 00 00 40 00 00 05 BE 10 0A 00 9C
+    //exit AOD
+    05 00 00 40 00 00 01 38
+    39 00 00 00 00 00 03 51 00 CD
+];
+mi,dsi-panel-doze-lbm-nolp-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-off-command = [
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 00 00 00 02 B0 00
+];
+mi,dsi-dbi-dc-off-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp1-command = [ //[29,30)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 9D
+];
+mi,dsi-dbi-dc-temp1-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp2-command = [  //[32,33)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 A0
+];
+mi,dsi-dbi-dc-temp2-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp3-command = [  //[36,37)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 A4
+];
+mi,dsi-dbi-dc-temp3-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp4-command = [  //[40,41)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 A8
+];
+mi,dsi-dbi-dc-temp4-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp5-command = [  //[42,43)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 AA
+];
+mi,dsi-dbi-dc-temp5-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp6-command = [  ////[44,45)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 AC
+];
+mi,dsi-dbi-dc-temp6-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-off-command = [
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 00 00 00 02 B0 00
+];
+mi,dsi-dbi-pwm-off-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp1-command = [ //[29,30)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 1D
+];
+mi,dsi-dbi-pwm-temp1-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp2-command = [  //[32,33)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 20
+];
+mi,dsi-dbi-pwm-temp2-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp3-command = [  //[36,37)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 24
+];
+mi,dsi-dbi-pwm-temp3-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp4-command = [  //[40,41)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 28
+];
+mi,dsi-dbi-pwm-temp4-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp5-command = [  //[42,43)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 2A
+];
+mi,dsi-dbi-pwm-temp5-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp6-command = [  ////[44,45)
+    39 00 00 40 00 00 06 F0 55 AA 52 08 09
+    15 00 00 40 00 00 02 B0 01
+    39 00 00 00 00 00 03 81 03 2C
+];
+mi,dsi-dbi-pwm-temp6-command-state = "dsi_hs_mode";

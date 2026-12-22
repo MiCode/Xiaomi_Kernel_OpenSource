@@ -1,0 +1,20 @@
+menu "DDR Drivers"
+
+config XRING_DDR_DRIVER
+	tristate "Support for XRing DDR Driver"
+	help
+	  This enables the XRing DDR Driver.
+
+config XRING_DDR_V2
+	tristate "Support for XRing DDR V2"
+	depends on XRING_DDR_DRIVER
+	help
+	  This enables the XRing DDR V2.
+
+source "../xring-modules/drivers/ddr/ddr_devfreq/Kconfig"
+source "../xring-modules/drivers/ddr/ddr_vote_dev/Kconfig"
+source "../xring-modules/drivers/ddr/ddr_info/Kconfig"
+source "../xring-modules/drivers/ddr/ddr_flux/Kconfig"
+source "../xring-modules/drivers/ddr/xctrl_ddr_sync/Kconfig"
+
+endmenu

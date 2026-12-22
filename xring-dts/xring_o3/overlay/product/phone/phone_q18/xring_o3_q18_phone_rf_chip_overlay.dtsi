@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2024 XiaoMi
+ */
+
+&{/}{
+	mi_t2_chip_gpio {
+		status = "okay";
+		compatible = "mdm,mi_t2_chip_gpio";
+		product-name = "lhasa";
+		gpio-count = <6>;
+		first-num = <161>;
+		mi-t2-gpio-1 = <&dw_gpio5 20 0x0>;  //T2 GPIO_161 VCTL2
+		mi-t2-gpio-2 = <&dw_gpio10 7 0x0>;  //T2 GPIO_234 GPIO1
+		mi-t2-gpio-3 = <&dw_gpio10 8 0x0>;  //T2 GPIO_235 GPIO2
+		mi-t2-gpio-4 = <&dw_gpio5 9 0x0>;  //T2 GPIO_150 GPIO3
+		mi-t2-gpio-5 = <&dw_gpio10 23 0x0>;  //T2 GPIO_250 GPIO4
+		mi-t2-gpio-6 = <&dw_gpio7 20 0x0>;  //T2 GPIO_195 GPIO5
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_161_default>,
+					<&gpio_234_default>,
+					<&gpio_235_default>,
+					<&gpio_150_default>,
+					<&gpio_250_default>,
+					<&gpio_195_default>;
+	};
+
+	mi_t2_jtag {
+		status = "okay";
+		compatible = "mdm,mi_t2_jtag";
+		product-name = "lhasa";
+		gpio-count = <4>;
+		mi-t2-jtag-TMS = <&dw_gpio11 9 0x0>; //T2 GPIO_267 GPIO11
+		mi-t2-jtag-TCK = <&dw_gpio11 8 0x0>; //T2 GPIO_266 GPIO11
+		mi-t2-jtag-TDO = <&dw_gpio11 6 0x0>; //T2 GPIO_264 GPIO11
+		mi-t2-jtag-TDI = <&dw_gpio11 7 0x0>; //T2 GPIO_265 GPIO11
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_267_default>,
+					<&gpio_266_default>,
+					<&gpio_264_default>,
+					<&gpio_265_default>;
+	};
+};

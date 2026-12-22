@@ -1,0 +1,64 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_ddr",
+    out = "xr_ddr.ko",
+    srcs = [
+        "ddr_info/ddr_info_internal.h",
+        "ddr_vote_dev/ddr_vote_dev_internal.h",
+        "ddr_devfreq/ddr_devfreq_internal.h",
+        "ddr_flux/ddr_flux_internal.h",
+        "xctrl_ddr_sync/xctrl_ddr_sync_internal.h",
+    ],
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/thermal:xring_thermal",
+        "//xring-modules/drivers/perf/perf_actuator:perf_actuator",
+        "//xring-modules/drivers/clk:xr-clk",
+    ],
+    kconfig = "Kconfig6.18",
+    conditional_srcs = {
+        "CONFIG_XRING_DDR_DRIVER": {
+            True: [
+                "ddr_main.c",
+            ],
+        },
+        "CONFIG_XRING_DDR_VOTE_DEV_V2": {
+            True: [
+                "ddr_vote_dev/v2/ddr_vote_dev.c",
+            ],
+        },
+        "CONFIG_XRING_DDR_DEVFREQ_V2": {
+            True: [
+                "ddr_devfreq/v2/ddr_devfreq.c",
+                "ddr_devfreq/v2/ddr_pub_res_ops.h",
+                "ddr_devfreq/v2/ddr_pub_res_ops.c",
+            ],
+        },
+        "CONFIG_XRING_DDR_FLUX_V2": {
+            True: [
+                "ddr_flux/v2/ddr_flux.c",
+            ],
+        },
+        "CONFIG_XRING_DDR_INFO": {
+            True: [
+                "ddr_info/ddr_info.c",
+            ],
+        },
+        "CONFIG_XRING_XCTRL_DDR_SYNC": {
+            True: [
+                "xctrl_ddr_sync/xctrl_ddr_sync.c",
+            ],
+        },
+    },
+)

@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2024 XiaoMi
+ *
+ */
+#include "xring_o3.dtsi"
+#include "xring_o3_clock.dtsi"
+#include <dt-bindings/xring/platform-specific/fcm_acpu_address_map.h>
+
+&soc_bus{
+    #size-cells = <2>;
+    #address-cells = <2>;
+
+    ufs: dwc_ufs@CC340000{
+        compatible = "xring,ufs";
+        reg = <0x00 ACPU_UFS_CTRL 0x00 0x03000>,
+              <0x00 0xCC343000 0x00 0x03000>,
+              <0x00 ACPU_UFS_SCTRL 0x00 ACPU_UFS_SCTRL_SIZE>,
+              <0x00 ACPU_UFS_MPHY_SRAM 0x00 ACPU_UFS_MPHY_SRAM_SIZE>;
+        reg-names = "ufs_ctrl_mem", "mcq", "ufs_sctrl_mem", "ufs_mphy_mem";
+        interrupts = <GIC_SPI 43 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
+        clocks = <&xr_clk XR_CLK_UFS_CORE>, <&xr_clk XR_CLK_UFS_MPHY_CFG>,
+                <&xr_clk XR_PCLK_UFS_APB>, <&xr_clk XR_PCLK_UFS_PERF_STAT>,
+                <&xr_clk XR_CLK_HSS1_NOC_UFS>, <&xr_clk XR_PCLK_UFSCTRL_TPC>,
+                <&xr_clk XR_CLK_HSS1_NOC_CFG_INI>;
+        clock-names = "clk_ufs_core", "clk_ufs_mphy_cfg",
+                    "pclk_ufs_apb", "pclk_ufs_perf_stat",
+                    "clk_hss1_noc_ufs", "pclk_ufsctrl_tpc",
+                    "clk_hss1_noc_cfg";
+        freq-table-hz = <26112000 417792000>, <0 0>,
+                        <0 0>, <0 0>,
+                        <0 0>, <0 0>,
+                        <0 0>;
+        hss1-crg-syscon = <&hss1crg_syscon>;
+        peri-crg-syscon = <&pericrg_syscon>;
+        lms-crg-syscon = <&lmscrg_syscon>;
+        lms-sysctrl-syscon = <&lms_sysctrl_syscon>;
+        lpis-actrl-syscon = <&lpis_actrl_syscon>;
+
+        /* 19.2MHz : 0 */
+        /* 26.0MHz : 1 */
+        /* 38.4MHz : 2 */
+        /* 52.0MHz : 3 */
+        ufs-dev-ref-clk = <2>;
+        /* MCQ enable for k5.15 */
+        xring,ufs-mcq-enabled = <1>;
+        xring,ufs-mcq-nr-hwq = <32>;
+        xring,ufs-mcq-q-depth = <64>;
+        xring,ufs-esi-enabled = <1>;
+        msi-parent = <&gic_its 0x01>;
+        xring,ufs-mphy-fw-sram-init = <1>;
+        memory-region = <&ufs_param>;
+        iommus = <&peri_smmu 0x1a 0x0 0x0>;
+        smmu_default_iommu;
+        smmu_stage2;
+        iommu-msi-size = <1>;
+    };
+ };

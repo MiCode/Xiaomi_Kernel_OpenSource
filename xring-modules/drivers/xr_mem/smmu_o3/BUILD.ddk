@@ -1,0 +1,68 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_smmu",
+    out = "xring_smmu.ko",
+    srcs = [
+        "xring_smmuv3.c",
+        "xring_smmu.h",
+        "xring_smmu_wrapper_reg.h",
+        "xring_iommu.c",
+    ],
+    copts = [
+        "-Wno-missing-prototypes",
+    ],
+    kconfig = "Kconfig618",
+    conditional_srcs = {
+        "CONFIG_XRING_IOMMU_MAP": {
+            True: [
+                "xring_iommu_dma.c",
+                "xring_iommu_dma.h",
+                "xring_iommu_map.c",
+                "xring_iommu_map.h",
+                "xring_iommu_iova_cookie.c",
+                "xring_iommu_iova_cookie.h",
+                "xring_io_pgtable.c",
+                "xring_io_pgtable.h",
+                "xring_io_pgtable_arm.h",
+            ],
+        },
+        "CONFIG_XRING_SMMU_DUMP_PGTABLE": {
+            True: [
+                "xring_smmu_dump_pgtable.c",
+                "xring_smmu_dump_pgtable.h",
+            ],
+        },
+        "CONFIG_XRING_SMMU_DEBUGFS": {
+            True: [
+                "xring_smmu_debugfs.c",
+                "xring_smmu_debugfs.h",
+            ],
+        },
+        "CONFIG_XRING_SMMU_PMU": {
+            True: [
+                "xring_smmu_pmu.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/pkvm_modules/pvsmmu:xring_pkvm_smmu",
+        "//xring-modules/drivers/xr_mem/slc:xring_slc",
+    ],
+    hdrs = [
+        "xring_iommu_map.h",
+        "xring_iommu_dma.h",
+        "xring_iommu_iova_cookie.h",
+        "xring_smmu.h",
+        "xring_smmu_dump_pgtable.h",
+        "xring_smmu_wrapper_reg.h",
+        "xring_io_pgtable.h",
+        "xring_smmu_trace.h",
+    ],
+    includes = [ "." ],
+)

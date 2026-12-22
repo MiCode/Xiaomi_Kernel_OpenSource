@@ -1,0 +1,27 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "touch_boost",
+    srcs = glob(["*.c", "*.h"]),
+    copts = [
+    ],
+    kconfig = "Kconfig",
+    # defconfig = "defconfig",
+    conditional_srcs = {
+       "CONFIG_OS_CPU_SCHED_VIP": {
+            True: [
+                "//xring-modules/drivers/cpu_sched/xiaomi_sched:common/vip_sched/vip_sched.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/cpu_sched/walt:sched-walt",
+        "//xring-modules/drivers/cpuidle:xr_cpuidle",
+    ],
+)

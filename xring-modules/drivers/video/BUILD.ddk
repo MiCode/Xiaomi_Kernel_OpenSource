@@ -1,0 +1,11 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+    name = "xring_vpu_headers",
+    hdrs = glob(["include/**/*.h"]),
+    includes = [
+        "include",
+    ],
+    visibility = ["//visibility:public"],
+)

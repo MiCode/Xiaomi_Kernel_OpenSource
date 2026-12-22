@@ -1,0 +1,29 @@
+
+xring_o3_udp_phone_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+xring_o3_udp_pad_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+# Q18 Phone Overlay Config
+xring_o3_q18_phone_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+# Q1 Phone Overlay Config
+xring_o3_q1_phone_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+# Q81A Pad Overlay Config
+xring_o3_q81a_pad_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+

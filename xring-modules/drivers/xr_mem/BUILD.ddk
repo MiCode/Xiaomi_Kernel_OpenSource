@@ -1,0 +1,159 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+# xr_mem_s1.ko
+xring_ddk_module(
+    name = "xr_mem_s1",
+    srcs = glob([
+        "mem_adapter/*.h",
+        "meminfo/*.h",
+        "memtrack/*.h",
+        "heaps/*.h",
+        "heaps/heaps_wrapper/page_pool_wrapper.h",
+        "heaps/heaps_wrapper/system_heap_wrapper.h",
+    ]) + [
+        "xr_mem_stage1.c",
+    ],
+
+    copts = [
+
+    ],
+
+    kconfig = "Kconfig618",
+    defconfig = "defconfig",
+
+    conditional_srcs = {
+        "CONFIG_XRING_MEM_ADAPTER": {
+            True: [
+                "mem_adapter/xring_mem_adapter.c",
+                "mem_adapter/xring_dmabuf.c",
+                "mem_adapter/xring_reclaim.c",
+                "mem_adapter/xring_killer.c",
+                "mem_adapter/xring_pgtable.c",
+                "mem_adapter/xring_meminfo.c",
+                "mem_adapter/xring_meminfo_notify_lmkd.c",
+                "mem_adapter/xring_meminfo_process_val.c",
+                "mem_adapter/xring_mm_syms.c"],
+        },
+        "CONFIG_XRING_DMABUF_HEAPS": {
+            True: [
+                "heaps/cma_heap.c",
+                "heaps/carveout_heap.c",
+                "heaps/system_heap.c",
+                "heaps/page_pool.c",
+                "heaps/sga_heap.c",
+                "heaps/cga_heap.c",
+                "heaps/xr_heap_tee_ops.c",
+                "heaps/xring_heaps.c",
+                "heaps/xr_dmabuf_helper.c",
+                "heaps/xr_dmabuf_pagepool.c",
+                "heaps/xr_camera_reserve_pool.c",
+                "heaps/deferred-free-helper.c"],
+        },
+        "CONFIG_XRING_CPA_HEAP": {
+            True: [
+                "heaps/cpa_heap.c"],
+        },
+        "CONFIG_XRING_CPB_HEAP": {
+            True: [
+                "heaps/cpb_heap.c"],
+        },
+        "CONFIG_XRING_MEMINFO": {
+            True: [
+                "meminfo/lowmem_shrinker.c",
+                "meminfo/meminfo_dev.c",
+                "meminfo/meminfo_func.c"],
+        },
+        "CONFIG_XRING_MEMTRACK": {
+            True: [
+                "memtrack/cma_track.c",
+                "memtrack/memory_track.c",
+                "memtrack/pin_track.c",
+                "memtrack/slub_track.c",
+                "memtrack/vmalloc_track.c",
+                "memtrack/mmap_track.c"],
+        },
+        "CONFIG_XRING_MM_EVENT": {
+            True: [
+                "mm_event/mm_event.c",
+                "mm_event/mm_event.h"],
+        },
+        "CONFIG_XR_SUPPORT_MI_LOW_LAT_MEM": {
+            True: [
+                "heaps/heaps_wrapper/page_pool_wrapper_mi_llm.h",
+                "heaps/heaps_wrapper/page_pool_wrapper_mi_llm.c",
+                "heaps/heaps_wrapper/system_heap_wrapper_mi_llm.h",
+                "heaps/heaps_wrapper/system_heap_wrapper_mi_llm.c"],
+        },
+        "CONFIG_OS_CPU_SCHED_VIP": {
+            True: [
+                "//xring-modules/drivers/cpu_sched/xiaomi_sched:common/vip_sched/vip_sched.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/tee:mitee",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/miev:miev",
+        "//xring-modules/drivers/pkvm_modules/pvsmmu:xring_pkvm_smmu",
+        "//xring-modules/drivers/cpu_sched/walt:sched-walt",
+        "//xring-modules/drivers/cme:xr_cme",
+        "//xring-modules/drivers/cpu_sched/mpam:xring_mpam",
+        "//xring-modules/drivers/cpu_sched/qis:xr-qi",
+        "//xring-modules/drivers/cpu_sched/qis:xr-qs",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_qi",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_qs",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_vip_sched",
+        "//xring-modules/drivers/xr_mem/slc:xring_slc",
+        ],
+    hdrs = [ "mm_event/mm_event.h" ],
+    includes = [ "." ],
+)
+
+# xr_mem_s2.ko
+xring_ddk_module(
+    name = "xr_mem_s2",
+    srcs = [
+        "xr_mem_stage2.c",
+        "lowmemorykiller/xring_lmk.h",
+        "abord_mm_opt/xr_mm_abord.h",
+        "kshrink_slabd/xr_kshrink_slabd.h",
+        "fault_ahead/fault_ahead.h",
+    ],
+    copts = [
+
+    ],
+
+    kconfig = "Kconfig618",
+    defconfig = "defconfig",
+
+    conditional_srcs = {
+        "CONFIG_XRING_LMK": {
+            True: ["lowmemorykiller/xring_lmk.c"],
+        },
+        "CONFIG_XRING_MM_ABORD": {
+            True: ["abord_mm_opt/xr_mm_abord.c"],
+        },
+        "CONFIG_XRING_KSHRINK_SLABD": {
+            True: ["kshrink_slabd/xr_kshrink_slabd.c"],
+        },
+        "CONFIG_XRING_FAULT_AHEAD": {
+            True: ["fault_ahead/fault_ahead.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers"
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_mem:xr_mem_s1",
+        "//xring-modules/drivers/cpu_sched/qis:xr-qi",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_qi",
+    ],
+    hdrs = [  ],
+    includes = [ "." ],
+)

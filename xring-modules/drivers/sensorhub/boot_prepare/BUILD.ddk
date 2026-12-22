@@ -1,0 +1,32 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "shub_boot_prepare",
+    srcs = [
+        "shub_boot_core.c",
+        "shub_dts.c",
+        "shub_notifier.c",
+        "shub_private_dts.h",
+        "sensor/shub_sensor_power.c",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig.618",
+    conditional_srcs = {
+        "CONFIG_XRING_SH_AOC_CAM_O3": {
+            True: ["shub_parse_aoc_dts_o3.c"],
+        },
+        "CONFIG_XRING_SH_MULTI_OIS": {
+            True: ["shub_parse_multi_ois_dts.c"],
+        },
+        "CONFIG_XRING_SH_AOD_DISPLAY": {
+            True: ["shub_parse_display_dts.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+    ],
+)

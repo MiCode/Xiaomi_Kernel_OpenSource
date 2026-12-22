@@ -1,0 +1,8 @@
+obj-$(CONFIG_XRING_RESET) := xr_ip_reset.o
+
+xr_ip_reset-y := xr_reset.o
+
+xr_ip_reset-$(CONFIG_XRING_RESET_O1) += xr_o1_reset.o
+xr_ip_reset-$(CONFIG_XRING_RESET_O3) += xr_o3_reset.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xsp

@@ -1,0 +1,18 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "dwmac_xring",
+    srcs = glob(["*.c", "*.h"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/sound:xring_audio_hdrs_o3",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/eth:stmmac",
+        "//xring-modules/drivers/eth:xpcs_xring",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/sound:xring_audio_asoc"
+    ],
+)

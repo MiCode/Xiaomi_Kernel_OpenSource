@@ -1,0 +1,93 @@
+CFLAGS_trace.o                          := -I$(KERNEL_SRC)/../xring-modules/drivers/sound/common
+
+ifeq ($(CONFIG_XRING_SND_SOC_V3_0),y)
+ccflags-y += \
+        -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include/V3 \
+	    -I$(KERNEL_SRC)/../xring-modules/drivers/camera/xredr/include
+endif
+
+ccflags-y += \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/sound/hw/soc/audif \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/sound/hw/soc/i2s \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/sound/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/cam_log \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/camera_edr/include \
+	-I$(KERNEL_SRC)/../common/sound/usb
+
+obj-y += hw/third/
+obj-y += hw/soc/
+
+ifneq ($(CONFIG_TRACING),)
+	AUDIO_OBJS += common/audio-trace.o
+endif
+
+AUDIO_OBJS += adsp/adsp_driver_init.o
+AUDIO_OBJS += adsp/adsp_boot_driver.o
+AUDIO_OBJS += adsp/adsp_ssr_driver.o
+
+AUDIO_OBJS += common/xr-audio-cma.o
+AUDIO_OBJS += common/xr-audio-timer.o
+AUDIO_OBJS += common/xr-audio-ipc.o
+AUDIO_OBJS += common/xr-audio-usb.o
+AUDIO_OBJS += common/xr-audio-usb-drv.o
+AUDIO_OBJS += common/xr-audio-pinctrl.o
+AUDIO_OBJS += common/xr-audio-tool.o
+AUDIO_OBJS += common/xr-audio-tool-core.o
+AUDIO_OBJS += common/xr-common-init.o
+AUDIO_OBJS += common/xr-common-debugfs.o
+AUDIO_OBJS += common/xr-audio-mailbox.o
+
+ifeq ($(CONFIG_XRING_SND_SOC_TEST),y)
+AUDIO_OBJS += common/test/xr-audio-test.o
+endif
+
+AUDIO_OBJS += memory/xr-audio-memory.o
+
+AUDIO_OBJS += asoc/xr-pcm.o
+AUDIO_OBJS += asoc/xr-compress.o
+AUDIO_OBJS += asoc/xr-voip.o
+AUDIO_OBJS += asoc/xr-voice.o
+AUDIO_OBJS += asoc/xr-incall.o
+AUDIO_OBJS += asoc/xr-proxy.o
+AUDIO_OBJS += asoc/xr-loopback.o
+AUDIO_OBJS += asoc/xr-haptic.o
+AUDIO_OBJS += asoc/xr-spatial.o
+AUDIO_OBJS += asoc/xr-mmap.o
+AUDIO_OBJS += asoc/xr-karaoke.o
+AUDIO_OBJS += asoc/xr-hf.o
+AUDIO_OBJS += asoc/xr-direct.o
+AUDIO_OBJS += asoc/xr-epu.o
+AUDIO_OBJS += asoc/xr-platform-init.o
+
+ifeq ($(CONFIG_XRING_SND_SOC_V3_0),y)
+AUDIO_OBJS += asoc/xr-acd.o
+AUDIO_OBJS += common/V3/xr-common-ctrl.o
+AUDIO_OBJS += common/V3/xr-audio-pinctrl-config.o
+AUDIO_OBJS += common/V3/xr-audio-usb-config.o
+
+AUDIO_OBJS += common/V3/xr-audio-calibration.o
+AUDIO_OBJS += acore/V3/xr-acore-config.o
+AUDIO_OBJS += acore/V3/xr-acore-api.o
+AUDIO_OBJS += acore/V3/xr-acore.o
+AUDIO_OBJS += acore/V3/xr-acore-state.o
+AUDIO_OBJS += acore/V3/xr-acore-utils.o
+
+AUDIO_OBJS += adsp/V3/adsp_boot_config.o
+AUDIO_OBJS += adsp/V3/adsp_ssr_config.o
+
+AUDIO_OBJS += memory/V3/xr-audio-memlayout.o
+
+AUDIO_OBJS += asoc/V3/xr-dai-fe.o
+AUDIO_OBJS += asoc/V3/xr-dai-be.o
+AUDIO_OBJS += asoc/V3/xr-pcm-routing.o
+AUDIO_OBJS += asoc/V3/xr-lsm.o
+AUDIO_OBJS += asoc/xr-snd-o3.o
+AUDIO_OBJS += common/V3/xr-audio-nne.o
+endif
+
+AUDIO_OBJS += xr-audio.o
+
+obj-$(CONFIG_XRING_AUDIO_ASOC) += xring_audio_asoc.o
+xring_audio_asoc-y := $(AUDIO_OBJS)
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound

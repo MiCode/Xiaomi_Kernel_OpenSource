@@ -1,0 +1,4 @@
+config XRING_ISP_EDR
+	tristate "XRing ISP edr support"
+	help
+	  support isp framework and error submit

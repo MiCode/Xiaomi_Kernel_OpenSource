@@ -1,0 +1,62 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+	name = "xr-qi",
+	out = "xr-qi.ko",
+	srcs = [
+		"qi_internal.h",
+		"qi_stub.c",
+	],
+	copts = [],
+	kconfig = "Kconfig",
+	conditional_srcs = {
+		"CONFIG_XRING_QIS_V1": {
+			True: [
+				"v1/qi/qi.c",
+			],
+		},
+		"CONFIG_XRING_QIS_V2": {
+			True: [
+				"v2/qi/qi.c",
+			],
+		},
+	},
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+	module_deps = [
+		"//xring-modules/drivers/perf/perf_actuator:perf_actuator",
+	],
+)
+
+xring_ddk_module(
+	name = "xr-qs",
+	out = "xr-qs.ko",
+	srcs = [
+		"qs_internal.h",
+		"qs_stub.c",
+	],
+	copts = [],
+	kconfig = "Kconfig",
+	conditional_srcs = {
+		"CONFIG_XRING_QIS_V1": {
+			True: [
+				"v1/qs/qs.c",
+				"v1/qs/sl.c",
+			],
+		},
+		"CONFIG_XRING_QIS_V2": {
+			True: [
+				"v2/qs/qs.c",
+				"v2/qs/sl.c",
+			],
+		},
+	},
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+)

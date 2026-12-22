@@ -1,0 +1,11 @@
+config XRING_SH_APP_ROUTER_RESET_SENSOR_POWER
+	tristate "enable app router reset sensor power"
+	default n
+	help
+	  This enables the XRing App Router reset sensor power.
+
+config XRING_SH_APP_DFX
+	tristate "enable app dfx trace"
+	default n
+	help
+	  This enables the XRing App Router DFX

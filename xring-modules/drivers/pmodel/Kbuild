@@ -1,0 +1,8 @@
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/pmodel/include
+
+obj-$(CONFIG_XRING_PMODEL) += xr_pmodel.o
+
+xr_pmodel-objs:= pmodel.o pmodel_ctrl.o pmodel_plat_v1_0.o pmodel_rpc.o \
+		sysfs/dpm.o sysfs/dpm_per_ch.o sysfs/pmodel.o
+
+xr_pmodel-$(CONFIG_XRING_PMODEL_DEBUG) += sysfs/dpm_pcd.o sysfs/dpm_pcd_sub.o

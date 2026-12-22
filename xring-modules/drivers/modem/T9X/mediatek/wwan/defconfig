@@ -1,0 +1,41 @@
+# Default configuration for wwan modem driver (T9X platform)
+# This file is used for ddk_module compilation
+
+# Enable T9X modem driver
+CONFIG_XRING_MODEM_T9X=y
+
+# Enable CPU loading optimization
+CONFIG_MTK_DATA_CPU_LOADING_OPTIMIZE=y
+
+# Enable WWAN subsystem support
+CONFIG_MTK_HOST_DRV_WWAN_SUPPORT=y
+
+# Enable power control communication
+CONFIG_MTK_WWAN_PWRCTL_SUPPORT=y
+
+# Enable memory logging
+CONFIG_MTK_MEMLOG_EVENT_SUPPORT=y
+
+# Enable DEVLINK support
+CONFIG_MTK_DEVLINK=y
+CONFIG_MTK_DEVLINK_LOGDUMP_SUPPORT=y
+
+# Enable debug filesystem
+CONFIG_DEBUG_FS=y
+
+# Disable ADSP support by default
+CONFIG_MTK_AUDIODSP_SUPPORT=n
+
+# Disable debug support by default
+CONFIG_CONFIG_SUPPORT_DBG=n
+
+# Disable SLT support by default
+CONFIG_MTK_THINMD_SLT_ENABLE=n
+
+# Disable data plane features by default
+CONFIG_CONFIG_DATA_GRO_WITHOUT_NAPI_POLL=n
+CONFIG_MTK_DATA_FEATURE_TEST=n
+CONFIG_MTK_DATA_TEST=n
+
+# Disable PCIe link error debug by default
+CONFIG_MTK_PCIE_LINK_ERR_DEBUG_SUPPORT=n

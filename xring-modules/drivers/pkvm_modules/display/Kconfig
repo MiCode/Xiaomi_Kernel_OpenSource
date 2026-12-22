@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config XRING_PKVM_DISPLAY
+	tristate "Protected KVM DISPLAY"
+	depends on ARM64
+	depends on KVM

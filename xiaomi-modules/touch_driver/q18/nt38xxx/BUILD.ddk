@@ -1,0 +1,37 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+xring_ddk_module(
+            name = "nt38900_touch",
+            srcs = glob([
+                "*.c",
+                "*.h",
+            ]),
+            out = "nt38900_touch.ko",
+  copts = [
+                "-DTOUCH_PLATFORM_XRING",
+                "-DTOUCH_THP_SUPPORT",
+                "-DCONFIG_TOUCHSCREEN_NVT_DEBUG_FS",
+                "-DTOUCH_THERMAL_TEMPERATURE",
+                "-Iinclude/linux",
+                "-Iinclude/linux/drm",
+            ],
+            deps = [
+                "//xring-modules:xring_modules_headers",
+            ],
+            module_deps = [
+                "//xiaomi-modules/touch_driver/q18/xiaomi:xiaomi_touch_lhasa",
+                "//xring-modules/drivers/display/dpu:xring-drm",
+            ],
+            hdrs = glob([
+                "*.h",
+            ]),
+            includes = [
+                ".",
+            ],
+)

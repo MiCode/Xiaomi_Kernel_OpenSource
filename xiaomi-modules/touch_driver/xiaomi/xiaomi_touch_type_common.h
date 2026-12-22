@@ -1,0 +1,406 @@
+#ifndef __XIAOMI_TOUCH_TYPE_COMMON_H__
+#define __XIAOMI_TOUCH_TYPE_COMMON_H__
+
+#include <linux/types.h>
+
+#define CMD_DATA_BUF_SIZE	256
+#define FOD_VALUE_LEN 6
+/*
+typedef uint32_t u32;
+typedef uint64_t u64;
+typedef uint16_t u16;
+typedef uint8_t u8;
+typedef char s8;
+typedef int32_t s32;
+*/
+
+enum suspend_state {
+	XIAOMI_TOUCH_RESUME = 0,
+	XIAOMI_TOUCH_SUSPEND,
+	XIAOMI_TOUCH_LP1,
+	XIAOMI_TOUCH_LP2,
+	XIAOMI_TOUCH_SENSORHUB_ENABLE,
+	XIAOMI_TOUCH_SENSORHUB_DISABLE,
+	XIAOMI_TOUCH_SENSORHUB_NONUIENABLE,
+	XIAOMI_TOUCH_ATTN_LOW,
+	XIAOMI_TOUCH_ATTN_HIGH,
+	XIAOMI_TOUCH_ENABLE_SENSOR = 100,
+	XIAOMI_TOUCH_DISABLE_SENSOR = 101,
+};
+
+enum THP_IC_MODE_TYPE {
+	IC_MODE_0                     = 3000,
+	IC_MODE_1						= IC_MODE_0 + 1,
+	IC_MODE_2						= IC_MODE_0 + 2,
+	IC_MODE_3				= IC_MODE_0 + 3,
+	IC_MODE_4						= IC_MODE_0 + 4,
+	IC_MODE_5						= IC_MODE_0 + 5,
+	IC_MODE_6							= IC_MODE_0 + 6,
+	IC_MODE_7						= IC_MODE_0 + 7,
+	IC_MODE_8						= IC_MODE_0 + 8,
+	IC_MODE_9			= IC_MODE_0 + 9,
+	IC_MODE_10							= IC_MODE_0 + 10,
+	IC_MODE_11						= IC_MODE_0 + 11,
+	IC_MODE_12						= IC_MODE_0 + 12,
+	IC_MODE_13				= IC_MODE_0 + 13,
+	IC_MODE_14				= IC_MODE_0 + 14,
+	IC_MODE_15					= IC_MODE_0 + 15,
+	IC_MODE_16						= IC_MODE_0 + 16,
+	IC_MODE_17					= IC_MODE_0 + 17,
+	IC_MODE_18					= IC_MODE_0 + 18,
+	IC_MODE_19					= IC_MODE_0 + 19,
+	IC_MODE_20				= IC_MODE_0 + 20,
+	IC_MODE_21				= IC_MODE_0 + 21,
+	IC_MODE_22						= IC_MODE_0 + 22,
+	IC_MODE_23				= IC_MODE_0 + 23,
+	IC_MODE_24				= IC_MODE_0 + 24,
+	IC_MODE_25						= IC_MODE_0 + 25,
+	IC_MODE_26			= IC_MODE_0 + 26,
+	IC_MODE_27					= IC_MODE_0 + 27,
+	IC_MODE_28				= IC_MODE_0 + 28,
+	IC_MODE_29	= IC_MODE_0 + 29,
+	IC_MODE_30			= IC_MODE_0 + 30,
+	IC_MODE_31			= IC_MODE_0 + 31,
+	IC_MODE_32						= IC_MODE_0 + 32,
+	IC_MODE_33						= IC_MODE_0 + 33,
+	IC_MODE_34					= IC_MODE_0 + 34,
+	IC_MODE_35					= IC_MODE_0 + 35,
+	IC_MODE_36					= IC_MODE_0 + 36,
+	IC_MODE_37					= IC_MODE_0 + 37,
+	IC_MODE_38						= IC_MODE_0 + 38,
+	IC_MODE_39					= IC_MODE_0 + 39,
+	IC_MODE_40						= IC_MODE_0 + 40,
+	IC_MODE_41					= IC_MODE_0 + 41,
+	IC_MODE_42					= IC_MODE_0 + 42,
+	IC_MODE_43					= IC_MODE_0 + 43,
+	IC_MODE_44						= IC_MODE_0 + 44,
+	IC_MODE_45					= IC_MODE_0 + 45,
+	IC_MODE_46						= IC_MODE_0 + 46,
+	IC_MODE_47					= IC_MODE_0 + 47,
+	IC_MODE_48						= IC_MODE_0 + 48,
+	IC_MODE_49 					= IC_MODE_0 + 49,
+	IC_MODE_50					= IC_MODE_0 + 50,
+	IC_MODE_51						= IC_MODE_0 + 51,
+	IC_MODE_52						= IC_MODE_0 + 52,
+	IC_MODE_53						= IC_MODE_0 + 53,
+	IC_MODE_54					= IC_MODE_0 + 54,
+	IC_MODE_55					= IC_MODE_0 + 55,
+	IC_MODE_56				= IC_MODE_0 + 56,
+	IC_MODE_57					= IC_MODE_0 + 57,
+	IC_MODE_58					= IC_MODE_0 + 58,
+	IC_MODE_59					= IC_MODE_0 + 59,
+};
+
+enum ioctl_cmd {
+	COMMON_DATA_CMD = 0,
+	HARDWARE_PARAM_CMD,
+	SELECT_MMAP_CMD,
+	SELECT_TOUCH_ID,
+	GET_FRAME_DATA_INDEX,
+	RAW_DATA_INDEX,
+	UPDATE_REPORT_POINT,
+};
+
+enum common_data_cmd {
+	SET_CUR_VALUE = 0,
+	GET_CUR_VALUE,
+	GET_DEF_VALUE,
+	GET_MIN_VALUE,
+	GET_MAX_VALUE,
+	GET_MODE_VALUE,
+	RESET_MODE,
+	SET_LONG_VALUE,
+	SET_THP_IC_CUR_VALUE,
+	GET_THP_IC_CUR_VALUE,
+	SET_CMD_FOR_THP,
+	SET_CMD_FOR_DRIVER,
+	UPDATE_MODEL_RESULT,
+	SET_CMD_FOR_SENSORHUB,
+};
+
+enum common_data_mode {
+	DATA_MODE_0			= 0,
+	DATA_MODE_1		= 1,
+	DATA_MODE_2		= 2,
+	DATA_MODE_3			= 3,
+	DATA_MODE_4		= 4,
+	DATA_MODE_5		= 5,
+	DATA_MODE_6		= 6,
+	DATA_MODE_7		= 7,
+	DATA_MODE_8		= 8,
+	DATA_MODE_9		= 9,
+	DATA_MODE_10		= 10,
+	DATA_MODE_11		= 11,
+	DATA_MODE_12			= 12,
+	DATA_MODE_13			= 13,
+	DATA_MODE_14		= 14,
+	DATA_MODE_15			= 15,
+	DATA_MODE_16		= 16,
+	DATA_MODE_17		= 17,
+	DATA_MODE_18		= 18,
+	DATA_MODE_19		= 19,
+	DATA_MODE_20		= 20,
+	DATA_MODE_21		= 21,
+	DATA_MODE_22	= 22,
+	DATA_MODE_23		= 23,
+	DATA_MODE_24	= 24,
+	DATA_MODE_25	= 25,
+	DATA_MODE_26		= 26,
+	DATA_MODE_27			= 27,
+	DATA_MODE_28	= 28,
+	DATA_MODE_29       = 29,/* 8650接收29用+105转发 8750可以直接转发29*/
+	DATA_MODE_30		= 30,
+	DATA_MODE_31		= 31,
+	DATA_MODE_32		= 32,
+	DATA_MODE_33    = 33,
+	DATA_MODE_34 	     	= 34,
+	DATA_MODE_35            	= 35,
+	DATA_MODE_36	= 36,
+	DATA_MODE_37     	= 37,
+	DATA_MODE_38      	= 38,
+	DATA_MODE_39          	= 39,
+	DATA_MODE_40        	= 40,
+	DATA_MODE_41		= 41,
+	DATA_MODE_42             = 42,
+	DATA_MODE_43          = 43,
+	DATA_MODE_44        = 44,
+	DATA_MODE_45       = 45, /* screen-off gesture debug mode: 0=DEBUG_MODE0, 1=DEBUG_MODE1, 2=DEBUG_MODE2, 3=DEBUG_MODE3 */
+	DATA_MODE_46 = 46, /* volume key trigger: 1=enter MODE3, 0=back to MODE0 */
+	DATA_MODE_47               = 48,
+	DATA_MODE_48           = 49,
+	DATA_MODE_49                 = 50,
+	DATA_MODE_50	= 100,
+	DATA_MODE_51	= 101,
+	DATA_MODE_52	= 102,
+	DATA_MODE_53 = 103,
+	DATA_MODE_54 = 104,
+	DATA_MODE_55,
+	DATA_MODE_56             = 200,
+	DATA_MODE_57                = DATA_MODE_56 + 0,
+	DATA_MODE_58               = DATA_MODE_56 + 1,
+	DATA_MODE_59            = DATA_MODE_56 + 2,
+	DATA_MODE_60          = DATA_MODE_56 + 3,
+	DATA_MODE_61                = DATA_MODE_56 + 4,
+	DATA_MODE_62              = DATA_MODE_56 + 5,
+	DATA_MODE_63             = DATA_MODE_56 + 6,
+	DATA_MODE_64           = DATA_MODE_56 + 7,
+	DATA_MODE_65      = DATA_MODE_56 + 8,
+	DATA_MODE_66              = DATA_MODE_56 + 20, // hot area type
+	DATA_MODE_67             = DATA_MODE_56 + 21, // hot area level
+	DATA_MODE_68       = DATA_MODE_56 + 22, //HOT Area for vibrator
+	DATA_MODE_69                  = DATA_MODE_56 + 23, // game type(0:none, 1:fps, 2:moba, 3: rhythm)
+	DATA_MODE_70            = 300,
+	DATA_MODE_71                  = 1000,
+	DATA_MODE_72				= DATA_MODE_71 + 0,
+	DATA_MODE_73				= DATA_MODE_71 + 1,
+	DATA_MODE_74				= DATA_MODE_71 + 2,
+	DATA_MODE_75			= DATA_MODE_71 + 3,
+	DATA_MODE_76				= DATA_MODE_71 + 4,
+	DATA_MODE_77			= DATA_MODE_71 + 5,
+	DATA_MODE_78				= DATA_MODE_71 + 6,
+	DATA_MODE_79				= DATA_MODE_71 + 7,
+	DATA_MODE_80				= DATA_MODE_71 + 8,
+	DATA_MODE_81				= DATA_MODE_71 + 9,
+	DATA_MODE_82			= DATA_MODE_71 + 10,
+	DATA_MODE_83				= DATA_MODE_71 + 11,
+	DATA_MODE_84				= DATA_MODE_71 + 12,
+	DATA_MODE_85			= DATA_MODE_71 + 13,
+	DATA_MODE_86				= DATA_MODE_71 + 14,
+	DATA_MODE_87			= DATA_MODE_71 + 15,
+	DATA_MODE_88				= DATA_MODE_71 + 16,
+	DATA_MODE_89						= DATA_MODE_71 + 17,
+	DATA_MODE_90				= DATA_MODE_71 + 18,
+	DATA_MODE_91				= DATA_MODE_71 + 19,
+	DATA_MODE_92				= DATA_MODE_71 + 20,
+	DATA_MODE_93				= DATA_MODE_71 + 21,
+	DATA_MODE_94				= DATA_MODE_71 + 22,
+	DATA_MODE_95						= DATA_MODE_71 + 23,
+	DATA_MODE_96				= DATA_MODE_71 + 24,
+	DATA_MODE_97				= DATA_MODE_71 + 25,
+	DATA_MODE_98					= DATA_MODE_71 + 26,
+	DATA_MODE_99			= DATA_MODE_71 + 27,
+	DATA_MODE_100					= DATA_MODE_71 + 28,
+	DATA_MODE_101			= DATA_MODE_71 + 29,
+	DATA_MODE_102			= DATA_MODE_71 + 30,
+	DATA_MODE_103				= DATA_MODE_71 + 31,
+	DATA_MODE_104						= DATA_MODE_71 + 32,
+	DATA_MODE_105					= DATA_MODE_71 + 33,
+	DATA_MODE_106						= DATA_MODE_71 + 34,
+	DATA_MODE_107				= DATA_MODE_71 + 35,
+	DATA_MODE_108						= DATA_MODE_71 + 36,
+	DATA_MODE_109						= DATA_MODE_71 + 37,
+	DATA_MODE_110						= DATA_MODE_71 + 38,
+	DATA_MODE_111						= DATA_MODE_71 + 39,
+	DATA_MODE_112						= DATA_MODE_71 + 40,
+	DATA_MODE_113				= DATA_MODE_71 + 41,
+	DATA_MODE_114				= DATA_MODE_71 + 42,
+	DATA_MODE_115				= DATA_MODE_71 + 43,
+	DATA_MODE_116				= DATA_MODE_71 + 44,
+	DATA_MODE_117				= DATA_MODE_71 + 45,
+	DATA_MODE_118				= DATA_MODE_71 + 46,
+	DATA_MODE_119				= DATA_MODE_71 + 47,
+	DATA_MODE_120		= DATA_MODE_71 + 48,
+	DATA_MODE_121		= DATA_MODE_71 + 49,
+	DATA_MODE_122		= DATA_MODE_71 + 50,
+	DATA_MODE_123						= DATA_MODE_71 + 51,
+	DATA_MODE_124				= DATA_MODE_71 + 52,
+	DATA_MODE_125					= DATA_MODE_71 + 53,
+	DATA_MODE_126					= DATA_MODE_71 + 54,
+	DATA_MODE_127						= DATA_MODE_71 + 55,
+	DATA_MODE_128				= DATA_MODE_71 + 56,
+	DATA_MODE_129				= DATA_MODE_71 + 57,
+	DATA_MODE_130					= DATA_MODE_71 + 58,
+	DATA_MODE_131				= DATA_MODE_71 + 59,
+	DATA_MODE_132					= DATA_MODE_71 + 60,
+	DATA_MODE_133					= DATA_MODE_71 + 61,
+	DATA_MODE_134						= DATA_MODE_71 + 62,
+	DATA_MODE_135				= DATA_MODE_71 + 63,
+	DATA_MODE_136					= DATA_MODE_71 + 64,
+	DATA_MODE_137				= DATA_MODE_71 + 65,
+	DATA_MODE_138					= DATA_MODE_71 + 66,
+	DATA_MODE_139					= DATA_MODE_71 + 67,
+	DATA_MODE_140		= DATA_MODE_71 + 68,
+	DATA_MODE_141			= DATA_MODE_71 + 69,
+	DATA_MODE_142			= DATA_MODE_71 + 70,
+	DATA_MODE_143		= DATA_MODE_71 + 71,
+	DATA_MODE_144			= DATA_MODE_71 + 72,
+	DATA_MODE_145			= DATA_MODE_71 + 73,
+	DATA_MODE_146			= DATA_MODE_71 + 74,
+	DATA_MODE_147				= DATA_MODE_71 + 75,
+	DATA_MODE_148					= DATA_MODE_71 + 76,
+	DATA_MODE_149			= DATA_MODE_71 + 77,
+	DATA_MODE_150			= DATA_MODE_71 + 78,
+	DATA_MODE_151		= DATA_MODE_71 + 79,
+	DATA_MODE_152		= DATA_MODE_71 + 80,
+	DATA_MODE_153      = DATA_MODE_71 + 81,
+	DATA_MODE_154				= DATA_MODE_71 + 82,
+	DATA_MODE_155			= DATA_MODE_71 + 83,
+	DATA_MODE_156					= DATA_MODE_71 + 84,
+	DATA_MODE_157			= DATA_MODE_71 + 85,
+	DATA_MODE_158			= DATA_MODE_71 + 86,
+	DATA_MODE_159	= DATA_MODE_71 + 87,
+	DATA_MODE_160			= DATA_MODE_71 + 88,
+	DATA_MODE_161			= DATA_MODE_71 + 89,
+	DATA_MODE_162		= DATA_MODE_71 + 90,
+	DATA_MODE_163				= DATA_MODE_71 + 91,
+	DATA_MODE_164			= DATA_MODE_71 + 92,
+	DATA_MODE_165			= DATA_MODE_71 + 93,
+	DATA_MODE_166			= DATA_MODE_71 + 94,
+	DATA_MODE_167			= DATA_MODE_71 + 95,
+	DATA_MODE_168			= DATA_MODE_71 + 96,
+	DATA_MODE_169             = DATA_MODE_71 + 97,
+	DATA_MODE_170           = DATA_MODE_71 + 98,
+	DATA_MODE_171            = DATA_MODE_71 + 99,
+	DATA_MODE_172             = DATA_MODE_71 + 100,
+	DATA_MODE_173            = DATA_MODE_71 + 101,
+	DATA_MODE_174        = DATA_MODE_71 + 102,
+	DATA_MODE_175       = DATA_MODE_71 + 103,
+	DATA_MODE_176       = DATA_MODE_71 + 104,
+	DATA_MODE_177               = DATA_MODE_71 + 105,
+	DATA_MODE_178          = DATA_MODE_71 + 106,
+	DATA_MODE_179            = DATA_MODE_71 + 107,
+	DATA_MODE_180             = DATA_MODE_71 + 108,
+	DATA_MODE_181      = DATA_MODE_71 + 109,
+	DATA_MODE_182       = DATA_MODE_71 + 110,
+	DATA_MODE_183             = DATA_MODE_71 + 111,
+	DATA_MODE_184      = DATA_MODE_71 + 112,
+	DATA_MODE_185           = DATA_MODE_71 + 113,
+	DATA_MODE_186              = DATA_MODE_71 + 114,
+	DATA_MODE_187  = DATA_MODE_71 + 115,
+	DATA_MODE_188       = DATA_MODE_71 + 116,
+	DATA_MODE_189 = DATA_MODE_71 + 117, // 手写笔磁吸充电状态，0-无 1-磁吸充电
+	DATA_MODE_190           = DATA_MODE_71 + 118, // 游戏列表信息
+	DATA_MODE_191               = DATA_MODE_71 + 119, // FOD 面积收缩
+	DATA_MODE_192              = DATA_MODE_71 + 120, // tpsync相关，接收开关、中断偏移
+	DATA_MODE_193               = DATA_MODE_71 + 121, // sar状态上报，0-关闭 1-开启
+	DATA_MODE_194        = DATA_MODE_71 + 122, // 前N帧IC保持active
+	DATA_MODE_195     = DATA_MODE_71 + 123, // 进入/退出自研滤波产测
+	DATA_MODE_196 = DATA_MODE_71 + 124, // 自研滤波产测最终判定 3-PASS/4-FAIL
+	DATA_MODE_197     = DATA_MODE_71 + 125, // 单频点采完握手回传
+    DATA_MODE_198    = DATA_MODE_71 + 126, // sensorhub存活检测，用于看门狗超时确认
+	DATA_MODE_199           = DATA_MODE_71 + 220, // 游戏热区（自适应）准确率统计
+	DATA_MODE_200            = DATA_MODE_71 + 221, // BP帧同步事件，bit0：请求dump frame, bit1: 请求sensor调用
+	DATA_MODE_201        = 10000,
+	DATA_MODE_202    = DATA_MODE_201 + 1,
+	DATA_MODE_203    = DATA_MODE_201 + 2,
+	DATA_MODE_204     = DATA_MODE_201 + 3,
+	DATA_MODE_205    = DATA_MODE_201 + 4,
+	DATA_MODE_206     = DATA_MODE_201 + 5,
+	DATA_MODE_207    = DATA_MODE_201 + 6,
+	DATA_MODE_208     = DATA_MODE_201 + 7,
+	DATA_MODE_209,
+	DATA_MODE_210     = DATA_MODE_201 + 100,
+	DATA_MODE_211  = DATA_MODE_201 + 101,
+	DATA_MODE_212 = DATA_MODE_201 + 102,
+	DATA_MODE_213 = DATA_MODE_201 + 103,
+	DATA_MODE_214 = DATA_MODE_201 + 104,
+	DATA_MODE_215 = DATA_MODE_201 + 105,
+	DATA_MODE_216 = DATA_MODE_201 + 106,
+	DATA_MODE_217 = DATA_MODE_201 + 107,  //此处不规范，应该是500开头
+	DATA_MODE_218    = DATA_MODE_201 + 108,
+	DATA_MODE_219     = DATA_MODE_201 + 110,
+	//游戏默认报点率云控
+	DATA_MODE_220     = DATA_MODE_201 + 111,
+	DATA_MODE_221     = DATA_MODE_201 + 112,
+	// 200
+	// 300
+	// 400
+	// 500
+	//游戏APPSET热区
+	DATA_MODE_222 = DATA_MODE_201 + 501,
+	DATA_MODE_223    = DATA_MODE_201 + 502,
+	//游戏热区自适应热区
+	DATA_MODE_224 = DATA_MODE_201 + 503,
+	DATA_MODE_225    = DATA_MODE_201 + 504,
+	//此处不规范，公共的游戏相关定义，应该定义: DATA_MODE_209 < xxxxx <= DATA_MODE_210
+	DATA_MODE_226 = DATA_MODE_201 + 109,
+	// 600
+	//灵动震感
+	DATA_MODE_227 = DATA_MODE_201 + 601,
+	DATA_MODE_228 = DATA_MODE_201 + 602,
+	DATA_MODE_229 = DATA_MODE_201 + 603,
+	DATA_MODE_230,
+	DATA_MODE_231          = 20000,
+	DATA_MODE_232        = DATA_MODE_231 + 36,
+	DATA_MODE_233        = DATA_MODE_231 + 37,
+	DATA_MODE_234             = DATA_MODE_231 + 38,
+	DATA_MODE_235         = DATA_MODE_231 + 39,
+};
+
+typedef struct common_data {
+	s8 touch_id;
+	u8 cmd;
+	u16 mode;
+	u16 data_len;
+	s32 data_buf[CMD_DATA_BUF_SIZE];
+} common_data_t;
+
+/*
+ * WARNING:
+ *
+ * Do not add any MACROS in hardware_param_t,
+ * otherwise, it may cause out-of-bounds in memory copy.
+ */
+typedef struct hardware_param {
+	u16 x_resolution;
+	u16 y_resolution;
+	u16 rx_num;
+	u16 tx_num;
+	u8 super_resolution_factor;
+	u8 frame_data_page_size;
+	u8 frame_data_buf_size;
+	u8 raw_data_page_size;
+	u8 raw_data_buf_size;
+	u8 lockdown_info[8];
+	char config_file_name[64];
+	char driver_version[64];
+	char fw_version[64];
+} hardware_param_t;
+
+enum touch_dump_type {
+	DUMP_OFF = 0,
+	DUMP_ON = 1,
+	DUMP_BASE = 100,
+};
+
+#endif

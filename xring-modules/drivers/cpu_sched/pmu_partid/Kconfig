@@ -1,0 +1,7 @@
+config XRING_PMU_PARTID
+	tristate "Support for XRing PMU Partid Driver"
+	default n
+	help
+	  This enables the XRing PMU Partid Driver. When PMU and DSU PMU are
+	  counting hardware events, use the partid to filter the events and
+	  only count the events corresponding to the partid.

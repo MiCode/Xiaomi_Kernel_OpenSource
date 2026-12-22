@@ -1,0 +1,9 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xring_t_chip_gpio",
+    srcs = [
+        "xring_t_chip_gpio.c",
+    ],
+    kconfig = "Kconfig",
+)

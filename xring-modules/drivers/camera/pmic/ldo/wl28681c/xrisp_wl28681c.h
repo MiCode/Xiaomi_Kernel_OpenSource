@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Copyright (C) 2023 XiaoMi, Inc.
+ *  <liangpan@xiaomi.com>
+ */
+
+#ifndef _XRISP_WL28681C_H_
+#define _XRISP_WL28681C_H_
+
+#define WL28681C_ID_ADDR       0x00
+#define WL28681C_EN_ADDR       0x03
+#define WL28681C_LDO1_ADDR     0x04
+#define WL28681C_LDO2_ADDR     0x05
+#define WL28681C_LDO3_ADDR     0x06
+#define WL28681C_LDO4_ADDR     0x07
+#define WL28681C_LDO5_ADDR     0x08
+#define WL28681C_LDO6_ADDR     0x09
+#define WL28681C_LDO7_ADDR     0x0A
+
+#define WL28681C_RESET_ADDR    0x11
+#define WL28681C_UVP_ADDR      0x15
+#define WL28681C_OCP_ADDR      0x16
+#define WL28681C_VIN_UVP_ADDR  0x17
+#define WL28681C_MAX_ADDR      0x1E
+
+#define WL28681C_ID                0x0D
+#define WL28681C_RESET_SD_ENABLE   0x06
+#define WL28681C_RESET_SD_DISABLE  0x07
+#define WL28681C_MAX_VAL           0xFF
+
+#define WL28681C_LDOL_MIN_VOLT_UV    496000
+#define WL28681C_LDOL_MAX_VOLT_UV    2048000
+#define WL28681C_LDOL_STEP_VOLT_UV   8000
+#define WL28681C_LDOL_MIN_VOLT_VAL   61
+#define WL28681C_LDOL_MAX_VOLT_VAL   255
+
+#define WL28681C_LDOH_MIN_VOLT_UV    1372000
+#define WL28681C_LDOH_MAX_VOLT_UV    3412000
+#define WL28681C_LDOH_STEP_VOLT_UV   8000
+#define WL28681C_LDOH_MIN_VOLT_VAL   0
+#define WL28681C_LDOH_MAX_VOLT_VAL   255
+#endif /* _XRISP_WL28681C_H_ */

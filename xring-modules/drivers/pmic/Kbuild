@@ -1,0 +1,21 @@
+######## xr-pmic-spmi.ko
+obj-$(CONFIG_XRING_PMIC_SPMI) := xr-pmic-spmi.o
+xr-pmic-spmi-objs:= xr_pmic_spmi.o
+
+######## xr_pmic.ko
+obj-$(CONFIG_XRING_PMIC) += xr_pmic.o
+xr_pmic-objs := xr_pmic_main.o  pmic_gpio.o
+xr_pmic-$(CONFIG_XRING_PMIC_RTC) += pmic_rtc.o
+xr_pmic-$(CONFIG_XRING_PMIC_RGB_LED) += pmic_rgb_led.o
+
+ifeq ($(CONFIG_XRING_PMIC_O3), y)
+xr_pmic-$(CONFIG_XRING_PMIC_ADC) += xring_o3/pmic_adc.o
+xr_pmic-$(CONFIG_XRING_PMIC_MNTN) += xring_o3/pmic_mntn.o
+xr_pmic-$(CONFIG_XRING_PMIC_KEY) += xring_o3/pmic_key.o
+xr_pmic-$(CONFIG_XRING_PMIC_KEY) += pmic_key_event.o
+endif
+
+######## xr_pmic_coul_defense.ko
+obj-$(CONFIG_XRING_PMIC_COUL_DEFENSE) += xr_pmic_coul_defense.o
+xr_pmic_coul_defense-objs := pmic_coul_defense.o
+

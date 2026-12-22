@@ -1,0 +1,9 @@
+menu "Touch SYNA Driver"
+
+config XR_TOUCHSCREEN_SYNA_TCM2
+	tristate "Synaptics TCM touchscreen"
+	help
+	  Say Y here if you have a Synaptics TCM touchscreen connected
+	  to your system.
+
+endmenu

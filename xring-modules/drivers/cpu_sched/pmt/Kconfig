@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+config PMT
+	tristate "PMU-aware Scheduler(PMT)"
+	default n
+	help
+	  Intruduce PMU-based process behavior statistics.
+	  Collect PMU information of process and offer guidance for scheduler.
+
+if PMT
+
+config PMT_PERF
+	bool "Collect PMT information based on perf"
+	depends on PERF_EVENTS
+	default n
+	help
+	  Use PERF to view CPU PMU event statistics and collect PMT information.
+
+config PMT_EVENT_PREEMPTIVE
+	bool "Use Preempt Event"
+	depends on PMT_PERF
+	default n
+	help
+	  Enables preempt event which will periodically generate interrupts for
+	  counter update. This also disables the tracking of schedule tick.
+
+config PMT_COUNTER_WINDOW
+	bool "PMT Counter Window"
+	depends on PMT_PERF
+	default n
+	help
+	  statistic PMT information as windows.
+
+config PMT_FORWARD
+	bool "PMT Forward Mode"
+	depends on SCHED_CORE
+	default n
+	help
+	  PMT Forward Mode.
+
+config PMT_REVERSE
+	bool "PMT Reverse Mode"
+	depends on SCHED_CORE
+	default n
+	help
+	  PMT Reserve Mode.
+
+config PMT_TASK_PERF
+	bool "Task PMU event for align"
+	depends on PERF_EVENTS
+	default n
+	help
+	  Generate pmu irq when an event counter reach the threshold.
+
+endif # PMT

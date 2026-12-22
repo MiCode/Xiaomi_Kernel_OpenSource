@@ -1,0 +1,22 @@
+choice
+	prompt "XRing AOC driver for platform O1/O2..."
+	default XRING_SH_AOC_CAM_O3
+	help
+		"Choose AOC driver platform."
+
+config XRING_SH_AOC_CAM_O1
+	bool "O1 platform"
+
+config XRING_SH_AOC_CAM_O3
+	bool "O3 platform"
+endchoice
+
+config XRING_SH_MULTI_OIS
+	tristate "sensorhub multi ois"
+	default n
+	help
+		support sensorhub multi ois.
+
+config XRING_SH_AOD_DISPLAY
+	bool "support for Xring display sensorhub aod"
+	default n

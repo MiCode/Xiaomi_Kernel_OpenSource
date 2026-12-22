@@ -1,0 +1,19 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "shub_direct_channel",
+    srcs = [
+        "shub_direct_channel_dev.c",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig",
+    conditional_srcs = {
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+    ],
+)

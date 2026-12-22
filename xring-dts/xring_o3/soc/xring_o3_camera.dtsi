@@ -1,0 +1,535 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Display subsystem specification for X-Ring Franklin
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ * Zhen Bin <zhenbin@xiaomi.com>
+ */
+
+#include <dt-bindings/xring/platform-specific/wldo/wldo_regulator_def.h>
+#include "xring_o3_pinctrl.dtsi"
+#include "xring_o3_i2c.dtsi"
+#include "xring_o3_clock.dtsi"
+
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include <dt-bindings/xring/xrisp/xr-o3-isp-clk.h>
+#include <dt-bindings/xring/xrisp/xrisp_rproc_dt.h>
+#include <dt-bindings/xring/platform-specific/ipc_resource.h>
+#include <dt-bindings/xring/xrisp/xrisp_flash_dt.h>
+#include <dt-bindings/leds/common.h>
+
+&soc_bus {
+	xrisp_cdm: xrisp_cdm {
+		compatible = "xring,cam-device-manager";
+		status = "disabled";
+	};
+
+	xrisp_ipcm: xrisp_ipcm {
+		compatible = "xring,cam-ipcm";
+		status = "disabled";
+
+		mbox_ch = <IPC_VC_PERI_NS_AP_ISP_COM_CAM>, <IPC_VC_PERI_NS_AP_ISP_COM_CAM1>,
+			<IPC_VC_PERI_NS_AP_ISP_COM_CAM2>;
+	};
+
+	xrisp_dfx: xrisp_dfx {
+		compatible = "xring,cam-dfx";
+		status = "disabled";
+		interrupts = <GIC_SPI 248 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 249 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 250 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 251 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 252 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 253 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 254 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 255 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 256 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 257 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 258 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 259 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 260 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 261 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 262 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 263 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 264 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 265 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 266 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 267 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 268 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 269 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 270 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 271 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 272 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 273 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 274 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 275 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 276 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 277 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 278 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 279 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 300 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 301 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 302 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 303 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 304 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 305 IRQ_TYPE_EDGE_RISING>,
+			<GIC_SPI 324 IRQ_TYPE_EDGE_RISING>;
+	};
+
+	xrisp_privacy_led: xrisp_privacy_led {
+		status = "disabled";
+		compatible = "xrisp,privacy-led-device";
+	};
+
+	xrisp_wdt: xrisp_wdt {
+		compatible = "xring,cam-wdt";
+		status = "disabled";
+		interrupts = <GIC_SPI 324 IRQ_TYPE_EDGE_RISING>;
+	};
+
+	xrisp_clk: xrisp_clk {
+		compatible = "xring,xrisp-f3-ccm";
+		#clock-cells = <1>;
+		ispclk-supply = <&isp_subsys>;
+		mcuclk-supply = <&isp_mcu>;
+		status = "disabled";
+	};
+
+	xrisp_clk_m2_crgctrl: xrisp_clk_m2_crgctrl {
+		compatible = "xrisp,clk_media2_crg";
+		reg = <0x00 0xD5800000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "disabled";
+	};
+
+	xrisp_clk_isp_crg: xrisp_clk_isp_crg {
+		compatible = "xrisp,clk_isp_crg";
+		reg = <0x00 0xD5304000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "disabled";
+	};
+
+	xrisp_clk_isp_mcu: xrisp_clk_isp_mcu {
+		compatible = "xrisp,clk_isp_mcu";
+		reg = <0x00 0xD508C000 0x00 0x4000>;
+		#clock-cells = <1>;
+		status = "disabled";
+	};
+
+	xrisp_sec_cbm: xrisp_sec_cbm {
+		compatible = "xring,cam-sec-buf-manager";
+		status = "okay";
+		iommus = <&media2_smmu 0x52 0x5 0x0>;
+		smmu_stage1_stage2;
+		sid-sel-bits = <0x1>;
+	};
+
+	xrisp_cbm: xrisp_cbm {
+		compatible = "xring,cam-buf-manager";
+		status = "okay";
+		iommus = <&media2_smmu 0x2 0x3 0x1>;
+		smmu_stage1_stage2;
+		iova-range = <0x0 0x40000000 0x0 0x40000000>;
+		iova-region {
+			/* static region for provider */
+			hal-provider {
+				id = <1>;
+				size = <0xD200000>;
+			};
+			/* static region for cvsdk */
+			cvsdk {
+				id = <2>;
+				size = <0x2e00000>;
+			};
+			/* static region for fw preview */
+			fw-perview {
+				id = <3>;
+				size = <0x3200000>;
+			};
+			/* static region for fw snapshot */
+			fw-snapshot {
+				id = <4>;
+				size = <0x6e00000>;
+			};
+			/* pipe Global 80M */
+			hal-pipe-global {
+				id = <5>;
+				size = <0x5000000>;
+			};
+			/* MemPool 80M */
+			hal-mempool {
+				id = <6>;
+				size = <0x2800000>;
+			};
+			/* Streaming pipe 160M */
+			hal-realtime-offline {
+				id = <7>;
+				size = <0xc300000>;
+			};
+			/* Capture pipe 200M */
+			hal-capture-pipe {
+				id = <8>;
+				size = <0xc800000>;
+			};
+			region9 {
+				id = <9>;
+				size = <0x40000>;
+			};
+			region10 {
+				id = <10>;
+				size = <0x5A00000>;
+			};
+			region11 {
+				id = <11>;
+				size = <0x0>;
+			};
+			region12 {
+				id = <12>;
+				size = <0x0>;
+			};
+			region13 {
+				id = <13>;
+				size = <0x0>;
+			};
+			region14 {
+				id = <14>;
+				size = <0x0>;
+			};
+			region15 {
+				id = <15>;
+				size = <0x0>;
+			};
+			region16 {
+				id = <16>;
+				size = <0x0>;
+			};
+			region17 {
+				id = <17>;
+				size = <0x0>;
+			};
+		};
+	};
+
+	xrisp_cam_clk:xrisp_cam_clk{
+		compatible = "xring,cam-isp-clk";
+		status = "disabled";
+		clocks = <&xrisp_clk XRISP_CLK_ISP2CSI_FE>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_TOP>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_TOP_HDR>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_TOP_HRES0>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_TOP_HRES1>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_HDR>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_HRES0>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_HRES1>,
+			<&xrisp_clk XRISP_CLK_ISP_BE>,
+			<&xrisp_clk XRISP_CLK_ISP_PE>,
+			<&xrisp_clk XRISP_CLK_ISP_CVE_LA>,
+			<&xrisp_clk XRISP_CLK_ISP_CVE_GA>,
+			<&xrisp_clk XRISP_ACLK_ISP_FE_TOP>,
+			<&xrisp_clk XRISP_ACLK_ISP_FE_HDR>,
+			<&xrisp_clk XRISP_ACLK_ISP_FE_HRES0>,
+			<&xrisp_clk XRISP_ACLK_ISP_FE_HRES1>,
+			<&xrisp_clk XRISP_CLK_ISP_NOC_DATA>,
+			<&xrisp_clk XRISP_ACLK_ISP_AXIROUTER_CFG>,
+			<&xrisp_clk XRISP_ACLK_ISP_TOP_DJTAG>,
+			<&xrisp_clk XRISP_ACLK_ISP_BE>,
+			<&xrisp_clk XRISP_ACLK_ISP_PE>,
+			<&xrisp_clk XRISP_ACLK_ISP_CVE_GA>,
+			<&xrisp_clk XRISP_ACLK_ISP_CVE_LA>,
+			<&xrisp_clk XRISP_CLK_ISP_GPDMA>,
+			<&xrisp_clk XRISP_CLK_ISP_CMDDMA>,
+			<&xrisp_clk XRISP_ACLK_ISP_MCU2ISP>,
+			<&xrisp_clk XRISP_CLK_ISP_NOC_CFG>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_NOC_CFG>,
+			<&xrisp_clk XRISP_PCLK_ISP2CSI_CFG>,
+			<&xrisp_clk XRISP_PCLK_ISP_GPDMA>,
+			<&xrisp_clk XRISP_PCLK_ISP_TPC>,
+			<&xrisp_clk XRISP_PCLK_ISP_TOP_DJTAG>,
+			<&xrisp_clk XRISP_PCLK_ISP_MCU_DJTAG>,
+			<&xrisp_clk XRISP_PCLK_ISP_DJTAG>,
+			<&xrisp_clk XRISP_PCLK_ISP_PERF>,
+			<&xrisp_clk XRISP_CLK_SYS_ISP>,
+			<&xrisp_clk XRISP_CLK_ISP_FE_PWR_CTRL>,
+			<&xrisp_clk XRISP_CLK_ISP_32K>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_NOC_CORE>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_NOC_UB>,
+			<&xrisp_clk XRISP_PCLK_ISP_MCU_WDT>,
+			<&xrisp_clk XRISP_PCLK_ISP_MCU_TIMER>,
+			<&xrisp_clk XRISP_PCLK_ISP_MCU_CPU>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_DAP_PCMP>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_ATB_MST>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_TIMER0>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_TIMER1>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_TIMER2>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_TIMER3>,
+			<&xrisp_clk XRISP_PCLK_ISP_MCU_UART>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_WDT>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_CPU>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_INTC>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_CPU_PERIPH>,
+			<&xrisp_clk XRISP_PCLK_ISP_MCU_DAP_MST>,
+			<&xrisp_clk XRISP_CLK_ISP_MCU_ATB>,
+			<&xr_clk XR_PCLK_I2C15>,
+			<&xr_clk XR_PCLK_I2C16>,
+			<&xr_clk XR_PCLK_I2C18>,
+			<&xr_clk XR_PCLK_I2C19>,
+			<&xr_clk XR_CLK_I2C15>,
+			<&xr_clk XR_CLK_I2C16>,
+			<&xr_clk XR_CLK_I2C18>,
+			<&xr_clk XR_CLK_I2C19>,
+			<&xr_clk XR_PCLK_I3C2>,
+			<&xr_clk XR_PCLK_I3C3>,
+			<&xr_clk XR_PCLK_I3C4>,
+			<&xr_clk XR_CLK_I3C2>,
+			<&xr_clk XR_CLK_I3C3>,
+			<&xr_clk XR_CLK_I3C4>;
+		clock-names = "clk_isp2csi_fe",
+			"clk_isp_fe_top",
+			"clk_isp_fe_top_hdr",
+			"clk_isp_fe_top_hres0",
+			"clk_isp_fe_top_hres1",
+			"clk_isp_fe_hdr",
+			"clk_isp_fe_hres0",
+			"clk_isp_fe_hres1",
+			"clk_isp_be",
+			"clk_isp_pe",
+			"clk_isp_cve_la",
+			"clk_isp_cve_ga",
+			"aclk_isp_fe_top",
+			"aclk_isp_fe_hdr",
+			"aclk_isp_fe_hres0",
+			"aclk_isp_fe_hres1",
+			"clk_isp_noc_data",
+			"aclk_isp_axirouter_cfg",
+			"aclk_isp_top_djtag",
+			"aclk_isp_be",
+			"aclk_isp_pe",
+			"aclk_isp_cve_ga",
+			"aclk_isp_cve_la",
+			"clk_isp_gpdma",
+			"clk_isp_cmddma",
+			"aclk_isp_mcu2isp",
+			"clk_isp_noc_cfg",
+			"clk_isp_mcu_noc_cfg",
+			"pclk_isp2csi_cfg",
+			"pclk_isp_gpdma",
+			"pclk_isp_tpc",
+			"pclk_isp_top_djtag",
+			"pclk_isp_mcu_djtag",
+			"pclk_isp_djtag",
+			"pclk_isp_perf",
+			"clk_sys_isp",
+			"clk_isp_fe_pwr_ctrl",
+			"clk_isp_32k",
+			"clk_isp_mcu_noc_core",
+			"clk_isp_mcu_noc_ub",
+			"pclk_isp_mcu_wdt",
+			"pclk_isp_mcu_timer",
+			"pclk_isp_mcu_cpu",
+			"clk_isp_mcu_dap_pcmp",
+			"clk_isp_mcu_atb_mst",
+			"clk_isp_mcu_timer0",
+			"clk_isp_mcu_timer1",
+			"clk_isp_mcu_timer2",
+			"clk_isp_mcu_timer3",
+			"pclk_isp_mcu_uart",
+			"clk_isp_mcu_wdt",
+			"clk_isp_mcu_cpu",
+			"clk_isp_mcu_intc",
+			"clk_isp_mcu_cpu_periph",
+			"pclk_isp_mcu_dap_mst",
+			"clk_isp_mcu_atb",
+			"pclk_i2c15",
+			"pclk_i2c16",
+			"pclk_i2c18",
+			"pclk_i2c19",
+			"clk_i2c15",
+			"clk_i2c16",
+			"clk_i2c18",
+			"clk_i2c19",
+			"pclk_i3c2",
+			"pclk_i3c3",
+			"pclk_i3c4",
+			"clk_i3c2",
+			"clk_i3c3",
+			"clk_i3c4";
+	};
+	xrisp_rproc: xrisp_rproc@D5088000{
+		compatible = "xring,cam-remote-proc";
+		status = "disabled";
+		reg = <0x0 0xD5088000 0x0 0x4000>;
+		reg-names = "mcu_ctrl";
+		firmware-name = "isp_firmware";
+		interrupts = <GIC_SPI 263 IRQ_TYPE_EDGE_RISING>;
+		scene-info {
+			scene_names = "norm", "face", "aon", "shake";
+			norm = "mcu-clock-rate-1200M", "isp-clock-rate-060";
+			face = "mcu-clock-rate-1200M", "isp-clock-rate-060";
+			aon = "mcu-clock-rate-557M", "isp-clock-rate-aon";
+			shake = "mcu-clock-rate-1200M", "isp-clock-rate-060";
+		};
+	};
+
+	xrisp_pm: xrisp_pm{
+		compatible = "xring,regulator_isp";
+		status = "disabled";
+	};
+
+	xrisp_regulator_csi:xrisp_regulator_csi{
+		compatible = "xring,regulator_csi";
+		regulator-name = "isp_csi";
+		status = "disabled";
+	};
+	xrisp_regulator_miniisp:xrisp_regulator_miniisp{
+		compatible = "xring,regulator_miniisp";
+		regulator-name = "isp_mini";
+		xrisp,supply_name = "isp_csi";
+		status = "disabled";
+	};
+
+	xrisp_csiphy: xring_csiphy {
+		compatible = "xring,csi-phy";
+		status = "disabled";
+	};
+
+	xrisp_aoc: xring,aoc-isp {
+		compatible = "xring,aoc-isp";
+		reg = <0x0 0xCF201FE4 0x0 0x4>;
+		hw-spinlock = <84>;
+		status = "disabled";
+	};
+
+	// wide sensor imx989 ov50h
+	xrcam_sensor0: xring,cam-sensor0 {
+		cell-index = <0>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// Front sensor ov32c
+	xrcam_sensor1: xring,cam-sensor1 {
+		cell-index = <1>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// JN5 uwide
+	xrcam_sensor2: xring,cam-sensor2 {
+		cell-index = <2>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// HPE utele
+	xrcam_sensor3: xring,cam-sensor3 {
+		cell-index = <3>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// OV50X wide
+	xrcam_sensor4: xring,cam-sensor4 {
+		cell-index = <4>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// IMX06A, wide
+	xrcam_sensor5: xring,cam-sensor5 {
+		cell-index = <5>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// Wide sensor in media plate
+	xrcam_sensor10: xring,cam-sensor10 {
+		cell-index = <0>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// Front sensor ov32c in media plate
+	xrcam_sensor11: xring,cam-sensor11 {
+		cell-index = <1>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// JN5 uwide in media plate
+	xrcam_sensor12: xring,cam-sensor12 {
+		cell-index = <2>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	// HPE utele in media plate
+	xrcam_sensor13: xring,cam-sensor13 {
+		cell-index = <3>;
+		compatible = "xring,cam-sensor";
+		status = "disabled";
+	};
+
+	xrisp_io_mgr: xrisp_io_mgr {
+		compatible = "xring,io-mgr";
+		status = "disabled";
+	};
+
+	xrisp_serdes0: xrisp_serdes0 {
+		compatible = "xring,xrisp_serdes_dev";
+		status = "disabled";
+	};
+
+	xrisp_serdes1: xrisp_serdes1 {
+		compatible = "xring,xrisp_serdes_dev";
+		status = "disabled";
+	};
+
+	xrisp_serdes2: xrisp_serdes2 {
+		compatible = "xring,xrisp_serdes_dev";
+		status = "disabled";
+	};
+
+	xrisp_serdes3: xrisp_serdes3 {
+		compatible = "xring,xrisp_serdes_dev";
+		status = "disabled";
+	};
+
+	xrisp_pwm: xrisp_pwm {
+		compatible = "xring,xrisp_pwm";
+		status = "disabled";
+	};
+};
+
+&dw_i2c18 {
+	xrisp_et5907mv1:xrisp_et5907mv1@35 {
+		compatible = "xring,xrisp_et5907mv";
+		reg = <0x35>;
+		status = "disabled";
+	};
+};
+
+&dw_i2c28 {
+	xrisp_et5907mv2:xrisp_et5907mv2@35 {
+		compatible = "xring,xrisp_et5907mv";
+		reg = <0x35>;
+		status = "disabled";
+	};
+
+	xrisp_et5907mv12:xrisp_et5907mv12@35 {
+		compatible = "xring,xrisp_et5907mv";
+		reg = <0x33>; // fake addr, in order to support media board
+		status = "disabled";
+	};
+	xrisp_wl2868c1:xrisp_wl2868c1@2f {
+		compatible = "xring,xrisp_wl2868c";
+		reg = <0x2f>;
+		status = "disabled";
+	};
+
+	xrisp_sgm38121:xrisp_sgm38121@28 {
+		compatible = "xring,xrisp_sgm38121";
+		reg = <0x28>;
+		status = "disabled";
+	};
+};
+
+&dw_i2c29 {
+	xrisp_et5907mv3:xrisp_et5907mv3@35 {
+		compatible = "xring,xrisp_et5907mv";
+		reg = <0x35>;
+		status = "disabled";
+	};
+
+	xrisp_et5907mv13:xrisp_et5907mv13@35 {
+		compatible = "xring,xrisp_et5907mv";
+		reg = <0x33>; // fake addr, in order to support media board
+		status = "disabled";
+	};
+	xrisp_wl2868c2:xrisp_wl2868c2@2f {
+		compatible = "xring,xrisp_wl2868c";
+		reg = <0x2f>;
+		status = "disabled";
+	};
+};

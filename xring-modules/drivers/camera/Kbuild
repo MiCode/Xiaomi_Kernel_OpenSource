@@ -1,0 +1,8 @@
+obj-y += common/
+obj-y += pmic/
+obj-y += xrisp/
+obj-y += xredr/
+obj-y += tof/
+obj-y += flash/
+
+# $(error [ERROR] to build)

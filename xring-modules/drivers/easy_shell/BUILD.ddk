@@ -1,0 +1,22 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "easy_shell",
+
+    srcs = [
+        "easy_shell.c",
+        "easy_shell.h",
+    ],
+
+    conditional_srcs = {
+
+    },
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

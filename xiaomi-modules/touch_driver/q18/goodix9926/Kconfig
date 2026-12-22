@@ -1,0 +1,8 @@
+config CONFIG_TOUCHSCREEN_GOODIX_BRL_Q18_9926
+	tristate "Goodix berlin touchscreen"
+	default n
+	help
+	Say Y here if you have a Goodix berlin series touch controller
+	to your system.
+	If build module, say M.
+	If unsure, say N.

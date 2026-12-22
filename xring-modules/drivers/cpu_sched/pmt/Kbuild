@@ -1,0 +1,10 @@
+obj-$(CONFIG_PMT) := xring_pmt.o
+xring_pmt-$(CONFIG_PMT_PERF) += pmt_perf.o
+xring_pmt-$(CONFIG_PMT) := pmt_mod.o pmt_feature_sysctl.o pmt_feature_tracking.o pmt_feature.o
+
+ccflags-y += -I$(KERNEL_SRC)/ \
+	     -I$(KERNEL_SRC)/kernel \
+	     -I$(KERNEL_SRC)/drivers/android \
+	     -I$(KERNEL_SRC)/../xring-modules/include \
+	     -I$(KERNEL_SRC)/../xring-modules/drivers/cpu_sched \
+	     -I$(KERNEL_SRC)/../xring-modules/drivers/cpu_sched/pmt

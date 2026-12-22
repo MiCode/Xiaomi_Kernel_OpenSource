@@ -1,0 +1,23 @@
+menu "PWM Driver"
+
+config XRING_PWM
+	tristate "Support for XRing pwm"
+	default n
+	help
+	  Say yes here to Support kernel pwm
+
+config XRING_PWM_V2
+	tristate "X-Ring O3 PWM"
+	depends on XRING_PWM
+	help
+	  Say yes here to Support kernel pwm
+	  On O3
+
+config XRING_PWM_V1
+	tristate "X-Ring O1 PWM"
+	depends on XRING_PWM
+	help
+	  Say yes here to Support kernel pwm
+	  On O1
+
+endmenu

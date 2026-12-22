@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * wifi subsystem specification for X-Ring
+ *
+ * (C) Copyright 2024 - 2025, X-Ring, Inc.
+ *
+ */
+
+&xring_vpu_venc {
+    status = "okay";
+};
+
+&xring_vpu_vdec {
+    status = "okay";
+};
+

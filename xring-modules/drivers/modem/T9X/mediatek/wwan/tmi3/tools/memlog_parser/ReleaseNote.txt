@@ -1,0 +1,99 @@
+release date: 2025/11/3
+v4.2545.00
+    Support parsing of structs without the __packed attribute.
+    Add a clear button to clear the display boxes for log_file and dbg_symbol.
+    Add horizontal scroll bars to the display boxes for log_file and dbg_symbol.
+    Fix the issue where selecting dbg_symbol was mandatory when using the UI.
+    Add an error alert for TMI logs in CRLF format.
+    Add a new UI interface for the tool.
+    Introduced the -o parameter to specify the output directory.
+    Unparsed logs will now be preserved for further analysis.
+    Log file is now named using current local time and log type.
+
+release date: 2025/6/5
+v3.2523.01
+    Fix the issue of losing information when parsing logs using ELF files.
+
+release date: 2025/6/5
+v3.2523.00
+    If the log with higher priority does not contain time info,
+    then retrieve the time info from the log with lower priority.
+    Modify the xml file' name.
+
+release date: 2025/4/2
+v3.2514.00
+    If last occurrence of the UTC time string does not match the format,
+    try using the previous occurrence of the UTC time string.
+
+release date: 2025/3/18
+v3.2512.00
+    Add new parameter -d [device] to specify the event type to search.
+
+release date: 2025/2/11
+v3.2507.00
+    Add support for parsing struct arrays.
+    Cancel the action of deleting the first and last characters of the current region.
+    Add support for parsing a new log type.
+
+release date: 2024/10/24
+v3.2443.00
+    The generated file name after parsing will include a sequence number.
+    Tool will retrieve the DB version base on the ELF information.
+    Tool will compare the DB version with the version information in tmi log.
+    Support parsing multiple tmi logs.
+
+release date: 2024/9/20
+v3.2438.00
+    Enable the tool to adjust kernel log time based on the timezone included in kernel log.
+    Set the highest priority for the timezone specified by the -t option.
+    Support parsing multiple regions with the same name.
+    Add support for parsing a new log type.
+
+release date: 2024/7/30
+v3.2431.00
+    Add parameter to manually adjust datetime.
+    Fix the error where the output file of parsing trace event does not include the build time.
+    Move output files to new folder created by tool.
+    Display the parsed event trace as hexadecimal.
+
+release date: 2024/6/25
+v3.2426.00
+    Support parsing TMI memory trace event log with DWARF information.
+
+release date: 2024/5/22
+v3.2421.00
+    Support parsing TMI memory trace event log.
+    Supports plug-in programming, which facilitates the addition of new log formats.
+
+release date: 2024/3/26
+v2.2413.00
+    Add automatically obtaining local time zone information when not specify the timezone.
+    Add windows BAT script to execute tmi logging parser.
+    Supports directly dragging the log file onto the Windows BAT script for parsing.
+
+release date: 2024/3/11
+v2.2411.00
+    Add the executable file(tmi_logging_parser.exe) release.
+
+release date: 2024/3/6
+v2.2410.00
+    Support Android log
+        a. SYS_KERNEL_LOG in AEE DUMP
+        b. kernel log, e.g. kernel_log_6__2023_0411_163500
+    Support openwrt log
+        a. log collected by logread
+        b. system.log
+    Support ubuntu log
+        a. syslog
+
+    Refine the tool input arguments to use the "-f" flag to pass the path of the file or folder to be converted.
+    Support passing multiple files or folders at once.
+
+release date: 2024/2/20
+v2.2408.00
+    Support parsing the new format of TMI log, which adds a new section to store the host driver version number.
+    Strip non-printable character.
+
+release date: 2023/7/28
+v2.2330.00
+    Append unparsed log to prased result log.

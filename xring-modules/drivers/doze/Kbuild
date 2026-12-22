@@ -1,0 +1,8 @@
+ccflags-y += -I$(KERNEL_SRC)/include/dt-bindings/xring/common/pm/include
+ccflags-y += -I$(KERNEL_SRC)/include/dt-bindings/xring/platform-specific
+
+# doze plat driver
+obj-$(CONFIG_XRING_DOZE) := xr_doze.o
+
+xr_doze-objs := doze.o
+xr_doze-$(CONFIG_XRING_DOZE_DEBUG) += doze_debug.o

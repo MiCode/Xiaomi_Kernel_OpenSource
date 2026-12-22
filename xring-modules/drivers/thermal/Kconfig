@@ -1,0 +1,115 @@
+config XRING_THERMAL
+	tristate "Support for XRing thermal"
+	depends on THERMAL_OF
+	help
+	  Say yes here to Support xring thermal
+
+config XRING_SOC_THERMAL
+	tristate "Support for XRing soc thermal"
+	depends on THERMAL_OF && XRING_THERMAL
+	help
+	  Say yes here to Support xring soc thermal
+
+config XRING_VIRTUAL_THERMAL
+	tristate "Support for XRing virtual sensor"
+	depends on THERMAL_OF && XRING_SOC_THERMAL
+	help
+	  Say yes here to Support xring virtual sensor
+
+config XRING_BOARD_THERMAL
+	tristate "Support for XRing board thermal"
+	depends on THERMAL_OF && XRING_THERMAL
+	help
+	  Say yes here to Support xring board thermal
+
+config XRING_SOC_THERMAL_BCL
+	tristate "support for XRing bcl"
+	depends on XRING_SOC_THERMAL
+	default n
+	help
+	  Say yes here to Support xring bcl
+
+config XRING_CPUFREQ_CDEV
+	tristate "Support for XRing CPUfreq cooling device"
+	depends on THERMAL_OF
+	default n
+	help
+	  Say yes here to Support CPUfreq cooling device
+
+config XRING_CPU_HOTPLUG_CDEV
+	tristate "CPU Hotplug cooling devices"
+	depends on THERMAL && HOTPLUG_CPU
+	help
+	   This enables the CPU Hotplug cooling devices.
+
+config XRING_CPU_PAUSE_CDEV
+	tristate "CPU Pause cooling devices"
+	depends on THERMAL_OF && XRING_SCHED_WALT
+	help
+	   This enables the CPU Pause cooling device.
+
+config XRING_GPUFREQ_CDEV
+	tristate "GPUfreq cooling device"
+	depends on PM_DEVFREQ && THERMAL && PM_OPP
+	help
+	   This enables the gpufreq cooling device.
+
+config XRING_GPU_HOTPLUG_CDEV
+	tristate "GPU Hotplug cooling devices"
+	depends on THERMAL
+	help
+	   This enables the GPU Hotplug cooling devices.
+
+config XRING_PASSIVE_POLICY
+	tristate "thermal passive cooling policy"
+	depends on XRING_SOC_THERMAL && XRING_SCHED_WALT && XRING_SOC_THERMAL_HOST_XCTRL
+	help
+	   This enables the cpu reponses cooling requests.
+
+config XRING_THERMAL_TRACE
+	tristate "thermal trace device"
+	depends on XRING_SOC_THERMAL
+	help
+	   This enables the thermal trace devices.
+
+config XRING_TSENSOR_DISTRIBUTION
+	tristate "tsensor temperature-time distribution"
+	depends on XRING_SOC_THERMAL && XRING_ATF_SHMEM
+	help
+	   This enables getting distribution of tsensor.
+
+if XRING_SOC_THERMAL
+choice
+	prompt "soc thermal host selection"
+	default XRING_SOC_THERMAL_HOST_LPC
+
+config XRING_SOC_THERMAL_HOST_XCTRL
+	bool "Select soc thermal host"
+	help
+		Say yes here to if select xctrl to be host
+
+config XRING_SOC_THERMAL_HOST_LPC
+	bool "Select soc thermal host"
+	help
+		Say yes here to if select lpc to be host
+
+endchoice
+endif
+
+if XRING_SOC_THERMAL
+choice
+	prompt "tsensor type selection"
+	default XRING_TSENSOR_O1
+
+config XRING_SOC_TSENSOR_V1_0
+	bool "tsensor type V1_0"
+	help
+		Say yes here to if tsensor is O1
+
+config XRING_SOC_TSENSOR_V1_3
+	bool "tsensor type V1_3"
+	help
+		Say yes here to if tsensor is O3
+
+endchoice
+endif

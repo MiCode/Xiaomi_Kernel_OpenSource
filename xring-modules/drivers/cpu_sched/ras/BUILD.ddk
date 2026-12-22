@@ -1,0 +1,22 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_ras",
+    srcs = [
+        "ras.c",
+        "ras.h",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_RAS_FAULT_INJECT": {
+            True: ["ras_fault_inject.c"],
+        }
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    kconfig = "Kconfig",
+    module_deps = [],
+    includes = [ "." ],
+)

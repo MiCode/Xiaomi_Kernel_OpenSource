@@ -1,0 +1,17 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "dump_display",
+
+    srcs = glob(["*.c", "*.h"]),
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    hdrs = [ "dump_display.h" ],
+)

@@ -1,0 +1,124 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * VOTE MNG specification for X-Ring Franklin
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+
+/ {
+	vote_mng_lpctrl: vote_mng@cec10000 {
+		compatible = "xring,vote_mng";
+		reg = <0x0 0xcec10000 0x0 0x4000>;
+		m1_arbiter_lpctrl: m1_arbiter_lpctrl {
+			compatible = "xring,vote_mng_m1_arbiter";
+			/* en ack msg */
+			regs    = <0x00 0x04 0x18>;
+			/* arbsize chsize */
+			size    = <0x10 0x10>;
+			arb_num = <12>;
+			ch_num  = <12>;
+			core    = <VOTE_MNG_LPCTRL>;
+		};
+
+		m2_arbiter_lpctrl: m2_arbiter_lpctrl {
+			compatible = "xring,vote_mng_m2_arbiter";
+			/* max min dmd */
+			regs    = <0x128 0x12C 0x13C>;
+			size    = <0x100 0x0c>;
+			arb_num = <7>;
+			ch_num  = <9>;
+			core    = <VOTE_MNG_LPCTRL>;
+		};
+
+		m3_arbiter_lpctrl: m3_arbiter_lpctrl {
+			compatible = "xring,vote_mng_m3_arbiter";
+			/* vote ack */
+			regs    = <0x800 0x804 0x0>;
+			size    = <0x10 0x10>;
+			arb_num = <14>;
+			ch_num  = <8>;
+			core    = <VOTE_MNG_LPCTRL>;
+		};
+	};
+
+	vote_mng_xctrlcpu: vote_mng@dc044000 {
+		compatible = "xring,vote_mng";
+		reg = <0x0 0xdc044000 0x0 0x4000>;
+		m1_arbiter_xctrlcpu: m1_arbiter_xctrlcpu {
+			compatible = "xring,vote_mng_m1_arbiter";
+			regs   = <0x00 0x04 0x18>;
+			size    = <0x10 0x10>;
+			arb_num = <9>;
+			ch_num = <9>;
+			core = <VOTE_MNG_XCTRLCPU>;
+		};
+
+		m2_arbiter_xctrlcpu: m2_arbiter_xctrlcpu {
+			compatible = "xring,vote_mng_m2_arbiter";
+			regs   = <0x128 0x12C 0x130>;
+			size    = <0x100 0x0c>;
+			arb_num = <10>;
+			ch_num = <9>;
+			core = <VOTE_MNG_XCTRLCPU>;
+		};
+
+		m3_arbiter_xctrlcpu: m3_arbiter_xctrlcpu {
+			compatible = "xring,vote_mng_m3_arbiter";
+			regs   = <0x790 0x794 0x0>;
+			size    = <0x10 0x10>;
+			arb_num = <9>;
+			ch_num = <8>;
+			core = <VOTE_MNG_XCTRLCPU>;
+		};
+	};
+
+	vote_mng_xctrlddr: vote_mng@dfb08000 {
+		compatible = "xring,vote_mng";
+		reg = <0x0 0xdfb08000 0x0 0x4000>;
+		m1_arbiter_xctrlddr: m1_arbiter_xctrlddr {
+			compatible = "xring,vote_mng_m1_arbiter";
+			regs   = <0x00 0x04 0x18>;
+			size   = <0x10 0x10>;
+			arb_num = <8>;
+			ch_num = <8>;
+			core = <VOTE_MNG_XCTRLDDR>;
+		};
+
+		m2_arbiter0_xctrlddr: m2_arbiter0_xctrlddr {
+			compatible = "xring,vote_mng_m2_arbiter";
+			regs   = <0x128 0x12c 0x130>;
+			size    = <0x100 0x0c>;
+			arb_num = <1>;
+			ch_num = <9>;
+			core = <VOTE_MNG_XCTRLDDR>;
+		};
+
+		m2_arbiter1_xctrlddr: m2_arbiter1_xctrlddr {
+			compatible = "xring,vote_mng_m2_arbiter";
+			regs   = <0x234 0x238 0x23C>;
+			size    = <0x100 0x0c>;
+			arb_num = <1>;
+			ch_num = <20>;
+			core = <VOTE_MNG_XCTRLDDR>;
+		};
+
+		m3_arbiter_xctrlddr: m3_arbiter_xctrlddr {
+			compatible = "xring,vote_mng_m3_arbiter";
+			regs   = <0x700 0x704 0x0>;
+			size    = <0x10 0x10>;
+			arb_num = <2>;
+			ch_num = <8>;
+			core = <VOTE_MNG_XCTRLDDR>;
+		};
+	};
+
+	vote_mng_test: vote_mng_test {
+		compatible = "xring,vote_mng_test";
+		status = "disabled";
+		vote-mngs = <&m2_arbiter1_xctrlddr VOTE_MNG_M2_XCTRLDDR_CH0>;
+		vote-mng-names = "vote_mng_test";
+	};
+};

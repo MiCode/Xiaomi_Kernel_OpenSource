@@ -1,0 +1,8 @@
+menu "ISP Drivers"
+source "../xring-modules/drivers/camera/common/Kconfig"
+source "../xring-modules/drivers/camera/pmic/Kconfig"
+source "../xring-modules/drivers/camera/xrisp/Kconfig"
+source "../xring-modules/drivers/camera/tof/Kconfig"
+source "../xring-modules/drivers/camera/xredr/Kconfig"
+source "../xring-modules/drivers/camera/flash/Kconfig"
+endmenu

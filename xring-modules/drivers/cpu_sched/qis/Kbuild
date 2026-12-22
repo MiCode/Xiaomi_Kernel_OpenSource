@@ -1,0 +1,2 @@
+obj-$(CONFIG_XRING_QIS_V1) += v1/
+obj-$(CONFIG_XRING_QIS_V2) += v2/

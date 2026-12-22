@@ -1,0 +1,26 @@
+choice
+    prompt "xring gpu choice"
+    default MALI_TKRX_V
+    help
+      choose gpu product
+
+config MALI_TKRX
+    bool "Mali TKRX configs"
+
+config MALI_TKRX_V
+    bool "Mali TKRX_V configs"
+
+config MALI_TMAX
+    bool "Mali TMAX configs"
+
+config MALI_DO_NOTHING
+    bool "do nothing"
+endchoice
+
+menu "X-Ring GPU Configuration"
+
+if MALI_TMAX
+source "../xring-modules/drivers/gpu/arm/avalon_r56p0-15bet0/Kconfig"
+endif
+
+endmenu

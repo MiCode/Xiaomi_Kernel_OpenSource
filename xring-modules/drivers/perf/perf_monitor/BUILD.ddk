@@ -1,0 +1,22 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "perf_monitor",
+    out = "perf_monitor.ko",
+    srcs = [
+        "perf_monitor.c",
+        "perf_monitor.h"
+    ],
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+    ],
+)
+

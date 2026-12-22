@@ -1,0 +1,16 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "tango32",
+    out = "tango32.ko",
+    srcs = [
+        "tango32.c",
+        "tango32.h",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

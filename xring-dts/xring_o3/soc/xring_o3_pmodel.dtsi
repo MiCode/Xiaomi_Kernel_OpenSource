@@ -1,0 +1,114 @@
+
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Clock specification for X-Ring
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ * Dingchonghong <dingchonghong@xiaomi.com>
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+#include "xring_o3_vote_mng.dtsi"
+/ {
+	xr_pmodel: pmodel {
+		compatible = "xring,pmodel";
+		reg = <0x0 0xDEE10000 0x0 0x4000>,
+		      <0x0 0xDFB14000 0x0 0x4000>;
+		reg-names = "pmhub", "ddr-dpm";
+
+		iommus = <&peri_smmu 0x19 0x0 0x0>;
+		smmu_stage2;
+		smmu_default_iommu;
+
+		status = "okay";
+
+		vote-mngs = <&m1_arbiter_xctrlcpu VOTE_MNG_M1_XCTRLCPU_CH6
+			     &m1_arbiter_xctrlddr VOTE_MNG_M1_XCTRLDDR_CH7
+			     &m1_arbiter_lpctrl VOTE_MNG_M1_XCTRLCPU_CH6>;
+		vote-mng-names = "pmodel_xcpu",
+				 "pmodel_xddr",
+				 "pmodel_lpctrl";
+		dpm-channels = "cpub0", "cpub1", "cpum0", "cpum1", "cpum2",
+				"cpum3", "cpul0", "cpul1", "cpul2", "cpul3",
+				"cme0", "cme1", "dsu", "gpu_core0", "gpu_core1",
+				"gpu_core2", "gpu_core3", "gpu_core4", "gpu_core5", "gpu_core6",
+				"gpu_core7", "gpu_corene0", "gpu_corene1", "gpu_corene2", "gpu_corene3",
+				"gpu_corene4", "gpu_corene5", "gpu_corene6", "gpu_corene7", "gpu_subsys",
+				"npu_core0", "npu_core1", "npu_core2", "npu_core3", "ddr",
+				"deoc_cpu", "deoc_gpu";
+		dst_vmng = <0>;
+		dst_id = <4>;
+
+		ddr-dpm {
+			dst_vmng = <1>;
+			dst_id = <3>;
+
+			dpm-ch = "ddr";
+		};
+
+		cpu-dpm {
+			dst_vmng = <0>;
+			dst_id = <0>;
+
+			dpm-ch = "cpub0", "cpub1",
+				  "cpum0" , "cpum1",
+				  "cpum2" , "cpum3",
+				  "cpul0" , "cpul1",
+				  "cpul2" , "cpul3",
+				  "cme0" , "cme1", "dsu";
+			pcd-inst = <0>, <1>, <2>, <3>;
+		};
+
+		gpu-dpm {
+			dst_vmng = <0>;
+			dst_id = <1>;
+
+			dpm-ch = "gpu_core0", "gpu_core1", "gpu_core2", "gpu_core3", "gpu_core4", "gpu_core5",
+				"gpu_core6", "gpu_core7", "gpu_corene0", "gpu_corene1", "gpu_corene2", "gpu_corene3",
+				"gpu_corene4", "gpu_corene5", "gpu_corene6", "gpu_corene7", "gpu_subsys";
+			pcd-inst = <0>;
+		};
+
+		npu-dpm {
+			dst_vmng = <2>;
+			dst_id = <2>;
+
+			dpm-ch = "npu_core0", "npu_core1", "npu_core2", "npu_core3";
+			pcd-inst = <0>;
+		};
+	};
+
+	pmodel-cpub-cooling {
+		compatible = "xring,pmodel-cooling";
+		operating-points-v2 = <&b_opp_table>;
+		#cooling-cells = <2>;
+		status = "okay";
+	};
+
+	pmodel-cpum-cooling {
+		compatible = "xring,pmodel-cooling";
+		operating-points-v2 = <&m_opp_table>;
+		#cooling-cells = <2>;
+		status = "okay";
+	};
+
+	pmodel-cpul-cooling {
+		compatible = "xring,pmodel-cooling";
+		operating-points-v2 = <&l_opp_table>;
+		#cooling-cells = <2>;
+		status = "okay";
+	};
+
+	pmodel-gpu-cooling {
+		compatible = "xring,pmodel-cooling";
+		operating-points-v2 = <&gpu_opp_table>;
+		#cooling-cells = <2>;
+		status = "okay";
+	};
+
+	pmodel_offline: pmodel-offline {
+		compatible = "xring,pmodel-offline";
+		status = "okay";
+	};
+};

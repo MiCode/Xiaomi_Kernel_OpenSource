@@ -1,0 +1,821 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2023 XiaoMi
+ *
+ */
+
+&soc_bus{
+    ub: unifybus {
+        compatible = "xring,o3,unifybus";
+        reg = <0x0 0xDC3C0000 0x0 0x1B4>,      //cpu_ub_aa_slv0          0
+            <0x0 0xDC3C4000 0x0 0x1B4>,        //cpu_ub_aa_slv1          1
+            <0x0 0xDC3C8000 0x0 0x1B4>,        //cpu_ub_aa_slv2          2
+            <0x0 0xDC3CC000 0x0 0x1B4>,        //cpu_ub_aa_slv3          3
+            <0x0 0xDF428000 0x0 0x1B4>,        //ub_aa_cpu0_m            4
+            <0x0 0xDF4A8000 0x0 0x1B4>,        //ub_aa_cpu1_m            5
+            <0x0 0xDF528000 0x0 0x1B4>,        //ub_aa_cpu2_m            6
+            <0x0 0xDF5A8000 0x0 0x1B4>,        //ub_aa_cpu3_m            7
+            <0x0 0xDFDD0000 0x0 0x1248>,       //sys_cub                 8
+            <0x0 0xDF418000 0x0 0x504>,        //sysmem0                 9
+            <0x0 0xDF498000 0x0 0x504>,        //sysmem1                 10
+            <0x0 0xDF518000 0x0 0x504>,        //sysmem2                 11
+            <0x0 0xDF598000 0x0 0x504>,        //sysmem3                 12
+            <0x0 0xD0048000 0x0 0x1248>,       //dpu_cub0                13
+            <0x0 0xD004C000 0x0 0x1248>,       //dpu_cub1                14
+            <0x0 0xD1D54000 0x0 0x1B4>,        //aa_disp1_pdm_wrap       15
+            <0x0 0xD1D50000 0x0 0x1B4>,        //aa_disp0_pdm_wrap       16
+            <0x0 0xD0044000 0x0 0x1B4>,        //aa_disp1_pds_wrap       17
+            <0x0 0xD0040000 0x0 0x1B4>,        //aa_disp0_pds_wrap       18
+            <0x0 0xD1D5C000 0x0 0x1248>,       //m1_cub                  19
+            <0x0 0xDFD84000 0x0 0x1B4>,        //aa_m1cub_syscub1_s_wrap 20
+            <0x0 0xDFD80000 0x0 0x1B4>,        //aa_m1cub_syscub0_s_wrap 21
+            <0x0 0xD5508000 0x0 0x1248>,       //m2_cub0                 22
+            <0x0 0xD550C000 0x0 0x1248>,       //m2_cub1                 23
+            <0x0 0xDFD90000 0x0 0x1B4>,        //aa_m2_nub_syscub0       24
+            <0x0 0xDFD94000 0x0 0x1B4>,        //aa_m2_nub_syscub1       25
+            <0x0 0xD6A20000 0x0 0x1248>,       //npu_ub                  26
+            <0x0 0xD6A54000 0x0 0x1B4>,        //npu_aa_cubs0            27
+            <0x0 0xD6A58000 0x0 0x1B4>,        //npu_aa_cubs1            28
+            <0x0 0xD6A5C000 0x0 0x1B4>,        //npu_aa_cubs2            29
+            <0x0 0xD6A60000 0x0 0x1B4>,        //npu_aa_cubs3            30
+            <0x0 0xD7F20000 0x0 0x1B4>,        //npu_aa_pdm0             31
+            <0x0 0xD7F24000 0x0 0x1B4>,        //npu_aa_pdm1             32
+            <0x0 0xD7F28000 0x0 0x1B4>,        //npu_aa_pdm2             33
+            <0x0 0xD7F2C000 0x0 0x1B4>,        //npu_aa_pdm3             34
+            <0x0 0xEB324000 0x0 0x1248>,       //gpu_cub0                35
+            <0x0 0xEB328000 0x0 0x1248>,       //gpu_cub1                36
+            <0x0 0xEB32C000 0x0 0x1248>,       //gpu_cub2                37
+            <0x0 0xEB330000 0x0 0x1248>,       //gpu_cub3                38
+            <0x0 0xEB334000 0x0 0x1248>,       //gpu_cub4                39
+            <0x0 0xDFD6C000 0x0 0x1B4>,        //aa_s_gpusys3_wrap       40
+            <0x0 0xDFD68000 0x0 0x1B4>,        //aa_s_gpusys2_wrap       41
+            <0x0 0xDFD64000 0x0 0x1B4>,        //aa_s_gpusys1_wrap       42
+            <0x0 0xDFD60000 0x0 0x1B4>,        //aa_s_gpusys0_wrap       43
+            <0x0 0xDE840000 0x0 0xC000>,
+            <0x0 0xDE841390 0x0 0x10>,
+            <0x0 0xDE8431B0 0x0 0x10>;
+
+        reg-names = "cpu_ub_aa_slv0", "cpu_ub_aa_slv1", "cpu_ub_aa_slv2", "cpu_ub_aa_slv3", "ub_aa_cpu0_m",
+            "ub_aa_cpu1_m", "ub_aa_cpu2_m", "ub_aa_cpu3_m", "sys_cub", "sysmem0", "sysmem1", "sysmem2",
+            "sysmem3", "dpu_cub0", "dpu_cub1", "aa_disp1_pdm_wrap", "aa_disp0_pdm_wrap", "aa_disp1_pds_wrap",
+            "aa_disp0_pds_wrap", "m1_cub", "aa_m1cub_syscub1_s_wrap", "aa_m1cub_syscub0_s_wrap", "m2_cub0",
+            "m2_cub1", "aa_m2_nub_syscub0", "aa_m2_nub_syscub1", "npu_ub", "npu_aa_cubs0", "npu_aa_cubs11",
+            "npu_aa_cubs2", "npu_aa_cubs3", "npu_aa_pdm0", "npu_aa_pdm1", "npu_aa_pdm2", "npu_aa_pdm3",
+            "gpu_cub0", "gpu_cub1", "gpu_cub2", "gpu_cub3", "gpu_cub4", "aa_s_gpusys3_wrap", "aa_s_gpusys2_wrap",
+            "aa_s_gpusys1_wrap", "aa_s_gpusys0_wrap", "usa-addr-reg", "bus-intr-reg", "usa-tmo-en";
+
+        interrupts = <GIC_SPI 782 IRQ_TYPE_LEVEL_HIGH>;
+
+        bus-num = <9>;
+        bus-reg-num = <44>;
+        bus-intr-exc0 = <0xDE841390>;
+        error-mask = <0xF8 0x04C86100  0x0 0x1E00 0xF07 0xFB3780FF>;
+        usa-tmo-mask = <0x1>;
+        paxc-tmo-mask = <0x400>;
+
+        paxc-reg-addr = <0x120c         //PCT_TMO_STATUS
+                         0x1200         //PCT_TMO_CLR
+                         0x0700         //NUP_ERR_TGTID
+                         0x0704         //NUP_ERR_SRCID
+                         0x0708         //NUP_ERR_TXNID
+                         0x070c         //NUP_ERR_OPC
+                         0x0710         //NUP_ERR_STS
+                         0x0714         //NUP_ERR_TSIZE
+                         0x718          //NUP_ERR_ADDRL
+                         0x71c          //NUP_ERR_ADDRH
+                         0x720          //NUP_ERR_MMIDX
+                         0x724          //NUP_ERR_SF
+                         0x728          //NUP_ERR_MATTR
+                         0x72c          //NUP_ERR_EXCL
+                         0x730          //NUP_ERR_EXCLID
+                         0x734          //NUP_ERR_USER
+                         0x738          //NUP_ERR_USER_H
+                         0x73c          //CUP_ERR_TGTID
+                         0x740          //CUP_ERR_SRCID
+                         0x744          //CUP_ERR_TXNID
+                         0x748          //CUP_ERR_OPC
+                         0x74c          //CUP_ERR_RESPERR
+                         0x750          //CUP_ERR_RSVDC
+                         0x754          //CUP_ERR_RSVDC_H
+                         0x1128         //VCC_REQ_DFX0
+                         0x112c         //VCC_REQ_DFX1
+                         0x1130         //PCQ_DFX0
+                         0x1134         //PCQ_DFX1
+                         0x1138         //PCQ_DFX2
+                         0x113c         //PCQ_DFX3
+                         0x1140         //PCQ_DFX4
+                         0x1144         //PCQ_DFX5
+                         0x1148         //PCQ_DFX6
+                         0x114c         //PCQ_DFX7
+                         0x1150         //PCQ_DFX8
+                         0x1154         //PCQ_DFX9
+                         0x1158         //PCQ_DFX10
+                         0x115c         //PCQ_DFX11
+                         0x1160         //PCQ_DFX12
+                         0x1164         //PCT_DFX0
+                         0x1168         //PCT_DFX1
+                         0x116c         //PCT_DFX2
+                         0x1170         //PCT_DFX3
+                         0x1174         //PCT_DFX4
+                         0x1178         //PCT_DFX5
+                         0x117c         //PCT_DFX6
+                         0x1180         //PCT_DFX7
+                         0x1184         //PCT_DFX8
+                         0x1188         //PCT_DFX9
+                         0x118c         //PCT_DFX10
+                         0x1190         //PCT_DFX11
+                         0x1194         //PCT_DFX12
+                         0x1198         //WDB_DFX0
+                         0x119c         //WDB_DFX1
+                         0x11a0         //WDB_DFX2
+                         0x11a4         //RSP_DFX0
+                         0x11a8         //RSP_DFX1
+                         0x11ac         //RSP_DFX2
+                         0x11b0         //RSP_DFX3
+                         0x11b4         //RSP_DFX4
+                         0x11b8         //RSP_DFX5
+                         0x11bc         //RSP_DFX6
+                         0x11c0         //RSP_DFX7
+                         0x11c4         //RSP_DFX8
+                         0x11c8         //RSP_DFX9
+                         0x11cc         //RSP_DFX10
+                         0x11d0         //RSP_DFX11
+                         0x11d4         //RSP_DFX12
+                         0x11d8         //RSP_DFX13
+                         0x11dc         //RSP_DFX14
+                         0x11e0         //RSP_DFX15
+                         0x11e4         //RSP_DFX20
+                         0x11e8         //RSP_DFX21
+                         0x11ec         //RSP_DFX22
+                         0x11f0>;       //RSP_DFX23
+
+        usa_reg_addr = <0x430           //dfx_pct_err_info0
+                        0x434           //dfx_pct_err_info1
+                        0x438           //dfx_pct_err_info2
+                        0x43c           //dfx_pct_err_info3
+                        0x420           //usa_err_addr
+                        0x494           //usa_dfx_pct_st
+                        0x4ac           //usa_dfx_pcq_st
+                        0x4d0           //usa_dfx_st0
+                        0x4d4           //usa_dfx_st1
+                        0x4d8           //usa_dfx_st2
+                        0x4dc           //usa_dfx_st3
+                        0x4e0           //usa_dfx_st4
+                        0x4e4           //usa_dfx_st5
+                        0x4e8           //usa_dfx_st6
+                        0x4ec           //usa_dfx_st7
+                        0x410           //usa_intr_clr
+                        0x9             //usa_pct_err_clr
+                        0xff            //usa_mid_mask
+                        0x3f00          //usa_srcattri_mask
+                        8               //usa_srcattri_shift
+                        0x3FC00000      //usa_lpid_mask
+                        22              //usa_lpid_shift
+                        0x80000000      //usa_memattr_mask_l
+                        31              //usa_memattr_shift_l
+                        0x7             //usa_memattr_mask_h
+                        1               //usa_memattr_shift_h
+                        0x8             //usa_ns_mask
+                        3               //usa_ns_shift
+                        0x7f0           //usa_tsize_mask
+                        4               //usa_tsize_shift
+                        0x7F800         //usa_opc_mask
+                        11              //usa_opc_shift
+                        0x780000        //usa_state_mask
+                        19              //usa_state_shift
+                        0xff800000      //usa_tgtid_mask_l
+                        23              //usa_tgtid_shift_l
+                        0x7             //usa_tgtid_mask_h
+                        9               //usa_tgtid_shift_h
+                        0x7ff8          //usa_srcid_mask
+                        3               //usa_srcid_shift
+                        0xffff8000      //usa_addr_mask_l
+                        15              //usa_addr_shift_l
+                        0x1fffff        //usa_addr_mask_h
+                        17              //usa_addr_shift_h
+                        0x3118          //ddr_type
+                        0x3134          //sub_scrb_en
+                        0x312c          //sub_scrb_mask0
+                        0x3130          //sub_scrb_mask1
+                        0x3120          //sub_bit_id
+                        0x3808          //scrb_en
+                        0x3110          //itlv_size
+                        0x3800          //scrb_mask0
+                        0x3804          //scrb_mask1
+                        0x480           //dfx_tmo_en
+                        0x484           //dfx_tmo_info0
+                        0x488           //dfx_tmo_info1
+                        0x48c           //dfx_tmo_info2
+                        0x490           //dfx_tmo_info3
+                        0xff            //usa_errcode_mask
+                        0x1             //ent_vld_mask
+                        0x40            //ent_tmo_lock_mask
+                        6               //ent_tmo_lock_shift
+                        0x2             //ent_gem_done_mask
+                        1               //ent_gem_done_shift
+                        0x4             //ent_sec_done_mask
+                        2               //ent_sec_done_shift
+                        0x8             //ent_rlast_done_mask
+                        3               //ent_rlast_done_shift
+                        0x10            //ent_rsp_done_mask
+                        4               //ent_rsp_done_shift
+                        0x20            //ent_cpk_done_mask
+                        5               //ent_cpk_done_shift
+                        0x7f80          //ent_tmo_mid_mask
+                        7               //ent_tmo_mid_shift
+                        0x1f8000        //ent_tmo_srcattric_mask
+                        15              //ent_tmo_srcattric_shift
+                        0xe0000000      //ent_tmo_lpid_mask_l
+                        29              //ent_tmo_lpid_shift_l
+                        0x1f            //ent_tmo_lpid_mask_h
+                        3               //ent_tmo_lpid_shift_h
+                        0x3c0           //usa_tmo_memattr_mask
+                        6               //usa_tmo_memattr_shift
+                        0x400           //usa_tmo_ns_mask
+                        10              //usa_tmo_ns_shift
+                        0x3F800         //usa_tmo_tsize_mask
+                        11              //usa_tmo_tsize_shift
+                        0x3FC0000       //usa_tmo_opc_mask
+                        18              //usa_tmo_opc_shift
+                        0x3C000000      //usa_tmo_state_mask
+                        26              //usa_tmo_state_shift
+                        0xC0000000      //usa_tmo_tgtid_mask_l
+                        30              //usa_tmo_tgtid_shift_l
+                        0x3ff           //usa_tmo_tgtid_mask_h
+                        2               //usa_tmo_tgtid_shift_h
+                        0x3ffc00        //usa_tmo_srcid_mask
+                        10              //usa_tmo_srcid_shift
+                        0xffc00000      //usa_tmo_addr_mask_l
+                        22              //usa_tmo_addr_shift_l
+                        0xfffffff       //usa_tmo_addr_mask_h
+                        10>;            //usa_tmo_addr_shift_h
+
+        usa-errcode-name = "TMO",
+                      "SEC",
+                      "DEC",
+                      "SRSP",
+                      "RDATA",
+                      "RSP";
+
+        usa-opc-name = "ReqLCrd",
+                       "Reserved",
+                       "Reserved",
+                       "ReadOnce",
+                       "ReadNoSnp",
+                       "PCrdReturn",
+                       "Reserved",
+                       "ReadUnique",
+                       "CleanShared",
+                       "CleanInvalid",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "MakeUnique",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "ReadNoSnpSep",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "WriteEvictFull",
+                       "Reserved",
+                       "WriteCleanFull",
+                       "Reserved",
+                       "WriteUniqueFull",
+                       "Reserved",
+                       "WriteBackFull",
+                       "WriteNoSnpPtl",
+                       "WriteNoSnpFull",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "Reserved",
+                       "ReadNoSharedDirty",
+                       "Reserved",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicStore",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtomicLoad",
+                       "AtoicSwap",
+                       "AtomicCompare",
+                       "PrefetchTgt";
+
+        aa-reg-addr = <0x19c    //AA_ERR
+                       0x12c    //PD_REG_DFX0
+                       0x130    //PD_REG_DFX1
+                       0x134    //PD_REG_DFX2
+                       0x138    //PD_REG_DFX3
+                       0x13c    //PD_REG_DFX4
+                       0x140    //PD_REG_DFX5
+                       0x144    //PD_REG_DFX6
+                       0x148    //PD_REG_DFX7
+                       0x14c    //PD_CRSP_DFX0
+                       0x150    //PD_CRSP_DFX1
+                       0x154    //PD_CRSP_DFX2
+                       0x158    //PD_SRSP_DFX0
+                       0x15c    //PD_SRSP_DFX1
+                       0x160    //PD_SRSP_DFX2
+                       0x164    //PD_WDAT_DFX0
+                       0x168    //PD_WDAT_DFX1
+                       0x16c    //PD_WDAT_DFX2
+                       0x170    //PD_RDAT_DFX0
+                       0x174    //PD_RDAT_DFX1
+                       0x178    //PD_RDAT_DFX2
+                       0x1a0    //PD_SLV_PWR_DFX
+                       0x1b0    //AA_INTR_STATUS
+                       0x1a4>;  //AA_INTR_CLR
+
+        bus-name = "cpu_ub_slv0",
+                   "cpu_ub_slv1",
+                   "cpu_ub_slv2",
+                   "cpu_ub_slv3",
+                   "cpu0_m",
+                   "cpu1_m",
+                   "cpu2_m",
+                   "cpu3_m",
+                   "syscub",
+                   "sysmem0",
+                   "sysmem1",
+                   "sysmem2",
+                   "sysmem3",
+                   "dpu_cub0",
+                   "dpu_cub1",
+                   "dpu_pdm1",
+                   "dpu_pdm0",
+                   "dpu_pds1",
+                   "dpu_pds0",
+                   "m1_cub",
+                   "m1_syscub1",
+                   "m1_syscub0",
+                   "m2_cub0",
+                   "m2_cub1",
+                   "m2_sysub0",
+                   "m2_sysub1",
+                   "npu_ub",
+                   "npu_ub0",
+                   "npu_ub1",
+                   "npu_ub2",
+                   "npu_ub3",
+                   "npu_ub4",
+                   "npu_ub5",
+                   "npu_ub6",
+                   "npu_ub7",
+                   "gpu_cub0",
+                   "gpu_cub1",
+                   "gpu_cub2",
+                   "gpu_cub3",
+                   "gpu_cub4",
+                   "gpu_cub5",
+                   "gpu_cub6",
+                   "gpu_cub7",
+                   "gpu_cub8";
+
+        mid-name = "N/A",
+                "lpis_mcu",
+                "sensor_m85",
+                "dsp_core0",
+                "lpis_dma",
+                "spi0_dma",
+                "spi1_dma",
+                "mini_isp",
+                "mipi_wdma",
+                "pcie0",
+                "ufs_ctrl",
+                "usb",
+                "dp_esm",
+                "n900_core1",
+                "axi_bist_bist",
+                "gic700",
+                "xctrl_cpu_mcu",
+                "sdio",
+                "peri_tcu",
+                "xrse_e100",
+                "xrse_dma",
+                "xrse_sce",
+                "sce_sec_cfg",
+                "sce_sec",
+                "dma0",
+                "usb",
+                "pcie4",
+                "dcc",
+                "xctrl_ddr",
+                "xrcp",
+                "debug_subsys",
+                "spi1_dma",
+                "xctrl_cpu_deoc",
+                "uha",
+                "ufs_esi",
+                "km",
+                "no-36",
+                "no-37",
+                "no-38",
+                "no-39",
+                "no-40",
+                "pcie1",
+                "no-42",
+                "no-43",
+                "no-44",
+                "n900_core0",
+                "axi_bist_perf",
+                "no-47",
+                "no-48",
+                "no-49",
+                "no-50",
+                "no-51",
+                "no-52",
+                "no-53",
+                "no-54",
+                "sec_comm",
+                "dma1",
+                "no-57",
+                "no-58",
+                "no-59",
+                "no-60",
+                "no-61",
+                "no-62",
+                "no-63",
+                "no-64",
+                "no-65",
+                "no-66",
+                "no-67",
+                "no-68",
+                "no-69",
+                "no-70",
+                "no-71",
+                "no-72",
+                "pcie2",
+                "no-74",
+                "no-75",
+                "no-76",
+                "cpu/pp",
+                "cpu_l",
+                "cpu_cme",
+                "cpu_m",
+                "cpu_b",
+                "cpu_wb",
+                "no-83",
+                "no-84",
+                "no-85",
+                "no-86",
+                "no-87",
+                "no-88",
+                "no-89",
+                "no-90",
+                "no-91",
+                "no-92",
+                "no-93",
+                "no-94",
+                "no-95",
+                "no-96",
+                "no-97",
+                "no-98",
+                "dsp_core1",
+                "no-100",
+                "no-101",
+                "no-102",
+                "no-103",
+                "no-104",
+                "pcie3",
+                "no-106",
+                "no-107",
+                "no-108",
+                "satelite_dma",
+                "perf_ctrl",
+                "no-111",
+                "no-112",
+                "no-113",
+                "no-114",
+                "no-115",
+                "no-116",
+                "no-117",
+                "sec_comm_cfg",
+                "no-119",
+                "no-120",
+                "no-121",
+                "no-122",
+                "no-123",
+                "no-124",
+                "no-125",
+                "no-126",
+                "no-127",
+                "no-128",
+                "no-129",
+                "sensor_dma",
+                "adsp_nne",
+                "no-132",
+                "no-133",
+                "no-134",
+                "no-135",
+                "no-136",
+                "xgmac",
+                "vdsp_id",
+                "vdsp_idma",
+                "npu_cp",
+                "npu_pid0",
+                "npu_pid1",
+                "npu_pid2",
+                "npu_pid3",
+                "npu_pid4",
+                "npu_pid5",
+                "npu_pid6",
+                "npu_pid7",
+                "npu_mcu_cfg",
+                "npu_mcu_data",
+                "npu_tcu",
+                "npu_sbi_sync",
+                "npu_bell_tcu",
+                "no-154",
+                "no-155",
+                "no-156",
+                "no-157",
+                "no-158",
+                "no-159",
+                "no-160",
+                "no-161",
+                "no-162",
+                "adsp_dma",
+                "no-164",
+                "no-165",
+                "no-166",
+                "no-167",
+                "no-168",
+                "hs2_tcu",
+                "no-170",
+                "no-171",
+                "no-172",
+                "drm_npu_pid0",
+                "drm_npu_pid1",
+                "drm_npu_pid2",
+                "drm_npu_pid3",
+                "drm_npu_pid4",
+                "drm_npu_pid5",
+                "drm_npu_pid6",
+                "drm_npu_pid7",
+                "no-181",
+                "no-182",
+                "no-183",
+                "no-184",
+                "isp_mcu",
+                "isp_dma",
+                "m2_tcu",
+                "m2_bist",
+                "no-189",
+                "no-190",
+                "no-191",
+                "dpu_bist",
+                "layer_rdma0",
+                "layer_rdma1",
+                "layer_rdma2",
+                "layer_rdma3",
+                "layer_rdma4",
+                "layer_rdma5",
+                "layer_rdma6",
+                "layer_rdma7",
+                "layer_rdma8",
+                "layer_rdma9",
+                "wb_wdma0",
+                "wb_wdma1",
+                "dsc_rdma0",
+                "dsc_wdma",
+                "cmdlist",
+                "dpu_mmu_tlb",
+                "dpu_smmu_tcu",
+                "deburnin",
+                "deburnout",
+                "veu_rdma",
+                "veu_wdma",
+                "veu_mmu_tlb",
+                "cmdlist_rdma",
+                "vdec_vpu",
+                "m1_bist",
+                "m1_tcu",
+                "venc_vpu",
+                "krake",
+                "gpu_tcu",
+                "demura_rdma",
+                "no-223",
+                "no-224",
+                "drm_layer_rdma0",
+                "drm_layer_rdma1",
+                "drm_layer_rdma2",
+                "drm_layer_rdma3",
+                "drm_layer_rdma4",
+                "drm_layer_rdma5",
+                "drm_layer_rdma6",
+                "drm_layer_rdma7",
+                "drm_layer_rdma8",
+                "drm_layer_rdma9",
+                "drm_wb_wdma0",
+                "drm_wb_wdma1",
+                "no-237",
+                "no-238",
+                "no-239",
+                "no-240",
+                "no-241",
+                "drm_deburnin",
+                "drm_deburnout",
+                "drm_veu_rdma",
+                "drm_veu_wdma",
+                "no-246",
+                "no-247",
+                "drm_vdec_vpu",
+                "no-249",
+                "no-250",
+                "drm_venc_vpu",
+                "drm_krake";
+
+        id = < 0x3C0    //NPU_NOC
+               0x400    //SYS_NOC
+               0x4C0    //M2_02
+               0x500    //M2_13
+               0x640    //CPU0
+               0x680    //CPU1
+               0x6C0    //CPU2
+               0x700    //CPU3
+               0x000    //UHA0
+               0x040    //USA0_SUB0
+               0x080    //USA0_SUB1
+               0x100    //UHA2
+               0x140    //USA2_SUB0
+               0x180    //USA2_SUB1
+               0x200    //UHA1
+               0x240    //USA1_SUB0
+               0x280    //USA1_SUB1
+               0x300    //UHA3
+               0x340    //USA3_SUB0
+               0x380    //USA3_SUB1
+               0x900    //TRC0/2
+               0x940    //TRC1/3
+               0x440    //DISP0
+               0x481    //DISP1
+               0x442    //M1_NOC
+               0x482    //M1_NOC
+               0x740    //GPU0
+               0x780    //GPU0
+               0x7C0    //GPU0
+               0x800    //GPU0
+               0x741    //GPU1
+               0x781    //GPU1
+               0x7C1    //GPU1
+               0x801    //GPU1
+               0x742    //GPU2
+               0x782    //GPU2
+               0x7C2    //GPU2
+               0x802    //GPU2
+               0x743    //GPU3
+               0x783    //GPU3
+               0x7C3    //GPU3
+               0x803    //GPU3
+               0x744    //GPU_TCU
+               0x784    //GPU_TCU
+               0x7C4    //GPU_TCU
+               0x804    //GPU_TCU
+               0x60F    //L2B3_0
+               0x5CE    //L2B2_0
+               0x58D    //L2B1_0
+               0x54C    //L2B0_0
+               0x60B    //L2C3
+               0x5CA    //L2C2
+               0x589    //L2C1
+               0x548    //L2C0
+               0x607    //CU3_1
+               0x5C7    //CU3_1
+               0x587    //CU3_1
+               0x547    //CU3_1
+               0x606    //CU3_0
+               0x5C6    //CU3_0
+               0x586    //CU3_0
+               0x546    //CU3_0
+               0x605    //CU2_1
+               0x5C5    //CU2_1
+               0x585    //CU2_1
+               0x545    //CU2_1
+               0x604    //CU2_0
+               0x5C4    //CU2_0
+               0x584    //CU2_0
+               0x544    //CU2_0
+               0x603    //CU1_1
+               0x5C3    //CU1_1
+               0x583    //CU1_1
+               0x543    //CU1_1
+               0x602    //CU1_0
+               0x5C2    //CU1_0
+               0x582    //CU1_0
+               0x542    //CU1_0
+               0x601    //CU0_1
+               0x5C1    //CU0_1
+               0x581    //CU0_1
+               0x541    //CU0_1
+               0x600    //CU0_0
+               0x5C0    //CU0_0
+               0x580    //CU0_0
+               0x540    //CU0_0
+             >;
+
+        id-name = "NPU_NOC",
+                  "SYS_NOC",
+                  "M2_02",
+                  "M2_13",
+                  "CPU0",
+                  "CPU1",
+                  "CPU2",
+                  "CPU3",
+                  "UHA0",
+                  "USA0_SUB0",
+                  "USA0_SUB1",
+                  "UHA2",
+                  "USA2_SUB0",
+                  "USA2_SUB1",
+                  "UHA1",
+                  "USA1_SUB0",
+                  "USA1_SUB1",
+                  "UHA3",
+                  "USA3_SUB0",
+                  "USA3_SUB1",
+                  "TRC0/2",
+                  "TRC1/3",
+                  "DISP0",
+                  "DISP1",
+                  "M1_NOC",
+                  "M1_NOC",
+                  "GPU0",
+                  "GPU0",
+                  "GPU0",
+                  "GPU0",
+                  "GPU1",
+                  "GPU1",
+                  "GPU1",
+                  "GPU1",
+                  "GPU2",
+                  "GPU2",
+                  "GPU2",
+                  "GPU2",
+                  "GPU3",
+                  "GPU3",
+                  "GPU3",
+                  "GPU3",
+                  "GPU_TCU",
+                  "GPU_TCU",
+                  "GPU_TCU",
+                  "GPU_TCU",
+                  "L2B3_0",
+                  "L2B2_0",
+                  "L2B1_0",
+                  "L2B0_0",
+                  "L2C3",
+                  "L2C2",
+                  "L2C1",
+                  "L2C0",
+                  "CU3_1",
+                  "CU3_1",
+                  "CU3_1",
+                  "CU3_1",
+                  "CU3_0",
+                  "CU3_0",
+                  "CU3_0",
+                  "CU3_0",
+                  "CU2_1",
+                  "CU2_1",
+                  "CU2_1",
+                  "CU2_1",
+                  "CU2_0",
+                  "CU2_0",
+                  "CU2_0",
+                  "CU2_0",
+                  "CU1_1",
+                  "CU1_1",
+                  "CU1_1",
+                  "CU1_1",
+                  "CU1_0",
+                  "CU1_0",
+                  "CU1_0",
+                  "CU1_0",
+                  "CU0_1",
+                  "CU0_1",
+                  "CU0_1",
+                  "CU0_1",
+                  "CU0_0",
+                  "CU0_0",
+                  "CU0_0",
+                  "CU0_0";
+
+        status = "okay";
+    };
+};

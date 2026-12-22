@@ -1,0 +1,30 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+#for perf-actuator
+xring_ddk_module(
+    name = "perf_actuator",
+    out = "perf-actuator.ko",
+    srcs = [
+        "perf_actuator.c",
+        "perf_common.c",
+        "perf_common.h",
+        "perf_fbt.h",
+        "perf_pg.h",
+    ],
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_CPU_PG": {
+            True: ["perf_pg.c"],
+        },
+        "CONFIG_XRING_FBT": {
+            True: ["perf_fbt.c","perf_fbt_common.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

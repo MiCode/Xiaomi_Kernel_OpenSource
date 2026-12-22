@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2024 XiaoMi
+ *
+ */
+#include "xring_o3.dtsi"
+
+&soc_bus{
+    #address-cells = <0x02>;
+    #size-cells = <0x02>;
+
+    xrcp: xrcp@DEE18000 {
+        compatible = "xring,xrcp";
+        reg = <0x00 0xDEE18000 0x00 0x04000>,
+              <0x00 0xDE840000 0x00 0x0C000>,
+              <0x00 0xDE850000 0x00 0x04000>;
+        reg-names = "xrcp_mem", "peri_pctrl", "peri_crg";
+        interrupts = <GIC_SPI 760 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 761 IRQ_TYPE_LEVEL_HIGH>;
+        iommus = <&peri_smmu 0x2 0xf 0x0>;
+        smmu_stage1_stage2;
+        status = "okay";
+
+        // Reserve iova to avoid dynamic allocation of cfg space.
+        iova-info {
+                iova-reserve = /bits/ 64 <0xa0000000 0x60000000>;
+        };
+    };
+};

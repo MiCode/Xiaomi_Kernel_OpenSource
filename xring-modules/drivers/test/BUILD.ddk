@@ -1,0 +1,22 @@
+load("@kleaf//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+# sample_kernel_ca.ko
+xring_ddk_module(
+    name = "sample_kernel_ca",
+    srcs = glob (
+        include = [
+            "sample_kernel_ca/*.c",
+            "sample_kernel_ca/*.h",
+        ],
+    ),
+    kconfig = "sample_kernel_ca/Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_arm_ffa:xr_ffa-module",
+        "//xring-modules/drivers/tee:mitee",
+    ],
+)

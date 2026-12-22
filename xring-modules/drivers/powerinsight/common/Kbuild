@@ -1,0 +1,6 @@
+ccflags-y += -I$(KERNEL_SRC)/drivers/powerinsight/common
+ccflags-y += -I$(KERNEL_SRC)/drivers/powerinsight/common/utils
+
+obj-$(CONFIG_XR_POWERINSIGHT) += xr_powerinsight.o
+xr_powerinsight-objs := powerinsight.o powerinsight_gpu_stats.o utils/powerinsight_utils.o \
+				utils/powerinsight_hashtable.o

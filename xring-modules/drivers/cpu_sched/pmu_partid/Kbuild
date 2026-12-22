@@ -1,0 +1,2 @@
+obj-$(CONFIG_XRING_PMU_PARTID) := xring_pmu_partid.o
+xring_pmu_partid-objs := pmu_partid.o

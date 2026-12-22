@@ -1,0 +1,21 @@
+ccflags-y += \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/pmic/ldo \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/pmic/ldo/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/common/include \
+	-I$(KERNEL_SRC)/../xring-modules/include \
+	-DXRISP_LDO_DEBUG \
+	-DDEBUG
+
+subdir-ccflags-y += $(ccflags-y)
+
+XRISPLDO := xrisp_ldo
+obj-$(CONFIG_XRING_ISP_LDO) += $(XRISPLDO).o
+$(XRISPLDO)-objs := xrisp_ldo_top.o
+$(XRISPLDO)-objs += common/xrisp_ldo_com.o
+$(XRISPLDO)-objs += common/xrisp_ldo_debugfs.o
+$(XRISPLDO)-$(CONFIG_XRING_ISP_LDO_WL28681C) += wl28681c/xrisp_wl28681c.o
+$(XRISPLDO)-$(CONFIG_XRING_ISP_LDO_ET5907MV) += et5907mv/xrisp_et5907mv.o
+$(XRISPLDO)-$(CONFIG_XRING_ISP_LDO_WL2868C)  += wl2868c/xrisp_wl2868c.o
+$(XRISPLDO)-$(CONFIG_XRING_ISP_LDO_SGM38121) += sgm38121/xrisp_sgm38121.o
+
+

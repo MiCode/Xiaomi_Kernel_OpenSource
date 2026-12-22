@@ -1,0 +1,11 @@
+config XRING_STMMAC_ETH
+        tristate "X-Ring DesignWare stmmac eth driver support"
+        help
+          Enable support for Synopsys DesignWare stmmac eth eriver.
+
+config XR_STMMAC_SELFTESTS
+        bool "X-Ring DesignWare stmmac eth driver selftests"
+        depends on XRING_STMMAC_ETH
+        depends on INET
+        help
+          Enable selftests for the X-Ring DesignWare stmmac eth driver.

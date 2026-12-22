@@ -1,0 +1,10 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "dse",
+    srcs = glob(["*.c", "*.h"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers"
+    ],
+)

@@ -1,0 +1,62 @@
+ccflags-y += -I$(KERNEL_SRC)/../../platform/common/mdr/include/franklin \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/video/venc \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/video/xring_vpu_memmap \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/video/include \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/mntn \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/camera_edr/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/cam_log \
+	-I$(KERNEL_SRC)/../xring-modules/include/soc/xring
+
+ifdef CONFIG_XRING_VIDEO_VPU_O3
+	ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/video/venc/plat/xring_o3 \
+		-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xredr/include
+endif
+
+ifdef CONFIG_XRING_VIDEO_VPU_O3
+	include $(KERNEL_SRC)/../xring-modules/drivers/video/configs/o3/defconfig_venc
+endif
+
+ccflags-y += \
+	-Wno-parentheses-equality \
+	-Wno-incompatible-pointer-types \
+	-Wno-declaration-after-statement \
+	-Wno-unused \
+	-Wincompatible-pointer-types \
+	-Wno-declaration-after-statement
+
+#enable this for use continious physical address. if want to enable this feature, need open it in drivers/venc/Kbuild and vpu/common/dmabuf/Android.bp
+#ccflags-y += -DBYPASS_SMMU_TEST
+
+ifneq ($(TARGET_BUILD_VARIANT), user)
+	ccflags-y += -DUSER_DEBUG
+endif
+
+ifeq ($(TARGET_PRODUCT), franklin_fpga)
+	ccflags-y += -DVPU_PLATFORM_FPGA
+endif
+
+obj-m  += xring_venc.o
+xring_venc-y := plat/common/xring_venc_driver.o
+xring_venc-y += common/vcx_vcmd_driver.o
+xring_venc-y += common/bidirect_list.o
+xring_venc-y += common/vcmdswhwregisters.o
+xring_venc-y += common/vcx_axife.o
+xring_venc-y += common/vcx_abnormal_irq.o
+xring_venc-y += xring/xring_venc_dbgfs.o
+xring_venc-y += xring/xring_venc_clk_manager.o
+xring_venc-y += xring/xring_venc_mdr.o
+xring_venc-y += xring/xring_venc_noc.o
+xring_venc-$(CONFIG_XRING_VPU_WFD) += xring/xring_venc_wfd.o
+
+ifdef CONFIG_XRING_VIDEO_VPU_O3
+	xring_venc-y += plat/xring_o3/xring_venc_power_hw_config.o
+	xring_venc-y += plat/xring_o3/xring_venc_force_power.o
+	xring_venc-y += plat/xring_o3/xring_venc_dump.o
+	xring_venc-y += plat/xring_o3/xring_venc_noc_parse.o
+endif
+
+xring_venc-y += \
+	xring/power_mgr/xring_venc_power_base.o \
+	xring/power_mgr/xring_venc_power_manager.o \
+	xring/misight/xring_venc_misight.o
+

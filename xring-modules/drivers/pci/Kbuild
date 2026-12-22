@@ -1,0 +1,16 @@
+MODULE_NAME := pcie_xring
+obj-$(CONFIG_XRING_PCIE) := pcie_xring.o
+
+ifeq ($(CONFIG_XRING_PCIE_PLATFORM_O1), y)
+pcie_xring-objs := xring_o1/pcie-xring.o \
+                   xring_o1/pcie-xring-aspm.o
+endif
+
+ifeq ($(CONFIG_XRING_PCIE_PLATFORM_O3), y)
+pcie_xring-objs := xring_o3/pcie-xring.o \
+                   xring_o3/pcie-xring-debugfs.o
+endif
+
+obj-$(CONFIG_XRING_PCIE_DEVICE) += pcie-xring-device.o
+
+ccflags-y += -I$(KERNEL_SRC)/drivers/pci/controller/dwc

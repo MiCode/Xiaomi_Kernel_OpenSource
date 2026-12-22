@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# SDIO host controller configuration
+#
+
+config XRING_SDIO_DWCMSHC
+	tristate "XRING SDIO support for the DWC MSHC"
+	depends on MMC_SDHCI_PLTFM
+	depends on OF
+	depends on COMMON_CLK
+	help
+	  This selects XRING SDIO Host Conctroller support.
+	  If you have a controller with this interface, say Y or M here.
+	  If unsure, say N.
+
+config XRING_SDIO_DWCMSHC_O3
+	bool "XRING SDIO DWCMSHC for o3 platform"
+	depends on XRING_SDIO_DWCMSHC
+	help
+	  This is an option to select different configuration on platfrom o3
+

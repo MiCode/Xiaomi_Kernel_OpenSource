@@ -1,0 +1,25 @@
+config XRING_DEC_PM_ENABLE
+	bool "Decoder Power Management"
+	default n
+	help
+	  Enable power management for decoder.
+
+config XRING_DEC_CM_RUNTIME
+	bool "Decoder Runtime Clock Management"
+	default n
+	help
+	  Enable runtime clock management for decoder.
+
+config XRING_DEC_MDR_ENABLE
+	bool "Decoder MDR Support"
+	depends on XRING_DFX
+	default n
+	help
+	  Enable MDR support for decoder.
+
+config XRING_DEC_WFD_ENABLE
+	bool "Decoder WFD Support"
+	depends on XRING_VPU_WFD
+	default n
+	help
+	  Enable WFD support for decoder.

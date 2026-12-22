@@ -1,0 +1,363 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * DSI panel device tree for O81
+ *
+ * (C) Copyright 2023 - 2024, X-Ring, Inc.
+ */
+&{/} {
+	dsi_panel_q81a_0a_dualdsi_dsc_lcd_video: dsi_panel_q81a_0a_dualdsi_dsc_lcd_video {
+		status = "disabled";
+		dsi-panel-name = "xiaomi q81a 42 02 0a dualdsi dsc lcd video panel";
+		dsi-panel-id = <0x1>;
+		dsi-panel-type = "dsi_video_mode";
+		dsi-burst-mode = "non_burst_sync_events";
+		dsi-panel-width = <1704>;
+		dsi-panel-height = <2272>;
+		dsi-panel-backlight-setting-type = "i2c";
+		dsi-panel-bias-ic-name = "AW37504";
+		dsi-panel-i2c-driver-name = "ktz8866b";
+		dsi-panel-i2c-bus-ids = <7 18>; // I2C_BUS_7, I2C_BUS_18
+		dsi-panel-bias-ic-i2c-bus-id = <18>; // the aw37504 i2c bus id
+		dsi-panel-brightness-max-level = <4095>;
+		dsi-panel-brightness-min-level = <8>;
+		dsi-panel-brightness-init-level = <283>;
+		dsi-panel-phy-type = "dphy";
+		dsi-panel-ipi-pll-sel = <1>; // 0:phy pll 1:dpu pll
+		dsi-panel-clk-type = "non_continuous";
+		dsi-panel-lane-number = <4>;
+		dsi-panel-lane-rate = <1336000000>;
+		dsi-panel-pixel-clock = <27793920>;
+		dsi-panel-phy-amplitude = <4>; // 237mv
+		//dsi-panel-phy-oa-setr = <0>;
+		//dsi-panel-phy-eqa = <1>;
+		//dsi-panel-phy-eqb = <0>;
+		dsi-panel-bpp = <30>;
+		dsi-panel-virtual-channel = <0>;
+		dsi-panel-bta-enable;
+		dsi-panel-eotp-enable;
+		dsi-panel-hdr-enabled;
+		dsi-panel-peak-brightness = <4200000>;
+		dsi-panel-blackness-level = <3230>;
+		dsi-panel-physical-width-dimension = <2811>;
+		dsi-panel-physical-height-dimension = <1874>;
+		dsi-panel-physical-type = "lcd";
+		dsi-panel-port-mask = /bits/ 8 <0x3>; // 0011
+		dsi-panel-boot-up-profile = <4>; //profile_4
+		dsi-panel-lowpower-ctrl = <0xad>;
+		dsi-panel-frame-power-mask = <0x0>;
+		dsi-panel-frame-power-max-refresh-rate = <0>;
+		dsi-panel-idle-policy = <0x1c5>;
+		dsi-panel-idle-enter-time-ms = <1100>;
+		dsi-panel-dsc-compression-mode = "dsc";
+		dsi-panel-dsc-version = <0x12>;
+		dsi-panel-dsc-scr-version = <0x0>;
+		dsi-panel-dsc-pic-width = <1704>;
+		dsi-panel-dsc-pic-height = <2272>;
+		dsi-panel-dsc-slice-width = <852>;
+		dsi-panel-dsc-slice-height = <16>;
+		dsi-panel-dsc-bpc = /bits/ 8 <10>;
+		dsi-panel-dsc-bpp = /bits/ 8 <8>;
+		dsi-panel-lockdown-info-read-command = [06 01 00 01 00 00 01 00];
+		dsi-panel-lockdown-info-read-command-state = "dsi_hs_mode";
+		dsi-panel-lockdown-info-read-pre-tx-command = [
+			39 00 00 40 00 00 02 FF 22
+		];
+		dsi-panel-lockdown-info-read-pre-tx-command-state = "dsi_hs_mode";
+		dsi-panel-lockdown-info-read-length = <8>;
+
+		dsi-panel-dsc-pps-table = [
+			12 00 00 AB 30 80 08 E0 06 A8 00 10 03 54 03
+			54 02 00 02 CE 00 20 01 C3 00 0B 00 0D 06 EF
+			04 08 18 00 10 F0 07 10 20 00 06 0F 0F 33 0E
+			1C 2A 38 46 54 62 69 70 77 79 7B 7D 7E 02 02
+			22 00 2A 40 2A BE 3A FC 3A FA 3A F8 3B 38 3B
+			78 3B B6 4B B6 4B F4 4B F4 6C 34 84 74 00 00
+			00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00
+		];
+		dsi-panel-vrr-enable;
+		dsi-panel-reset-after-lp11;
+		dsi-display-timings {
+			default_index_00 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <120>;
+				dsi-panel-frame-rate = <120>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <72>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <162>;
+				dsi-panel-v-front-porch = <26>;
+				dsi-panel-hsync-mask = <10>;
+				dsi-panel-vrr-type = <1>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 40
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 40
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+			normal_144hz_index_01 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <144>;
+				dsi-panel-frame-rate = <144>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <20>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <60>;
+				dsi-panel-v-front-porch = <42>;
+				dsi-panel-hsync-mask = <10>;
+				dsi-panel-vrr-type = <1>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 00
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+			normal_90hz_index_02 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <90>;
+				dsi-panel-frame-rate = <90>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <216>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <60>;
+				dsi-panel-v-front-porch = <26>;
+				dsi-panel-hsync-mask = <10>;
+				dsi-panel-vrr-type = <2>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+			normal_60hz_index_03 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <120>;
+				dsi-panel-frame-rate = <60>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <72>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <162>;
+				dsi-panel-v-front-porch = <2490>;
+				dsi-panel-hsync-mask = <1000>;
+				dsi-panel-vrr-type = <2>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 40
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 40
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+			normal_50hz_index_04 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <90>;
+				dsi-panel-frame-rate = <50>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <216>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <60>;
+				dsi-panel-v-front-porch = <1916>;
+				dsi-panel-hsync-mask = <1000>;
+				dsi-panel-vrr-type = <2>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+			normal_48hz_index_05 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <90>;
+				dsi-panel-frame-rate = <48>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <216>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <60>;
+				dsi-panel-v-front-porch = <2092>;
+				dsi-panel-hsync-mask = <1000>;
+				dsi-panel-vrr-type = <2>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+			normal_30hz_index_06 {
+				#include "dsi_panel_q81a_42_02_0a_dualdsi_dsc_lcd_video_common.dtsi"
+				dsi-panel-base-rate = <90>;
+				dsi-panel-frame-rate = <30>;
+				dsi-panel-h-pulse-width = <11>;
+				dsi-panel-h-back-porch = <9>;
+				dsi-panel-h-front-porch = <216>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-v-back-porch = <60>;
+				dsi-panel-v-front-porch = <4750>;
+				dsi-panel-hsync-mask = <1000>;
+				dsi-panel-vrr-type = <2>;
+
+				dsi-panel-timing-switch-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+
+				dsi-panel-on-command = [
+					#include "dsi_panel_q81a_42_02_0a_on_common.dtsi"
+					/*timming switch */
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 B3 80
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+
+				dsi-panel-off-command = [
+					15 00 00 40 00 00 02 FF 10
+					15 00 00 00 00 00 02 FB 01
+					05 00 00 00 0A 00 01 28
+					05 00 00 00 78 00 01 10
+				];
+				dsi-panel-off-command-state = "dsi_hs_mode";
+			};
+		};
+	};
+};
+
+&dsi_panel_q81a_0a_dualdsi_dsc_lcd_video {
+	mi,panel-id = <0x51383141 0x0042020A>;
+
+	mi,is-tddi-flag;
+
+	dsi-panel-esd-check-enable;
+	dsi-panel-esd-mode = "err_int";
+	dsi-panel-esd-err-irq-0-gpio = <&dw_gpio3 10 0x2004>; // 106
+	dsi-panel-esd-err-irq-0-flag = <0x2004>;
+	dsi-panel-esd-err-irq-1-gpio = <&dw_gpio3 9 0x2004>; // 105
+	dsi-panel-esd-err-irq-1-flag = <0x2004>;
+
+	mi,panel-on-dimming-delay = <120>;
+	mi,dsi-panel-fac-brightness-max-level = <2047>;
+	mi,max-brightness-normal = <2047>;
+
+	mi,dsi-panel-wp-read-command = [06 01 00 01 00 00 01 01];
+	mi,dsi-panel-wp-read-command-state = "dsi_hs_mode";
+	mi,dsi-panel-wp-read-pre-tx-command = [
+		15 00 00 00 00 00 02 FF 22
+	];
+	mi,dsi-panel-wp-read-pre-tx-command-state = "dsi_hs_mode";
+	mi,dsi-panel-wp-read-length = <3>;
+
+	mi,fps-change-notify-enabled;
+};

@@ -1,0 +1,33 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_axi_dmac",
+    srcs = [
+        "xring_axi_dmac_plat.c",
+        "xring_dmac_dbg.c",
+        "xring_axi_dmac.h",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig",
+
+    conditional_srcs = {
+        "CONFIG_XRING_DMA_V1": {
+            True: ["axi_dma_v1/xring_dmac.c"],
+        },
+        "CONFIG_XRING_DMA_V2": {
+            True: ["axi_dma_v2/xring_dmac.c"],
+        },
+    },
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+    ],
+
+    includes = [ "." ],
+)

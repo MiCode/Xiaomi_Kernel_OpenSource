@@ -1,0 +1,7 @@
+obj-$(CONFIG_XRING_LBMNT) := xr-lbmnt.o
+xr-lbmnt-$(CONFIG_XRING_LBMNT) := lbmnt.o
+
+ccflags-y += -I$(KERNEL_SRC)/kernel \
+	     -I$(KERNEL_SRC)/../xring-modules/include \
+	     -I$(KERNEL_SRC)/../xring-modules/drivers/cpu_sched/lbmnt \
+	     -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/smc_id

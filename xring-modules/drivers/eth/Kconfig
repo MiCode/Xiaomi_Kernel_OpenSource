@@ -1,0 +1,4 @@
+source "../xring-modules/drivers/eth/xgmac/Kconfig"
+source "../xring-modules/drivers/eth/xring_xpcs/Kconfig"
+source "../xring-modules/drivers/eth/xring_stmmac/Kconfig"
+source "../xring-modules/drivers/eth/switch/Kconfig"

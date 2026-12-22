@@ -1,0 +1,57 @@
+config XRING_VIDEO_VPU_O3
+	bool "Support for Xing-O3"
+	default n
+	help
+		This feature supports build xring video o3 drivers.
+		Include vdec,venc,v4l2,memalloc.
+		Control the compilation of codecs.
+		The default attribute of this configuration is true.
+
+config XRING_VPU_DEBUG
+	bool "Support for Xring VPU Debug"
+	default n
+	help
+		for vpu debug
+
+config XRING_VPU
+	bool "XRING VPU Platform"
+	default y
+	help
+	  Enable Xring platform self-developed functions.
+
+config XRING_VCMD_BUFFER_OPTIMIZE
+	bool "VCMD Buffer Optimization"
+	default n
+	help
+	  Enable optimization for VCMD buffer handling.
+
+config XRING_SUPPORT_SMMU
+	bool "SMMU Support"
+	default n
+	help
+	  Enable SMMU support.
+
+config XRING_VCMD_USE_DMA_MEM
+	bool "Use DMA Memory for VCMD"
+	default n
+	help
+	  Use DMA memory for VCMD buffer.
+
+config XRING_PM_RESET_AXIFE
+	bool "AXI FE Reset in Power Management"
+	default n
+	help
+	  Enable reset axife via power management.
+
+config XRING_VPU_WFD
+	bool "support for Xring VPU WFD"
+	default n
+	help
+	  If VPU WFD is supported, please set it to y.
+
+config SLC_ENABLE
+	bool "SLC Support"
+	depends on XRING_SLC
+	default n
+	help
+	  Enable SLC support.

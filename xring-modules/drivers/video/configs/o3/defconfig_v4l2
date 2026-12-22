@@ -1,0 +1,1 @@
+ccflags-y += -DCONFIG_XRING_VPU

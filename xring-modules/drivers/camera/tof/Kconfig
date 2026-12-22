@@ -1,0 +1,14 @@
+config XRING_ISP_TOF_VI5301
+  tristate "TOF VI5301"
+  help
+    "This is TOF VI5301's Driver"
+
+config XRING_ISP_TOF_VI5301_SET_VOLT_N
+  tristate "TOF VI5301 WON'T SET VOLT"
+  help
+    "This allows TOF VI5301's Driver skip set volt"
+
+config XRING_ISP_TOF_STMVL53L8
+  tristate "TOF STMVL53L8"
+  help
+    "This is TOF STMVL53L8's Driver"

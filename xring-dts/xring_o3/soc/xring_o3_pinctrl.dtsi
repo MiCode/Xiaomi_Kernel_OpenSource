@@ -1,0 +1,414 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2023 - 2025, X-Ring, Inc.
+ */
+
+&soc_bus {
+    pinctrl: pinctrl@0 {
+        compatible = "xr,o3-pinctrl";
+        status = "disabled";
+        ioc-non-secure-size = <0x1000>;
+        reg = <0x0 0xDEB8C000 0x0 0x4000>,
+              <0x0 0xDEB0C000 0x0 0x4000>,
+              <0x0 0xCF00C000 0x0 0x4000>,
+              <0x0 0xDEA8C000 0x0 0x4000>,
+              <0x0 0xDEAA8000 0x0 0x4000>,
+              <0x0 0xDEABC000 0x0 0x4000>;
+        reg-names = "PERIL_IOCP",
+                    "PERIR_IOCP",
+                    "LPIS_IOCP",
+                    "CSI_IOCP",
+                    "HSS2_1_IOCP",
+                    "HSS2_2_IOCP";
+
+        /* GPIO_LPIS_GRP1 */
+        gpiochips: gpiochips@0 {
+            #address-cells = <2>;
+            #size-cells = <2>;
+            dw_gpio0: gpio-controller@CF000080 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xCF000080 0x80>;
+                xring,extmask-reg = <0xCF008008 0x8>;
+                xring,intstat-reg = <0xCF0080FC 0x4>;
+                xring,nr-gpios = <32>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 561 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 0 32>;
+                gpio-ranges = <&pinctrl 0 0 32>;
+                doze_function = <0>;
+                gpio-line-names =
+                    "GPIO_000", "GPIO_001", "GPIO_002", "GPIO_003",
+                    "GPIO_004", "GPIO_005", "GPIO_006", "GPIO_007",
+                    "GPIO_008", "GPIO_009", "GPIO_010", "GPIO_011",
+                    "GPIO_012", "GPIO_013", "GPIO_014", "GPIO_015",
+                    "GPIO_016", "GPIO_017", "GPIO_018", "GPIO_019",
+                    "GPIO_020", "GPIO_021", "GPIO_022", "GPIO_023",
+                    "GPIO_024", "GPIO_025", "GPIO_026", "GPIO_027",
+                    "GPIO_028", "GPIO_029", "GPIO_030", "GPIO_031";
+            };
+
+            /* GPIO_LPIS_GRP2 */
+            dw_gpio1: gpio-controller@CF000100 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xCF000100 0x80>;
+                xring,extmask-reg = <0xCF008010 0x8>;
+                xring,intstat-reg = <0xCF008100 0x4>;
+                xring,nr-gpios = <32>;
+                interrupts = <GIC_SPI 562 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                #interrupt-cells = <2>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 32 32>;
+                gpio-ranges = <&pinctrl 0 32 32>;
+                doze_function = <0>;
+                gpio-line-names =
+                    "GPIO_032", "GPIO_033", "GPIO_034", "GPIO_035",
+                    "GPIO_036", "GPIO_037", "GPIO_038", "GPIO_039",
+                    "GPIO_040", "GPIO_041", "GPIO_042", "GPIO_043",
+                    "GPIO_044", "GPIO_045", "GPIO_046", "GPIO_047",
+                    "GPIO_048", "GPIO_049", "GPIO_050", "GPIO_051",
+                    "GPIO_052", "GPIO_053", "GPIO_054", "GPIO_055",
+                    "GPIO_056", "GPIO_057", "GPIO_058", "GPIO_059",
+                    "GPIO_060", "GPIO_061", "GPIO_062", "GPIO_063";
+            };
+
+            /* GPIO_LPIS_GRP3 */
+            dw_gpio2: gpio-controller@CF000180 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xCF000180 0x80>;
+                xring,extmask-reg = <0xCF008018 0x8>;
+                xring,intstat-reg = <0xCF008104 0x4>;
+                xring,nr-gpios = <32>;
+                interrupt-controller;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 563 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 64 32>;
+                gpio-ranges = <&pinctrl 0 64 32>;
+                doze_function = <0>;
+                gpio-line-names =
+                    "GPIO_064", "GPIO_065", "GPIO_066", "GPIO_067",
+                    "GPIO_068", "GPIO_069", "GPIO_070", "GPIO_071",
+                    "GPIO_072", "GPIO_073", "GPIO_074", "GPIO_075",
+                    "GPIO_076", "GPIO_077", "GPIO_078", "GPIO_079",
+                    "GPIO_080", "GPIO_081", "GPIO_082", "GPIO_083",
+                    "GPIO_084", "GPIO_085", "GPIO_086", "GPIO_087",
+                    "GPIO_088", "GPIO_089", "GPIO_090", "GPIO_091",
+                    "GPIO_092", "GPIO_093", "GPIO_094", "GPIO_095";
+            };
+
+            /* GPIO_LPIS_GRP4 */
+            dw_gpio3: gpio-controller@CF000200 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xCF000200 0x80>;
+                xring,extmask-reg = <0xCF008020 0x4>;
+                xring,intstat-reg = <0xCF008108 0x4>;
+                xring,nr-gpios = <13>;
+                interrupt-controller;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 564 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 96 13>;
+                gpio-ranges = <&pinctrl 0 96 13>;
+                doze_function = <0>;
+                gpio-line-names =
+                    "GPIO_096", "GPIO_097", "GPIO_098", "GPIO_099",
+                    "GPIO_100", "GPIO_101", "GPIO_102", "GPIO_103",
+                    "GPIO_104", "GPIO_105", "GPIO_106", "GPIO_107",
+                    "GPIO_108";
+            };
+
+            /* GPIO_PERIL_GRP0 */
+            dw_gpio4: gpio-controller@DEB80000 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEB80000 0x80>;
+                xring,extmask-reg = <0xDEB88000 0x8>;
+                xring,intstat-reg = <0xDEB88080 0x4>;
+                xring,nr-gpios = <32>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 109 32>;
+                gpio-ranges = <&pinctrl 0 109 32>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_109", "GPIO_110", "GPIO_111", "GPIO_112",
+                    "GPIO_113", "GPIO_114", "GPIO_115", "GPIO_116",
+                    "GPIO_117", "GPIO_118", "GPIO_119", "GPIO_120",
+                    "GPIO_121", "GPIO_122", "GPIO_123", "GPIO_124",
+                    "GPIO_125", "GPIO_126", "GPIO_127", "GPIO_128",
+                    "GPIO_129", "GPIO_130", "GPIO_131", "GPIO_132",
+                    "GPIO_133", "GPIO_134", "GPIO_135", "GPIO_136",
+                    "GPIO_137", "GPIO_138", "GPIO_139", "GPIO_140";
+            };
+
+            /* GPIO_PERIL_GRP1 */
+            dw_gpio5: gpio-controller@DEB80080 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEB80080 0x80>;
+                xring,extmask-reg = <0xDEB88008 0x8>;
+                xring,intstat-reg = <0xDEB88084 0x4>;
+                xring,nr-gpios = <32>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 152 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 141 32>;
+                gpio-ranges = <&pinctrl 0 141 32>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_141", "GPIO_142", "GPIO_143", "GPIO_144",
+                    "GPIO_145", "GPIO_146", "GPIO_147", "GPIO_148",
+                    "GPIO_149", "GPIO_150", "GPIO_151", "GPIO_152",
+                    "GPIO_153", "GPIO_154", "GPIO_155", "GPIO_156",
+                    "GPIO_157", "GPIO_158", "GPIO_159", "GPIO_160",
+                    "GPIO_161", "GPIO_162", "GPIO_163", "GPIO_164",
+                    "GPIO_165", "GPIO_166", "GPIO_167", "GPIO_168",
+                    "GPIO_169", "GPIO_170", "GPIO_171", "GPIO_172";
+            };
+
+            /* GPIO_PERIL_GRP2 */
+            dw_gpio6: gpio-controller@DEB80100 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEB80100 0x80>;
+                xring,extmask-reg = <0xDEB88010 0x4>;
+                xring,intstat-reg = <0xDEB88088 0x4>;
+                xring,nr-gpios = <2>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 153 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 173 2>;
+                gpio-ranges = <&pinctrl 0 173 2>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_173", "GPIO_174";
+            };
+
+            /* GPIO_PERIR_GRP0 */
+            dw_gpio7: gpio-controller@DEB00000 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEB00000 0x80>;
+                xring,extmask-reg = <0xDEB08000 0x8>;
+                xring,intstat-reg = <0xDEB08048 0x4>;
+                xring,nr-gpios = <32>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 86 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 175 32>;
+                gpio-ranges = <&pinctrl 0 175 32>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_175", "GPIO_176", "GPIO_177", "GPIO_178",
+                    "GPIO_179", "GPIO_180", "GPIO_181", "GPIO_182",
+                    "GPIO_183", "GPIO_184", "GPIO_185", "GPIO_186",
+                    "GPIO_187", "GPIO_188", "GPIO_189", "GPIO_190",
+                    "GPIO_191", "GPIO_192", "GPIO_193", "GPIO_194",
+                    "GPIO_195", "GPIO_196", "GPIO_197", "GPIO_198",
+                    "GPIO_199", "GPIO_200", "GPIO_201", "GPIO_202",
+                    "GPIO_203", "GPIO_204", "GPIO_205", "GPIO_206";
+            };
+
+            /* GPIO_PERIR_GRP1 */
+            dw_gpio8: gpio-controller@DEB00080 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEB00080 0x80>;
+                xring,extmask-reg = <0xDEB08008 0x4>;
+                xring,intstat-reg = <0xDEB0804C 0x4>;
+                xring,nr-gpios = <3>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 87 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 207 3>;
+                gpio-ranges = <&pinctrl 0 207 3>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_207", "GPIO_208", "GPIO_209";
+            };
+
+            /* GPIO_CSI_GRP0 */
+            dw_gpio9: gpio-controller@DEA80000 {
+                compatible = "xring,pinctrl-gpio";
+                status = "disabled";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEA80000 0x80>;
+                xring,extmask-reg = <0xDEA88000 0x8>;
+                xring,intstat-reg = <0xDEA88030 0x4>;
+                xring,nr-gpios = <17>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 164 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 210 17>;
+                gpio-ranges = <&pinctrl 0 210 17>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_210", "GPIO_211", "GPIO_212", "GPIO_213",
+                    "GPIO_214", "GPIO_215", "GPIO_216", "GPIO_217",
+                    "GPIO_218", "GPIO_219", "GPIO_220", "GPIO_221",
+                    "GPIO_222", "GPIO_223", "GPIO_224", "GPIO_225",
+                    "GPIO_226";
+            };
+
+            /* GPIO_HSS2_2_GRP0 */
+            dw_gpio10: gpio-controller@DEAB0000 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEAB0000 0x80>;
+                xring,extmask-reg = <0xDEAB8000 0x8>;
+                xring,intstat-reg = <0xDEAB8050 0x4>;
+                xring,nr-gpios = <32>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 455 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <6>;
+                xring,gpio-ranges = <0 227 31 31 270 1>;
+                gpio-ranges =
+                    <&pinctrl 0 227 31>,
+                    <&pinctrl 31 270 1>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_227", "GPIO_228", "GPIO_229", "GPIO_230",
+                    "GPIO_231", "GPIO_232", "GPIO_233", "GPIO_234",
+                    "GPIO_235", "GPIO_236", "GPIO_237", "GPIO_238",
+                    "GPIO_239", "GPIO_240", "GPIO_241", "GPIO_242",
+                    "GPIO_243", "GPIO_244", "GPIO_245", "GPIO_246",
+                    "GPIO_247", "GPIO_248", "GPIO_249", "GPIO_250",
+                    "GPIO_251", "GPIO_252", "GPIO_253", "GPIO_254",
+                    "GPIO_255", "GPIO_256", "GPIO_257", "GPIO_270";
+            };
+
+            /* GPIO_HSS2_1_GRP0 */
+            dw_gpio11: gpio-controller@DEAA0000 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEAA0000 0x80>;
+                xring,extmask-reg = <0xDEAA8000 0x4>;
+                xring,intstat-reg = <0xDEAA8018 0x4>;
+                xring,nr-gpios = <12>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 258 12>;
+                gpio-ranges = <&pinctrl 0 258 12>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_258", "GPIO_259", "GPIO_260", "GPIO_261",
+                    "GPIO_262", "GPIO_263", "GPIO_264", "GPIO_265",
+                    "GPIO_266", "GPIO_267", "GPIO_268", "GPIO_269";
+            };
+
+            /* GPIO_HSS2_2_GRP1 */
+            dw_gpio12: gpio-controller@DEAB0080 {
+                compatible = "xring,pinctrl-gpio";
+                reg = <0x00 0x00 0x00 0x00>;
+                gpio-controller;
+                #gpio-cells = <2>;
+                #address-cells = <2>;
+                #size-cells = <2>;
+                xring,reg = <0xDEAB0080 0x80>;
+                xring,extmask-reg = <0xDEAB8008 0x4>;
+                xring,intstat-reg = <0xDEAB8054 0x4>;
+                xring,nr-gpios = <5>;
+                #interrupt-cells = <2>;
+                interrupts = <GIC_SPI 456 IRQ_TYPE_LEVEL_HIGH>;
+                interrupt-parent = <&gic>;
+                interrupt-controller;
+                xring,gpio-ranges-size = <3>;
+                xring,gpio-ranges = <0 271 5>;
+                gpio-ranges = <&pinctrl 0 271 5>;
+                doze_flag = <0>;
+                doze_function = <1>;
+                gpio-line-names =
+                    "GPIO_271", "GPIO_272", "GPIO_273", "GPIO_274",
+                    "GPIO_275";
+            };
+        }; /* gpiochips */
+
+        pinctrl_configs: pinctrl-configs@0 {
+        }; /* pinctrl-configs */
+    };
+};

@@ -1,0 +1,32 @@
+$(info [bt_drv] silab/Kbuild start)
+# Support GKI mixed build
+ifeq ($(DEVICE_MODULES_PATH),)
+DEVICE_MODULES_PATH = $(srctree)
+else
+LINUXINCLUDE := $(DEVCIE_MODULES_INCLUDE) $(LINUXINCLUDE)
+endif
+
+export KERNEL_SRC := /lib/modules/$(shell uname -r)/build
+#################### Configurations ####################
+# Compile Options for bt driver configuration.
+CONFIG_BLE_CHIP_POWER=m
+
+KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+
+ifndef TOP
+    TOP := $(srctree)/..
+endif
+
+# BLE Chip
+ifeq ($(CONFIG_BLE_CHIP_POWER), m)
+    ccflags-y += -DCONFIG_BLE_CHIP_POWER
+endif
+
+#################### Configurations ####################
+
+MOD_NAME = blepower
+CFILES := blepwr/blepower.c
+
+$(MOD_NAME)-objs := $(CFILES:.c=.o)
+
+obj-m += $(MOD_NAME).o

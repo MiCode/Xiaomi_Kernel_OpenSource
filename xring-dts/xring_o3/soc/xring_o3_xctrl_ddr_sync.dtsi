@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * XCTRL DDR SYNC specification for X-Ring Xring_o3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+/ {
+	xctrl_ddr_sync {
+		compatible = "xring,xctrl_ddr_sync";
+		vote-mngs = <&m1_arbiter_xctrlddr VOTE_MNG_M1_XCTRLDDR_CH6>;
+		vote-mng-names = "xctrl_ddr_sync_vote_mng";
+		status = "okay";
+	};
+};

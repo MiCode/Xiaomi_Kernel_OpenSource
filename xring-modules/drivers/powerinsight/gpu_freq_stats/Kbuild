@@ -1,0 +1,4 @@
+ccflags-y += -I$(KERNEL_SRC)/drivers/powerinsight/gpu_freq_stats
+
+obj-$(CONFIG_POWERINSIGHT_GPU_FREQ_STATS) += xr_powerinsight_gpu_freq_stats.o
+xr_powerinsight_gpu_freq_stats-objs := gpu_freq_stats.o powerinsight_gpu_freq.o

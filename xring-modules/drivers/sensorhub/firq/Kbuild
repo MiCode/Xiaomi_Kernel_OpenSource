@@ -1,0 +1,6 @@
+ifeq ($(CONFIG_XRING_FIRQ_V2), m)
+obj-$(CONFIG_XRING_FIRQ_V2) += xr_firq.o
+xr_firq-objs += firq_v2/firq.o
+xr_firq-objs += firq_v2/firq_common.o
+endif
+

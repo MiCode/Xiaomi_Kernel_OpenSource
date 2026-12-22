@@ -1,0 +1,1060 @@
+
+&mca_bmd {
+	status = "okay";
+	btb_bmd_scheme = <3 3>;
+	fg_type = <2>;
+	//pinctrl-names = "default";
+	//pinctrl-0 = <&slave_batt_det_default>;
+	//btb_gpio = <&pmih010x_gpios 2 GPIO_ACTIVE_LOW>;
+};
+
+&connector_antiburn {
+	status = "okay";
+	//names = "default";
+	//pinctrl-0 = <&anti_burn_mos_ctrl_default>;
+	//mos-ctrl-gpio = <&pm8550_gpios 9 0>;
+	//antiburn_otg_detect = <1>;
+	//support_soft_antiburn = <1>;
+	support_hw_antiburn = <0>;
+	//use_double_ntc = <1>;
+	monitor_interval = <1000>;
+	thermal-zone-name = "conn_therm2";
+	//thermal-zone-name2 = "conn_therm";
+	max_temp_increase_rate = <4>; /*ntc temperature increase speed per second.*/
+	otg_boost_src = <2>;   //BOOST_SRC_EXTERNAL
+	en_src = <0>;      //OTG_EN_BOOST
+	//thermal-board-temp-name = "board_sensor_therm";
+};
+
+&mca_pd_adapter_auth_protocol {
+		status = "okay";
+};
+
+&protocal_pd_manager {
+	status = "okay";
+	connector {
+		compatible = "usb-c-connector";
+		power-role = "dual";
+		data-role = "dual";
+		self-powered;
+	};
+};
+
+&{/}{
+	mca_xring_usb: mca_xring_usb {
+		status = "okay";
+		compatible = "mca,mca_xring_usb";
+		xr-usb = <&usb>;
+	};
+};
+
+&mca_bc12_class {
+	status = "okay";
+};
+
+&mca_protocol_pd_class {
+	status = "okay";
+	max_power = <120>;
+};
+
+&mca_protocol_core {
+	status = "okay";
+};
+
+&mca_protocol_qc_class {
+	status = "okay";
+};
+
+&mca_platform_cp {
+	status = "okay";
+	cp-num = <2>;
+	cp-dir-list = "cp_master","cp_slave";
+};
+
+&smart_charge {
+	status = "okay";
+	cell_type = <2>;
+	support_cc_ichg;
+	cc_ichg_cfg = </* cyclecount delta_ichg*/
+	800 100
+	65536 200>;
+	enable_fv_dec_by_cc = <1>;
+};
+
+&strategy_fg {
+	status = "okay";
+
+	fg_type = <2>;
+	report-full-rsoc = <9500>;
+	soc-proportion-c = <95>;
+	vcutoff_shutdown_delay = <3250>;
+	vcutoff_sw = <3150>;
+	dfx-chg-low-thd = <500>;
+	fg_hightemp_vterm = <4200>;
+	//support-full-curr-monitor;
+	support-vpack-low-shutdown;
+	support-pnc;
+
+	/*get factory aging test cyclecount and volt*/
+	/*batt_cyclecount  vout_threshold*/
+	full-volt-monitor = <
+		301 9020
+		101 9060
+		0 9100
+	>;
+	adapt_power = <120>;
+	model-name = "Q81A_12000mah_120w";
+	support_dtpt = <1>;
+	support-base-flip;
+	support-lossless-rechg = <1>;
+	charge-full-design = <12000>;
+	charge-full-design-base = <6000>;
+	charge-full-design-flip = <6000>;
+	support_dynamic_capacity_comp;
+	lossless_rechg_cfg = <15 47 300>;
+	support_normal_force_full;
+	support_clear_cycle;
+	sdp_decrease_iterm = <62 62>;
+	iterm_para =
+		"0", "iterm_base",
+		"1", "iterm_flip";
+	/* temp, temp_hys, normal_iterm, ffc_iterm*/
+	iterm_base =
+		"13", "2", "300", "300",
+		"18", "0", "300", "618",
+		"35", "0", "300", "702",
+		"40", "0", "300", "811",
+		"48", "0", "300", "300";
+
+	iterm_flip =
+		"13", "2", "300", "300",
+		"18", "0", "300", "618",
+		"35", "0", "300", "702",
+		"40", "0", "300", "811",
+		"48", "0", "300", "300";
+};
+
+&mca_business_charger {
+	status = "okay";
+	/* remove_current_compensation: 0-false, 1-true
+	 * reverse_authentication: 0-false, 1-true
+	 * fold_panel: 0-false, 1-true
+	 * secret_key_version: 0-2
+	 * support_keep_pdo: 0-false, 1-true
+	 * recheck_pdo2: 0-false, 1-true
+	 * custom_dr_swap: 0-false, 1-true
+	 */
+	batterysecret_cfg = "1 1 1 3 0 0 0";
+	support_reverse_quick_charge = <1>;
+};
+
+&mca_qcom_sysfs {
+	status = "okay";
+};
+
+&mca_subpmic_sysfs {
+	status = "okay";
+};
+
+&mca_strategy_pd_auth {
+	status = "okay";
+};
+
+&mca_business_misc {
+	status = "okay";
+};
+
+&soc_limit {
+	status = "okay";
+};
+
+&mca_business_battery {
+	status = "okay";
+};
+&mca_strategy_buckchg_class {
+	status = "okay";
+	ship_mode_chip = <0>;	/* 0:MAIN_BUCK_CHARGER, 1:AUX_BUCK_CHARGER  */
+	ffc_temp_low = <18>;
+	ffc_temp_high = <48>;
+	pmic_fv_compensation = <25>;
+	pmic_fv_accuracy = <15>;
+	mca_wire_use_sc_buck = <1>;	/* 0:WIRE UNUSE SC SUBPMIC BUCK, 1:WIRE USE SC SUBPMIC BUCK*/
+	vbat_fg_to_pmic_ratio = <1>;
+	support-base-flip;
+	drop_fv_cycle = <300>;
+	drop_fv_value = <20>;
+	support_pps_100w = <3>;
+	support_reverse_quick_charge;
+	support_revchg_screenon;
+	support_revchg_27w;
+	wire_base_flip_fv_compensation = <30 30 30 0 0 0>;
+};
+
+&mca_path_control {
+	status = "okay";
+};
+
+&mca_charge_interface
+{
+	status = "okay";
+};
+
+&charger_partition {
+	part_num = <98>;
+	status = "okay";
+};
+
+&mca_lpd_detect {
+	status = "okay";
+};
+
+&mca_strategy_quick_charge {
+	status = "okay";
+
+	batt_type = <2>;	/* single fg, two cells in series */
+	cp_type = <1>;
+	min_vbat = <3000>;
+	max_vbat = <4490>;
+	recharge_vbat_delta = <250>;
+	die_temp_max = <125>;
+	adp_temp_max = <125>;
+	div_delta_volt = <600 600 800>;
+	div_single_curr = <8000 11000 14000>;
+	div_max_curr = <8000 8000 21600>;
+	multi_ibus_th = <2000 1500 600>;
+	ibus_inc_hysteresis = <200 200 100>;
+	ibus_dec_hysteresis = <200 200 100>;
+	open_path_th = <800 600 400>;
+	support_mode = <6>;
+	max_power = <120000>;
+	qc_normal_charge_fv = <4510>;
+	qc3_max_vbus_limit = <9500>;
+	qc3_max_ibus_limit = <2500>;
+	qc3_ibat_max_limit = <5000>;
+	qc3p5_max_vbus_limit = <10000>;
+	qc3p5_max_ibus_limit = <2200>;
+	qc3p5_ibat_max_limit = <4400>;
+	qc_taper_fcc_thr = <2400>;
+	qc3_taper_vol_hys = <25>;
+	qc3p5_taper_vol_hys = <20>;
+	pps_taper_vol_hys = <5>;
+	fv_hys_delta_mv = <4>;
+	curr_terminate_ratio = <115>;
+	pps_taper_fcc_thr = <2100>;
+	hardware_cv = <0>;
+	real_curr_max = <21600>;
+	curr_monitor_current = <21600>;
+	curr_monitor_time_s = <4200>;
+	support-base-flip;
+	max_vbat_threshold = <4550>;
+	pogo_vstep_switch_threshold = <1500>;
+	non_mi_pps_max_curr = <4500 11000 17600>;
+	again_multi_ibus_th = <3500 3000 1000>;
+	drop_fv_cycle = <300>;
+	drop_fv_value = <20>;
+
+	/* usb_vendor_id, product_vdo, max_power, en_cp, max_vol, max_curr */
+	third_pps_charger_para =
+		"0x2E87", "0x00000000", "105", "1", "20000", "2000", // 绿联140w三口 21V/5A 105W
+		"0x2B01", "0x0000A819", "55",  "1", "20000", "3500", // PB2050ZM三口输出充电宝 11V/5A 55W
+		"0x2B01", "0x0000A819", "105", "1", "20000", "3500", // 车充WCJ05CCZM 21V/5A 105W
+		"0X22D9", "0x0000731A", "67",  "1", "20000", "2000", // 德赛西威/远峰理想67w 11V/6.1A 67W
+		"0x12D1", "0x00000000", "68", "1", "21000", "2500"; // 华为100W充电器 HW-200500C02 20V/2.5A 100W
+
+	drop_fcc_para =
+		"300", "0",
+		"800", "500",
+		"65535", "1000";
+
+	enable_cp_para =
+		"300", "70", "90",
+		"800", "90", "85",
+		"1200", "200", "80",
+		"65535", "250", "70";
+
+	/* volt_ratio, cycle_count, cur_gap, vbat_gap, vstep_ratio */
+	vstep_para =
+		"1", "300", "2000",  "0",  "2",
+		"2", "300", "2000",  "0",  "4",
+		"4", "300", "12000", "20", "20",
+		"4", "300", "8000",  "20", "10",
+		"4", "300", "4000",  "20", "5",
+		"4", "300", "1500",  "20", "2",
+		"4", "300", "1000",  "10", "1",
+		"1", "800", "2000",  "0",  "2",
+		"2", "800", "2000",  "0",  "4",
+		"4", "800", "8000",  "20", "10",
+		"4", "800", "6000",  "20", "5",
+		"4", "800", "4000",  "10", "2";
+
+	batt_para =
+		"0", "atl", "batt_para_atl";
+		base_flip_para =
+		"0", "atl", "base_batt_para_atl",
+		"1", "atl", "flip_batt_para_atl";
+
+	/* -------------------- batt_para_atl start -------------------- */
+	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv,volt_para_name stage_para_name*/
+	batt_para_atl =
+		"-65535", "8", "0", "1", "0", "null", "null", "null", "null",
+		"8", "13", "0", "1", "5880", "normal_para_atl_8_13", "null", "null", "null",
+		"13", "18", "0", "1", "9408", "normal_para_atl_13_18", "null", "null", "null",
+		"18", "35", "2", "2", "21600", "normal_para_atl_18_35", "ffc_para_atl_18_35", "null", "ffc_stage_atl_18_35",
+		"35", "40", "2", "2", "21600", "normal_para_atl_35_40", "ffc_para_atl_35_40", "null", "ffc_stage_atl_35_40",
+		"40", "48", "2", "0", "21600", "normal_para_atl_40_48", "ffc_para_atl_40_48", "null", "ffc_stage_atl_40_48",
+		"48", "65535", "2", "0", "0", "null", "null", "null", "null";
+
+	normal_para_atl_8_13 =
+		"4525", "5880", "600";
+
+	normal_para_atl_13_18 =
+		"4525", "9408", "600";
+
+	normal_para_atl_18_35 =
+		"4200", "21600", "11760",
+		"4505", "11760", "600";
+
+	ffc_para_atl_18_35 =
+		"4200", "21600", "17640",
+		"4300", "17640", "14112",
+		"4530", "14112", "11760",
+		"4540", "11760", "2472";
+	ffc_stage_atl_18_35 = <0 1 0 0 0 0 0 0>;
+
+	normal_para_atl_35_40 =
+		"4200", "21600", "11760",
+		"4505", "11760", "600";
+
+	ffc_para_atl_35_40 =
+		"4200", "21600", "17640",
+		"4300", "17640", "14112",
+		"4530", "14112", "11760",
+		"4540", "11760", "2808";
+	ffc_stage_atl_35_40 = <0 1 0 0 0 0 0 0>;
+
+	normal_para_atl_40_48 =
+		"4200", "21600", "11760",
+		"4505", "11760", "600";
+
+	ffc_para_atl_40_48 =
+		"4200", "21600", "17640",
+		"4300", "17640", "14112",
+		"4530", "14112", "11760",
+		"4540", "11760", "3242";
+	ffc_stage_atl_40_48 = <0 1 0 0 0 0 0 0>;
+
+	/* -------------------- batt_para_atl end -------------------- */
+
+	/* -------------------- base_batt_para_atl start -------------------- */
+	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv,volt_para_name stage_para_name*/
+	base_batt_para_atl =
+		"-65535", "8", "0", "1", "0", "null", "null", "null", "null",
+		"8", "13", "0", "1", "2940", "base_normal_para_atl_8_13", "null", "null", "null",
+		"13", "18", "0", "1", "4704", "base_normal_para_atl_13_18", "null", "null", "null",
+		"18", "35", "2", "2", "10800", "base_normal_para_atl_18_35", "base_ffc_para_atl_18_35", "null", "base_ffc_stage_atl_18_35",
+		"35", "40", "2", "2", "10800", "base_normal_para_atl_35_40", "base_ffc_para_atl_35_40", "null", "base_ffc_stage_atl_35_40",
+		"40", "48", "2", "0", "10800", "base_normal_para_atl_40_48", "base_ffc_para_atl_40_48", "null", "base_ffc_stage_atl_40_48",
+		"48", "65535", "2", "0", "0", "null", "null", "null", "null";
+
+	base_normal_para_atl_8_13 =
+		"4525", "2940", "300";
+
+	base_normal_para_atl_13_18 =
+		"4525", "4704", "300";
+
+	base_normal_para_atl_18_35 =
+		"4200", "10800", "5880",
+		"4505", "5880", "300";
+
+	base_ffc_para_atl_18_35 =
+		"4200", "10800", "8820",
+		"4300", "8820", "7056",
+		"4530", "7056", "5880",
+		"4540", "5880", "1236";
+	base_ffc_stage_atl_18_35 = <0 1 0 0 0 0 0 0>;
+
+	base_normal_para_atl_35_40 =
+		"4200", "10800", "5880",
+		"4505", "5880", "300";
+
+	base_ffc_para_atl_35_40 =
+		"4200", "10800", "8820",
+		"4300", "8820", "7056",
+		"4530", "7056", "5880",
+		"4540", "5880", "1404";
+	base_ffc_stage_atl_35_40 = <0 1 0 0 0 0 0 0>;
+
+	base_normal_para_atl_40_48 =
+		"4200", "10800", "5880",
+		"4505", "5880", "300";
+
+	base_ffc_para_atl_40_48 =
+		"4200", "10800", "8820",
+		"4300", "8820", "7056",
+		"4530", "7056", "5880",
+		"4540", "5880", "1621";
+	base_ffc_stage_atl_40_48 = <0 1 0 0 0 0 0 0>;
+	/* -------------------- base_batt_para_atl end -------------------- */
+
+	/* -------------------- flip_batt_para_atl start -------------------- */
+	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, normal_fv, ffc_fv,volt_para_name stage_para_name*/
+	flip_batt_para_atl =
+		"-65535", "8", "0", "1", "0", "null", "null", "null", "null",
+		"8", "13", "0", "1", "2940", "flip_normal_para_atl_8_13", "null", "null", "null",
+		"13", "18", "0", "1", "4704", "flip_normal_para_atl_13_18", "null", "null", "null",
+		"18", "35", "2", "2", "10800", "flip_normal_para_atl_18_35", "flip_ffc_para_atl_18_35", "null", "flip_ffc_stage_atl_18_35",
+		"35", "40", "2", "2", "10800", "flip_normal_para_atl_35_40", "flip_ffc_para_atl_35_40", "null", "flip_ffc_stage_atl_35_40",
+		"40", "48", "2", "0", "10800", "flip_normal_para_atl_40_48", "flip_ffc_para_atl_40_48", "null", "flip_ffc_stage_atl_40_48",
+		"48", "65535", "2", "0", "0", "null", "null", "null", "null";
+
+	flip_normal_para_atl_8_13 =
+		"4525", "2940", "300";
+
+	flip_normal_para_atl_13_18 =
+		"4525", "4704", "300";
+
+	flip_normal_para_atl_18_35 =
+		"4200", "10800", "5880",
+		"4505", "5880", "300";
+
+	flip_ffc_para_atl_18_35 =
+		"4200", "10800", "8820",
+		"4300", "8820", "7056",
+		"4530", "7056", "5880",
+		"4540", "5880", "1236";
+	flip_ffc_stage_atl_18_35 = <0 1 0 0 0 0 0 0>;
+
+	flip_normal_para_atl_35_40 =
+		"4200", "10800", "5880",
+		"4505", "5880", "300";
+
+	flip_ffc_para_atl_35_40 =
+		"4200", "10800", "8820",
+		"4300", "8820", "7056",
+		"4530", "7056", "5880",
+		"4540", "5880", "1404";
+	flip_ffc_stage_atl_35_40 = <0 1 0 0 0 0 0 0>;
+
+	flip_normal_para_atl_40_48 =
+		"4200", "10800", "5880",
+		"4505", "5880", "300";
+
+	flip_ffc_para_atl_40_48 =
+		"4200", "10800", "8820",
+		"4300", "8820", "7056",
+		"4530", "7056", "5880",
+		"4540", "5880", "1621";
+	flip_ffc_stage_atl_40_48 = <0 1 0 0 0 0 0 0>;
+
+	/* -------------------- flip_batt_para_atl end -------------------- */
+};
+
+&mca_charger_thermal
+{
+	status = "okay";
+	support_wireless = <0>;
+
+	/* 5v_in 9v_in 5v_ichg 9v_ichg div1_single div1_multi div2_single div2_multi div4_single div4_multi*/
+	wired_thermal = <
+		1800 1500 1800 3000 16000 16000 16000 16000 16000 16000  /* level 1 */
+		1800 1500 1800 3000 12000 12000 12000 12000 12000 12000  /* level 2 */
+		1800 1500 1800 3000  9000  9000  9000  9000  9000  9000  /* level 3 */
+		1800 1500 1800 3000  8000  8000  8000  8000  8000  8000  /* level 4 */
+		1800 1500 1800 3000  7000  7000  7000  7000  7000  7000  /* level 5 */
+		1800 1400 1800 2800  6000  6000  6000  6000  6000  6000  /* level 6 */
+		1800 1300 1800 2600  5000  5000  5000  5000  5000  5000  /* level 7 */
+		1800 1150 1800 2310  4000  4000  4000  4000  4000  4000  /* level 8 */
+		1700 1100 1700 2200  3500  3500  3500  3500  3500  3500  /* level 9 */
+		1600 1000 1600 2000  3000  3000  3000  3000  3000  3000  /* level 10 */
+		1400  900 1400 1800  2400  2400  2400  2400  2400  2400  /* level 11 */
+		1200  850 1200 1600  2000  2000  2000  2000  2000  2000  /* level 12 */
+		1100  750 1100 1500  1500  1500  1500  1500  1500  1500  /* level 13 */
+		1100  650 1100 1300  1000  1000  1000  1000  1000  1000  /* level 14 */
+		1000  500 1000 1000   500   500   500   500   500   500  /* level 15 */
+	>;
+};
+
+&mca_buckchg_jeita
+{
+	status = "okay";
+	sdp_decrease_vi_term = <10 124>;
+	high_tbat_stop_chg_fv = <4100>;
+	support-base-flip;
+	support-decrease-iterm;
+	/* -------------------- jeita_para start -------------------- */
+	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, vterm, iterm, volt_para_name */
+	jeita_para =
+		"-65535", "-10", "0", "2", "0", "4530", "600", "null",
+		"-10", "3", "0", "2", "1100", "4530", "600", "null",
+		"3", "8", "2", "2", "2300", "4530", "600", "null",
+		"8", "13", "2", "1", "5880", "4530", "600", "null",
+		"13", "18", "0", "1", "9408", "4530", "600", "null",
+		"18", "35", "2", "2", "21600", "4510", "600", "para_18_35",
+		"35", "40", "2", "2", "21600", "4510", "600", "para_35_40",
+		"40", "48", "2", "2", "21600", "4510", "600", "para_40_48",
+		"48", "60", "2", "0", "5880", "4100", "600", "null",
+		"60", "65535", "2", "0", "0", "4100", "600", "null";
+
+	para_18_35 =
+		"4200", "21600",
+		"4510", "11760";
+
+	para_35_40 =
+		"4200", "21600",
+		"4510", "11760";
+
+	para_40_48 =
+		"4200", "21600",
+		"4510", "11760";
+
+	jeita_para_ffc =
+		"18", "35", "2", "2", "21600", "4560", "2472", "null",
+		"35", "40", "2", "2", "21600", "4560", "2808", "null",
+		"40", "48", "2", "2", "21600", "4560", "3242", "null";
+
+	/* -------------------- jeita_para end -------------------- */
+
+	/* -------------------- base_jeita_para start -------------------- */
+	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, vterm, iterm, volt_para_name */
+	base_jeita_para =
+		"-65535", "-10", "0", "2", "0", "4530", "300", "null",
+		"-10", "3", "0", "2", "550", "4530", "300", "null",
+		"3", "8", "2", "2", "1150", "4530", "300", "null",
+		"8", "13", "2", "1", "2940", "4530", "300", "null",
+		"13", "18", "0", "1", "4704", "4530", "300", "null",
+		"18", "35", "2", "2", "10800", "4510", "300", "base_para_18_35",
+		"35", "40", "2", "2", "10800", "4510", "300", "base_para_35_40",
+		"40", "48", "2", "2", "10800", "4510", "300", "base_para_40_48",
+		"48", "60", "2", "0", "2940", "4100", "300", "null",
+		"60", "65535", "2", "0", "0", "4100", "300", "null";
+
+	base_para_18_35 =
+		"4200", "10800",
+		"4510", "5880";
+
+	base_para_35_40 =
+		"4200", "10800",
+		"4510", "5880";
+
+	base_para_40_48 =
+		"4200", "10800",
+		"4510", "5880";
+
+	base_jeita_para_ffc =
+		"18", "35", "2", "2", "10800", "4560", "1236", "null",
+		"35", "40", "2", "2", "10800", "4560", "1404", "null",
+		"40", "48", "2", "2", "10800", "4560", "1621", "null";
+
+	/* -------------------- base_jeita_para end -------------------- */
+
+	/* -------------------- flip_jeita_para start -------------------- */
+	/* temp_low, temp_high, low_temp_hys, high_temp_hys, max_current, vterm, iterm, volt_para_name */
+	flip_jeita_para =
+		"-65535", "-10", "0", "2", "0", "4530", "300", "null",
+		"-10", "3", "0", "2", "550", "4530", "300", "null",
+		"3", "8", "2", "2", "1150", "4530", "300", "null",
+		"8", "13", "2", "1", "2940", "4530", "300", "null",
+		"13", "18", "0", "1", "4704", "4530", "300", "null",
+		"18", "35", "2", "2", "10800", "4510", "300", "flip_para_18_35",
+		"35", "40", "2", "2", "10800", "4510", "300", "flip_para_35_40",
+		"40", "48", "2", "2", "10800", "4510", "300", "flip_para_40_48",
+		"48", "60", "2", "0", "2940", "4100", "300", "null",
+		"60", "65535", "2", "0", "0", "4100", "300", "null";
+
+	flip_para_18_35 =
+		"4200", "10800",
+		"4510", "5880";
+
+	flip_para_35_40 =
+		"4200", "10800",
+		"4510", "5880";
+
+	flip_para_40_48 =
+		"4200", "10800",
+		"4510", "5880";
+
+	flip_jeita_para_ffc =
+		"18", "35", "2", "2", "10800", "4560", "1236", "null",
+		"35", "40", "2", "2", "10800", "4560", "1404", "null",
+		"40", "48", "2", "2", "10800", "4560", "1621", "null";
+
+	/* -------------------- flip_jeita_para end -------------------- */
+};
+
+&dw_i2c7 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	clock-frequency = <400000>;
+	whs3844_redriver: whs3844_i2c@12 {
+		status = "okay";
+		compatible = "willsemi,whs3844-i2c";
+		reg = <0x12>;
+		//len1-gpios = <&dw_gpio11 9 0>;	// temp set as PAD_GPIO_267
+		pinctrl-names = "pin_active", "pin_sleep";
+		pinctrl-0 = <&gpio_267_default>;	// PAD_GPIO_267
+		pinctrl-1 = <&gpio_267_sleep>;	// PAD_GPIO_267
+	};
+};
+
+&{/}{
+	mca_usb_dp_in: mca_usb_dp_in {
+		status = "okay";
+		compatible = "mca,mca_usb_dp_in";
+
+		dp_in_bridge_timing5 = <&dw_gpio7 29 0>;	//  gpio 204
+		dp_in_bridge_timing6 = <&dw_gpio3 5 0>;	//  gpio 101
+		dp_in_cc_ori = <&dw_gpio10 23 0>;	//  gpio 250
+		dp_in_plug_flag = <&dw_gpio5 21 0>;	//  gpio 162
+		dp_in_hpd_high = <&dw_gpio2 8 0>;	//  gpio 72
+
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_204_default>,    //  gpio 204
+					<&gpio_101_default>,    //  gpio 101
+					<&gpio_250_default>,    //  gpio 250
+					<&gpio_162_default>,    //  gpio 162
+					<&gpio_072_default>;    //  gpio 72
+	};
+};
+
+&usb {
+	ssusb_redriver = <&whs3844_redriver>;
+	u3-eye-param-host = <0x9600 0xC0007E00 0x80032608 0xa000007f>;
+	u3-eye-param-device = <0x9600 0xC0007E00 0x80032608 0xa000007f>;
+};
+
+&dw_i2c6 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	clock-frequency = <400000>;
+	xm_subpmic_sc6601a {
+		status = "okay";
+		#io-channel-cells = <1>;
+		compatible = "xm_subpmic_sc6601a,subpmic_core";
+		reg = <0x61>;
+		//interrupt-parent = <&dw_gpio2>;
+		sc6601-gpio = <&dw_gpio2 27 0>;
+
+		//interrupts = <GIC_SPI 72 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-controller;
+		#interrupt-cells = <1>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_091_default>; //gpio91
+		sc6611_support = <1>;
+
+		xm_subpmic_sc6601a_drv {
+			status = "okay";
+			#io-channel-cells = <1>;
+			compatible = "xm_subpmic_sc6601a,subpmic_drv";
+			vbusp-gpio = <&dw_gpio5 28 0>; //gpio 169
+			otg_boost_src = <2>;	// 0: charger boost 2: external boost
+			otg_boost_en = <&dw_gpio10 30 0>;
+			otg_en = <&dw_gpio10 28 0>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&otg_boost_en_default>,
+						<&otg_en_default>,
+						<&chg_def_default>;
+			interrupts = <6>,
+						 <0>,
+						 <3>;
+			interrupt-names = "Hourse Keeping",
+							  "Buck Charger",
+							  "DPDM";
+							  //"LED";
+			//dpdm-supply = <&usb2_phy0>;
+			sc,vsys-limit = <3500>;
+			sc,batsnc-enable = <1>;
+			sc,vbat = <4528>;
+			sc,charge-curr = <4000>;
+			sc,iindpm-disable = <0>;
+			sc,input-curr-limit = <3000>;
+			sc,ico-enable = <0>;
+			sc,iindpm-ico = <100>;
+			sc,vindpm = <4500>;
+			sc,precharge-volt = <1>;	/* 0:2900mv, 1:3000, 2:3100, 3:3200 */
+			sc,precharge-curr = <250>;
+			sc,term-en = <1>;
+			sc,term-curr = <1100>;	/* ma */
+			sc,rechg-dis = <1>;
+			sc,rechg-dg = <0>;		/* 0:64ms , 1:256ms , 2:1024ms , 3:2048ms */
+			sc,rechg-volt = <0>;		/* 0:100mv , 1:200mv , 2:300mv , 3:400mv */
+			sc,boost-voltage = <5000>;
+			sc,boost-max-current = <1500>;
+			sc,vbat_preuv_th = <2600>;
+			sc,conv-ocp-dis = <0>;
+			sc,tsbat-jeita-dis = <1>;
+			sc,ibat-ocp-dis = <0>;
+			sc,vpmid-ovp-otg-dis = <0>;
+			sc,vbat-ovp-buck-dis = <0>;
+			sc,ibat-ocp = <1>;    /* 0:12A  default value, 1:range 16A-17A */
+			sc,chg-timer = <3>;		/* 0:5h 1:8h	2:12h	3:24h */
+			xr-usb = <&usb>;
+			usb-repeater = <&repeater_PTN3222>;
+			sc,sc660x-pd-auth-en = <0>;
+			pogo_support = <1>;
+			sc,support-batfet-irq = <1>;
+			sc6611_support = <1>;
+		};
+
+		xm_subpmic_sc6601a_cid {
+			compatible = "xm_subpmic_sc6601a,subpmic_cid";
+			status = "okay";
+			interrupts = <7>;
+			interrupt-names = "CID";
+			cid-force-source = <0>; /* 0:phone-snk 1:pad-source*/
+			sc6611_support = <1>;
+		};
+	};
+
+	xm_subpmic_sc6601a_pd {
+		status = "okay";
+		#io-channel-cells = <1>;
+		compatible = "southchip,sc660x";
+		reg = <0x62>;
+
+		sc-tcpc,name = "type_c_port0"; /* tcpc_device's name */
+		sc-tcpc,role_def = <5>; /* 0: Unknown, 1: SNK Only, 2: SRC Only*/
+					/* 3: DRP, 4: Try.SRC, 5: Try.SNK */
+		sc-tcpc,rp_level = <1>; /* 0: Default, 1: 1.5, 2: 3.0 */
+		sc-tcpc,vconn_supply = <1>;  /* 0: Never, 1: Always, */
+						  /* 2: EMarkOnly, 3: StartOnly */
+		sc660x,intr_gpio_num = <&dw_gpio0 29 0>; //gpio 29
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_029_default>;
+		pd-data {
+			pd,vid = <0x2717>;
+			pd,pid = <0x6600>;
+			pd,source-cap-ext = /bits/ 8 <0x1c 0x31 0x00 0x66
+			      0x00 0x00 0x00 0x00
+			      0x00 0x00 0x00 0x00
+			      0x00 0x00 0x00 0x00
+			      0x00 0x00 0x00 0x00
+			      0x00 0x00 0x01 0x02
+			      0x00>;
+			pd,sink-cap-ext = /bits/ 8 <0x1c 0x31 0x00 0x66
+				   0x00 0x00 0x00 0x00
+				   0x01 0x00 0x00 0x00
+				   0x00 0x00 0x00 0x00
+				   0x01 0x00 0x00 0x00
+				   0x00 0x00 0x00 0x00>;
+			pd,mfrs = "SouthChip";
+
+			/*
+			 *	VSAFE5V = 0, MAX_POWER = 1, CUSTOM = 2,
+			 *	MAX_POWER_LV = 0x21, MAX_POWER_LVIC = 0x31
+			 *	MAX_POWER_HV = 0x41, MAX_POWER_HVIC = 0x51
+			 */
+			pd,charging_policy= <0x31>;
+
+			/*
+			 * Fixed 5V, 500 mA <0x00019032>
+			 * Fixed 5V, 1A <0x00019064>
+			 * Fixed 5V,1.5A <0x00019096>
+			 * Fixed 5V, 2A <0x000190c8>
+			 * Fixed 5V, 3A <0x0001912c>
+			 * Fixed 9V, 500 mA <0x0002d032>
+			 * Fixed 9V, 1A <0x0002d064>
+			 * Fixed 9V, 2A <0x0002d0c8>
+			 * Fixed 9V, 3A <0x0002d12c>
+			 * Variable 5-9V, 1A <0x8642d064>
+			 * Variable 5-9V, 2A <0x8642d0c8>
+			 * Variable 5-9V, 3A <0x8642d12c>
+			 * PPS 3V~5.9V, 3A <0xC0761E3C>
+			 */
+			pd,source-pdo-size = <1>;
+			/* Fixed 5V,1A */
+			pd,source-pdo-data = <0x00019064>;
+			pd,sink-pdo-size = <1>;
+			pd,sink-pdo-data = <0x0001912c>;
+			pd,support-quick-revchg;
+			pd,switch-force-drswap-enable;
+
+			/*0110 1110 0011 0010
+			 * No DP, host + device
+			 *	pd,id-vdo-size = <6>;
+			 *	pd,id-vdo-data = <0xd14029cf 0x0 0x17110000
+						  0x61000000 0x0 0x41000000>;
+			 * With DP
+			 *	pd,id-vdo-size = <6>;
+			 *	pd,id-vdo-data = <0xd54029cf 0x0 0x17110000
+						  0x61000000 0x0 0x41000000>;
+			 */
+
+
+			pd,id-vdo-size = <6>;
+			pd,id-vdo-data = <0xd54029cf 0x0 0x17110000
+						  0x61000000 0x0 0x41000000>;
+
+			bat,nr = <1>;
+			pd,country_nr = <0>;
+
+			bat-info0 {
+				bat,vid = <0x311c>;
+				bat,pid = <0x6600>;
+				bat,mfrs = "bat1";
+				bat,design_cap = <3000>;
+			};
+		};
+		dpm_caps {
+			local_dr_power;
+			local_dr_data;
+			//local_ext_power;
+			local_usb_comm;
+			//local_usb_suspend;
+			local_high_cap;
+			//local_give_back;
+			local_no_suspend;
+			local_vconn_supply;
+
+			//attempt_discover_cable_dfp;
+			attempt_enter_dp_mode;
+			attempt_discover_cable;
+			attempt_discover_id;
+			attempt_discover_svid;
+
+			/* 0: disable, 1: prefer_snk, 2: prefer_src */
+			pr_check = <0>;
+			//pr_reject_as_source;
+			//pr_reject_as_sink;
+			//pr_check_gp_source;
+			//pr_check_gp_sink;
+
+			/* 0: disable, 1: prefer_ufp, 2: prefer_dfp */
+			dr_check = <0>;
+			//dr_reject_as_dfp;
+			//dr_reject_as_ufp;
+		};
+		displayport {
+			/* connection type = "both", "ufp_d", "dfp_d" */
+			1st_connection = "both";
+			2nd_connection = "dfp_d";
+			signal,dp_v13;
+			//signal,dp_gen2;
+			//usbr20_not_used;
+			typec,receptacle;
+			ufp_d {
+				//pin_assignment,mode_a;
+				//pin_assignment,mode_b;
+				pin_assignment,mode_c;
+				pin_assignment,mode_d;
+				pin_assignment,mode_e;
+			};
+			dfp_d {
+				//pin_assignment,mode_a;
+				//pin_assignment,mode_b;
+				pin_assignment,mode_c;
+				pin_assignment,mode_d;
+				pin_assignment,mode_e;
+				//pin_assignment,mode_f;
+			};
+		};
+	};
+};
+
+&dw_i2c16 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	bq27z561_master@55 {
+		compatible = "ti,bq27z561_master";
+		ic_role = <0>;
+		reg = <0x55>;
+		status = "okay";
+		unseal_key = /bits/ 8 <0x64 0x8D 0x17 0x25>;
+		support_batt_manager_4p0;
+		fg_vendor = <0x37>; /* '7' ASCII */
+		device_name = "YINGTIAN";
+		//batt_ctrl = <&dw_gpio7 4 0>;//gpio 219
+		//pinctrl-names = "default";
+		//pinctrl-0 = <&gpio_219_default>;
+	};
+	sc8581_slave@6f {
+		compatible = "sc8581_slave";
+		status = "okay";
+		ic_role = <1>;
+		reg = <0x6f>;
+		cp-int= <&dw_gpio2 5 0>; //gpio69
+		cp-nlpm-gpio = <&dw_gpio1 9 0>;//gpio 41
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_069_default>,
+					<&gpio_041_default>; //gpio041
+		bat-ovp-threshold = <4700>;
+		bat-ovp-alarm-threshold = <4650>;
+		bus-ovp-threshold = <21000 12000 6000>;
+		usb-ovp-threshold = <21000 14000 7500>;
+		bus-ocp-threshold = <5000 5500 5000>;
+		wpc-ovp-threshold = <21000>;
+		out-ovp-threshold = <5000>;
+		pmid2-uvp-threshold = <100>;
+		pmid2-ovp-threshold = <600>;
+		pogo_support = <0>;
+	};
+};
+
+&dw_i2c14 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	bq27z561_slave@55 {
+		compatible = "ti,bq27z561_slave";
+		ic_role = <1>;
+		reg = <0x55>;
+		status = "okay";
+		unseal_key = /bits/ 8 <0x64 0x8D 0x17 0x25>;
+		support_batt_manager_4p0;
+		fg_vendor = <0x37>; /* '7' ASCII */
+		device_name = "YINGTIAN";
+		//batt_ctrl = <&dw_gpio7 10 0>;//gpio 225
+		//pinctrl-names = "default";
+		//pinctrl-0 = <&gpio_225_default>;
+	};
+	sc8581_master@6e {
+		compatible = "sc8581_master";
+		status = "okay";
+		ic_role = <0>;
+		reg = <0x6e>;
+		cp-int= <&dw_gpio1 7 0>; //gpio39
+		cp-nlpm-gpio = <&dw_gpio5 2 0>;//gpio 143
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_039_default>,
+					<&gpio_143_default>; //gpio143
+		bat-ovp-threshold = <4700>;
+		bat-ovp-alarm-threshold = <4650>;
+		bus-ovp-threshold = <21000 12000 6000>;
+		usb-ovp-threshold = <21000 14000 7500>;
+		bus-ocp-threshold = <5000 5500 5000>;
+		wpc-ovp-threshold = <21000>;
+		out-ovp-threshold = <5000>;
+		pmid2-uvp-threshold = <350 100 100>;
+		pmid2-ovp-threshold = <600>;
+		pogo_support = <1>;
+	};
+};
+
+&dw_i2c4 {
+	status = "okay";
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	// this project(Q81A) uses mixed ic(sc96231&sc96241), see details in sc96231 probe
+	sc96231@38 {
+		status = "okay";
+		compatible = "sc,sc96231-wireless-charger";
+		reg = <0x38>;
+		using-mixed-ic;
+		project_vendor = <8>;
+		rx_role = <0>;
+		fw_version_index = <0>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&gpio_008_default>,
+					<&gpio_033_default>,
+					<&gpio_016_default>,
+					<&gpio_037_default>,
+					<&gpio_038_default>,
+					<&gpio_031_default>,
+					<&gpio_032_default>;
+		rx-int = <&dw_gpio0 8 0>; //gpio8
+		hall-int3 = <&dw_gpio1 1 0>; //gpio33, actually hall2
+		hall-int3-s = <&dw_gpio0 16 0>; //gpio16
+		hall-int4 = <&dw_gpio1 5 0>; //gpio37, actually hall3
+		hall-int4-s = <&dw_gpio1 6 0>; //gpio38
+		hall-ppe-n = <&dw_gpio0 31 0>; //gpio31
+		hall-ppe-s = <&dw_gpio1 0 0>; //gpio32
+		reverse-boost-gpio = <&dw_gpio5 26 0>; //gpio167
+		reverse-txon-gpio = <&dw_gpio3 8 0>; //gpio104
+	};
+};
+
+&mca_strategy_wireless_revchg_class {
+	status = "okay";
+	support-tx-only = <1>;
+	rev_boost_src = <5>;
+};
+
+&mca_platform_wireless {
+	status = "okay";
+	wireless-num = <1>;
+	wireless-dir-list = "wireless_master";
+};
+
+&xm_uefi_bq27z561 {
+	status = "okay";
+	i2c-bus-id = <16>;
+	i2c-addr = <0x55>;
+	i2c-retry-max-cnt = <3>;
+
+	i2c-err-default-vbat = <(-1)>;	/* will directly try booting when vbat <= 500mA */
+};
+
+&xm_uefi_sc6601 {
+	status = "okay";
+	i2c-bus-id = <6>;
+	i2c-addr = <0x61>;
+	i2c-retry-max-cnt = <3>;
+
+	/* hw init */
+	spmic,vbat = <4528>;
+	spmic,charge-curr = <500>;
+	spmic,iindpm-disable = <0>;
+	spmic,input-curr-limit = <500>;
+	spmic,ico-enable = <0>;
+	spmic,iindpm-ico = <100>;
+	spmic,precharge-volt = <1>;	/* 0:2900mv, 1:3000, 2:3100, 3:3200 */
+	spmic,precharge-curr = <250>;
+	spmic,vac_ovp = <6000>;
+	spmic,vbus_ovp = <6000>;
+
+	support-wireless-chg = <0>;
+
+	cp,i2c-bus-id = <14>;
+	cp,i2c-addr = <0x6e>;
+	cp,ovpgate-ovp-reg = <0x03>;
+	cp,ovpgate-ovp-val = <0x83>; /* set vusb_ovp to 14V */
+
+	i2c-err-default-vbat = <(-1)>;	/* will directly try booting when vbat <= 500mA */
+};
+
+&xm_uefi_chargerapp {
+	status = "okay";
+	disable-charger = <0>; /* 0: enable uefi charger app 1: disable */
+	boot-kernel-volt-th = <3400>;
+	fastcharge-volt-th = <3100>;
+	precharge-volt-th = <2500>;
+	tbat-low-temp-th = <(-100)>;	/* 0.1C */
+	tbat-high-temp-th = <600>;	/* 0.1C */
+	tbat-critical-temp-th = <570>;	/* 0.1C */
+	tbat-critical-resume-th = <550>;
+	batt-low-uefi-shutdown-th = <2800>;
+	fg-pmic-vbat-ratio = <1>;	/* vbatfg/vbatpmic = 2*/
+	high-soc-boot-volt-th = <3200>;
+
+	precharge-curr-mA = <470>;
+
+	sdp-aicl = <500>;
+	sdp-ichg = <500>;
+	cdp-aicl = <1500>;
+	cdp-ichg = <1500>;
+	dcp-aicl = <1500>;
+	dcp-ichg = <1500>;
+	hvdcp-aicl = <1700>;
+	hvdcp-ichg = <3000>;	/* ibat of pmic, not fg */
+
+	support-zero-boot = <0>; /* 0: not supplort zero speed boot 1: support */
+	sw-chgtype-volt-cfg = <3150 3400>, /* sdp */
+		<3150 3400>, /* cdp */
+		<3150 3400>, /* dcp */
+		<3100 3050>, /* hvdcp */
+		<3150 3400>, /* float */
+		<3150 3400>; /* wireless */
+	sw-jeita-cfg = <(-10) 0 882 3600>,
+		<0 5 1176 3400>,
+		<5 10 1764 3400>,
+		<10 48 3000 3050>,
+		<48 60 3000 3200>;
+	sw-cycle-count-cfg = <0 100 3050>,
+		<100 300 3100>,
+		<300 800 3150>,
+		<800 65535 3400>;
+};

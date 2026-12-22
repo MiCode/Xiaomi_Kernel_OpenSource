@@ -1,0 +1,35 @@
+config XRING_MPAM
+	tristate "Xring DynamIQ Shared Unit MPAM driver"
+	depends on CGROUPS
+	depends on CGROUP_SCHED
+	default n
+	help
+	  XRing ARM DynamIQ Shared Unit(DSU)
+	  Memory System Resource Partitioning
+	  and Monitoring(MPAM) feature.
+	  These features include:
+		L3 cache partitioning and
+		Memory Bandwidth partitioning.
+		User can control performance mode and set
+		critical tasks.
+
+config XRING_MPAM_DEBUG
+	bool "Xring MPAM Driver Debug"
+	depends on XRING_MPAM
+	default n
+	help
+	  Turn on Xring Debug Dump Interface.
+
+config XRING_MPAM_EL1
+	bool "Xring MPAM MPAM1_EL1 Support"
+	depends on XRING_MPAM
+	default n
+	help
+	  Turn on Xring MPAM Driver MPAM1_EL1 Support
+
+config XRING_MPAM_SME2
+	bool "Xring MPAM Driver CME Support"
+	depends on XRING_MPAM
+	default n
+	help
+	  Turn on Xring MPAM Driver CME Support

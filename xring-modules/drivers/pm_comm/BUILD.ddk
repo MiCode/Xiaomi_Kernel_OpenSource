@@ -1,0 +1,16 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_pm_comm",
+    srcs = glob(["*.c"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/dfx:xr_dfx",
+    ],
+)

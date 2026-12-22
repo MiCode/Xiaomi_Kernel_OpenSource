@@ -1,0 +1,27 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "kernel_guardian_headers",
+    srcs = ["kernel_guardian.h"],
+)
+
+xring_ddk_module(
+    name = "kernel_guardian",
+    out = "kernel_guardian.ko",
+    srcs = [
+        "kernel_guardian.c",
+    ],
+    hdrs = [":kernel_guardian_headers"],
+    includes = ["."],
+    copts = [],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xr_mem/slc:xring_slc",
+    ],
+    kconfig = "Kconfig",
+    conditional_srcs = {},
+)

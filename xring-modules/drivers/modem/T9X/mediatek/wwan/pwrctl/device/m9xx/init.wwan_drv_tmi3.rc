@@ -1,0 +1,17 @@
+
+# load wwan driver
+on post-fs && property:ro.boot.hardware.cpu.pagesize=4096
+    #wait shub_conn_ipc_if init done
+    wait /sys/class/shub_conn
+    #insmod /vendor/lib/modules/wwan_gpio_pwrctl.ko
+    insmod /vendor/lib/modules/mtk_common.ko brom_dl_flag=1
+    #insmod /vendor/lib/modules/mtk_pcie.ko runtime_idle_delay_seconds=3
+    insmod /vendor/lib/modules/conninfra.ko
+
+on post-fs && property:ro.boot.hardware.cpu.pagesize=16384
+    #wait shub_conn_ipc_if init done
+    wait /sys/class/shub_conn
+    #insmod /vendor/lib/modules/16k-mode/wwan_gpio_pwrctl.ko
+    insmod /vendor/lib/modules/16k-mode/mtk_common.ko brom_dl_flag=1
+    #insmod /vendor/lib/modules/16k-mode/mtk_pcie.ko runtime_idle_delay_seconds=3
+    insmod /vendor/lib/modules/16k-mode/conninfra.ko

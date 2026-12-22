@@ -1,0 +1,8 @@
+obj-$(CONFIG_XRING_QOS_SCHED) := xr-qs.o
+xr-qs-$(CONFIG_XRING_QOS_SCHED) := qs.o sl.o
+
+ccflags-y += -I$(KERNEL_SRC)/kernel \
+	     -I$(KERNEL_SRC)/drivers/android \
+	     -I$(KERNEL_SRC)/../xring-modules/include \
+	     -I$(KERNEL_SRC)/../xring-modules/drivers/cpu_sched/qis/ \
+	     -I$(KERNEL_SRC)/../xring-modules/drivers/cpu_sched/qis/v1/qs

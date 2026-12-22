@@ -1,0 +1,9 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "softlockup_demo",
+    srcs = [
+        "softlockup_demo.c",
+    ],
+    kconfig = "Kconfig",
+)

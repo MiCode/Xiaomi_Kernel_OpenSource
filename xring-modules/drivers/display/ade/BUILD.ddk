@@ -1,0 +1,24 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring-ade",
+    srcs = glob([
+        "xplayer/*.c",
+        "xplayer/*.h",
+        "xring_ade_register.c",
+    ]),
+    includes = [
+        ".",
+        "xplayer",
+    ],
+    deps = [
+        "//xring-uapi:xring_uapi_headers",
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/display/dpu:xring-drm",
+    ],
+    kconfig = "Kconfig",
+)

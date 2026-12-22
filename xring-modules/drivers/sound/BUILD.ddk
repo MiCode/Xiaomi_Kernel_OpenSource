@@ -1,0 +1,307 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+	name = "xring_audio_hdrs_o3",
+	hdrs = glob([
+		"include/*.h",
+		"include/V3/*.h",
+	]),
+	includes = [
+		".",
+		"include",
+		"include/V3"
+	]
+)
+
+ddk_headers(
+	name = "xring_audio_hw_soc_hdrs_o3",
+	hdrs = glob([
+		"hw/soc/audif/*.h",
+		"hw/soc/i2s/*.h",
+		"hw/soc/audif/V3/*.h",
+		"hw/soc/i2s/V3/*.h",
+	]),
+	includes = [
+		".",
+		"hw/soc/audif",
+		"hw/soc/i2s"
+	]
+)
+
+ddk_headers(
+	name = "xring_audio_hw_third_hdrs",
+	hdrs = glob([
+		"hw/third/**/*.h",
+	]),
+	includes = [
+		".",
+		"hw/third",
+	]
+)
+
+xring_ddk_module(
+	name = "xring_audio_asoc",
+	out = "xring_audio_asoc.ko",
+
+	srcs = glob(
+		[
+			"*.c",
+			"adsp/*.c",
+			"asoc/*.c",
+			"common/*.c",
+			"memory/*.c",
+			"adsp/*.h",
+			"asoc/*.h",
+			"include/*.h",
+		],
+		exclude = [
+			"common/audio-trace.c",
+			"common/xr-audio-log.c",
+			"common/test/xr-audio-test.c",
+			"asoc/xr-snd-o3.c",
+			"asoc/xr-acd.c",
+		],
+	),
+
+	conditional_srcs = {
+		"CONFIG_TRACING": {
+			True: ["common/audio-trace.c"],
+		},
+		"CONFIG_XRING_SND_SOC_TEST": {
+			True: ["common/test/xr-audio-test.c", "common/test/xr-audio-test.h",],
+		},
+		"CONFIG_XRING_SND_SOC_V3_0": {
+			True: glob([
+				"common/V3/xr-audio-calibration.c",
+				"common/V3/xr-audio-nne.c",
+				"common/V3/xr-audio-pinctrl-config.c",
+				"common/V3/xr-audio-usb-config.c",
+				"common/V3/xr-common-ctrl.c",
+				"acore/V3/*.c",
+				"adsp/V3/*.c",
+				"memory/V3/*.c",
+				"asoc/V3/*.c",
+				"asoc/xr-acd.c",
+				"asoc/xr-snd-o3.c",
+				"include/V3/*.h",
+			]),
+		},
+	},
+
+	copts = ["-Wno-missing-prototypes"],
+
+	kconfig = "Kconfig",
+
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//common-gki:all_headers_aarch64",
+		"//xring-modules/drivers/camera/xredr:xrisp_edr_headers",
+		":xring_audio_hdrs_o3",
+		":xring_audio_hw_soc_hdrs_o3",
+		":xring_audio_hw_third_hdrs",
+	],
+
+	module_deps = [
+		"//xring-modules/drivers/xr_mem/slc:xring_slc",
+		"//xring-modules/drivers/miev:miev",
+		"//xring-modules/drivers/sound:xring_audio_hw_third",
+		"//xring-modules/drivers/sound:xring_audio_hw_soc",
+		"//xring-modules/drivers/dfx:xr_dfx",
+		"//xring-modules/drivers/ipc:xr_ipc",
+		"//xring-modules/drivers/timestamp:xr_timestamp",
+		"//xring-modules/drivers/display/dpu:xring-drm",
+		"//xring-modules/drivers/camera/xredr:xrisp_edr",
+	],
+
+	includes = [
+		".",
+		"include",
+		"include/V3",
+		"adsp",
+		"asoc",
+	]
+)
+
+xring_ddk_module(
+	name = "xring_audio_hw_soc",
+	out = "xring_audio_hw_soc.ko",
+
+	srcs = glob(
+		[
+			"hw/soc/*.c",
+			"hw/soc/audif/*.c",
+			"hw/soc/audif/*.h",
+			"hw/soc/i2s/*.c",
+			"hw/soc/i2s/*.h",
+			"hw/soc/regulator/*.c",
+			"hw/soc/regulator/*.h",
+			"common/xr-audio-log.c",
+		],
+	),
+
+	conditional_srcs = {
+		"CONFIG_XRING_SND_SOC_V3_0": {
+			True: glob([
+			"hw/soc/audif/V3/*.c",
+			"hw/soc/audif/V3/*.h",
+			"hw/soc/i2s/V3/*.c",
+			"hw/soc/i2s/V3/*.h",
+			]),
+		},
+	},
+
+	copts = ["-Wno-missing-prototypes"],
+
+	kconfig = "hw/soc/Kconfig",
+
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//common-gki:all_headers_aarch64",
+		":xring_audio_hdrs_o3",
+		":xring_audio_hw_soc_hdrs_o3",
+		":xring_audio_hw_third_hdrs",
+	],
+
+	includes = [
+		".",
+		"hw/soc/audif",
+		"hw/soc/i2s",
+		"hw/soc/regulator",
+		"hw/soc/audif/V3",
+		"hw/soc/i2s/V3",
+	]
+)
+
+xring_ddk_module(
+	name = "xring_audio_hw_third",
+	out = "xring_audio_hw_third.ko",
+
+	srcs = [
+		"hw/third/hw-third-init.c",
+		"hw/third/smartpa/xring-smartpa.c",
+		"hw/third/haptic/xring-haptic.c",
+		"hw/third/codec/xring-codec.c",
+	],
+
+	conditional_srcs = {
+		"CONFIG_TRACING": {
+			True: [
+				"hw/third/codec/codec-trace.c",
+				"hw/third/smartpa/pa-trace.c",
+			],
+		},
+		"CONFIG_XRING_SMARTPA_CS35L41B": {
+			True: glob(["hw/third/smartpa/cs35l41b/*.c"]),
+		},
+		"CONFIG_XRING_SMARTPA_CS35L43": {
+			True: glob(
+				["hw/third/smartpa/cs35l43/*.c"],
+				exclude = [
+					"hw/third/smartpa/cs35l43/cs35l43-spi.c",
+				]
+			),
+		},
+		"CONFIG_XRING_SMARTPA_CS35L45": {
+			True: glob(
+				["hw/third/smartpa/cs35l45/*.c"],
+				exclude = [
+					"hw/third/smartpa/cs35l45/cs35l45-spi.c",
+				]
+			),
+		},
+		"CONFIG_XRING_SMARTPA_AW882XX": {
+			True: glob(["hw/third/smartpa/aw882xx/*.c"]),
+		},
+		"CONFIG_XRING_SMARTPA_AW85XXX": {
+			True: glob(["hw/third/smartpa/aw85xxx/*.c"]),
+		},
+		"CONFIG_XRING_SMARTPA_TFA98XX": {
+			True: glob(["hw/third/smartpa/tfa98xx/*.c"]),
+		},
+		"CONFIG_XRING_PA_SIA91XX": {
+			True: [
+				"hw/third/smartpa/sia91xx/sipa.c",
+				"hw/third/smartpa/sia91xx/sipa_regmap.c",
+				"hw/third/smartpa/sia91xx/sipa_aux_dev_if.c",
+				"hw/third/smartpa/sia91xx/sipa_91xx.c",
+				"hw/third/smartpa/sia91xx/sipa_parameter.c",
+				"hw/third/smartpa/sia91xx/sipa_tuning_if.c",
+				"hw/third/smartpa/sia91xx/sipa_tuning_misc.c",
+			],
+		},
+		"CONFIG_XRING_HAPTIC_CS40L26": {
+			True: glob(["hw/third/haptic/cs40l26/**/*.c"]),
+		},
+		"CONFIG_XRING_HAPTIC_AW86938": {
+			True: glob(["hw/third/haptic/aw86938/*.c"]),
+		},
+		"CONFIG_XRING_HAPTIC_FS3001": {
+			True: glob(["hw/third/haptic/fs3001/*.c"]),
+		},
+		"CONFIG_XRING_CODEC_MFD_CODEC": {
+			True: [
+				"hw/third/codec/madera/mfd/madera-core.c",
+				"hw/third/codec/madera/mfd/madera-i2c.c",
+				"hw/third/codec/madera/pinctrl/pinctrl-cs47l92.c",
+				"hw/third/codec/madera/pinctrl/pinctrl-madera-core.c",
+				"hw/third/codec/madera/irqchip/irq-madera.c",
+				"hw/third/codec/madera/gpio/gpio-madera.c",
+				"hw/third/codec/madera/regulator/arizona-ldo1.c",
+				"hw/third/codec/madera/regulator/arizona-micsupp.c",
+				"hw/third/codec/madera/soc-codecs/madera.c",
+				"hw/third/codec/madera/soc-codecs/wm_adsp.c",
+				"hw/third/codec/madera/soc-codecs/cs47l92.c",
+				"hw/third/codec/madera/extcon/extcon-madera.c",
+				"hw/third/codec/madera/madera-codec-init.c",
+			],
+		},
+		"CONFIG_XRING_CODEC_MFD_CS47L15": {
+			True: ["hw/third/codec/madera/mfd/cs47l15-tables.c"],
+		},
+		"CONFIG_XRING_CODEC_MFD_CS47L35": {
+			True: ["hw/third/codec/madera/mfd/cs47l35-tables.c"],
+		},
+		"CONFIG_XRING_CODEC_MFD_CS47L85": {
+			True: ["hw/third/codec/madera/mfd/cs47l85-tables.c"],
+		},
+		"CONFIG_XRING_CODEC_MFD_CS47L90": {
+			True: ["hw/third/codec/madera/mfd/cs47l90-tables.c"],
+		},
+		"CONFIG_XRING_CODEC_MFD_CS47L92": {
+			True: ["hw/third/codec/madera/mfd/cs47l92-tables.c"],
+		},
+		"CONFIG_XRING_CODEC_TLV320AIC3X": {
+			True: glob(
+				["hw/third/codec/tlv320aic3x/*.c"],
+				exclude = [
+					"hw/third/codec/tlv320aic3x/tlv320aic3x-spi.c",
+				]
+			),
+		},
+		"CONFIG_XRING_FM_TEF668X": {
+			True: glob(["hw/third/fm/tef668x/*.c"]),
+		},
+	},
+
+	copts = ["-Wno-missing-prototypes", "-DSIPA_TUNING_USE_KERNEL_IF=1"],
+
+	kconfig = "hw/third/Kconfig",
+
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//common-gki:all_headers_aarch64",
+		":xring_audio_hdrs_o3",
+		":xring_audio_hw_soc_hdrs_o3",
+		":xring_audio_hw_third_hdrs",
+	],
+
+	includes = [
+		".",
+		"hw/third",
+		"hw/third/codec",
+		"hw/third/smartpa"
+	]
+
+)

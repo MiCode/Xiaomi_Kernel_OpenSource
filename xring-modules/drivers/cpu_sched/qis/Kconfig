@@ -1,0 +1,64 @@
+menu "qos inherit and sched drivers"
+
+config XRING_QIS_V1
+	bool "Support for XRing qis V1"
+	default n
+	help
+	    This enables qis1.0
+
+config XRING_QIS_V2
+	bool "Support for XRing qis V2"
+	default n
+	help
+	    This enables qis2.0
+
+config XRING_QOS_INHERIT
+	tristate "Support for XRing QoS Inherit Driver"
+	default n
+	help
+	  Enable qos inheritance(QI).
+	  With this feature enabled, if the task is
+	  blocked by binder request, mutex, rwsem,
+	  or futex, and its QOS is critical level, then
+	  its QOS will be inherited by binder server or
+	  lock owner task.
+
+config XRING_QOS_SCHED
+	tristate "Support for XRing QoS Sched Driver"
+	depends on XRING_QOS_INHERIT
+	default n
+	help
+	  Enable scheduler based QoS inheritance.
+	  With the feature enabled, FIFO schedule policy
+	  or VIP schedule will be set to task when the
+	  task inherits the critical level QoS from the
+	  critical task. With qos speedlock feature enabled,
+	  when the task from the critical process try to
+	  hold reader rwsem and get blocked, VIP sched
+	  schedule will be set to the task until the task
+	  releases the rwsem lock.
+
+config XRING_QI_DEBUG
+	bool "Support for XRing QoS Inherit Debug"
+	default n
+	help
+	  Enable qos inherit debug.
+	  With the config enabled, the QI sub features,
+	  like binder, mutex, rwsem or futex can be enabled
+	  or disabled alone.
+
+config XRING_QS_DEBUG
+	bool "Support for XRing QoS Sched Debug"
+	depends on XRING_QOS_SCHED
+	default n
+	help
+	  Enable qos sched debug.
+	  With the config enabled, the sysfs node about
+	  surfacelinger prio will be created. Since the
+	  prio of FIFO policy depends on surfacelinger's
+	  prio, we can change RT sched's prio by writing
+	  this node. Meanwhile, the timeout detect mach-
+	  anism of speedlock will be enabled. It will
+	  print the warning message once the timeout is
+	  detected.
+endmenu

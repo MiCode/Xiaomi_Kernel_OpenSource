@@ -1,0 +1,93 @@
+dsi-panel-off-command = [
+	05 00 00 00 14 00 01 28
+	05 00 00 00 78 00 01 10
+];
+dsi-panel-off-command-state = "dsi_hs_mode";
+mi,dsi-panel-dimmingon-command = [
+	15 00 00 00 00 00 02 53 28
+];
+mi,dsi-panel-dimmingon-command-state = "dsi_hs_mode";
+mi,dsi-panel-dimmingoff-command = [
+	15 00 00 00 00 00 02 53 20
+];
+mi,dsi-panel-dimmingoff-command-state = "dsi_hs_mode";
+mi,dsi-panel-hbm-on-command = [
+	39 00 00 00 00 00 03 51 34 58
+];
+mi,dsi-panel-hbm-on-command-state = "dsi_hs_mode";
+mi,dsi-panel-hbm-off-command = [
+	39 00 00 00 00 00 03 51 34 58
+];
+/* <mipi_address  update_index  update_length> */
+mi,dsi-panel-hbm-off-command-update = <0x51 0 2>;
+mi,dsi-panel-hbm-off-command-state = "dsi_hs_mode";
+mi,dsi-panel-round-corner-on-command = [
+	39 00 00 40 00 00 06 F0 55 AA 52 08 07
+	15 00 00 00 00 00 02 C0 87
+];
+mi,dsi-panel-round-corner-on-command-state = "dsi_hs_mode";
+mi,dsi-panel-round-corner-off-command = [
+	39 00 00 40 00 00 06 F0 55 AA 52 08 07
+	15 00 00 00 00 00 02 C0 80
+];
+mi,dsi-panel-round-corner-off-command-state = "dsi_hs_mode";
+mi,dsi-panel-dc-on-command = [
+	//##########DC mode##########//
+	39 00 00 40 00 00 06 F0 55 AA 52 08 00
+	// ##Skip mode FCON SEL
+	15 00 00 40 00 00 02 6F B8
+	39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+	// ##Skip mode GMA SEL
+	15 00 00 40 00 00 02 6F C0
+	39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+	// ##Skip mode DMR SEL
+	15 00 00 40 00 00 02 6F 5A
+	39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+	//Dynamic Vinit Voltage for DC mode
+	39 00 00 40 00 00 06 F0 55 AA 52 08 01
+	15 00 00 40 00 00 02 6F 67
+	39 00 00 40 00 00 05 B9 3F 73 77 77
+	15 00 00 40 00 00 02 6F 77
+	39 00 00 40 00 00 05 B9 3F 73 77 77
+	//DC/PWM切换增加0x2F寄存器：非寄存器本身功能，只是为了让DC/PWM切换可以生效
+	15 00 00 00 00 00 02 2F 30
+];
+mi,dsi-panel-dc-on-command-state = "dsi_hs_mode";
+mi,dsi-panel-dc-off-command = [
+	//##########PWM mode##########//
+	39 00 00 40 00 00 06 F0 55 AA 52 08 00
+	// ##Skip mode FCON SEL
+	15 00 00 40 00 00 02 6F B8
+	39 00 00 40 00 00 09 BA 22 22 22 22 22 22 22 22
+	// ##Skip mode GMA SEL
+	15 00 00 40 00 00 02 6F C0
+	39 00 00 40 00 00 09 BA 22 22 22 22 22 22 22 22
+	// ##Skip mode DMR SEL
+	15 00 00 40 00 00 02 6F 5A
+	39 00 00 40 00 00 09 D1 22 22 22 22 22 22 22 22
+	//Dynamic Vinit Voltage for PWM mode
+	39 00 00 40 00 00 06 F0 55 AA 52 08 01
+	15 00 00 40 00 00 02 6F 67
+	39 00 00 40 00 00 05 B9 3F 33 33 33
+	15 00 00 40 00 00 02 6F 77
+	39 00 00 40 00 00 05 B9 3F 33 33 33
+	//DC/PWM切换增加0x2F寄存器：非寄存器本身功能，只是为了让DC/PWM切换可以生效
+	15 00 00 00 00 00 02 2F 32
+];
+mi,dsi-panel-dc-off-command-state = "dsi_hs_mode";
+mi,dsi-panel-doze-hbm-command = [
+];
+mi,dsi-panel-doze-hbm-command-state = "dsi_hs_mode";
+mi,dsi-panel-doze-lbm-command = [
+];
+mi,dsi-panel-doze-lbm-command-state = "dsi_hs_mode";
+mi,dsi-panel-doze-hbm-nolp-command = [
+	05 00 00 40 00 00 01 38
+	39 00 00 00 00 00 03 51 03 CB
+];
+mi,dsi-panel-doze-hbm-nolp-command-state = "dsi_hs_mode";
+mi,dsi-panel-doze-lbm-nolp-command = [
+	05 00 00 40 00 00 01 38
+	39 00 00 00 00 00 03 51 00 CD
+];
+mi,dsi-panel-doze-lbm-nolp-command-state = "dsi_hs_mode";

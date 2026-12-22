@@ -1,0 +1,19 @@
+config XRING_HPC_SLC_ENABLE
+	bool "HPC SLC ENABLE"
+	depends on XRING_SLC
+	default y
+	help
+		enable hpc slc feature
+
+config XRING_HPC_AOC_ENABLE
+	bool "HPC AOC ENABLE"
+	default y
+	help
+		enable hpc aoc feature
+
+config XRING_HPC_MITEE_IF_ENABLE
+	bool "HPC MITEE interface enable"
+	depends on XRING_MITEE_SUPPORT
+	default y
+	help
+		HPC MITEE interface enable

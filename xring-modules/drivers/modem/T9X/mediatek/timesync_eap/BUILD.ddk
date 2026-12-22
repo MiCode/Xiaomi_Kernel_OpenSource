@@ -1,0 +1,14 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+xring_ddk_module(
+    name = "timesync_eap",
+    module_deps = [
+        "//xring-modules/drivers/modem/T9X/mediatek/wwan:tmi3",
+    ],
+)

@@ -1,0 +1,10133 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2023 - 2025, X-Ring, Inc.
+ */
+
+&pinctrl_configs {
+	cam_mclk1_default: cam_mclk1_default {
+		mux {
+			pins = "PAD_GPIO_163";
+			function = "CAM_MCLK1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_163";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <0>;
+			slew-rate = <0>;
+		};
+	};
+
+	cam_mclk1_init: cam_mclk1_init {
+		mux {
+			pins = "PAD_GPIO_163";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_163";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <0>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	cam_mclk1_sleep: cam_mclk1_sleep {
+		mux {
+			pins = "PAD_GPIO_163";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_163";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <0>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	cam_mclk2_default: cam_mclk2_default {
+		mux {
+			pins = "PAD_GPIO_164";
+			function = "CAM_MCLK2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_164";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	cam_mclk2_init: cam_mclk2_init {
+		mux {
+			pins = "PAD_GPIO_164";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_164";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	cam_mclk2_sleep: cam_mclk2_sleep {
+		mux {
+			pins = "PAD_GPIO_164";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_164";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	chg_def_default: chg_def_default {
+		mux {
+			pins = "PAD_GPIO_229";
+			function = "CHG_DEF";
+		};
+		pinconf {
+			pins = "PAD_GPIO_229";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	chg_def_init: chg_def_init {
+		mux {
+			pins = "PAD_GPIO_229";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_229";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	chg_def_sleep: chg_def_sleep {
+		mux {
+			pins = "PAD_GPIO_229";
+			function = "CHG_DEF";
+		};
+		pinconf {
+			pins = "PAD_GPIO_229";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	gpio_000_default: gpio_000_default {
+		mux {
+			pins = "PAD_GPIO_000";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_000";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_000_init: gpio_000_init {
+		mux {
+			pins = "PAD_GPIO_000";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_000";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_000_sleep: gpio_000_sleep {
+		mux {
+			pins = "PAD_GPIO_000";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_000";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_001_default: gpio_001_default {
+		mux {
+			pins = "PAD_GPIO_001";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_001";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_001_init: gpio_001_init {
+		mux {
+			pins = "PAD_GPIO_001";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_001";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_001_sleep: gpio_001_sleep {
+		mux {
+			pins = "PAD_GPIO_001";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_001";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_003_default: gpio_003_default {
+		mux {
+			pins = "PAD_GPIO_003";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_003";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_003_init: gpio_003_init {
+		mux {
+			pins = "PAD_GPIO_003";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_003";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_003_sleep: gpio_003_sleep {
+		mux {
+			pins = "PAD_GPIO_003";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_003";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_004_default: gpio_004_default {
+		mux {
+			pins = "PAD_GPIO_004";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_004";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	gpio_004_init: gpio_004_init {
+		mux {
+			pins = "PAD_GPIO_004";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_004";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_004_sleep: gpio_004_sleep {
+		mux {
+			pins = "PAD_GPIO_004";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_004";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_005_default: gpio_005_default {
+		mux {
+			pins = "PAD_GPIO_005";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_005";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_005_init: gpio_005_init {
+		mux {
+			pins = "PAD_GPIO_005";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_005";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_005_sleep: gpio_005_sleep {
+		mux {
+			pins = "PAD_GPIO_005";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_005";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_008_default: gpio_008_default {
+		mux {
+			pins = "PAD_GPIO_008";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_008";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_008_init: gpio_008_init {
+		mux {
+			pins = "PAD_GPIO_008";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_008";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_008_sleep: gpio_008_sleep {
+		mux {
+			pins = "PAD_GPIO_008";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_008";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_013_default: gpio_013_default {
+		mux {
+			pins = "PAD_GPIO_013";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_013";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_013_init: gpio_013_init {
+		mux {
+			pins = "PAD_GPIO_013";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_013";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_013_sleep: gpio_013_sleep {
+		mux {
+			pins = "PAD_GPIO_013";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_013";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_016_default: gpio_016_default {
+		mux {
+			pins = "PAD_GPIO_016";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_016";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_016_init: gpio_016_init {
+		mux {
+			pins = "PAD_GPIO_016";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_016";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_016_sleep: gpio_016_sleep {
+		mux {
+			pins = "PAD_GPIO_016";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_016";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_025_default: gpio_025_default {
+		mux {
+			pins = "PAD_GPIO_025";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_025";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_025_init: gpio_025_init {
+		mux {
+			pins = "PAD_GPIO_025";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_025";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_025_sleep: gpio_025_sleep {
+		mux {
+			pins = "PAD_GPIO_025";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_025";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_026_default: gpio_026_default {
+		mux {
+			pins = "PAD_GPIO_026";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_026";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_026_init: gpio_026_init {
+		mux {
+			pins = "PAD_GPIO_026";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_026";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_026_sleep: gpio_026_sleep {
+		mux {
+			pins = "PAD_GPIO_026";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_026";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_029_default: gpio_029_default {
+		mux {
+			pins = "PAD_GPIO_029";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_029";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_029_init: gpio_029_init {
+		mux {
+			pins = "PAD_GPIO_029";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_029";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_029_sleep: gpio_029_sleep {
+		mux {
+			pins = "PAD_GPIO_029";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_029";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_030_default: gpio_030_default {
+		mux {
+			pins = "PAD_GPIO_030";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_030";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_030_sleep: gpio_030_sleep {
+		mux {
+			pins = "PAD_GPIO_030";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_030";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_031_default: gpio_031_default {
+		mux {
+			pins = "PAD_GPIO_031";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_031";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_031_init: gpio_031_init {
+		mux {
+			pins = "PAD_GPIO_031";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_031";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_031_sleep: gpio_031_sleep {
+		mux {
+			pins = "PAD_GPIO_031";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_031";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_032_default: gpio_032_default {
+		mux {
+			pins = "PAD_GPIO_032";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_032";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_032_init: gpio_032_init {
+		mux {
+			pins = "PAD_GPIO_032";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_032";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_032_sleep: gpio_032_sleep {
+		mux {
+			pins = "PAD_GPIO_032";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_032";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_033_default: gpio_033_default {
+		mux {
+			pins = "PAD_GPIO_033";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_033";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_033_init: gpio_033_init {
+		mux {
+			pins = "PAD_GPIO_033";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_033";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_033_sleep: gpio_033_sleep {
+		mux {
+			pins = "PAD_GPIO_033";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_033";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_034_default: gpio_034_default {
+		mux {
+			pins = "PAD_GPIO_034";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_034";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_034_init: gpio_034_init {
+		mux {
+			pins = "PAD_GPIO_034";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_034";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_034_sleep: gpio_034_sleep {
+		mux {
+			pins = "PAD_GPIO_034";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_034";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_035_default: gpio_035_default {
+		mux {
+			pins = "PAD_GPIO_035";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_035";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <0>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_035_init: gpio_035_init {
+		mux {
+			pins = "PAD_GPIO_035";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_035";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <0>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_035_sleep: gpio_035_sleep {
+		mux {
+			pins = "PAD_GPIO_035";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_035";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <0>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_036_default: gpio_036_default {
+		mux {
+			pins = "PAD_GPIO_036";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_036";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_036_init: gpio_036_init {
+		mux {
+			pins = "PAD_GPIO_036";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_036";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_036_sleep: gpio_036_sleep {
+		mux {
+			pins = "PAD_GPIO_036";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_036";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_037_default: gpio_037_default {
+		mux {
+			pins = "PAD_GPIO_037";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_037";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_037_init: gpio_037_init {
+		mux {
+			pins = "PAD_GPIO_037";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_037";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_037_sleep: gpio_037_sleep {
+		mux {
+			pins = "PAD_GPIO_037";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_037";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_038_default: gpio_038_default {
+		mux {
+			pins = "PAD_GPIO_038";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_038";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_038_init: gpio_038_init {
+		mux {
+			pins = "PAD_GPIO_038";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_038";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_038_sleep: gpio_038_sleep {
+		mux {
+			pins = "PAD_GPIO_038";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_038";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_039_default: gpio_039_default {
+		mux {
+			pins = "PAD_GPIO_039";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_039";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_039_init: gpio_039_init {
+		mux {
+			pins = "PAD_GPIO_039";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_039";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_039_sleep: gpio_039_sleep {
+		mux {
+			pins = "PAD_GPIO_039";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_039";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_041_default: gpio_041_default {
+		mux {
+			pins = "PAD_GPIO_041";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_041";
+			bias-pull-up;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_041_init: gpio_041_init {
+		mux {
+			pins = "PAD_GPIO_041";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_041";
+			bias-pull-up;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_041_sleep: gpio_041_sleep {
+		mux {
+			pins = "PAD_GPIO_041";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_041";
+			bias-pull-up;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_044_default: gpio_044_default {
+		mux {
+			pins = "PAD_GPIO_044";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_044";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_044_init: gpio_044_init {
+		mux {
+			pins = "PAD_GPIO_044";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_044";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_044_sleep: gpio_044_sleep {
+		mux {
+			pins = "PAD_GPIO_044";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_044";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_050_default: gpio_050_default {
+		mux {
+			pins = "PAD_GPIO_050";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_050";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_050_init: gpio_050_init {
+		mux {
+			pins = "PAD_GPIO_050";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_050";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_050_sleep: gpio_050_sleep {
+		mux {
+			pins = "PAD_GPIO_050";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_050";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_051_default: gpio_051_default {
+		mux {
+			pins = "PAD_GPIO_051";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_051";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_051_init: gpio_051_init {
+		mux {
+			pins = "PAD_GPIO_051";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_051";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_051_sleep: gpio_051_sleep {
+		mux {
+			pins = "PAD_GPIO_051";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_051";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_053_default: gpio_053_default {
+		mux {
+			pins = "PAD_GPIO_053";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_053";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_053_init: gpio_053_init {
+		mux {
+			pins = "PAD_GPIO_053";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_053";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_053_sleep: gpio_053_sleep {
+		mux {
+			pins = "PAD_GPIO_053";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_053";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_063_default: gpio_063_default {
+		mux {
+			pins = "PAD_GPIO_063";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_063";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_063_init: gpio_063_init {
+		mux {
+			pins = "PAD_GPIO_063";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_063";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_063_sleep: gpio_063_sleep {
+		mux {
+			pins = "PAD_GPIO_063";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_063";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_066_default: gpio_066_default {
+		mux {
+			pins = "PAD_GPIO_066";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_066";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_066_init: gpio_066_init {
+		mux {
+			pins = "PAD_GPIO_066";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_066";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_066_sleep: gpio_066_sleep {
+		mux {
+			pins = "PAD_GPIO_066";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_066";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_068_default: gpio_068_default {
+		mux {
+			pins = "PAD_GPIO_068";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_068";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_068_init: gpio_068_init {
+		mux {
+			pins = "PAD_GPIO_068";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_068";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_068_sleep: gpio_068_sleep {
+		mux {
+			pins = "PAD_GPIO_068";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_068";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_069_default: gpio_069_default {
+		mux {
+			pins = "PAD_GPIO_069";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_069";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_069_init: gpio_069_init {
+		mux {
+			pins = "PAD_GPIO_069";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_069";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_069_sleep: gpio_069_sleep {
+		mux {
+			pins = "PAD_GPIO_069";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_069";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_071_default: gpio_071_default {
+		mux {
+			pins = "PAD_GPIO_071";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_071";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_071_init: gpio_071_init {
+		mux {
+			pins = "PAD_GPIO_071";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_071";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_071_sleep: gpio_071_sleep {
+		mux {
+			pins = "PAD_GPIO_071";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_071";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_072_default: gpio_072_default {
+		mux {
+			pins = "PAD_GPIO_072";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_072";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_072_init: gpio_072_init {
+		mux {
+			pins = "PAD_GPIO_072";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_072";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_072_sleep: gpio_072_sleep {
+		mux {
+			pins = "PAD_GPIO_072";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_072";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_073_default: gpio_073_default {
+		mux {
+			pins = "PAD_GPIO_073";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_073";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_073_init: gpio_073_init {
+		mux {
+			pins = "PAD_GPIO_073";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_073";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_073_sleep: gpio_073_sleep {
+		mux {
+			pins = "PAD_GPIO_073";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_073";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_075_default: gpio_075_default {
+		mux {
+			pins = "PAD_GPIO_075";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_075";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_075_init: gpio_075_init {
+		mux {
+			pins = "PAD_GPIO_075";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_075";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_075_sleep: gpio_075_sleep {
+		mux {
+			pins = "PAD_GPIO_075";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_075";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_077_default: gpio_077_default {
+		mux {
+			pins = "PAD_GPIO_077";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_077";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_077_init: gpio_077_init {
+		mux {
+			pins = "PAD_GPIO_077";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_077";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_077_sleep: gpio_077_sleep {
+		mux {
+			pins = "PAD_GPIO_077";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_077";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_081_default: gpio_081_default {
+		mux {
+			pins = "PAD_GPIO_081";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_081";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_081_init: gpio_081_init {
+		mux {
+			pins = "PAD_GPIO_081";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_081";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_081_sleep: gpio_081_sleep {
+		mux {
+			pins = "PAD_GPIO_081";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_081";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_090_default: gpio_090_default {
+		mux {
+			pins = "PAD_GPIO_090";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_090";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_090_init: gpio_090_init {
+		mux {
+			pins = "PAD_GPIO_090";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_090";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_090_sleep: gpio_090_sleep {
+		mux {
+			pins = "PAD_GPIO_090";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_090";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_091_default: gpio_091_default {
+		mux {
+			pins = "PAD_GPIO_091";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_091";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_091_init: gpio_091_init {
+		mux {
+			pins = "PAD_GPIO_091";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_091";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_091_sleep: gpio_091_sleep {
+		mux {
+			pins = "PAD_GPIO_091";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_091";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_094_default: gpio_094_default {
+		mux {
+			pins = "PAD_GPIO_094";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_094";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_094_init: gpio_094_init {
+		mux {
+			pins = "PAD_GPIO_094";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_094";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_094_sleep: gpio_094_sleep {
+		mux {
+			pins = "PAD_GPIO_094";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_094";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_095_default: gpio_095_default {
+		mux {
+			pins = "PAD_GPIO_095";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_095";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_095_init: gpio_095_init {
+		mux {
+			pins = "PAD_GPIO_095";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_095";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_095_sleep: gpio_095_sleep {
+		mux {
+			pins = "PAD_GPIO_095";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_095";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_096_default: gpio_096_default {
+		mux {
+			pins = "PAD_GPIO_096";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_096";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_096_init: gpio_096_init {
+		mux {
+			pins = "PAD_GPIO_096";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_096";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_096_sleep: gpio_096_sleep {
+		mux {
+			pins = "PAD_GPIO_096";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_096";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_099_default: gpio_099_default {
+		mux {
+			pins = "PAD_GPIO_099";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_099";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_099_init: gpio_099_init {
+		mux {
+			pins = "PAD_GPIO_099";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_099";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_099_sleep: gpio_099_sleep {
+		mux {
+			pins = "PAD_GPIO_099";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_099";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_101_default: gpio_101_default {
+		mux {
+			pins = "PAD_GPIO_101";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_101";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_101_init: gpio_101_init {
+		mux {
+			pins = "PAD_GPIO_101";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_101";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_101_sleep: gpio_101_sleep {
+		mux {
+			pins = "PAD_GPIO_101";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_101";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_102_default: gpio_102_default {
+		mux {
+			pins = "PAD_GPIO_102";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_102";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_102_init: gpio_102_init {
+		mux {
+			pins = "PAD_GPIO_102";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_102";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_102_sleep: gpio_102_sleep {
+		mux {
+			pins = "PAD_GPIO_102";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_102";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_103_default: gpio_103_default {
+		mux {
+			pins = "PAD_GPIO_103";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_103";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_103_init: gpio_103_init {
+		mux {
+			pins = "PAD_GPIO_103";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_103";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_103_sleep: gpio_103_sleep {
+		mux {
+			pins = "PAD_GPIO_103";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_103";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_104_default: gpio_104_default {
+		mux {
+			pins = "PAD_GPIO_104";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_104";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_104_init: gpio_104_init {
+		mux {
+			pins = "PAD_GPIO_104";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_104";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_104_sleep: gpio_104_sleep {
+		mux {
+			pins = "PAD_GPIO_104";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_104";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_105_default: gpio_105_default {
+		mux {
+			pins = "PAD_GPIO_105";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_105";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_105_init: gpio_105_init {
+		mux {
+			pins = "PAD_GPIO_105";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_105";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_105_sleep: gpio_105_sleep {
+		mux {
+			pins = "PAD_GPIO_105";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_105";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_106_default: gpio_106_default {
+		mux {
+			pins = "PAD_GPIO_106";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_106";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_106_init: gpio_106_init {
+		mux {
+			pins = "PAD_GPIO_106";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_106";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_106_sleep: gpio_106_sleep {
+		mux {
+			pins = "PAD_GPIO_106";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_106";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_108_default: gpio_108_default {
+		mux {
+			pins = "PAD_GPIO_108";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_108";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_108_init: gpio_108_init {
+		mux {
+			pins = "PAD_GPIO_108";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_108";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_108_sleep: gpio_108_sleep {
+		mux {
+			pins = "PAD_GPIO_108";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_108";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_113_default: gpio_113_default {
+		mux {
+			pins = "PAD_GPIO_113";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_113";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_113_init: gpio_113_init {
+		mux {
+			pins = "PAD_GPIO_113";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_113";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_113_sleep: gpio_113_sleep {
+		mux {
+			pins = "PAD_GPIO_113";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_113";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_114_default: gpio_114_default {
+		mux {
+			pins = "PAD_GPIO_114";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_114";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_114_init: gpio_114_init {
+		mux {
+			pins = "PAD_GPIO_114";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_114";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_114_sleep: gpio_114_sleep {
+		mux {
+			pins = "PAD_GPIO_114";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_114";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_119_default: gpio_119_default {
+		mux {
+			pins = "PAD_GPIO_119";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_119";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_119_init: gpio_119_init {
+		mux {
+			pins = "PAD_GPIO_119";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_119";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_119_sleep: gpio_119_sleep {
+		mux {
+			pins = "PAD_GPIO_119";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_119";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_120_default: gpio_120_default {
+		mux {
+			pins = "PAD_GPIO_120";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_120";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_120_init: gpio_120_init {
+		mux {
+			pins = "PAD_GPIO_120";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_120";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_120_sleep: gpio_120_sleep {
+		mux {
+			pins = "PAD_GPIO_120";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_120";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_121_default: gpio_121_default {
+		mux {
+			pins = "PAD_GPIO_121";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_121";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_121_init: gpio_121_init {
+		mux {
+			pins = "PAD_GPIO_121";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_121";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_121_sleep: gpio_121_sleep {
+		mux {
+			pins = "PAD_GPIO_121";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_121";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_122_default: gpio_122_default {
+		mux {
+			pins = "PAD_GPIO_122";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_122";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_122_init: gpio_122_init {
+		mux {
+			pins = "PAD_GPIO_122";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_122";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_122_sleep: gpio_122_sleep {
+		mux {
+			pins = "PAD_GPIO_122";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_122";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_131_default: gpio_131_default {
+		mux {
+			pins = "PAD_GPIO_131";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_131";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_131_init: gpio_131_init {
+		mux {
+			pins = "PAD_GPIO_131";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_131";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_131_sleep: gpio_131_sleep {
+		mux {
+			pins = "PAD_GPIO_131";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_131";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_132_default: gpio_132_default {
+		mux {
+			pins = "PAD_GPIO_132";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_132";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_132_init: gpio_132_init {
+		mux {
+			pins = "PAD_GPIO_132";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_132";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_132_sleep: gpio_132_sleep {
+		mux {
+			pins = "PAD_GPIO_132";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_132";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_133_default: gpio_133_default {
+		mux {
+			pins = "PAD_GPIO_133";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_133";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_133_init: gpio_133_init {
+		mux {
+			pins = "PAD_GPIO_133";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_133";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_133_sleep: gpio_133_sleep {
+		mux {
+			pins = "PAD_GPIO_133";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_133";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_134_default: gpio_134_default {
+		mux {
+			pins = "PAD_GPIO_134";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_134";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_134_init: gpio_134_init {
+		mux {
+			pins = "PAD_GPIO_134";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_134";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_134_sleep: gpio_134_sleep {
+		mux {
+			pins = "PAD_GPIO_134";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_134";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_137_default: gpio_137_default {
+		mux {
+			pins = "PAD_GPIO_137";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_137";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_137_init: gpio_137_init {
+		mux {
+			pins = "PAD_GPIO_137";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_137";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_137_sleep: gpio_137_sleep {
+		mux {
+			pins = "PAD_GPIO_137";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_137";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_143_default: gpio_143_default {
+		mux {
+			pins = "PAD_GPIO_143";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_143";
+			bias-pull-up;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_143_init: gpio_143_init {
+		mux {
+			pins = "PAD_GPIO_143";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_143";
+			bias-pull-up;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_143_sleep: gpio_143_sleep {
+		mux {
+			pins = "PAD_GPIO_143";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_143";
+			bias-pull-up;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	gpio_146_default: gpio_146_default {
+		mux {
+			pins = "PAD_GPIO_146";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_146";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_146_init: gpio_146_init {
+		mux {
+			pins = "PAD_GPIO_146";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_146";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_146_sleep: gpio_146_sleep {
+		mux {
+			pins = "PAD_GPIO_146";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_146";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_149_default: gpio_149_default {
+		mux {
+			pins = "PAD_GPIO_149";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_149";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_149_init: gpio_149_init {
+		mux {
+			pins = "PAD_GPIO_149";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_149";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_149_sleep: gpio_149_sleep {
+		mux {
+			pins = "PAD_GPIO_149";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_149";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_150_default: gpio_150_default {
+		mux {
+			pins = "PAD_GPIO_150";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_150";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_150_init: gpio_150_init {
+		mux {
+			pins = "PAD_GPIO_150";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_150";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_150_sleep: gpio_150_sleep {
+		mux {
+			pins = "PAD_GPIO_150";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_150";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_157_default: gpio_157_default {
+		mux {
+			pins = "PAD_GPIO_157";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_157";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_157_init: gpio_157_init {
+		mux {
+			pins = "PAD_GPIO_157";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_157";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_157_sleep: gpio_157_sleep {
+		mux {
+			pins = "PAD_GPIO_157";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_157";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_159_default: gpio_159_default {
+		mux {
+			pins = "PAD_GPIO_159";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_159";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_159_init: gpio_159_init {
+		mux {
+			pins = "PAD_GPIO_159";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_159";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_159_sleep: gpio_159_sleep {
+		mux {
+			pins = "PAD_GPIO_159";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_159";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_160_default: gpio_160_default {
+		mux {
+			pins = "PAD_GPIO_160";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_160";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_160_sleep: gpio_160_sleep {
+		mux {
+			pins = "PAD_GPIO_160";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_160";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_161_default: gpio_161_default {
+		mux {
+			pins = "PAD_GPIO_161";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_161";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_161_init: gpio_161_init {
+		mux {
+			pins = "PAD_GPIO_161";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_161";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_161_sleep: gpio_161_sleep {
+		mux {
+			pins = "PAD_GPIO_161";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_161";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_162_default: gpio_162_default {
+		mux {
+			pins = "PAD_GPIO_162";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_162";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_162_init: gpio_162_init {
+		mux {
+			pins = "PAD_GPIO_162";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_162";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_162_sleep: gpio_162_sleep {
+		mux {
+			pins = "PAD_GPIO_162";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_162";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_167_default: gpio_167_default {
+		mux {
+			pins = "PAD_GPIO_167";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_167";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_167_init: gpio_167_init {
+		mux {
+			pins = "PAD_GPIO_167";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_167";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_167_sleep: gpio_167_sleep {
+		mux {
+			pins = "PAD_GPIO_167";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_167";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_169_default: gpio_169_default {
+		mux {
+			pins = "PAD_GPIO_169";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_169";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_169_init: gpio_169_init {
+		mux {
+			pins = "PAD_GPIO_169";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_169";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_169_sleep: gpio_169_sleep {
+		mux {
+			pins = "PAD_GPIO_169";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_169";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_170_default: gpio_170_default {
+		mux {
+			pins = "PAD_GPIO_170";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_170";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_170_init: gpio_170_init {
+		mux {
+			pins = "PAD_GPIO_170";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_170";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_170_sleep: gpio_170_sleep {
+		mux {
+			pins = "PAD_GPIO_170";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_170";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_180_default: gpio_180_default {
+		mux {
+			pins = "PAD_GPIO_180";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_180";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_180_init: gpio_180_init {
+		mux {
+			pins = "PAD_GPIO_180";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_180";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_180_sleep: gpio_180_sleep {
+		mux {
+			pins = "PAD_GPIO_180";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_180";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_181_default: gpio_181_default {
+		mux {
+			pins = "PAD_GPIO_181";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_181";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_181_init: gpio_181_init {
+		mux {
+			pins = "PAD_GPIO_181";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_181";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_181_sleep: gpio_181_sleep {
+		mux {
+			pins = "PAD_GPIO_181";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_181";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_182_default: gpio_182_default {
+		mux {
+			pins = "PAD_GPIO_182";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_182";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_182_init: gpio_182_init {
+		mux {
+			pins = "PAD_GPIO_182";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_182";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_182_sleep: gpio_182_sleep {
+		mux {
+			pins = "PAD_GPIO_182";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_182";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_183_default: gpio_183_default {
+		mux {
+			pins = "PAD_GPIO_183";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_183";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_183_sleep: gpio_183_sleep {
+		mux {
+			pins = "PAD_GPIO_183";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_183";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_185_default: gpio_185_default {
+		mux {
+			pins = "PAD_GPIO_185";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_185";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_185_init: gpio_185_init {
+		mux {
+			pins = "PAD_GPIO_185";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_185";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_185_sleep: gpio_185_sleep {
+		mux {
+			pins = "PAD_GPIO_185";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_185";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_186_default: gpio_186_default {
+		mux {
+			pins = "PAD_GPIO_186";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_186";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_186_init: gpio_186_init {
+		mux {
+			pins = "PAD_GPIO_186";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_186";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_186_sleep: gpio_186_sleep {
+		mux {
+			pins = "PAD_GPIO_186";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_186";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_187_default: gpio_187_default {
+		mux {
+			pins = "PAD_GPIO_187";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_187";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_187_init: gpio_187_init {
+		mux {
+			pins = "PAD_GPIO_187";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_187";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_187_sleep: gpio_187_sleep {
+		mux {
+			pins = "PAD_GPIO_187";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_187";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_188_default: gpio_188_default {
+		mux {
+			pins = "PAD_GPIO_188";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_188";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_188_init: gpio_188_init {
+		mux {
+			pins = "PAD_GPIO_188";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_188";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_188_sleep: gpio_188_sleep {
+		mux {
+			pins = "PAD_GPIO_188";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_188";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_189_default: gpio_189_default {
+		mux {
+			pins = "PAD_GPIO_189";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_189";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_189_init: gpio_189_init {
+		mux {
+			pins = "PAD_GPIO_189";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_189";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_189_sleep: gpio_189_sleep {
+		mux {
+			pins = "PAD_GPIO_189";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_189";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_190_default: gpio_190_default {
+		mux {
+			pins = "PAD_GPIO_190";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_190";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_190_init: gpio_190_init {
+		mux {
+			pins = "PAD_GPIO_190";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_190";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_190_sleep: gpio_190_sleep {
+		mux {
+			pins = "PAD_GPIO_190";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_190";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_191_default: gpio_191_default {
+		mux {
+			pins = "PAD_GPIO_191";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_191";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_191_init: gpio_191_init {
+		mux {
+			pins = "PAD_GPIO_191";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_191";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_191_sleep: gpio_191_sleep {
+		mux {
+			pins = "PAD_GPIO_191";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_191";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_192_default: gpio_192_default {
+		mux {
+			pins = "PAD_GPIO_192";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_192";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_192_init: gpio_192_init {
+		mux {
+			pins = "PAD_GPIO_192";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_192";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_192_sleep: gpio_192_sleep {
+		mux {
+			pins = "PAD_GPIO_192";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_192";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_193_default: gpio_193_default {
+		mux {
+			pins = "PAD_GPIO_193";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_193";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_193_init: gpio_193_init {
+		mux {
+			pins = "PAD_GPIO_193";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_193";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_193_sleep: gpio_193_sleep {
+		mux {
+			pins = "PAD_GPIO_193";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_193";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_194_default: gpio_194_default {
+		mux {
+			pins = "PAD_GPIO_194";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_194";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_194_init: gpio_194_init {
+		mux {
+			pins = "PAD_GPIO_194";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_194";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_194_sleep: gpio_194_sleep {
+		mux {
+			pins = "PAD_GPIO_194";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_194";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_197_default: gpio_197_default {
+		mux {
+			pins = "PAD_GPIO_197";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_197";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_197_init: gpio_197_init {
+		mux {
+			pins = "PAD_GPIO_197";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_197";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_197_sleep: gpio_197_sleep {
+		mux {
+			pins = "PAD_GPIO_197";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_197";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_198_default: gpio_198_default {
+		mux {
+			pins = "PAD_GPIO_198";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_198";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_198_init: gpio_198_init {
+		mux {
+			pins = "PAD_GPIO_198";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_198";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_198_sleep: gpio_198_sleep {
+		mux {
+			pins = "PAD_GPIO_198";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_198";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_199_default: gpio_199_default {
+		mux {
+			pins = "PAD_GPIO_199";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_199";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_199_init: gpio_199_init {
+		mux {
+			pins = "PAD_GPIO_199";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_199";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_199_sleep: gpio_199_sleep {
+		mux {
+			pins = "PAD_GPIO_199";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_199";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_204_default: gpio_204_default {
+		mux {
+			pins = "PAD_GPIO_204";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_204";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_204_init: gpio_204_init {
+		mux {
+			pins = "PAD_GPIO_204";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_204";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_204_sleep: gpio_204_sleep {
+		mux {
+			pins = "PAD_GPIO_204";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_204";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_205_default: gpio_205_default {
+		mux {
+			pins = "PAD_GPIO_205";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_205";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_205_init: gpio_205_init {
+		mux {
+			pins = "PAD_GPIO_205";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_205";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_205_sleep: gpio_205_sleep {
+		mux {
+			pins = "PAD_GPIO_205";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_205";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_206_default: gpio_206_default {
+		mux {
+			pins = "PAD_GPIO_206";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_206";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_206_init: gpio_206_init {
+		mux {
+			pins = "PAD_GPIO_206";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_206";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_206_sleep: gpio_206_sleep {
+		mux {
+			pins = "PAD_GPIO_206";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_206";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_207_init: gpio_207_init {
+		mux {
+			pins = "PAD_GPIO_207";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_207";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_209_default: gpio_209_default {
+		mux {
+			pins = "PAD_GPIO_209";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_209";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_209_init: gpio_209_init {
+		mux {
+			pins = "PAD_GPIO_209";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_209";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_209_sleep: gpio_209_sleep {
+		mux {
+			pins = "PAD_GPIO_209";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_209";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_210_default: gpio_210_default {
+		mux {
+			pins = "PAD_GPIO_210";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_210";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_210_init: gpio_210_init {
+		mux {
+			pins = "PAD_GPIO_210";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_210";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_210_sleep: gpio_210_sleep {
+		mux {
+			pins = "PAD_GPIO_210";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_210";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_211_default: gpio_211_default {
+		mux {
+			pins = "PAD_GPIO_211";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_211";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_211_init: gpio_211_init {
+		mux {
+			pins = "PAD_GPIO_211";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_211";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_211_sleep: gpio_211_sleep {
+		mux {
+			pins = "PAD_GPIO_211";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_211";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_217_default: gpio_217_default {
+		mux {
+			pins = "PAD_GPIO_217";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_217";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_217_init: gpio_217_init {
+		mux {
+			pins = "PAD_GPIO_217";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_217";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_217_sleep: gpio_217_sleep {
+		mux {
+			pins = "PAD_GPIO_217";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_217";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_229_default: gpio_229_default {
+		mux {
+			pins = "PAD_GPIO_229";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_229";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_229_init: gpio_229_init {
+		mux {
+			pins = "PAD_GPIO_229";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_229";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_229_sleep: gpio_229_sleep {
+		mux {
+			pins = "PAD_GPIO_229";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_229";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_236_default: gpio_236_default {
+		mux {
+			pins = "PAD_GPIO_236";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_236";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_236_init: gpio_236_init {
+		mux {
+			pins = "PAD_GPIO_236";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_236";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_236_sleep: gpio_236_sleep {
+		mux {
+			pins = "PAD_GPIO_236";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_236";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_237_default: gpio_237_default {
+		mux {
+			pins = "PAD_GPIO_237";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_237";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_237_init: gpio_237_init {
+		mux {
+			pins = "PAD_GPIO_237";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_237";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_237_sleep: gpio_237_sleep {
+		mux {
+			pins = "PAD_GPIO_237";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_237";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_250_default: gpio_250_default {
+		mux {
+			pins = "PAD_GPIO_250";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_250";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_250_init: gpio_250_init {
+		mux {
+			pins = "PAD_GPIO_250";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_250";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_250_sleep: gpio_250_sleep {
+		mux {
+			pins = "PAD_GPIO_250";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_250";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_251_default: gpio_251_default {
+		mux {
+			pins = "PAD_GPIO_251";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_251";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_251_init: gpio_251_init {
+		mux {
+			pins = "PAD_GPIO_251";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_251";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_251_sleep: gpio_251_sleep {
+		mux {
+			pins = "PAD_GPIO_251";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_251";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_254_default: gpio_254_default {
+		mux {
+			pins = "PAD_GPIO_254";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_254";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_254_init: gpio_254_init {
+		mux {
+			pins = "PAD_GPIO_254";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_254";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_254_sleep: gpio_254_sleep {
+		mux {
+			pins = "PAD_GPIO_254";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_254";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_255_default: gpio_255_default {
+		mux {
+			pins = "PAD_GPIO_255";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_255";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_255_init: gpio_255_init {
+		mux {
+			pins = "PAD_GPIO_255";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_255";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_255_sleep: gpio_255_sleep {
+		mux {
+			pins = "PAD_GPIO_255";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_255";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_256_default: gpio_256_default {
+		mux {
+			pins = "PAD_GPIO_256";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_256";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_256_init: gpio_256_init {
+		mux {
+			pins = "PAD_GPIO_256";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_256";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_256_sleep: gpio_256_sleep {
+		mux {
+			pins = "PAD_GPIO_256";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_256";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_257_default: gpio_257_default {
+		mux {
+			pins = "PAD_GPIO_257";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_257";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_257_init: gpio_257_init {
+		mux {
+			pins = "PAD_GPIO_257";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_257";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_257_sleep: gpio_257_sleep {
+		mux {
+			pins = "PAD_GPIO_257";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_257";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_260_default: gpio_260_default {
+		mux {
+			pins = "PAD_GPIO_260";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_260";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_260_init: gpio_260_init {
+		mux {
+			pins = "PAD_GPIO_260";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_260";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_260_sleep: gpio_260_sleep {
+		mux {
+			pins = "PAD_GPIO_260";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_260";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_261_default: gpio_261_default {
+		mux {
+			pins = "PAD_GPIO_261";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_261";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	gpio_261_init: gpio_261_init {
+		mux {
+			pins = "PAD_GPIO_261";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_261";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_261_sleep: gpio_261_sleep {
+		mux {
+			pins = "PAD_GPIO_261";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_261";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_262_default: gpio_262_default {
+		mux {
+			pins = "PAD_GPIO_262";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_262";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	gpio_262_init: gpio_262_init {
+		mux {
+			pins = "PAD_GPIO_262";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_262";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_262_sleep: gpio_262_sleep {
+		mux {
+			pins = "PAD_GPIO_262";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_262";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_263_default: gpio_263_default {
+		mux {
+			pins = "PAD_GPIO_263";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_263";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	gpio_263_init: gpio_263_init {
+		mux {
+			pins = "PAD_GPIO_263";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_263";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_263_sleep: gpio_263_sleep {
+		mux {
+			pins = "PAD_GPIO_263";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_263";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	gpio_267_default: gpio_267_default {
+		mux {
+			pins = "PAD_GPIO_267";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_267";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+
+	gpio_267_init: gpio_267_init {
+		mux {
+			pins = "PAD_GPIO_267";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_267";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_267_sleep: gpio_267_sleep {
+		mux {
+			pins = "PAD_GPIO_267";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_267";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_sh_31_default: gpio_sh_31_default {
+		mux {
+			pins = "PAD_GPIO_093";
+			function = "GPIO_SH_31";
+		};
+		pinconf {
+			pins = "PAD_GPIO_093";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_sh_31_init: gpio_sh_31_init {
+		mux {
+			pins = "PAD_GPIO_093";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_093";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	gpio_sh_31_sleep: gpio_sh_31_sleep {
+		mux {
+			pins = "PAD_GPIO_093";
+			function = "GPIO_SH_31";
+		};
+		pinconf {
+			pins = "PAD_GPIO_093";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c0_scl_default: i2c0_scl_default {
+		mux {
+			pins = "PAD_GPIO_175";
+			function = "I2C0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_175";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c0_scl_init: i2c0_scl_init {
+		mux {
+			pins = "PAD_GPIO_175";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_175";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c0_scl_sleep: i2c0_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_175";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_175";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c0_sda_default: i2c0_sda_default {
+		mux {
+			pins = "PAD_GPIO_176";
+			function = "I2C0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_176";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c0_sda_init: i2c0_sda_init {
+		mux {
+			pins = "PAD_GPIO_176";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_176";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c0_sda_sleep: i2c0_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_176";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_176";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c11_scl_default: i2c11_scl_default {
+		mux {
+			pins = "PAD_GPIO_123";
+			function = "I2C11";
+		};
+		pinconf {
+			pins = "PAD_GPIO_123";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c11_scl_init: i2c11_scl_init {
+		mux {
+			pins = "PAD_GPIO_123";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_123";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c11_scl_sleep: i2c11_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_123";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_123";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c11_sda_default: i2c11_sda_default {
+		mux {
+			pins = "PAD_GPIO_124";
+			function = "I2C11";
+		};
+		pinconf {
+			pins = "PAD_GPIO_124";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c11_sda_init: i2c11_sda_init {
+		mux {
+			pins = "PAD_GPIO_124";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_124";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c11_sda_sleep: i2c11_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_124";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_124";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c13_scl_default: i2c13_scl_default {
+		mux {
+			pins = "PAD_GPIO_125";
+			function = "I2C13";
+		};
+		pinconf {
+			pins = "PAD_GPIO_125";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c13_scl_init: i2c13_scl_init {
+		mux {
+			pins = "PAD_GPIO_125";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_125";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c13_scl_sleep: i2c13_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_125";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_125";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c13_sda_default: i2c13_sda_default {
+		mux {
+			pins = "PAD_GPIO_126";
+			function = "I2C13";
+		};
+		pinconf {
+			pins = "PAD_GPIO_126";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c13_sda_init: i2c13_sda_init {
+		mux {
+			pins = "PAD_GPIO_126";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_126";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c13_sda_sleep: i2c13_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_126";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_126";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c14_scl_default: i2c14_scl_default {
+		mux {
+			pins = "PAD_GPIO_127";
+			function = "I2C14";
+		};
+		pinconf {
+			pins = "PAD_GPIO_127";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c14_scl_init: i2c14_scl_init {
+		mux {
+			pins = "PAD_GPIO_127";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_127";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c14_scl_sleep: i2c14_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_127";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_127";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c14_sda_default: i2c14_sda_default {
+		mux {
+			pins = "PAD_GPIO_128";
+			function = "I2C14";
+		};
+		pinconf {
+			pins = "PAD_GPIO_128";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c14_sda_init: i2c14_sda_init {
+		mux {
+			pins = "PAD_GPIO_128";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_128";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c14_sda_sleep: i2c14_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_128";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_128";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c16_scl_default: i2c16_scl_default {
+		mux {
+			pins = "PAD_GPIO_213";
+			function = "I2C16";
+		};
+		pinconf {
+			pins = "PAD_GPIO_213";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c16_scl_init: i2c16_scl_init {
+		mux {
+			pins = "PAD_GPIO_213";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_213";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c16_scl_sleep: i2c16_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_213";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_213";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c16_sda_default: i2c16_sda_default {
+		mux {
+			pins = "PAD_GPIO_214";
+			function = "I2C16";
+		};
+		pinconf {
+			pins = "PAD_GPIO_214";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c16_sda_init: i2c16_sda_init {
+		mux {
+			pins = "PAD_GPIO_214";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_214";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c16_sda_sleep: i2c16_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_214";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_214";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c18_scl_default: i2c18_scl_default {
+		mux {
+			pins = "PAD_GPIO_264";
+			function = "I2C18";
+		};
+		pinconf {
+			pins = "PAD_GPIO_264";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c18_scl_init: i2c18_scl_init {
+		mux {
+			pins = "PAD_GPIO_264";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_264";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c18_scl_sleep: i2c18_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_264";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_264";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c18_sda_default: i2c18_sda_default {
+		mux {
+			pins = "PAD_GPIO_265";
+			function = "I2C18";
+		};
+		pinconf {
+			pins = "PAD_GPIO_265";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c18_sda_init: i2c18_sda_init {
+		mux {
+			pins = "PAD_GPIO_265";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_265";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c18_sda_sleep: i2c18_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_265";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_265";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c1_scl_default: i2c1_scl_default {
+		mux {
+			pins = "PAD_GPIO_201";
+			function = "I2C1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_201";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c1_scl_init: i2c1_scl_init {
+		mux {
+			pins = "PAD_GPIO_201";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_201";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c1_scl_sleep: i2c1_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_201";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_201";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c1_sda_default: i2c1_sda_default {
+		mux {
+			pins = "PAD_GPIO_202";
+			function = "I2C1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_202";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c1_sda_init: i2c1_sda_init {
+		mux {
+			pins = "PAD_GPIO_202";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_202";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c1_sda_sleep: i2c1_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_202";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_202";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c20_scl_default: i2c20_scl_default {
+		mux {
+			pins = "PAD_GPIO_000";
+			function = "I2C20";
+		};
+		pinconf {
+			pins = "PAD_GPIO_000";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c20_scl_init: i2c20_scl_init {
+		mux {
+			pins = "PAD_GPIO_000";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_000";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c20_scl_sleep: i2c20_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_000";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_000";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c20_sda_default: i2c20_sda_default {
+		mux {
+			pins = "PAD_GPIO_001";
+			function = "I2C20";
+		};
+		pinconf {
+			pins = "PAD_GPIO_001";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c20_sda_init: i2c20_sda_init {
+		mux {
+			pins = "PAD_GPIO_001";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_001";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c20_sda_sleep: i2c20_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_001";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_001";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c23_scl_default: i2c23_scl_default {
+		mux {
+			pins = "PAD_GPIO_006";
+			function = "I2C23";
+		};
+		pinconf {
+			pins = "PAD_GPIO_006";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c23_scl_init: i2c23_scl_init {
+		mux {
+			pins = "PAD_GPIO_006";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_006";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c23_scl_sleep: i2c23_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_006";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_006";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c23_sda_default: i2c23_sda_default {
+		mux {
+			pins = "PAD_GPIO_007";
+			function = "I2C23";
+		};
+		pinconf {
+			pins = "PAD_GPIO_007";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c23_sda_init: i2c23_sda_init {
+		mux {
+			pins = "PAD_GPIO_007";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_007";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c23_sda_sleep: i2c23_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_007";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_007";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c24_scl_default: i2c24_scl_default {
+		mux {
+			pins = "PAD_GPIO_008";
+			function = "I2C24";
+		};
+		pinconf {
+			pins = "PAD_GPIO_008";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c24_scl_init: i2c24_scl_init {
+		mux {
+			pins = "PAD_GPIO_008";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_008";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c24_scl_sleep: i2c24_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_008";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_008";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c24_sda_default: i2c24_sda_default {
+		mux {
+			pins = "PAD_GPIO_009";
+			function = "I2C24";
+		};
+		pinconf {
+			pins = "PAD_GPIO_009";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c24_sda_init: i2c24_sda_init {
+		mux {
+			pins = "PAD_GPIO_009";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_009";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c24_sda_sleep: i2c24_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_009";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_009";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c25_scl_default: i2c25_scl_default {
+		mux {
+			pins = "PAD_GPIO_010";
+			function = "I2C25";
+		};
+		pinconf {
+			pins = "PAD_GPIO_010";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c25_scl_init: i2c25_scl_init {
+		mux {
+			pins = "PAD_GPIO_010";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_010";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c25_scl_sleep: i2c25_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_010";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_010";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c25_sda_default: i2c25_sda_default {
+		mux {
+			pins = "PAD_GPIO_011";
+			function = "I2C25";
+		};
+		pinconf {
+			pins = "PAD_GPIO_011";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c25_sda_init: i2c25_sda_init {
+		mux {
+			pins = "PAD_GPIO_011";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_011";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c25_sda_sleep: i2c25_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_011";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_011";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c28_scl_default: i2c28_scl_default {
+		mux {
+			pins = "PAD_GPIO_014";
+			function = "I2C28";
+		};
+		pinconf {
+			pins = "PAD_GPIO_014";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c28_scl_init: i2c28_scl_init {
+		mux {
+			pins = "PAD_GPIO_014";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_014";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c28_scl_sleep: i2c28_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_014";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_014";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c28_sda_default: i2c28_sda_default {
+		mux {
+			pins = "PAD_GPIO_015";
+			function = "I2C28";
+		};
+		pinconf {
+			pins = "PAD_GPIO_015";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c28_sda_init: i2c28_sda_init {
+		mux {
+			pins = "PAD_GPIO_015";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_015";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c28_sda_sleep: i2c28_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_015";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_015";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c29_scl_default: i2c29_scl_default {
+		mux {
+			pins = "PAD_GPIO_016";
+			function = "I2C29";
+		};
+		pinconf {
+			pins = "PAD_GPIO_016";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c29_scl_init: i2c29_scl_init {
+		mux {
+			pins = "PAD_GPIO_016";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_016";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c29_scl_sleep: i2c29_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_016";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_016";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c29_sda_default: i2c29_sda_default {
+		mux {
+			pins = "PAD_GPIO_017";
+			function = "I2C29";
+		};
+		pinconf {
+			pins = "PAD_GPIO_017";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c29_sda_init: i2c29_sda_init {
+		mux {
+			pins = "PAD_GPIO_017";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_017";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c29_sda_sleep: i2c29_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_017";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_017";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c2_scl_default: i2c2_scl_default {
+		mux {
+			pins = "PAD_GPIO_203";
+			function = "I2C2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_203";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c2_scl_init: i2c2_scl_init {
+		mux {
+			pins = "PAD_GPIO_203";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_203";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c2_scl_sleep: i2c2_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_203";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_203";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c2_sda_default: i2c2_sda_default {
+		mux {
+			pins = "PAD_GPIO_204";
+			function = "I2C2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_204";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c2_sda_init: i2c2_sda_init {
+		mux {
+			pins = "PAD_GPIO_204";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_204";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c2_sda_sleep: i2c2_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_204";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_204";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c3_scl_default: i2c3_scl_default {
+		mux {
+			pins = "PAD_GPIO_113";
+			function = "I2C3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_113";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c3_scl_init: i2c3_scl_init {
+		mux {
+			pins = "PAD_GPIO_113";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_113";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c3_scl_sleep: i2c3_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_113";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_113";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c3_sda_default: i2c3_sda_default {
+		mux {
+			pins = "PAD_GPIO_114";
+			function = "I2C3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_114";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c3_sda_init: i2c3_sda_init {
+		mux {
+			pins = "PAD_GPIO_114";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_114";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c3_sda_sleep: i2c3_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_114";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_114";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c4_scl_default: i2c4_scl_default {
+		mux {
+			pins = "PAD_GPIO_115";
+			function = "I2C4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_115";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c4_scl_init: i2c4_scl_init {
+		mux {
+			pins = "PAD_GPIO_115";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_115";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c4_scl_sleep: i2c4_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_115";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_115";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c4_sda_default: i2c4_sda_default {
+		mux {
+			pins = "PAD_GPIO_116";
+			function = "I2C4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_116";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c4_sda_init: i2c4_sda_init {
+		mux {
+			pins = "PAD_GPIO_116";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_116";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c4_sda_sleep: i2c4_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_116";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_116";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c5_scl_default: i2c5_scl_default {
+		mux {
+			pins = "PAD_GPIO_117";
+			function = "I2C5";
+		};
+		pinconf {
+			pins = "PAD_GPIO_117";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c5_scl_init: i2c5_scl_init {
+		mux {
+			pins = "PAD_GPIO_117";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_117";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c5_scl_sleep: i2c5_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_117";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_117";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c5_sda_default: i2c5_sda_default {
+		mux {
+			pins = "PAD_GPIO_118";
+			function = "I2C5";
+		};
+		pinconf {
+			pins = "PAD_GPIO_118";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c5_sda_init: i2c5_sda_init {
+		mux {
+			pins = "PAD_GPIO_118";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_118";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c5_sda_sleep: i2c5_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_118";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_118";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c6_scl_default: i2c6_scl_default {
+		mux {
+			pins = "PAD_GPIO_177";
+			function = "I2C6";
+		};
+		pinconf {
+			pins = "PAD_GPIO_177";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c6_scl_init: i2c6_scl_init {
+		mux {
+			pins = "PAD_GPIO_177";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_177";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c6_scl_sleep: i2c6_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_177";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_177";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c6_sda_default: i2c6_sda_default {
+		mux {
+			pins = "PAD_GPIO_178";
+			function = "I2C6";
+		};
+		pinconf {
+			pins = "PAD_GPIO_178";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c6_sda_init: i2c6_sda_init {
+		mux {
+			pins = "PAD_GPIO_178";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_178";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c6_sda_sleep: i2c6_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_178";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_178";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c8_scl_default: i2c8_scl_default {
+		mux {
+			pins = "PAD_GPIO_171";
+			function = "I2C8";
+		};
+		pinconf {
+			pins = "PAD_GPIO_171";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c8_scl_init: i2c8_scl_init {
+		mux {
+			pins = "PAD_GPIO_171";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_171";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c8_scl_sleep: i2c8_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_171";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_171";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c8_sda_default: i2c8_sda_default {
+		mux {
+			pins = "PAD_GPIO_172";
+			function = "I2C8";
+		};
+		pinconf {
+			pins = "PAD_GPIO_172";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c8_sda_init: i2c8_sda_init {
+		mux {
+			pins = "PAD_GPIO_172";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_172";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c8_sda_sleep: i2c8_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_172";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_172";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c9_scl_default: i2c9_scl_default {
+		mux {
+			pins = "PAD_GPIO_274";
+			function = "I2C9";
+		};
+		pinconf {
+			pins = "PAD_GPIO_274";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c9_scl_init: i2c9_scl_init {
+		mux {
+			pins = "PAD_GPIO_274";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_274";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c9_scl_sleep: i2c9_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_274";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_274";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c9_sda_default: i2c9_sda_default {
+		mux {
+			pins = "PAD_GPIO_275";
+			function = "I2C9";
+		};
+		pinconf {
+			pins = "PAD_GPIO_275";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2c9_sda_init: i2c9_sda_init {
+		mux {
+			pins = "PAD_GPIO_275";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_275";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2c9_sda_sleep: i2c9_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_275";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_275";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_di_default: i2s0_di_default {
+		mux {
+			pins = "PAD_GPIO_060";
+			function = "I2S0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_060";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s0_di_init: i2s0_di_init {
+		mux {
+			pins = "PAD_GPIO_060";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_060";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_di_sleep: i2s0_di_sleep {
+		mux {
+			pins = "PAD_GPIO_060";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_060";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_do_default: i2s0_do_default {
+		mux {
+			pins = "PAD_GPIO_061";
+			function = "I2S0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_061";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s0_do_init: i2s0_do_init {
+		mux {
+			pins = "PAD_GPIO_061";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_061";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_do_sleep: i2s0_do_sleep {
+		mux {
+			pins = "PAD_GPIO_061";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_061";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_sck_default: i2s0_sck_default {
+		mux {
+			pins = "PAD_GPIO_058";
+			function = "I2S0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_058";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s0_sck_init: i2s0_sck_init {
+		mux {
+			pins = "PAD_GPIO_058";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_058";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_sck_sleep: i2s0_sck_sleep {
+		mux {
+			pins = "PAD_GPIO_058";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_058";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_ws_default: i2s0_ws_default {
+		mux {
+			pins = "PAD_GPIO_059";
+			function = "I2S0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_059";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s0_ws_init: i2s0_ws_init {
+		mux {
+			pins = "PAD_GPIO_059";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_059";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s0_ws_sleep: i2s0_ws_sleep {
+		mux {
+			pins = "PAD_GPIO_059";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_059";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s17_di_default: i2s17_di_default {
+		mux {
+			pins = "PAD_GPIO_207";
+			function = "I2S17";
+		};
+		pinconf {
+			pins = "PAD_GPIO_207";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s17_di_init: i2s17_di_init {
+		mux {
+			pins = "PAD_GPIO_207";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_207";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s17_di_sleep: i2s17_di_sleep {
+		mux {
+			pins = "PAD_GPIO_207";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_207";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s17_sck_default: i2s17_sck_default {
+		mux {
+			pins = "PAD_GPIO_205";
+			function = "I2S17";
+		};
+		pinconf {
+			pins = "PAD_GPIO_205";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s17_sck_init: i2s17_sck_init {
+		mux {
+			pins = "PAD_GPIO_205";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_205";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s17_sck_sleep: i2s17_sck_sleep {
+		mux {
+			pins = "PAD_GPIO_205";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_205";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s17_ws_default: i2s17_ws_default {
+		mux {
+			pins = "PAD_GPIO_206";
+			function = "I2S17";
+		};
+		pinconf {
+			pins = "PAD_GPIO_206";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s17_ws_init: i2s17_ws_init {
+		mux {
+			pins = "PAD_GPIO_206";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_206";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s17_ws_sleep: i2s17_ws_sleep {
+		mux {
+			pins = "PAD_GPIO_206";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_206";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c2_scl_default: i3c2_scl_default {
+		mux {
+			pins = "PAD_GPIO_129";
+			function = "I3C2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_129";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c2_scl_init: i3c2_scl_init {
+		mux {
+			pins = "PAD_GPIO_129";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_129";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c2_scl_sleep: i3c2_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_129";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_129";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c2_sda_default: i3c2_sda_default {
+		mux {
+			pins = "PAD_GPIO_130";
+			function = "I3C2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_130";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c2_sda_init: i3c2_sda_init {
+		mux {
+			pins = "PAD_GPIO_130";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_130";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c2_sda_sleep: i3c2_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_130";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_130";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c3_scl_default: i3c3_scl_default {
+		mux {
+			pins = "PAD_GPIO_131";
+			function = "I3C3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_131";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c3_scl_init: i3c3_scl_init {
+		mux {
+			pins = "PAD_GPIO_131";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_131";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c3_scl_sleep: i3c3_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_131";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_131";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c3_sda_default: i3c3_sda_default {
+		mux {
+			pins = "PAD_GPIO_132";
+			function = "I3C3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_132";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c3_sda_init: i3c3_sda_init {
+		mux {
+			pins = "PAD_GPIO_132";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_132";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c3_sda_sleep: i3c3_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_132";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_132";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c5_scl_default: i3c5_scl_default {
+		mux {
+			pins = "PAD_GPIO_042";
+			function = "I3C5";
+		};
+		pinconf {
+			pins = "PAD_GPIO_042";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c5_scl_init: i3c5_scl_init {
+		mux {
+			pins = "PAD_GPIO_042";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_042";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c5_scl_sleep: i3c5_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_042";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_042";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c5_sda_default: i3c5_sda_default {
+		mux {
+			pins = "PAD_GPIO_043";
+			function = "I3C5";
+		};
+		pinconf {
+			pins = "PAD_GPIO_043";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c5_sda_init: i3c5_sda_init {
+		mux {
+			pins = "PAD_GPIO_043";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_043";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c5_sda_sleep: i3c5_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_043";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_043";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c7_scl_default: i3c7_scl_default {
+		mux {
+			pins = "PAD_GPIO_018";
+			function = "I3C7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_018";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c7_scl_init: i3c7_scl_init {
+		mux {
+			pins = "PAD_GPIO_018";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_018";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c7_scl_sleep: i3c7_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_018";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_018";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c7_sda_default: i3c7_sda_default {
+		mux {
+			pins = "PAD_GPIO_019";
+			function = "I3C7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_019";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i3c7_sda_init: i3c7_sda_init {
+		mux {
+			pins = "PAD_GPIO_019";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_019";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i3c7_sda_sleep: i3c7_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_019";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_019";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_di1_default: mi2s7_di1_default {
+		mux {
+			pins = "PAD_GPIO_084";
+			function = "MI2S7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_084";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	mi2s7_di1_init: mi2s7_di1_init {
+		mux {
+			pins = "PAD_GPIO_084";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_084";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_di1_sleep: mi2s7_di1_sleep {
+		mux {
+			pins = "PAD_GPIO_084";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_084";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_di2_default: mi2s7_di2_default {
+		mux {
+			pins = "PAD_GPIO_086";
+			function = "MI2S7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_086";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	mi2s7_di2_init: mi2s7_di2_init {
+		mux {
+			pins = "PAD_GPIO_086";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_086";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_di2_sleep: mi2s7_di2_sleep {
+		mux {
+			pins = "PAD_GPIO_086";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_086";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_do1_default: mi2s7_do1_default {
+		mux {
+			pins = "PAD_GPIO_085";
+			function = "MI2S7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_085";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	mi2s7_do1_init: mi2s7_do1_init {
+		mux {
+			pins = "PAD_GPIO_085";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_085";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_do1_sleep: mi2s7_do1_sleep {
+		mux {
+			pins = "PAD_GPIO_085";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_085";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_do2_default: mi2s7_do2_default {
+		mux {
+			pins = "PAD_GPIO_087";
+			function = "MI2S7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_087";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	mi2s7_do2_init: mi2s7_do2_init {
+		mux {
+			pins = "PAD_GPIO_087";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_087";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_do2_sleep: mi2s7_do2_sleep {
+		mux {
+			pins = "PAD_GPIO_087";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_087";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_sck_default: mi2s7_sck_default {
+		mux {
+			pins = "PAD_GPIO_082";
+			function = "MI2S7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_082";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	mi2s7_sck_init: mi2s7_sck_init {
+		mux {
+			pins = "PAD_GPIO_082";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_082";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_sck_sleep: mi2s7_sck_sleep {
+		mux {
+			pins = "PAD_GPIO_082";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_082";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_ws_default: mi2s7_ws_default {
+		mux {
+			pins = "PAD_GPIO_083";
+			function = "MI2S7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_083";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	mi2s7_ws_init: mi2s7_ws_init {
+		mux {
+			pins = "PAD_GPIO_083";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_083";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	mi2s7_ws_sleep: mi2s7_ws_sleep {
+		mux {
+			pins = "PAD_GPIO_083";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_083";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pcie2_clk_req_n_default: pcie2_clk_req_n_default {
+		mux {
+			pins = "PAD_GPIO_252";
+			function = "PCIE2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_252";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	pcie2_clk_req_n_init: pcie2_clk_req_n_init {
+		mux {
+			pins = "PAD_GPIO_252";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_252";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pcie2_clk_req_n_sleep: pcie2_clk_req_n_sleep {
+		mux {
+			pins = "PAD_GPIO_252";
+			function = "PCIE2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_252";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	pcie2_reset_n_default: pcie2_reset_n_default {
+		mux {
+			pins = "PAD_GPIO_253";
+			function = "PCIE2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_253";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	pcie2_reset_n_init: pcie2_reset_n_init {
+		mux {
+			pins = "PAD_GPIO_253";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_253";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pcie2_reset_n_sleep: pcie2_reset_n_sleep {
+		mux {
+			pins = "PAD_GPIO_253";
+			function = "PCIE2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_253";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm0_clk_default: pdm0_clk_default {
+		mux {
+			pins = "PAD_GPIO_088";
+			function = "PDM0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_088";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <7>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm0_clk_init: pdm0_clk_init {
+		mux {
+			pins = "PAD_GPIO_088";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_088";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm0_clk_sleep: pdm0_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_088";
+			function = "PDM3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_088";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm0_data_default: pdm0_data_default {
+		mux {
+			pins = "PAD_GPIO_089";
+			function = "PDM0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_089";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm0_data_init: pdm0_data_init {
+		mux {
+			pins = "PAD_GPIO_089";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_089";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm0_data_sleep: pdm0_data_sleep {
+		mux {
+			pins = "PAD_GPIO_089";
+			function = "PDM3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_089";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm1_clk_default: pdm1_clk_default {
+		mux {
+			pins = "PAD_GPIO_109";
+			function = "PDM1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_109";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <7>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm1_clk_init: pdm1_clk_init {
+		mux {
+			pins = "PAD_GPIO_109";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_109";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm1_clk_sleep: pdm1_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_109";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_109";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm1_data_default: pdm1_data_default {
+		mux {
+			pins = "PAD_GPIO_110";
+			function = "PDM1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_110";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm1_data_init: pdm1_data_init {
+		mux {
+			pins = "PAD_GPIO_110";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_110";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm1_data_sleep: pdm1_data_sleep {
+		mux {
+			pins = "PAD_GPIO_110";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_110";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm2_clk_default: pdm2_clk_default {
+		mux {
+			pins = "PAD_GPIO_111";
+			function = "PDM2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_111";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <7>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm2_clk_init: pdm2_clk_init {
+		mux {
+			pins = "PAD_GPIO_111";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_111";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm2_clk_sleep: pdm2_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_111";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_111";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm2_data_default: pdm2_data_default {
+		mux {
+			pins = "PAD_GPIO_112";
+			function = "PDM2";
+		};
+		pinconf {
+			pins = "PAD_GPIO_112";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+		};
+	};
+
+	pdm2_data_init: pdm2_data_init {
+		mux {
+			pins = "PAD_GPIO_112";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_112";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	pdm2_data_sleep: pdm2_data_sleep {
+		mux {
+			pins = "PAD_GPIO_112";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_112";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi6_mosi_init: spi6_mosi_init {
+		mux {
+			pins = "PAD_GPIO_168";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_168";
+			bias-pull-down;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+	spi6_mosi_default: spi6_mosi_default {
+		mux {
+			pins = "PAD_GPIO_168";
+			function = "SPI6";
+		};
+		pinconf {
+			pins = "PAD_GPIO_168";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			output-low;
+		};
+	};
+	spi6_mosi_sleep: spi6_mosi_sleep {
+		mux {
+			pins = "PAD_GPIO_168";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_168";
+			bias-pull-down;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	pwm0_init: pwm0_init {
+		mux {
+			pins = "PAD_GPIO_168";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_168";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+	pwm0_default: pwm0_default {
+		mux {
+			pins = "PAD_GPIO_168";
+			function = "PWM0";
+		};
+		pinconf {
+			pins = "PAD_GPIO_168";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+		};
+	};
+	pwm0_sleep: pwm0_sleep {
+		mux {
+			pins = "PAD_GPIO_168";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_168";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <3>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	rgmii_rxclk_default: rgmii_rxclk_default {
+		mux {
+			pins = "PAD_GPIO_264";
+			function = "RGMII";
+		};
+		pinconf {
+			pins = "PAD_GPIO_264";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	rgmii_rxclk_init: rgmii_rxclk_init {
+		mux {
+			pins = "PAD_GPIO_264";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_264";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	rgmii_rxclk_sleep: rgmii_rxclk_sleep {
+		mux {
+			pins = "PAD_GPIO_264";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_264";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	rgmii_rxdv_default: rgmii_rxdv_default {
+		mux {
+			pins = "PAD_GPIO_265";
+			function = "RGMII";
+		};
+		pinconf {
+			pins = "PAD_GPIO_265";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	rgmii_rxdv_init: rgmii_rxdv_init {
+		mux {
+			pins = "PAD_GPIO_265";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_265";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	rgmii_rxdv_sleep: rgmii_rxdv_sleep {
+		mux {
+			pins = "PAD_GPIO_265";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_265";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+
+	i2c7_scl_init: i2c7_scl_init {
+		mux {
+			pins = "PAD_GPIO_272";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_272";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+	i2c7_scl_default: i2c7_scl_default {
+		mux {
+			pins = "PAD_GPIO_272";
+			function = "I2C7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_272";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+		};
+	};
+	i2c7_scl_sleep: i2c7_scl_sleep {
+		mux {
+			pins = "PAD_GPIO_272";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_272";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	i2c7_sda_init: i2c7_sda_init {
+		mux {
+			pins = "PAD_GPIO_273";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_273";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+	i2c7_sda_default: i2c7_sda_default {
+		mux {
+			pins = "PAD_GPIO_273";
+			function = "I2C7";
+		};
+		pinconf {
+			pins = "PAD_GPIO_273";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+		};
+	};
+	i2c7_sda_sleep: i2c7_sda_sleep {
+		mux {
+			pins = "PAD_GPIO_273";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_273";
+			bias-disable;
+			drive-strength= <2>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	sdio_data2_default: sdio_data2_default {
+		mux {
+			pins = "PAD_GPIO_274";
+			function = "SDIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_274";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	sdio_data2_init: sdio_data2_init {
+		mux {
+			pins = "PAD_GPIO_274";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_274";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	sdio_data2_sleep: sdio_data2_sleep {
+		mux {
+			pins = "PAD_GPIO_274";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_274";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	sdio_data3_default: sdio_data3_default {
+		mux {
+			pins = "PAD_GPIO_275";
+			function = "SDIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_275";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	sdio_data3_init: sdio_data3_init {
+		mux {
+			pins = "PAD_GPIO_275";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_275";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	sdio_data3_sleep: sdio_data3_sleep {
+		mux {
+			pins = "PAD_GPIO_275";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_275";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi10_clk_default: spi10_clk_default {
+		mux {
+			pins = "PAD_GPIO_022";
+			function = "SPI10";
+		};
+		pinconf {
+			pins = "PAD_GPIO_022";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi10_clk_init: spi10_clk_init {
+		mux {
+			pins = "PAD_GPIO_022";
+			function = "SPI10";
+		};
+		pinconf {
+			pins = "PAD_GPIO_022";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi10_clk_sleep: spi10_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_022";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_022";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi10_miso_default: spi10_miso_default {
+		mux {
+			pins = "PAD_GPIO_024";
+			function = "SPI10";
+		};
+		pinconf {
+			pins = "PAD_GPIO_024";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi10_miso_init: spi10_miso_init {
+		mux {
+			pins = "PAD_GPIO_024";
+			function = "SPI10";
+		};
+		pinconf {
+			pins = "PAD_GPIO_024";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi10_miso_sleep: spi10_miso_sleep {
+		mux {
+			pins = "PAD_GPIO_024";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_024";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi10_mosi_default: spi10_mosi_default {
+		mux {
+			pins = "PAD_GPIO_023";
+			function = "SPI10";
+		};
+		pinconf {
+			pins = "PAD_GPIO_023";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi10_mosi_init: spi10_mosi_init {
+		mux {
+			pins = "PAD_GPIO_023";
+			function = "SPI10";
+		};
+		pinconf {
+			pins = "PAD_GPIO_023";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi10_mosi_sleep: spi10_mosi_sleep {
+		mux {
+			pins = "PAD_GPIO_023";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_023";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s3_sck_default: i2s3_sck_default {
+		mux {
+			pins = "PAD_GPIO_046";
+			function = "I2S3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_046";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s3_sck_init: i2s3_sck_init {
+		mux {
+			pins = "PAD_GPIO_046";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_046";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s3_sck_sleep: i2s3_sck_sleep {
+		mux {
+			pins = "PAD_GPIO_046";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_046";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi13_cs_n_default: spi13_cs_n_default {
+		mux {
+			pins = "PAD_GPIO_049";
+			function = "SPI13";
+		};
+		pinconf {
+			pins = "PAD_GPIO_049";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi13_cs_n_init: spi13_cs_n_init {
+		mux {
+			pins = "PAD_GPIO_049";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_049";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi13_cs_n_sleep: spi13_cs_n_sleep {
+		mux {
+			pins = "PAD_GPIO_049";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_049";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s3_di_default: i2s3_di_default {
+		mux {
+			pins = "PAD_GPIO_048";
+			function = "I2S3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_048";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s3_di_init: i2s3_di_init {
+		mux {
+			pins = "PAD_GPIO_048";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_048";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s3_di_sleep: i2s3_di_sleep {
+		mux {
+			pins = "PAD_GPIO_048";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_048";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s3_ws_default: i2s3_ws_default {
+		mux {
+			pins = "PAD_GPIO_047";
+			function = "I2S3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_047";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	i2s3_ws_init: i2s3_ws_init {
+		mux {
+			pins = "PAD_GPIO_047";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_047";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	i2s3_ws_sleep: i2s3_ws_sleep {
+		mux {
+			pins = "PAD_GPIO_047";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_047";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_clk_default: spi14_clk_default {
+		mux {
+			pins = "PAD_GPIO_050";
+			function = "SPI14";
+		};
+		pinconf {
+			pins = "PAD_GPIO_050";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi14_clk_init: spi14_clk_init {
+		mux {
+			pins = "PAD_GPIO_050";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_050";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_clk_sleep: spi14_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_050";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_050";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_cs_n_default: spi14_cs_n_default {
+		mux {
+			pins = "PAD_GPIO_053";
+			function = "SPI14";
+		};
+		pinconf {
+			pins = "PAD_GPIO_053";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi14_cs_n_init: spi14_cs_n_init {
+		mux {
+			pins = "PAD_GPIO_053";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_053";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_cs_n_sleep: spi14_cs_n_sleep {
+		mux {
+			pins = "PAD_GPIO_053";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_053";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_miso_default: spi14_miso_default {
+		mux {
+			pins = "PAD_GPIO_052";
+			function = "SPI14";
+		};
+		pinconf {
+			pins = "PAD_GPIO_052";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi14_miso_init: spi14_miso_init {
+		mux {
+			pins = "PAD_GPIO_052";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_052";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_miso_sleep: spi14_miso_sleep {
+		mux {
+			pins = "PAD_GPIO_052";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_052";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_mosi_default: spi14_mosi_default {
+		mux {
+			pins = "PAD_GPIO_051";
+			function = "SPI14";
+		};
+		pinconf {
+			pins = "PAD_GPIO_051";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi14_mosi_init: spi14_mosi_init {
+		mux {
+			pins = "PAD_GPIO_051";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_051";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi14_mosi_sleep: spi14_mosi_sleep {
+		mux {
+			pins = "PAD_GPIO_051";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_051";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi15_clk_default: spi15_clk_default {
+		mux {
+			pins = "PAD_GPIO_022";
+			function = "SPI15";
+		};
+		pinconf {
+			pins = "PAD_GPIO_022";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi15_clk_init: spi15_clk_init {
+		mux {
+			pins = "PAD_GPIO_022";
+			function = "SPI15";
+		};
+		pinconf {
+			pins = "PAD_GPIO_022";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi15_clk_sleep: spi15_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_022";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_022";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi15_cs0_n_default: spi15_cs0_n_default {
+		mux {
+			pins = "PAD_GPIO_025";
+			function = "GPIO";
+		};
+			pinconf {
+			pins = "PAD_GPIO_025";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			output-high;
+			};
+	};
+
+	spi15_cs0_n_init: spi15_cs0_n_init {
+		mux {
+			pins = "PAD_GPIO_025";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_025";
+			bias-disable;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+			};
+	};
+
+	spi15_cs0_n_sleep: spi15_cs0_n_sleep {
+		mux {
+			pins = "PAD_GPIO_025";
+			function = "GPIO";
+		};
+			pinconf {
+			pins = "PAD_GPIO_025";
+			bias-pull-up;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+
+	spi15_miso_default: spi15_miso_default {
+		mux {
+			pins = "PAD_GPIO_024";
+			function = "SPI15";
+		};
+		pinconf {
+			pins = "PAD_GPIO_024";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi15_miso_init: spi15_miso_init {
+		mux {
+			pins = "PAD_GPIO_024";
+			function = "SPI15";
+		};
+		pinconf {
+			pins = "PAD_GPIO_024";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi15_miso_sleep: spi15_miso_sleep {
+		mux {
+			pins = "PAD_GPIO_024";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_024";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi15_mosi_default: spi15_mosi_default {
+		mux {
+			pins = "PAD_GPIO_023";
+			function = "SPI15";
+		};
+		pinconf {
+			pins = "PAD_GPIO_023";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi15_mosi_init: spi15_mosi_init {
+		mux {
+			pins = "PAD_GPIO_023";
+			function = "SPI15";
+		};
+		pinconf {
+			pins = "PAD_GPIO_023";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi15_mosi_sleep: spi15_mosi_sleep {
+		mux {
+			pins = "PAD_GPIO_023";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_023";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	fingerprint_reset_high: fingerprint_reset_high {
+		mux {
+			pins = "PAD_GPIO_194";
+			function = "GPIO";
+		};
+		config {
+			pins = "PAD_GPIO_194";
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+	/* FP_RESET_LOW */
+	fingerprint_reset_low: fingerprint_reset_low {
+		mux {
+			pins = "PAD_GPIO_194";
+			function = "GPIO";
+		};
+		config {
+			pins = "PAD_GPIO_194";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+	/* FP_INT_N */
+	fingerprint_irq_default: fingerprint_irq_default {
+		mux {
+			pins = "PAD_GPIO_36";
+			function = "GPIO";
+		};
+		config {
+			pins = "PAD_GPIO_36";
+			drive-strength = <2>;
+			bias-pull-down;
+			input-enable;
+		};
+	};
+
+	spi1_clk_default: spi1_clk_default {
+		mux {
+			pins = "PAD_GPIO_139";
+			function = "SPI1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_139";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi1_clk_init: spi1_clk_init {
+		mux {
+			pins = "PAD_GPIO_139";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_139";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_clk_sleep: spi1_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_139";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_139";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_cs_n_default: spi1_cs_n_default {
+		mux {
+			pins = "PAD_GPIO_142";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_142";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-high;
+		};
+	};
+
+	spi1_cs_n_init: spi1_cs_n_init {
+		mux {
+			pins = "PAD_GPIO_142";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_142";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_cs_n_sleep: spi1_cs_n_sleep {
+		mux {
+			pins = "PAD_GPIO_142";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_142";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_miso_default: spi1_miso_default {
+		mux {
+			pins = "PAD_GPIO_141";
+			function = "SPI1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_141";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi1_miso_init: spi1_miso_init {
+		mux {
+			pins = "PAD_GPIO_141";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_141";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_miso_sleep: spi1_miso_sleep {
+		mux {
+			pins = "PAD_GPIO_141";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_141";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_mosi_default: spi1_mosi_default {
+		mux {
+			pins = "PAD_GPIO_140";
+			function = "SPI1";
+		};
+		pinconf {
+			pins = "PAD_GPIO_140";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi1_mosi_init: spi1_mosi_init {
+		mux {
+			pins = "PAD_GPIO_140";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_140";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi1_mosi_sleep: spi1_mosi_sleep {
+		mux {
+			pins = "PAD_GPIO_140";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_140";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_clk_default: spi3_clk_default {
+		mux {
+			pins = "PAD_GPIO_143";
+			function = "SPI3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_143";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi3_clk_init: spi3_clk_init {
+		mux {
+			pins = "PAD_GPIO_143";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_143";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_clk_sleep: spi3_clk_sleep {
+		mux {
+			pins = "PAD_GPIO_143";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_143";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_cs_n_default: spi3_cs_n_default {
+		mux {
+			pins = "PAD_GPIO_146";
+			function = "SPI3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_146";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi3_cs_n_init: spi3_cs_n_init {
+		mux {
+			pins = "PAD_GPIO_146";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_146";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_cs_n_sleep: spi3_cs_n_sleep {
+		mux {
+			pins = "PAD_GPIO_146";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_146";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_miso_default: spi3_miso_default {
+		mux {
+			pins = "PAD_GPIO_145";
+			function = "SPI3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_145";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi3_miso_init: spi3_miso_init {
+		mux {
+			pins = "PAD_GPIO_145";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_145";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_miso_sleep: spi3_miso_sleep {
+		mux {
+			pins = "PAD_GPIO_145";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_145";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_mosi_default: spi3_mosi_default {
+		mux {
+			pins = "PAD_GPIO_144";
+			function = "SPI3";
+		};
+		pinconf {
+			pins = "PAD_GPIO_144";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	spi3_mosi_init: spi3_mosi_init {
+		mux {
+			pins = "PAD_GPIO_144";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_144";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	spi3_mosi_sleep: spi3_mosi_sleep {
+		mux {
+			pins = "PAD_GPIO_144";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_144";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	sys_status_default: sys_status_default {
+		mux {
+			pins = "PAD_GPIO_031";
+			function = "SYS_STATUS";
+		};
+		pinconf {
+			pins = "PAD_GPIO_031";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	sys_status_init: sys_status_init {
+		mux {
+			pins = "PAD_GPIO_031";
+			function = "SYS_STATUS";
+		};
+		pinconf {
+			pins = "PAD_GPIO_031";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	sys_status_sleep: sys_status_sleep {
+		mux {
+			pins = "PAD_GPIO_031";
+			function = "SYS_STATUS";
+		};
+		pinconf {
+			pins = "PAD_GPIO_031";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart0_4_cts_default: uart0_4_cts_default {
+		mux {
+			pins = "PAD_GPIO_153";
+			function = "UART0_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_153";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart0_4_cts_init: uart0_4_cts_init {
+		mux {
+			pins = "PAD_GPIO_153";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_153";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_cts_sleep: uart0_4_cts_sleep {
+		mux {
+			pins = "PAD_GPIO_153";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_153";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_rts_default: uart0_4_rts_default {
+		mux {
+			pins = "PAD_GPIO_154";
+			function = "UART0_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_154";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart0_4_rts_init: uart0_4_rts_init {
+		mux {
+			pins = "PAD_GPIO_154";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_154";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_rts_sleep: uart0_4_rts_sleep {
+		mux {
+			pins = "PAD_GPIO_154";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_154";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_rxd_default: uart0_4_rxd_default {
+		mux {
+			pins = "PAD_GPIO_152";
+			function = "UART0_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_152";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart0_4_rxd_init: uart0_4_rxd_init {
+		mux {
+			pins = "PAD_GPIO_152";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_152";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_rxd_sleep: uart0_4_rxd_sleep {
+		mux {
+			pins = "PAD_GPIO_152";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_152";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_txd_default: uart0_4_txd_default {
+		mux {
+			pins = "PAD_GPIO_151";
+			function = "UART0_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_151";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart0_4_txd_init: uart0_4_txd_init {
+		mux {
+			pins = "PAD_GPIO_151";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_151";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart0_4_txd_sleep: uart0_4_txd_sleep {
+		mux {
+			pins = "PAD_GPIO_151";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_151";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart8_4_rxd_default: uart8_4_rxd_default {
+		mux {
+			pins = "PAD_GPIO_098";
+			function = "UART8_4_RXD";
+		};
+		pinconf {
+			pins = "PAD_GPIO_098";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart8_4_rxd_init: uart8_4_rxd_init {
+		mux {
+			pins = "PAD_GPIO_098";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_098";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart8_4_rxd_sleep: uart8_4_rxd_sleep {
+		mux {
+			pins = "PAD_GPIO_098";
+			function = "UART8_4_RXD";
+		};
+		pinconf {
+			pins = "PAD_GPIO_098";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart8_4_txd_default: uart8_4_txd_default {
+		mux {
+			pins = "PAD_GPIO_097";
+			function = "UART8_4_TXD";
+		};
+		pinconf {
+			pins = "PAD_GPIO_097";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart8_4_txd_init: uart8_4_txd_init {
+		mux {
+			pins = "PAD_GPIO_097";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_097";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart8_4_txd_sleep: uart8_4_txd_sleep {
+		mux {
+			pins = "PAD_GPIO_097";
+			function = "UART8_4_TXD";
+		};
+		pinconf {
+			pins = "PAD_GPIO_097";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <2>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart9_4_rxd_default: uart9_4_rxd_default {
+		mux {
+			pins = "PAD_GPIO_055";
+			function = "UART9_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_055";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart9_4_rxd_init: uart9_4_rxd_init {
+		mux {
+			pins = "PAD_GPIO_055";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_055";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart9_4_rxd_sleep: uart9_4_rxd_sleep {
+		mux {
+			pins = "PAD_GPIO_055";
+			function = "UART9_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_055";
+			bias-pull-up;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart9_4_txd_default: uart9_4_txd_default {
+		mux {
+			pins = "PAD_GPIO_054";
+			function = "UART9_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_054";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	uart9_4_txd_init: uart9_4_txd_init {
+		mux {
+			pins = "PAD_GPIO_054";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_054";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+
+	uart9_4_txd_sleep: uart9_4_txd_sleep {
+		mux {
+			pins = "PAD_GPIO_054";
+			function = "UART9_4";
+		};
+		pinconf {
+			pins = "PAD_GPIO_054";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+		};
+	};
+
+	otg_en_init: otg_en_init {
+			mux {
+					pins = "PAD_GPIO_255";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_255";
+					bias-disable;
+					drive-strength= <2>;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					output-low;
+			};
+	};
+	otg_en_default: otg_en_default {
+			mux {
+					pins = "PAD_GPIO_255";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_255";
+					bias-disable;
+					drive-strength= <2>;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					output-low;
+			};
+	};
+	otg_en_sleep: otg_en_sleep {
+			mux {
+					pins = "PAD_GPIO_255";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_255";
+					bias-pull-down;
+					drive-strength= <2>;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					input-enable;
+			};
+	};
+	otg_boost_en_init: otg_boost_en_init {
+		mux {
+				pins = "PAD_GPIO_257";
+				function = "GPIO";
+				};
+		pinconf {
+				pins = "PAD_GPIO_257";
+				bias-disable;
+				drive-strength= <2>;
+				slew-rate= <0>;
+				input-schmitt-disable;
+				output-low;
+		};
+	};
+	otg_boost_en_default: otg_boost_en_default {
+			mux {
+					pins = "PAD_GPIO_257";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_257";
+					bias-disable;
+					drive-strength= <2>;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					output-low;
+			};
+	};
+	otg_boost_en_sleep: otg_boost_en_sleep {
+			mux {
+					pins = "PAD_GPIO_257";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_257";
+					bias-disable;
+					drive-strength= <2>;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					input-enable;
+			};
+	};
+
+	ntag_int_default: ntag_int_default {
+			mux {
+					pins = "PAD_GPIO_100";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_100";
+					drive-strength = <2>;
+					bias-pull-up;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					input-enable;
+			};
+	};
+	ntag_int_suspend: ntag_int_suspend {
+			mux {
+					pins = "PAD_GPIO_100";
+					function = "GPIO";
+					};
+			pinconf {
+					pins = "PAD_GPIO_100";
+					drive-strength = <2>;
+					bias-pull-up;
+					slew-rate= <0>;
+					input-schmitt-disable;
+					input-enable;
+			};
+	};
+	i2c15_scl_init: i2c15_scl_init {
+		mux {
+				pins = "PAD_GPIO_258";
+				function = "GPIO";
+				};
+		pinconf {
+				pins = "PAD_GPIO_258";
+				bias-disable;
+				drive-strength= <2>;
+				input-enable;
+		};
+	};
+	i2c15_scl_default: i2c15_scl_default {
+		mux {
+				pins = "PAD_GPIO_258";
+				function = "I2C15";
+				};
+		pinconf {
+				pins = "PAD_GPIO_258";
+				bias-disable;
+				drive-strength= <2>;
+		};
+	};
+	i2c15_scl_sleep: i2c15_scl_sleep {
+		mux {
+				pins = "PAD_GPIO_258";
+				function = "GPIO";
+				};
+		pinconf {
+				pins = "PAD_GPIO_258";
+				bias-disable;
+				drive-strength= <2>;
+				input-enable;
+		};
+	};
+	i2c15_sda_init: i2c15_sda_init {
+		mux {
+				pins = "PAD_GPIO_259";
+				function = "GPIO";
+				};
+		pinconf {
+				pins = "PAD_GPIO_259";
+				bias-disable;
+				drive-strength= <2>;
+				input-enable;
+		};
+	};
+	i2c15_sda_default: i2c15_sda_default {
+		mux {
+				pins = "PAD_GPIO_259";
+				function = "I2C15";
+				};
+		pinconf {
+				pins = "PAD_GPIO_259";
+				bias-disable;
+				drive-strength= <2>;
+		};
+	};
+	i2c15_sda_sleep: i2c15_sda_sleep {
+		mux {
+				pins = "PAD_GPIO_259";
+				function = "GPIO";
+				};
+		pinconf {
+				pins = "PAD_GPIO_259";
+				bias-disable;
+				drive-strength= <2>;
+				input-enable;
+		};
+	};
+
+	xiaomi_keyboard_sleep_default: xiaomi_keyboard_sleep_default {
+		mux {
+			pins = "PAD_GPIO_174";
+			function = "GPIO";
+		};
+		pinconf  {
+			pins = "PAD_GPIO_174";
+			drive-strength = <2>;
+			bias-pull-down;
+		};
+	};
+	xiaomi_keyboard_default:xiaomi_keyboard_default {
+		mux {
+			pins = "PAD_GPIO_269", "PAD_GPIO_065";
+			function = "GPIO";
+		};
+		pinconf  {
+			pins = "PAD_GPIO_269", "PAD_GPIO_065";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+	xiaomi_keyboard_status_default: xiaomi_keyboard_status_default {
+		mux {
+			pins = "PAD_GPIO_065";
+			function = "GPIO";
+		};
+		pinconf  {
+			pins = "PAD_GPIO_065";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+}; /* pinctrl-configs */

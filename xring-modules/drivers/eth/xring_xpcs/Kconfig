@@ -1,0 +1,4 @@
+config XRING_XPCS
+        tristate "X-Ring DesignWare XPCS support"
+        help
+          Enable support for Synopsys DesignWare XPCS.

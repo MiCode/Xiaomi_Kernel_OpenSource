@@ -1,0 +1,10 @@
+config XRING_XGMAC
+        tristate "X-Ring DesignWare xgmac controller support"
+        help
+          Enable support for Synopsys DesignWare xgmac controller.
+
+config XRING_XGMAC_2G5_XGMII_MODE
+        bool "X-Ring DesignWare xgmac controller 2.5G XGMII mode"
+        depends on XRING_XGMAC
+        help
+          Enable support for Synopsys DesignWare xgmac controller 2.5G XGMII mode.

@@ -1,0 +1,136 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ *
+ */
+
+&soc_bus{
+    ub_trace: unifybus_trace{
+        compatible = "xring_o3,ub_trace";
+        reg = <0x00 0xDF42C000 0x00 0x0800>,
+              <0x00 0xDF4AC000 0x00 0x0800>,
+              <0x00 0xDF52C000 0x00 0x0800>,
+              <0x00 0xDF5AC000 0x00 0x0800>,
+              <0x00 0xDF62C000 0x00 0x0800>;
+        reg-names = "ub_trace0", "ub_trace1", "ub_trace2", "ub_trace3", "ub_trace4";
+        interrupts = <GIC_SPI 787 IRQ_TYPE_LEVEL_HIGH>;
+        memory-region = <&perf>;
+
+        /* peri_pctrl_reg sysmem23_ctrl sysmem01_ctrl debug_sys_ao_tsgen */
+        ub_trace_cfg_reg = <0xDE840000 0xDF534000 0xDF434000 0xDFA80000>;
+        ub_trace_cfg_reg_size = <0x10000 0x4000 0x4000 0x1000>;
+
+        ub_trace_reg = <0x3800 0x3804 0x3808 0x31b0 0x0138 0x0144 0x010c 0x0110 0x0114 0x0118 0x0104 0x0108
+                        0x011c 0x0124 0x0080 0x0088 0x008c 0x0060 0x13a8 0x0100 0x3118 0x3134 0x3120 0x312c 0x3130>;
+
+        tracker0_filter0 = <0x200
+                            0x204
+                            0x208
+                            0x20c
+                            0x210
+                            0x214
+                            0x218
+                            0x21c
+                            0x220
+                            0x224
+                            0x228
+                            0x22c
+                            0x230
+                            0x234
+                            0x238
+                            0x23c
+                            0x240
+                            0x244
+                            0x248
+                            0x24c
+                            0x250
+                            0x254
+                            0x258
+                            0x25c
+                            0x260
+                            0x264>;
+
+        tracker0_filter1 = <0x268
+                            0x26c
+                            0x270
+                            0x274
+                            0x278
+                            0x27c
+                            0x280
+                            0x284
+                            0x288
+                            0x28c
+                            0x290
+                            0x294
+                            0x298
+                            0x29c
+                            0x2a0
+                            0x2a4
+                            0x2a8
+                            0x2ac
+                            0x2b0
+                            0x2b4
+                            0x2b8
+                            0x2bc
+                            0x2c0
+                            0x2c4
+                            0x2c8
+                            0x2cc>;
+
+        tracker0_filter2 = <0x2d0
+                            0x2d4
+                            0x2d8
+                            0x2dc
+                            0x2e0
+                            0x2e4
+                            0x2e8
+                            0x2ec
+                            0x2f0
+                            0x2f4
+                            0x2f8
+                            0x2fc
+                            0x300
+                            0x304
+                            0x308
+                            0x30c
+                            0x310
+                            0x314
+                            0x318
+                            0x31c
+                            0x320
+                            0x324
+                            0x328
+                            0x32c
+                            0x330
+                            0x334>;
+
+        tracker0_filter3 = <0x338
+                            0x33c
+                            0x340
+                            0x344
+                            0x348
+                            0x34c
+                            0x350
+                            0x354
+                            0x358
+                            0x35c
+                            0x360
+                            0x364
+                            0x368
+                            0x36c
+                            0x370
+                            0x374
+                            0x378
+                            0x37c
+                            0x380
+                            0x384
+                            0x388
+                            0x38c
+                            0x390
+                            0x394
+                            0x398
+                            0x39c>;
+
+        status = "okay";
+    };
+ };

@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Sys PM specification for X-Ring Franklin
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+
+/ {
+	x_sys_pm: x_sys_pm {
+		compatible = "xring,x_sys_pm";
+		xring,wksrc = <1>;
+		xring,ultra_low_power = <0>;
+		reg-ref = <&gic>;
+	};
+};

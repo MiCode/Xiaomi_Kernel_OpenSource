@@ -1,0 +1,118 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2024 XiaoMi
+ *
+ */
+
+&soc_bus {
+    xring_vpu_venc: venc0@D5400000 {
+        status = "disabled";
+
+        compatible = "xring,vpu-enc";
+        cell-index = <0>;
+
+        media2_subsys-supply = <&media2_subsys>;
+        venc_subsys-supply = <&venc_subsys>;
+        power-levels-array = "venc_subsys", "media2_subsys";
+        power-runtime-enable = "enable";
+        power-always-on = "disable";
+
+        tbu = "venc_smmu_tbu";
+        iommus = <&media2_smmu 0x2 0x9 0x0>;
+        smmu_stage1_stage2;
+
+        clocks = <&xr_clk XR_CLK_VENC_CORE>;
+        clock-names = "clk_venc_core";
+        work-rate = <334233600>;
+        default-rate = <26112000>;
+        low-temp-rate = <1190400000>;
+        clk-rate = <167116800 334233600 729600000 1190400000>;
+        pixel-level = <124416000 290304000 622080000 912384000>;
+
+        reg = <0x0 0xD5400000 0x0 0x80000>;
+        reg-names = "vpu_enc0";
+
+        io-offset = <0x0>;
+        io-size = <4>;
+
+        interrupts = <GIC_SPI 280 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 161 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "venc_irq", "venc_tc_irq";
+
+        tpc-base = <0xd5410000>;
+        tpc-size = <0x160>;
+
+        noc-base = <0xd5408000>;
+        noc-size = <0x50>;
+
+        moduletype-property = <0>;
+        main-offset = /bits/ 16 <0x1000>;
+        dec400-offset = /bits/ 16 <0xFFFF>;
+        l2cache-offset = /bits/ 16 <0xFFFF>;
+        mmu-offset = /bits/ 16 <0xFFFF 0xFFFF>;
+        axife-offset = /bits/ 16 <0x2000 0x3000>;
+        efbc-offset = /bits/ 16 <0x1c00>;
+        slice-offset = /bits/ 16 <0x100>;
+        iova-info {
+            iova-reserve= /bits/ 64 <0x0 0x100000000>;
+        };
+    };
+
+    xring_vpu_vdec: vdec0@D1C00000 {
+        status = "disabled";
+
+        compatible = "xring,vpu-dec";
+        cell-index = <0>;
+
+        media1_subsys-supply = <&media1_subsys>;
+        vdec_subsys-supply = <&vdec_subsys>;
+        power-levels-array = "vdec_subsys", "media1_subsys";
+        power-runtime-enable = "enable";
+        power-always-on = "disable";
+
+        tbu = "vdec_smmu_tbu";
+        iommus = <&media1_smmu 0x2 0x1 0x0>;
+        smmu_stage1_stage2;
+
+        clocks = <&xr_clk XR_CLK_VDEC_CORE>;
+        clock-names = "clk_vdec_core";
+        work-rate = <238740000>;
+        default-rate = <104448000>;
+        low-temp-rate = <595200000>;
+        clk-rate = <139264000 238740000 595200000 960000000>;
+        pixel-level = <165888000 290304000 746496000 912384000>;
+        sec-pixel-level = <82944000 145152000 373248000 456192000>;
+
+        //same with enum XRingDecFormat
+        //each idx means normalized, jpeg, heif, avc, hevc, vp9, av1, vvc bitrate
+        bitrate = <480 0 0 480 480 240 190 240>;
+        sec-bitrate = <480 0 0 240 240 120 95 120>;
+
+        reg = <0x0 0xD1C00000 0x0 0x80000>;
+        reg-names = "vpu_dec0";
+
+        interrupts = <GIC_SPI 211 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 224 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "vdec_irq", "vdec_tc_irq";
+
+        vcmd-offset = <0x0>;
+        vcmd-size = /bits/ 16 <0x78>;
+
+        axife-offset = <0x400>;
+        axife-size = /bits/ 16 <0x100>;
+
+        main-offset = <0x800>;
+        main-size = /bits/ 16 <0xC00>;
+        iova-info {
+            iova-reserve = /bits/ 64 <0x200000000 0x200000000>;
+        };
+    };
+
+    xring_vpu_andorid_drm: android-drm@0xFFFFFFFF {
+        compatible = "xring,vpu-drm";
+        tbu = "vdec_smmu_tbu";
+        iommus = <&media1_smmu 0x2a 0x1 0x0>;
+        smmu_stage1_stage2;
+        iova-info {
+            iova-reserve = /bits/ 64 <0x0 0x200000000>;
+        };
+    };
+};

@@ -1,0 +1,4 @@
+obj-$(CONFIG_XRING_SPI) := xr_spi_mmio.o
+xr_spi_mmio-y := spi-xr-mmio.o spi-dw-core.o spi-dw-dma.o
+xr_spi_mmio-$(CONFIG_SPI_DW_APB) += spi-xr-core.o spi-xr-dma.o
+xr_spi_mmio-$(CONFIG_SPI_DWC_SSI) += spi-dw-idma.o

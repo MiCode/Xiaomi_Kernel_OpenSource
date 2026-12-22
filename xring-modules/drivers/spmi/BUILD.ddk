@@ -1,0 +1,26 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr-spmi-controller",
+    out = "xr-spmi-controller.ko",
+    srcs = glob(["*.c", "*.h"]),
+    kconfig = "Kconfig",
+
+    conditional_srcs = {
+        "CONFIG_XRING_SPMI_O3": {
+            True: [
+                "xring_o3/spmi_controller.c",
+                "xring_o3/spmi_controller.h",
+            ],
+        },
+        "CONFIG_XRING_SPMI_O1": {
+            True: [
+                "xring_o1/spmi_controller.c",
+                "xring_o1/spmi_controller.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

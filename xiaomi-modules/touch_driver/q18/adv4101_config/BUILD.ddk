@@ -1,0 +1,19 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "adv4101_config",
+    srcs = glob(["*.c", "*.h"]),
+    hdrs = glob(["*.h"]),
+    includes = ["."],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_mca_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/display/dpu:xring-drm",
+        "//xiaomi-modules/vendor_stability_common/stability:mqs_device",
+        "//xring-modules/mca_common/driver/mca:mca_business_charger_comp",
+        "//xiaomi-modules/hwid:hwid",
+        "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+    ],
+)

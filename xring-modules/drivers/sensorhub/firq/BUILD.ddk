@@ -1,0 +1,24 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_firq",
+    srcs = [ "firq_define.h" ],
+    copts = [ ],
+    kconfig = "Kconfig.618",
+    conditional_srcs = {
+        "CONFIG_XRING_FIRQ_V2": {
+            True: [
+                "firq_v2/firq.c",
+                "firq_v2/firq_common.c",
+                "firq_v2/firq_private.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+    ],
+)

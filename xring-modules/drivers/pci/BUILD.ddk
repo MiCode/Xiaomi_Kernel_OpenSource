@@ -1,0 +1,20 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "pcie_xring",
+    srcs = glob(["xring_o3/*.c", "xring_o3/*.h"]),
+    copts = ["-I$(GENDIR)/../xring-modules/drivers/pci/xring_o3"],
+    kconfig = "Kconfig",
+	module_deps = [
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    hdrs = [ "pcie-xring-interface.h",
+             "xring_o3/pcie-xring.h",
+             "xring_o3/pcie-xring-platform-f3.h",
+             "xring_o3/dwc_c20mpsr_phy_x1_ns_pcs_raw_ext_rom.h" ],
+    includes = [ "." ],
+)

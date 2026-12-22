@@ -1,0 +1,43 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_ipc",
+    srcs = [
+        "xr_ipc_main.c",
+        "xr_ipc_main.h",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig",
+
+    conditional_srcs = {
+        "CONFIG_XRING_IPC": {
+            True: ["ipc_driver/xr_ipc_controller.c",
+                   "ipc_driver/xr_ipc_core.c",
+                   "ipc_driver/xr_ipc_rproc.c",
+                   "ipc_driver/xr_mbox.h",
+                   "xr_ipc_main.h",
+            ],
+        },
+        "CONFIG_XRING_IPC_PROT": {
+            True: ["ipc_prot/xr_ipc_prot.c",
+                    "xr_ipc_main.h",
+            ],
+        },
+        "CONFIG_XRING_IPC_HOOK": {
+            True: ["ipc_driver/xr_ipc_trace_hook.c",
+            "ipc_driver/xr_mbox.h",
+            "ipc_driver/xr_ipc_trace_hook.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    includes = [ "." ],
+    module_deps = [ "//xring-modules/secure/securelib:securelib" ],
+)
+

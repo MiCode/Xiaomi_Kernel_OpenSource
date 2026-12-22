@@ -1,0 +1,82 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * L3 devfreq specification for X-Ring O3
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ * Yanaoyang <yanaoyang@xiaomi.com>
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+#include "xring_o3_vote_mng.dtsi"
+
+/ {
+	l3_devfreq {
+		compatible = "xring,l3_devfreq";
+		operating-points-v2 = <&l3_opp_table>;
+		status = "okay";
+
+		l3_dev_id = <3>;
+
+		vote-mngs = <&m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH3>;
+		dmd-channel = <0>;
+		max-channel = <2>;
+	};
+
+	l3_opp_table: l3-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		opp-0 {
+			opp-hz = /bits/ 64 <417792000>;
+		};
+
+		opp-1 {
+			opp-hz = /bits/ 64 <557056000>;
+		};
+
+		opp-2 {
+			opp-hz = /bits/ 64 <691200000>;
+		};
+
+		opp-3 {
+			opp-hz = /bits/ 64 <816000000>;
+		};
+
+		opp-4 {
+			opp-hz = /bits/ 64 <940800000>;
+		};
+
+		opp-5 {
+			opp-hz = /bits/ 64 <1075200000>;
+		};
+
+		opp-6 {
+			opp-hz = /bits/ 64 <1248000000>;
+		};
+
+		opp-7 {
+			opp-hz = /bits/ 64 <1420800000>;
+		};
+
+		opp-8 {
+			opp-hz = /bits/ 64 <1593600000>;
+		};
+
+		opp-9 {
+			opp-hz = /bits/ 64 <1718400000>;
+		};
+
+		opp-10 {
+			opp-hz = /bits/ 64 <1852800000>;
+		};
+
+		opp-11 {
+			opp-hz = /bits/ 64 <1996800000>;
+		};
+
+		opp-12 {
+			opp-hz = /bits/ 64 <2140800000>;
+		};
+	};
+};

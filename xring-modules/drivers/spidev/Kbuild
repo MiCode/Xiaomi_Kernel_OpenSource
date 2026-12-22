@@ -1,0 +1,2 @@
+obj-$(CONFIG_XRING_SPI_TEST) := spidev.o
+obj-$(CONFIG_XRING_SPI_DEV) := spidev.o

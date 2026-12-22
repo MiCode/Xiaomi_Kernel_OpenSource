@@ -1,0 +1,115 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "hpc_mbox",
+    out = "hpc-mbox.ko",
+    srcs = [
+        "hpc_mbox.c",
+    ],
+)
+xring_ddk_module(
+    name = "hpc_boot",
+    out = "hpc-boot.ko",
+    srcs = [
+        "hrp/hpc_boot.c",
+        "hrp/hpc_cdev.c",
+        "hrp/hpc_boot_notify.c",
+        "hrp/hpc_boot_export.c",
+        "hrp/hpc_atf.c",
+        "hrp/hpc_mdr.c",
+        "hrp/hpc_mem.c",
+        "hrp/hpc_partid.c",
+        "hrp/hpc_internal.h",
+        "hrp/hpc_partid.h",
+    ],
+    kconfig = "hrp/Kconfig618",
+    conditional_srcs = {
+        "CONFIG_XRING_HPC_MITEE_IF_ENABLE": {
+            True: ["hrp/hpc_tee_ca.c", "hrp/hpc_tee_ca.h"],
+        },
+        "CONFIG_XRING_HPC_AOC_ENABLE": {
+            True: ["hrp/hpc_ipc_external.c"],
+        },
+    },
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/hpc/o3:hpc_mbox",
+        "//xring-modules/drivers/tee:mitee",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/xr_mem/slc:xring_slc",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+        "//xring-modules/drivers/ipc:xr_ipc",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/thermal:xring_thermal",
+        "//xring-modules/drivers/hwspinlock:xr_hwspinlock",
+    ],
+)
+xring_ddk_module(
+    name = "hpc_rpc",
+    out = "hpc-rpc.ko",
+    srcs = [
+        "hrp/hpc_rpc.c",
+        "hrp/hpc_internal.h",
+    ],
+    kconfig = "hrp/Kconfig618",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/hpc/o3:hpc_mbox",
+        "//xring-modules/drivers/hpc/o3:hpc_boot",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+    ],
+)
+xring_ddk_module(
+    name = "hpc_xrp_boot",
+    out = "hpc-xrp-boot.ko",
+    srcs = [
+        "xrp/xrp_boot.c",
+        "xrp/xrp_atf.c",
+        "xrp/xrp_heap_map.c",
+        "xrp/xrp_internal.h",
+        "xrp/xrp_hw.h",
+        "xrp/xrp_kernel_defs.h",
+    ],
+    copts = [
+        "-Wno-missing-prototypes",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/hpc/o3:hpc_xrp_task",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+    ],
+)
+xring_ddk_module(
+    name = "hpc_xrp_task",
+    out = "hpc-xrp-task.ko",
+    srcs = [
+        "xrp/xrp_task.c",
+        "xrp/xrp_mdr.c",
+        "xrp/xrp_heap_map.c",
+        "xrp/xrp_internal.h",
+        "xrp/xrp_hw.h",
+        "xrp/xrp_kernel_defs.h",
+    ],
+    copts = [
+        "-Wno-missing-prototypes",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/hpc/o3:hpc_mbox",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/thermal:xring_thermal",
+    ],
+)

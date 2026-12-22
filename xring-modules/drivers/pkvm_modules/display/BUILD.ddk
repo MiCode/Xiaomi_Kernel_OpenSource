@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0
+
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_pkvm_display",
+    srcs = [
+        "display.c",
+        "display.h",
+    ],
+    includes = [],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/pkvm_modules/display/hyp:hyp",
+    ],
+)

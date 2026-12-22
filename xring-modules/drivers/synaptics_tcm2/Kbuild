@@ -1,0 +1,14 @@
+obj-$(CONFIG_XR_TOUCHSCREEN_SYNA_TCM2) := xr_synaptics_tcm2.o
+xr_synaptics_tcm2-y := syna_tcm2.o \
+		tcm/synaptics_touchcom_core_v1.o \
+		tcm/synaptics_touchcom_core_v2.o \
+		tcm/synaptics_touchcom_func_base.o \
+		tcm/synaptics_touchcom_func_touch.o \
+		tcm/synaptics_touchcom_func_reflash.o \
+		tcm/synaptics_touchcom_func_romboot.o \
+		syna_tcm2_platform_spi.o \
+		syna_tcm2_sysfs.o \
+		syna_tcm2_testing.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/synaptics_tcm2/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/synaptics_tcm2/tcm

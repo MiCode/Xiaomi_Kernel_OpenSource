@@ -1,0 +1,297 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2023 XiaoMi
+ *
+ */
+#include <dt-bindings/spmi/spmi.h>
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+#include <dt-bindings/input/linux-event-codes.h>
+#include <dt-bindings/xring/platform-specific/pmic/pmic_vbd_def.h>
+#include <dt-bindings/xring/platform-specific/pmic/pmic_irq_def.h>
+#include <dt-bindings/xring/platform-specific/pmic/pmic_key_def.h>
+
+#define TOP_REG_BASE_ADDR 0
+
+&soc_bus {
+	xring_spmi: spmi@CF038000 {
+		compatible = "xring,spmi-controller";
+		reg = <0x0 0xCF038000 0x0 0x4000>;
+		interrupts = <GIC_SPI 553 IRQ_TYPE_LEVEL_HIGH>;
+		spmi-channel = <1>;
+		#address-cells = <2>;
+		#size-cells = <0>;
+		interrupt-parent = <&gic>;
+		interrupt-controller;
+		#interrupt-cells = <5>;
+		status = "okay";
+
+		pmic: pmic@f {
+			compatible = "xring,pmic-spmi";
+			reg = <0xf SPMI_USID>;
+
+			product_type = "phone";
+			privacykey_enable = <1>;
+			privacykey_sel = <PMIC_PRIVACYKEY_SEL_PWR_VOLPLUS>;
+			privacykey_longpress_time = <PMIC_PRIVACYKEY_LONGPRESS_5S>;
+
+			pmic_mntn: pmic_mntn {
+				compatible = "xring,mpmic_mntn";
+				xring,lms-cfg-base = <0xCF05C000 0x4000>;
+				xring,spmi-per-base = <0xCF038000 0x4000>;
+
+				vbd2soc_enable = <1>;
+				vbd2bw_enable = <0>;
+				vbd_enter_voltage = <PMIC_VBD_ENTER_VOLTAGE_2V6>;
+				vbd_exit_voltage = <PMIC_VBD_EXIT_VOLTAGE_2V9>;
+				vbd_filter_time  = <PMIC_VBD_FILTER_TIME_500NS>;
+
+				interrupts-extended =
+					/* vbd */
+					<&gic GIC_SPI 519 IRQ_TYPE_LEVEL_HIGH>,
+					<&xring_spmi PMIC_IRQ_NUM_OTMP_WARM>,
+					<&xring_spmi PMIC_IRQ_NUM_SCP_BUCK8>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_LDO_ADC>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_LDO_COUL>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_BUCK8>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_ULLDO5>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_LLDO3>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_LLDO4>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_LLDO5>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_LLDO6>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO1>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO2>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO4>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO5>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO6>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO7>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_MLDO9>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_HLDO2>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_HLDO3>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_HLDO4>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_HLDO5>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_HLDO6>,
+					<&xring_spmi PMIC_IRQ_NUM_OCP_HLDO7>,
+					<&xring_spmi PMIC_IRQ_NUM_VR_MLDO2_PON_TIMEOUT>;
+
+				interrupt-names =
+					"vbat_drop",
+					"over_temp",
+					"scp-buck8",
+					"ocp-ldo_adc",
+					"ocp-ldo_coul",
+					"ocp-buck8",
+					"ocp-ulldo5",
+					"ocp-lldo3",
+					"ocp-lldo4",
+					"ocp-lldo5",
+					"ocp-lldo6",
+					"ocp-mldo1",
+					"ocp-mldo2",
+					"ocp-mldo4",
+					"ocp-mldo5",
+					"ocp-mldo6",
+					"ocp-mldo7",
+					"ocp-mldo9",
+					"ocp-hldo2",
+					"ocp-hldo3",
+					"ocp-hldo4",
+					"ocp-hldo5",
+					"ocp-hldo6",
+					"ocp-hldo7",
+					"mldo2_pon_timeout";
+
+				status = "okay";
+			};
+
+			pmic_combo_key: combo_key {
+				compatible = "xring,pmic-combo_key";
+				long_press_enable = <0>;
+				long_press_work_mode = <PMIC_COMBOKEY_LONGPRESS_COLD_RESET>;
+				long_press_effective_time = <PMIC_COMBOKEY_LONGPRESS_5S>;
+
+				interrupts = <PMIC_IRQ_NUM_COMBOKEY_LONGPRESS>;
+				interrupt-names = "combokey_longpress";
+			};
+
+			pmic_pwrkey: pwrkey {
+				compatible = "xring,pmic-pwrkey";
+				long_press_enable = <1>;
+				long_press_work_mode = <PMIC_PWRKEY_LONGPRESS_COLD_RESET>;
+				long_press_effective_time = <PMIC_PWRKEY_LONGPRESS_12S>;
+
+				interrupts =
+					<PMIC_IRQ_NUM_PWRKEY_RELEASE>,
+					<PMIC_IRQ_NUM_PWRKEY_PRESS>,
+					<PMIC_IRQ_NUM_PWRKEY_1S>,
+					<PMIC_IRQ_NUM_PWRKEY_6S>;
+
+				interrupt-names =
+					"powerkey_release",
+					"powerkey_press",
+					"powerkey_press_hold_1s",
+					"powerkey_press_hold_6s";
+
+				linux,code = <KEY_POWER>;
+			};
+
+			pmic_volumeup_key: volumeup_key {
+				compatible = "xring,pmic-volumeup";
+				interrupts =
+					<PMIC_IRQ_NUM_VOLUP_RELEASE>,
+					<PMIC_IRQ_NUM_VOLUP_PRESS>,
+					<PMIC_IRQ_NUM_VOLUP_1S>;
+
+				interrupt-names =
+					"volumeup_release",
+					"volumeup_press",
+					"volumeup_press_hold_1s";
+
+				linux,code = <KEY_VOLUMEUP>;
+			};
+
+			pmic_volumedown_key: volumedown_key {
+				compatible = "xring,pmic-volumedown";
+				interrupts =
+					<PMIC_IRQ_NUM_VOLDOWN_RELEASE>,
+					<PMIC_IRQ_NUM_VOLDOWN_PRESS>,
+					<PMIC_IRQ_NUM_VOLDOWN_1S>;
+
+				interrupt-names =
+					"volumedown_release",
+					"volumedown_press",
+					"volumedown_press_hold_1s";
+
+				linux,code = <KEY_VOLUMEDOWN>;
+			};
+
+			pmic_rtc: rtc {
+				compatible = "xring,pmic-rtc";
+				base_addr = <TOP_REG_BASE_ADDR>;
+				interrupts = <PMIC_IRQ_NUM_RTC_ALRAM>;
+				allow-set-time;
+				status = "okay";
+			};
+
+			pmic_led: leds {
+				compatible = "xring,pmic_led";
+				status = "okay";
+
+				pmic_led0: led0 {
+					base_addr = <TOP_REG_BASE_ADDR>;
+					id = <0>;
+					default-state = "off";
+				};
+				pmic_led1: led1 {
+					base_addr = <TOP_REG_BASE_ADDR>;
+					id = <1>;
+					default-state = "off";
+				};
+				pmic_led2: led2 {
+					base_addr = <TOP_REG_BASE_ADDR>;
+					id = <2>;
+					default-state = "off";
+				};
+			};
+
+			pmic_adc: adc {
+				compatible = "xring,pmic-adc";
+				interrupts =
+					<PMIC_IRQ_NUM_ADC_TRANS_DONE>,
+					<PMIC_IRQ_NUM_ADC_ERR>;
+				#io-channel-cells = <1>;
+				base_addr = <TOP_REG_BASE_ADDR>;
+				mode = <1>;
+				status = "okay";
+
+				adc_ch0@0 {
+					chan = <0x00>;
+				};
+				adc_ch1@1 {
+					chan = <0x01>;
+				};
+				adc_ch2@2 {
+					chan = <0x02>;
+				};
+				adc_ch3@3 {
+					chan = <0x03>;
+				};
+				adc_ch4@4 {
+					chan = <0x04>;
+				};
+				adc_ch5@5 {
+					chan = <0x05>;
+				};
+				adc_ch6@6 {
+					chan = <0x06>;
+				};
+				adc_ch7@7 {
+					chan = <0x07>;
+				};
+				adc_ch8@8 {
+					chan = <0x08>;
+				};
+				adc_ch9@9 {
+					chan = <0x09>;
+				};
+				adc_cha@a {
+					chan = <0x0a>;
+				};
+				adc_chb@b {
+					chan = <0x0b>;
+				};
+				adc_chc@c {
+					chan = <0x0c>;
+				};
+				adc_chd@d {
+					chan = <0x0d>;
+				};
+				adc_che@e {
+					chan = <0x0e>;
+				};
+				adc_chf@f {
+					chan = <0x0f>;
+				};
+				adc_ch10@10 {
+					chan = <0x10>;
+				};
+				adc_ch11@11 {
+					chan = <0x11>;
+				};
+				adc_ch12@12 {
+					chan = <0x12>;
+				};
+			};
+
+			pmic_coul_defense: pmic_coul_defense {
+				compatible = "xring,pmic_coul_defense";
+
+				s_oc_coul_id = <0>;
+				s_oc_defense_en = <1>;
+				s_oc_current_ma = <12000>;
+				s_oc_duration = <2000>;
+				s_oc_t_lf_us = <300>;
+
+				ms_oc_coul_id = <1>;
+				ms_oc_defense_en = <1>;
+				ms_oc_current_ma = <25000>;
+				ms_oc_duration = <48>;
+				ms_oc_t_lf_us = <200>;
+
+				interrupts =
+					<PMIC_IRQ_NUM_COUL0_OUT_OC>,
+					<PMIC_IRQ_NUM_COUL1_OUT_OC>;
+
+				interrupt-names =
+					"coul0_oc",
+					"coul1_oc";
+
+				status = "disabled";
+			};
+
+			coul_sp_v500: coul_sp_v500 {
+				compatible = "xring,coul_sp_v500";
+				status = "okay";
+			};
+		};
+	};
+};

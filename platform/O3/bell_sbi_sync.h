@@ -1,0 +1,1100 @@
+/*
+ * Copyright (C) 2025-2026 XiaoMi, Inc.
+ *
+ * Description: head file for bell_sbi_sync
+ *
+ */
+
+#ifndef __BELL_SBI_SYNC_REGIF_H__
+#define __BELL_SBI_SYNC_REGIF_H__
+
+#define BELL_SBI_SYNC_HEAD                               0x0000
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE                 0x0004
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE_CP_SBI_REQ_CMD_REG_SHIFT                   0
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE_CP_SBI_REQ_CMD_REG_MASK                    0x007fffff
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE_CP_SBI_REQ_SBI_TBID_REG_SHIFT              23
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE_CP_SBI_REQ_SBI_TBID_REG_MASK               0x0f800000
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE_CP_SBI_REQ_QUEID_REG_SHIFT                 28
+#define BELL_SBI_SYNC_DBG_VEC0_PREDECODE_CP_SBI_REQ_QUEID_REG_MASK                  0xf0000000
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE                 0x0008
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_CUR_STATE_SHIFT                            0
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_CUR_STATE_MASK                             0x00000001
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SEND_CFG_FIFO_DONE_SHIFT                   1
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SEND_CFG_FIFO_DONE_MASK                    0x00000002
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SEND_CFIFO_DONE_SHIFT                      2
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SEND_CFIFO_DONE_MASK                       0x00000004
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SEND_PFIFO_DONE_SHIFT                      3
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SEND_PFIFO_DONE_MASK                       0x00000008
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SBI_CP_RESP_CMD_SHIFT                      4
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SBI_CP_RESP_CMD_MASK                       0x00000070
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SBI_CP_RESP_SBI_TBID_SHIFT                 7
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SBI_CP_RESP_SBI_TBID_MASK                  0x00000f80
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SBI_CP_RESP_QUEID_SHIFT                    12
+#define BELL_SBI_SYNC_DBG_VEC1_PREDECODE_SBI_CP_RESP_QUEID_MASK                     0x0000f000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE                 0x000c
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_P_FULL_SHIFT                      0
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_P_FULL_MASK                       0x00000001
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_P_EMPTY_SHIFT                     1
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_P_EMPTY_MASK                      0x00000002
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_C_FULL_SHIFT                      2
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_C_FULL_MASK                       0x00000004
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_C_EMPTY_SHIFT                     3
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_FIFO_C_EMPTY_MASK                      0x00000008
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CFG_FIFO_FULL_SHIFT                        4
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CFG_FIFO_FULL_MASK                         0x00000010
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CFG_FIFO_EMPTY_SHIFT                       5
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CFG_FIFO_EMPTY_MASK                        0x00000020
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_RESP_FIFO_FULL_SHIFT                       6
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_RESP_FIFO_FULL_MASK                        0x00000040
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_RESP_FIFO_EMPTY_SHIFT                      7
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_RESP_FIFO_EMPTY_MASK                       0x00000080
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_VLD_SHIFT                              8
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_REQ_VLD_MASK                               0x00000700
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_GRANT_SHIFT                                11
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_GRANT_MASK                                 0x00003800
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S0_VLD_SHIFT                       14
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S0_VLD_MASK                        0x00004000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S0_RDY_SHIFT                       15
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S0_RDY_MASK                        0x00008000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S1_VLD_SHIFT                       16
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S1_VLD_MASK                        0x00010000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S1_RDY_SHIFT                       17
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CMD_S1_RDY_MASK                        0x00020000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CP_RESP_VLD_SHIFT                      18
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CP_RESP_VLD_MASK                       0x00040000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CP_SBI_RESP_RDY_SHIFT                      19
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CP_SBI_RESP_RDY_MASK                       0x00080000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CP_SBI_REQ_VLD_SHIFT                       20
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_CP_SBI_REQ_VLD_MASK                        0x00100000
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CP_REQ_RDY_SHIFT                       21
+#define BELL_SBI_SYNC_DBG_VEC2_PREDECODE_SBI_CP_REQ_RDY_MASK                        0x00200000
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH                  0x0010
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_CUR_STATE_CMD2C_CH_SHIFT                    0
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_CUR_STATE_CMD2C_CH_MASK                     0x00000003
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_SBI_FIELD_C_SHIFT                           2
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_SBI_FIELD_C_MASK                            0x0000001c
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_STRIPE_START_C_CMD_DONE_SHIFT               5
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_STRIPE_START_C_CMD_DONE_MASK                0x00000020
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_CR_REQ_CMD_DONE_SHIFT                       6
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_CR_REQ_CMD_DONE_MASK                        0x00000040
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_CU_REQ_CMD_DONE_SHIFT                       7
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_CU_REQ_CMD_DONE_MASK                        0x00000080
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_TRIGGER_CR_REQ_SHIFT                        8
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_TRIGGER_CR_REQ_MASK                         0x00000100
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_TRIGGER_CU_REQ_SHIFT                        9
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_TRIGGER_CU_REQ_MASK                         0x00000200
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_SEGMENT_YSIZE_C_SHIFT                       10
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2C_CH_SEGMENT_YSIZE_C_MASK                        0x03fffc00
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH                  0x0014
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_CUR_STATE_CMD2P_CH_SHIFT                    0
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_CUR_STATE_CMD2P_CH_MASK                     0x00000003
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_SBI_FIELD_P_SHIFT                           2
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_SBI_FIELD_P_MASK                            0x0000001c
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_STRIPE_START_P_CMD_DONE_SHIFT               5
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_STRIPE_START_P_CMD_DONE_MASK                0x00000020
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_PR_REQ_CMD_DONE_SHIFT                       6
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_PR_REQ_CMD_DONE_MASK                        0x00000040
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_PU_REQ_CMD_DONE_SHIFT                       7
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_PU_REQ_CMD_DONE_MASK                        0x00000080
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_TRIGGER_PR_REQ_SHIFT                        8
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_TRIGGER_PR_REQ_MASK                         0x00000100
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_TRIGGER_PU_REQ_SHIFT                        9
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_TRIGGER_PU_REQ_MASK                         0x00000200
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_SEGMENT_YSIZE_P_SHIFT                       10
+#define BELL_SBI_SYNC_DBG_VEC0_CMD2P_CH_SEGMENT_YSIZE_P_MASK                        0x03fffc00
+#define BELL_SBI_SYNC_DBG_VEC0_SBCC                      0x0018
+#define BELL_SBI_SYNC_DBG_VEC0_SBCC_WR_YEND0_SBCC_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC0_SBCC_WR_YEND0_SBCC_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC0_SBCC_WR_YSTART0_SBCC_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC0_SBCC_WR_YSTART0_SBCC_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC1_SBCC                      0x001c
+#define BELL_SBI_SYNC_DBG_VEC1_SBCC_WR_YEND1_SBCC_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC1_SBCC_WR_YEND1_SBCC_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC1_SBCC_WR_YSTART1_SBCC_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC1_SBCC_WR_YSTART1_SBCC_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC2_SBCC                      0x0020
+#define BELL_SBI_SYNC_DBG_VEC2_SBCC_RD_YEND0_SBCC_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC2_SBCC_RD_YEND0_SBCC_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC2_SBCC_RD_YSTART0_SBCC_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC2_SBCC_RD_YSTART0_SBCC_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC3_SBCC                      0x0024
+#define BELL_SBI_SYNC_DBG_VEC3_SBCC_RD_YEND1_SBCC_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC3_SBCC_RD_YEND1_SBCC_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC3_SBCC_RD_YSTART1_SBCC_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC3_SBCC_RD_YSTART1_SBCC_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC                      0x0028
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_START_P_SBCC_SHIFT                       0
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_START_P_SBCC_MASK                        0x00000001
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PR_REQ_SBCC_SHIFT                               1
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PR_REQ_SBCC_MASK                                0x00000002
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PR_ACK_SBCC_SHIFT                               2
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PR_ACK_SBCC_MASK                                0x00000004
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PU_REQ_SBCC_SHIFT                               3
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PU_REQ_SBCC_MASK                                0x00000008
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PU_ACK_SBCC_SHIFT                               4
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_PU_ACK_SBCC_MASK                                0x00000010
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_START_C_SBCC_SHIFT                       5
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_START_C_SBCC_MASK                        0x00000020
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CR_REQ_SBCC_SHIFT                               6
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CR_REQ_SBCC_MASK                                0x00000040
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CR_ACK_SBCC_SHIFT                               7
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CR_ACK_SBCC_MASK                                0x00000080
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CU_REQ_SBCC_SHIFT                               8
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CU_REQ_SBCC_MASK                                0x00000100
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CU_ACK_SBCC_SHIFT                               9
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_CU_ACK_SBCC_MASK                                0x00000200
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WR_READY_SBCC_SHIFT                             10
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WR_READY_SBCC_MASK                              0x00000400
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_RD_READY_SBCC_SHIFT                             11
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_RD_READY_SBCC_MASK                              0x00000800
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_WR_SBCC_SHIFT                               12
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_WR_SBCC_MASK                                0x00001000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_WR_COMMIT_SBCC_SHIFT                        13
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_WR_COMMIT_SBCC_MASK                         0x00002000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_RD_SBCC_SHIFT                               14
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_RD_SBCC_MASK                                0x00004000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_RD_COMMIT_SBCC_SHIFT                        15
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_RD_COMMIT_SBCC_MASK                         0x00008000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WALKER_DESC_READY_SBCC_SHIFT                    16
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WALKER_DESC_READY_SBCC_MASK                     0x00010000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WALKER_DESC_VALID_SBCC_SHIFT                    17
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WALKER_DESC_VALID_SBCC_MASK                     0x00020000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WORK_ON_CUR_STRIPE_SBCC_SHIFT                   18
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_WORK_ON_CUR_STRIPE_SBCC_MASK                    0x00040000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_NEW_STRIPE_STOP_SBCC_SHIFT                      19
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_NEW_STRIPE_STOP_SBCC_MASK                       0x00080000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_WR_DONE_SBCC_SHIFT                       20
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_WR_DONE_SBCC_MASK                        0x00100000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_RD_DONE_SBCC_SHIFT                       21
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_STRIPE_RD_DONE_SBCC_MASK                        0x00200000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_BUF_CTRL_IDLE_SBCC_SHIFT                    22
+#define BELL_SBI_SYNC_DBG_VEC4_SBCC_SEG_BUF_CTRL_IDLE_SBCC_MASK                     0x00400000
+#define BELL_SBI_SYNC_DBG_VEC0_SBCP                      0x002c
+#define BELL_SBI_SYNC_DBG_VEC0_SBCP_WR_YEND0_SBCP_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC0_SBCP_WR_YEND0_SBCP_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC0_SBCP_WR_YSTART0_SBCP_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC0_SBCP_WR_YSTART0_SBCP_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC1_SBCP                      0x0030
+#define BELL_SBI_SYNC_DBG_VEC1_SBCP_WR_YEND1_SBCP_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC1_SBCP_WR_YEND1_SBCP_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC1_SBCP_WR_YSTART1_SBCP_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC1_SBCP_WR_YSTART1_SBCP_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC2_SBCP                      0x0034
+#define BELL_SBI_SYNC_DBG_VEC2_SBCP_RD_YEND0_SBCP_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC2_SBCP_RD_YEND0_SBCP_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC2_SBCP_RD_YSTART0_SBCP_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC2_SBCP_RD_YSTART0_SBCP_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC3_SBCP                      0x0038
+#define BELL_SBI_SYNC_DBG_VEC3_SBCP_RD_YEND1_SBCP_SHIFT                             0
+#define BELL_SBI_SYNC_DBG_VEC3_SBCP_RD_YEND1_SBCP_MASK                              0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC3_SBCP_RD_YSTART1_SBCP_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC3_SBCP_RD_YSTART1_SBCP_MASK                            0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP                      0x003c
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_START_P_SBCP_SHIFT                       0
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_START_P_SBCP_MASK                        0x00000001
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PR_REQ_SBCP_SHIFT                               1
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PR_REQ_SBCP_MASK                                0x00000002
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PR_ACK_SBCP_SHIFT                               2
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PR_ACK_SBCP_MASK                                0x00000004
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PU_REQ_SBCP_SHIFT                               3
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PU_REQ_SBCP_MASK                                0x00000008
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PU_ACK_SBCP_SHIFT                               4
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_PU_ACK_SBCP_MASK                                0x00000010
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_START_C_SBCP_SHIFT                       5
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_START_C_SBCP_MASK                        0x00000020
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CR_REQ_SBCP_SHIFT                               6
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CR_REQ_SBCP_MASK                                0x00000040
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CR_ACK_SBCP_SHIFT                               7
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CR_ACK_SBCP_MASK                                0x00000080
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CU_REQ_SBCP_SHIFT                               8
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CU_REQ_SBCP_MASK                                0x00000100
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CU_ACK_SBCP_SHIFT                               9
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_CU_ACK_SBCP_MASK                                0x00000200
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WR_READY_SBCP_SHIFT                             10
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WR_READY_SBCP_MASK                              0x00000400
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_RD_READY_SBCP_SHIFT                             11
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_RD_READY_SBCP_MASK                              0x00000800
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_WR_SBCP_SHIFT                               12
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_WR_SBCP_MASK                                0x00001000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_WR_COMMIT_SBCP_SHIFT                        13
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_WR_COMMIT_SBCP_MASK                         0x00002000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_RD_SBCP_SHIFT                               14
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_RD_SBCP_MASK                                0x00004000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_RD_COMMIT_SBCP_SHIFT                        15
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_RD_COMMIT_SBCP_MASK                         0x00008000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WALKER_DESC_READY_SBCP_SHIFT                    16
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WALKER_DESC_READY_SBCP_MASK                     0x00010000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WALKER_DESC_VALID_SBCP_SHIFT                    17
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WALKER_DESC_VALID_SBCP_MASK                     0x00020000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WORK_ON_CUR_STRIPE_SBCP_SHIFT                   18
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_WORK_ON_CUR_STRIPE_SBCP_MASK                    0x00040000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_NEW_STRIPE_STOP_SBCP_SHIFT                      19
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_NEW_STRIPE_STOP_SBCP_MASK                       0x00080000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_WR_DONE_SBCP_SHIFT                       20
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_WR_DONE_SBCP_MASK                        0x00100000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_RD_DONE_SBCP_SHIFT                       21
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_STRIPE_RD_DONE_SBCP_MASK                        0x00200000
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_BUF_CTRL_IDLE_SBCP_SHIFT                    22
+#define BELL_SBI_SYNC_DBG_VEC4_SBCP_SEG_BUF_CTRL_IDLE_SBCP_MASK                     0x00400000
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP                      0x0040
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP_PATTERN_GEN_IDLE_SHIFT                          0
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP_PATTERN_GEN_IDLE_MASK                           0x00000001
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP_WR_YID_EMUP_SHIFT                               1
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP_WR_YID_EMUP_MASK                                0x0001fffe
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP_WR_XID_EMUP_SHIFT                               17
+#define BELL_SBI_SYNC_DBG_VEC0_EMUP_WR_XID_EMUP_MASK                                0xfffe0000
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP                      0x0044
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWLEN_FIFO_FULL_EMUP_SHIFT                      0
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWLEN_FIFO_FULL_EMUP_MASK                       0x00000001
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWLEN_FIFO_EMPTY_EMUP_SHIFT                     1
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWLEN_FIFO_EMPTY_EMUP_MASK                      0x00000002
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWADDR_FIFO_FULL_EMUP_SHIFT                     2
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWADDR_FIFO_FULL_EMUP_MASK                      0x00000004
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWADDR_FIFO_EMPTY_EMUP_SHIFT                    3
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AWADDR_FIFO_EMPTY_EMUP_MASK                     0x00000008
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_B_CHANNEL_FIFO_FULL_EMUP_SHIFT                  4
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_B_CHANNEL_FIFO_FULL_EMUP_MASK                   0x00000010
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_B_CHANNEL_FIFO_EMPTY_EMUP_SHIFT                 5
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_B_CHANNEL_FIFO_EMPTY_EMUP_MASK                  0x00000020
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_WDATA_FIFO_FULL_EMUP_SHIFT                      6
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_WDATA_FIFO_FULL_EMUP_MASK                       0x00000040
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_WDATA_FIFO_EMPTY_EMUP_SHIFT                     7
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_WDATA_FIFO_EMPTY_EMUP_MASK                      0x00000080
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_STRIPE_VALID_EMUP_SHIFT                         8
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_STRIPE_VALID_EMUP_MASK                          0x00000100
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_ADDR_X_CNT_LAST_EMUP_SHIFT                      9
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_ADDR_X_CNT_LAST_EMUP_MASK                       0x00000200
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_ADDR_Y_CNT_LAST_EMUP_SHIFT                      10
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_ADDR_Y_CNT_LAST_EMUP_MASK                       0x00000400
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AW_CNT_EMUP_SHIFT                               11
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_AW_CNT_EMUP_MASK                                0x00001800
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_PR_REQ_YID_EMUP_SHIFT                           13
+#define BELL_SBI_SYNC_DBG_VEC1_EMUP_PR_REQ_YID_EMUP_MASK                            0x1fffe000
+#define BELL_SBI_SYNC_DBG_VEC2_EMUP                      0x0048
+#define BELL_SBI_SYNC_DBG_VEC2_EMUP_ADDR_Y_CNT_EMUP_SHIFT                           0
+#define BELL_SBI_SYNC_DBG_VEC2_EMUP_ADDR_Y_CNT_EMUP_MASK                            0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC2_EMUP_ADDR_X_CNT_EMUP_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC2_EMUP_ADDR_X_CNT_EMUP_MASK                            0x7fff0000
+#define BELL_SBI_SYNC_DBG_VEC3_EMUP                      0x004c
+#define BELL_SBI_SYNC_DBG_VEC3_EMUP_PR_REQ_CNT_EMUP_SHIFT                           0
+#define BELL_SBI_SYNC_DBG_VEC3_EMUP_PR_REQ_CNT_EMUP_MASK                            0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC3_EMUP_PR_REQ_DATA_WR_DONE_CNT_EMUP_SHIFT              16
+#define BELL_SBI_SYNC_DBG_VEC3_EMUP_PR_REQ_DATA_WR_DONE_CNT_EMUP_MASK               0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC                      0x0050
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC_ADDR_Y_CNT_EMUC_SHIFT                           0
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC_ADDR_Y_CNT_EMUC_MASK                            0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC_ADDR_X_CNT_EMUC_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC_ADDR_X_CNT_EMUC_MASK                            0x7fff0000
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC_STRIPE_VALID_EMUC_SHIFT                         31
+#define BELL_SBI_SYNC_DBG_VEC0_EMUC_STRIPE_VALID_EMUC_MASK                          0x80000000
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC                      0x0054
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARLEN_FIFO_FULL_EMUC_SHIFT                      0
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARLEN_FIFO_FULL_EMUC_MASK                       0x00000001
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARLEN_FIFO_EMPTY_EMUC_SHIFT                     1
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARLEN_FIFO_EMPTY_EMUC_MASK                      0x00000002
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARADDR_FIFO_FULL_EMUC_SHIFT                     2
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARADDR_FIFO_FULL_EMUC_MASK                      0x00000004
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARADDR_FIFO_EMPTY_EMUC_SHIFT                    3
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ARADDR_FIFO_EMPTY_EMUC_MASK                     0x00000008
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_VLW_FIFO_FULL_EMUC_SHIFT                        4
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_VLW_FIFO_FULL_EMUC_MASK                         0x00000010
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_VLW_FIFO_EMPTY_EMUC_SHIFT                       5
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_VLW_FIFO_EMPTY_EMUC_MASK                        0x00000020
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_RLAST_FIFO_FULL_EMUC_SHIFT                      6
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_RLAST_FIFO_FULL_EMUC_MASK                       0x00000040
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_RLAST_FIFO_EMPTY_EMUC_SHIFT                     7
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_RLAST_FIFO_EMPTY_EMUC_MASK                      0x00000080
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ADDR_X_CNT_LAST_EMUC_SHIFT                      8
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ADDR_X_CNT_LAST_EMUC_MASK                       0x00000100
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ADDR_Y_CNT_LAST_EMUC_SHIFT                      9
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_ADDR_Y_CNT_LAST_EMUC_MASK                       0x00000200
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_AR_CNT_EMUC_SHIFT                               10
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_AR_CNT_EMUC_MASK                                0x00000c00
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_CR_REQ_YID_EMUC_SHIFT                           12
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_CR_REQ_YID_EMUC_MASK                            0x0ffff000
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_CHECK_SUM_IDLE_SHIFT                            28
+#define BELL_SBI_SYNC_DBG_VEC1_EMUC_CHECK_SUM_IDLE_MASK                             0x10000000
+#define BELL_SBI_SYNC_DBG_VEC2_EMUC                      0x0058
+#define BELL_SBI_SYNC_DBG_VEC2_EMUC_CR_REQ_CNT_EMUC_SHIFT                           0
+#define BELL_SBI_SYNC_DBG_VEC2_EMUC_CR_REQ_CNT_EMUC_MASK                            0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC2_EMUC_NEED_SEND_CU_REQ_NUM_EMUC_SHIFT                 16
+#define BELL_SBI_SYNC_DBG_VEC2_EMUC_NEED_SEND_CU_REQ_NUM_EMUC_MASK                  0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC0_SBI                       0x005c
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_SBI_SYNC_IDLE_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_SBI_SYNC_IDLE_MASK                               0x00000001
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_ISP_EMULATOR_IDLE_SHIFT                          1
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_ISP_EMULATOR_IDLE_MASK                           0x00000002
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_CMD2C_CH_IDLE_SHIFT                              2
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_CMD2C_CH_IDLE_MASK                               0x00000004
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_CMD2P_CH_IDLE_SHIFT                              3
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_CMD2P_CH_IDLE_MASK                               0x00000008
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_PREDECODE_IDLE_SHIFT                             4
+#define BELL_SBI_SYNC_DBG_VEC0_SBI_PREDECODE_IDLE_MASK                              0x00000010
+#define BELL_SBI_SYNC_DBG_VEC1_SBI                       0x0060
+#define BELL_SBI_SYNC_DBG_VEC1_SBI_PR_REQ_S0_CNT_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC1_SBI_PR_REQ_S0_CNT_MASK                               0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC1_SBI_PU_REQ_S0_CNT_SHIFT                              16
+#define BELL_SBI_SYNC_DBG_VEC1_SBI_PU_REQ_S0_CNT_MASK                               0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC2_SBI                       0x0064
+#define BELL_SBI_SYNC_DBG_VEC2_SBI_CR_REQ_S0_CNT_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC2_SBI_CR_REQ_S0_CNT_MASK                               0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC2_SBI_CU_REQ_S0_CNT_SHIFT                              16
+#define BELL_SBI_SYNC_DBG_VEC2_SBI_CU_REQ_S0_CNT_MASK                               0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC3_SBI                       0x0068
+#define BELL_SBI_SYNC_DBG_VEC3_SBI_PR_REQ_S1_CNT_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC3_SBI_PR_REQ_S1_CNT_MASK                               0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC3_SBI_PU_REQ_S1_CNT_SHIFT                              16
+#define BELL_SBI_SYNC_DBG_VEC3_SBI_PU_REQ_S1_CNT_MASK                               0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC4_SBI                       0x006c
+#define BELL_SBI_SYNC_DBG_VEC4_SBI_CR_REQ_S1_CNT_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC4_SBI_CR_REQ_S1_CNT_MASK                               0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC4_SBI_CU_REQ_S1_CNT_SHIFT                              16
+#define BELL_SBI_SYNC_DBG_VEC4_SBI_CU_REQ_S1_CNT_MASK                               0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC5_SBI                       0x0070
+#define BELL_SBI_SYNC_DBG_VEC5_SBI_STRIPE_CNT_SHIFT                                 0
+#define BELL_SBI_SYNC_DBG_VEC5_SBI_STRIPE_CNT_MASK                                  0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC5_SBI_TRIGGER_PREPARE0_SHIFT                           16
+#define BELL_SBI_SYNC_DBG_VEC5_SBI_TRIGGER_PREPARE0_MASK                            0x00010000
+#define BELL_SBI_SYNC_DBG_VEC5_SBI_TRIGGER_PREPARE1_SHIFT                           17
+#define BELL_SBI_SYNC_DBG_VEC5_SBI_TRIGGER_PREPARE1_MASK                            0x00020000
+#define BELL_SBI_SYNC_DBG_VEC6_SBI                       0x0074
+#define BELL_SBI_SYNC_DBG_VEC6_SBI_STRIPE_YSIZE0_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC6_SBI_STRIPE_YSIZE0_MASK                               0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC6_SBI_SLC_RINGBUF_YSIZE0_SHIFT                         16
+#define BELL_SBI_SYNC_DBG_VEC6_SBI_SLC_RINGBUF_YSIZE0_MASK                          0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC7_SBI                       0x0078
+#define BELL_SBI_SYNC_DBG_VEC7_SBI_WR_SEG_INIT_YSIZE0_SHIFT                         0
+#define BELL_SBI_SYNC_DBG_VEC7_SBI_WR_SEG_INIT_YSIZE0_MASK                          0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC7_SBI_WR_SEG_YSIZE0_SHIFT                              16
+#define BELL_SBI_SYNC_DBG_VEC7_SBI_WR_SEG_YSIZE0_MASK                               0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC8_SBI                       0x007c
+#define BELL_SBI_SYNC_DBG_VEC8_SBI_STRIPE_YSIZE1_SHIFT                              0
+#define BELL_SBI_SYNC_DBG_VEC8_SBI_STRIPE_YSIZE1_MASK                               0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC8_SBI_SLC_RINGBUF_YSIZE1_SHIFT                         16
+#define BELL_SBI_SYNC_DBG_VEC8_SBI_SLC_RINGBUF_YSIZE1_MASK                          0xffff0000
+#define BELL_SBI_SYNC_DBG_VEC9_SBI                       0x0080
+#define BELL_SBI_SYNC_DBG_VEC9_SBI_RD_SEG_INIT_YSIZE1_SHIFT                         0
+#define BELL_SBI_SYNC_DBG_VEC9_SBI_RD_SEG_INIT_YSIZE1_MASK                          0x0000ffff
+#define BELL_SBI_SYNC_DBG_VEC9_SBI_RD_SEG_YSIZE1_SHIFT                              16
+#define BELL_SBI_SYNC_DBG_VEC9_SBI_RD_SEG_YSIZE1_MASK                               0xffff0000
+#define BELL_SBI_SYNC_EMUC_MISMATCH                      0x0100
+#define BELL_SBI_SYNC_EMUC_MISMATCH_MISMATCH_CHECKSUM_RED_SHIFT                     0
+#define BELL_SBI_SYNC_EMUC_MISMATCH_MISMATCH_CHECKSUM_RED_MASK                      0x00000001
+#define BELL_SBI_SYNC_EMUC_MISMATCH_MISMATCH_CHECKSUM_GREEN_SHIFT                   1
+#define BELL_SBI_SYNC_EMUC_MISMATCH_MISMATCH_CHECKSUM_GREEN_MASK                    0x00000002
+#define BELL_SBI_SYNC_EMUC_MISMATCH_MISMATCH_CHECKSUM_BLUE_SHIFT                    2
+#define BELL_SBI_SYNC_EMUC_MISMATCH_MISMATCH_CHECKSUM_BLUE_MASK                     0x00000004
+#define BELL_SBI_SYNC_SBCC_PR_TH                         0x0104
+#define BELL_SBI_SYNC_SBCC_PU_TH                         0x0108
+#define BELL_SBI_SYNC_SBCC_CR_TH                         0x010c
+#define BELL_SBI_SYNC_SBCC_CU_TH                         0x0110
+#define BELL_SBI_SYNC_SBCP_PR_TH                         0x0114
+#define BELL_SBI_SYNC_SBCP_PU_TH                         0x0118
+#define BELL_SBI_SYNC_SBCP_CR_TH                         0x011c
+#define BELL_SBI_SYNC_SBCP_CU_TH                         0x0120
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW                 0x0200
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_PR_TIMEOUT_S0_RAW_SHIFT                    0
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_PU_TIMEOUT_S0_RAW_SHIFT                    1
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_CR_TIMEOUT_S0_RAW_SHIFT                    2
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_CU_TIMEOUT_S0_RAW_SHIFT                    3
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_PR_TIMEOUT_S1_RAW_SHIFT                    4
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_PU_TIMEOUT_S1_RAW_SHIFT                    5
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_CR_TIMEOUT_S1_RAW_SHIFT                    6
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_CU_TIMEOUT_S1_RAW_SHIFT                    7
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_STRIPE_DONE_S0_RAW_SHIFT                   8
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_STRIPE_DONE_S1_RAW_SHIFT                   9
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_CMD_USELESS_RAW_SHIFT                      10
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_FIELD_MISMATCH_RAW_SHIFT                   11
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_CMD_STREAM_ID_OOR_RAW_SHIFT                12
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_WR_WALKER_PTR_OOR_S0_RAW_SHIFT             13
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_WR_COMMIT_WALKER_PTR_OOR_S0_RAW_SHIFT      14
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_RD_WALKER_PTR_OOR_S0_RAW_SHIFT             15
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_RD_COMMIT_WALKER_PTR_OOR_S0_RAW_SHIFT      16
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_WR_WALKER_PTR_OOR_S1_RAW_SHIFT             17
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_WR_COMMIT_WALKER_PTR_OOR_S1_RAW_SHIFT      18
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_RD_WALKER_PTR_OOR_S1_RAW_SHIFT             19
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_RD_COMMIT_WALKER_PTR_OOR_S1_RAW_SHIFT      20
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_RAW_SPIDEN_ERROR_RAW_SHIFT                     21
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE               0x0204
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_PR_TIMEOUT_S0_RAW_SHIFT                  0
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_PU_TIMEOUT_S0_RAW_SHIFT                  1
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_CR_TIMEOUT_S0_RAW_SHIFT                  2
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_CU_TIMEOUT_S0_RAW_SHIFT                  3
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_PR_TIMEOUT_S1_RAW_SHIFT                  4
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_PU_TIMEOUT_S1_RAW_SHIFT                  5
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_CR_TIMEOUT_S1_RAW_SHIFT                  6
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_CU_TIMEOUT_S1_RAW_SHIFT                  7
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_STRIPE_DONE_S0_RAW_SHIFT                 8
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_STRIPE_DONE_S1_RAW_SHIFT                 9
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_CMD_USELESS_RAW_SHIFT                    10
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_FIELD_MISMATCH_RAW_SHIFT                 11
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_CMD_STREAM_ID_OOR_RAW_SHIFT              12
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_WR_WALKER_PTR_OOR_S0_RAW_SHIFT           13
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_WR_COMMIT_WALKER_PTR_OOR_S0_RAW_SHIFT    14
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_RD_WALKER_PTR_OOR_S0_RAW_SHIFT           15
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_RD_COMMIT_WALKER_PTR_OOR_S0_RAW_SHIFT    16
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_WR_WALKER_PTR_OOR_S1_RAW_SHIFT           17
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_WR_COMMIT_WALKER_PTR_OOR_S1_RAW_SHIFT    18
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_RD_WALKER_PTR_OOR_S1_RAW_SHIFT           19
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_RD_COMMIT_WALKER_PTR_OOR_S1_RAW_SHIFT    20
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_FORCE_SPIDEN_ERROR_RAW_SHIFT                   21
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK                0x0208
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PR_TIMEOUT_S0_MASK_SHIFT                  0
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PR_TIMEOUT_S0_MASK_MASK                   0x00000001
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PU_TIMEOUT_S0_MASK_SHIFT                  1
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PU_TIMEOUT_S0_MASK_MASK                   0x00000002
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CR_TIMEOUT_S0_MASK_SHIFT                  2
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CR_TIMEOUT_S0_MASK_MASK                   0x00000004
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CU_TIMEOUT_S0_MASK_SHIFT                  3
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CU_TIMEOUT_S0_MASK_MASK                   0x00000008
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PR_TIMEOUT_S1_MASK_SHIFT                  4
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PR_TIMEOUT_S1_MASK_MASK                   0x00000010
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PU_TIMEOUT_S1_MASK_SHIFT                  5
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_PU_TIMEOUT_S1_MASK_MASK                   0x00000020
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CR_TIMEOUT_S1_MASK_SHIFT                  6
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CR_TIMEOUT_S1_MASK_MASK                   0x00000040
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CU_TIMEOUT_S1_MASK_SHIFT                  7
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CU_TIMEOUT_S1_MASK_MASK                   0x00000080
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_STRIPE_DONE_S0_MASK_SHIFT                 8
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_STRIPE_DONE_S0_MASK_MASK                  0x00000100
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_STRIPE_DONE_S1_MASK_SHIFT                 9
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_STRIPE_DONE_S1_MASK_MASK                  0x00000200
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CMD_USELESS_MASK_SHIFT                    10
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CMD_USELESS_MASK_MASK                     0x00000400
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_FIELD_MISMATCH_MASK_SHIFT                 11
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_FIELD_MISMATCH_MASK_MASK                  0x00000800
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CMD_STREAM_ID_OOR_MASK_SHIFT              12
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_CMD_STREAM_ID_OOR_MASK_MASK               0x00001000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_WALKER_PTR_OOR_S0_MASK_SHIFT           13
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_WALKER_PTR_OOR_S0_MASK_MASK            0x00002000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_COMMIT_WALKER_PTR_OOR_S0_MASK_SHIFT    14
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_COMMIT_WALKER_PTR_OOR_S0_MASK_MASK     0x00004000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_WALKER_PTR_OOR_S0_MASK_SHIFT           15
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_WALKER_PTR_OOR_S0_MASK_MASK            0x00008000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_COMMIT_WALKER_PTR_OOR_S0_MASK_SHIFT    16
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_COMMIT_WALKER_PTR_OOR_S0_MASK_MASK     0x00010000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_WALKER_PTR_OOR_S1_MASK_SHIFT           17
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_WALKER_PTR_OOR_S1_MASK_MASK            0x00020000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_COMMIT_WALKER_PTR_OOR_S1_MASK_SHIFT    18
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_WR_COMMIT_WALKER_PTR_OOR_S1_MASK_MASK     0x00040000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_WALKER_PTR_OOR_S1_MASK_SHIFT           19
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_WALKER_PTR_OOR_S1_MASK_MASK            0x00080000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_COMMIT_WALKER_PTR_OOR_S1_MASK_SHIFT    20
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_RD_COMMIT_WALKER_PTR_OOR_S1_MASK_MASK     0x00100000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_SPIDEN_ERROR_MASK_SHIFT                   21
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_MASK_SPIDEN_ERROR_MASK_MASK                    0x00200000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS              0x020c
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PR_TIMEOUT_S0_STATUS_SHIFT              0
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PR_TIMEOUT_S0_STATUS_MASK               0x00000001
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PU_TIMEOUT_S0_STATUS_SHIFT              1
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PU_TIMEOUT_S0_STATUS_MASK               0x00000002
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CR_TIMEOUT_S0_STATUS_SHIFT              2
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CR_TIMEOUT_S0_STATUS_MASK               0x00000004
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CU_TIMEOUT_S0_STATUS_SHIFT              3
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CU_TIMEOUT_S0_STATUS_MASK               0x00000008
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PR_TIMEOUT_S1_STATUS_SHIFT              4
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PR_TIMEOUT_S1_STATUS_MASK               0x00000010
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PU_TIMEOUT_S1_STATUS_SHIFT              5
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_PU_TIMEOUT_S1_STATUS_MASK               0x00000020
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CR_TIMEOUT_S1_STATUS_SHIFT              6
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CR_TIMEOUT_S1_STATUS_MASK               0x00000040
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CU_TIMEOUT_S1_STATUS_SHIFT              7
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CU_TIMEOUT_S1_STATUS_MASK               0x00000080
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_STRIPE_DONE_S0_STATUS_SHIFT             8
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_STRIPE_DONE_S0_STATUS_MASK              0x00000100
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_STRIPE_DONE_S1_STATUS_SHIFT             9
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_STRIPE_DONE_S1_STATUS_MASK              0x00000200
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CMD_USELESS_STATUS_SHIFT                10
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CMD_USELESS_STATUS_MASK                 0x00000400
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_FIELD_MISMATCH_STATUS_SHIFT             11
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_FIELD_MISMATCH_STATUS_MASK              0x00000800
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CMD_STREAM_ID_OOR_STATUS_SHIFT          12
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_CMD_STREAM_ID_OOR_STATUS_MASK           0x00001000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_WALKER_PTR_OOR_S0_STATUS_SHIFT       13
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_WALKER_PTR_OOR_S0_STATUS_MASK        0x00002000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_COMMIT_WALKER_PTR_OOR_S0_STATUS_SHIFT 14
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_COMMIT_WALKER_PTR_OOR_S0_STATUS_MASK  0x00004000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_WALKER_PTR_OOR_S0_STATUS_SHIFT       15
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_WALKER_PTR_OOR_S0_STATUS_MASK        0x00008000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_COMMIT_WALKER_PTR_OOR_S0_STATUS_SHIFT 16
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_COMMIT_WALKER_PTR_OOR_S0_STATUS_MASK  0x00010000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_WALKER_PTR_OOR_S1_STATUS_SHIFT       17
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_WALKER_PTR_OOR_S1_STATUS_MASK        0x00020000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_COMMIT_WALKER_PTR_OOR_S1_STATUS_SHIFT 18
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_WR_COMMIT_WALKER_PTR_OOR_S1_STATUS_MASK  0x00040000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_WALKER_PTR_OOR_S1_STATUS_SHIFT       19
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_WALKER_PTR_OOR_S1_STATUS_MASK        0x00080000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_COMMIT_WALKER_PTR_OOR_S1_STATUS_SHIFT 20
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_RD_COMMIT_WALKER_PTR_OOR_S1_STATUS_MASK  0x00100000
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_SPIDEN_ERROR_STATUS_SHIFT               21
+#define BELL_SBI_SYNC_SBI_INTR_0_INT_STATUS_SPIDEN_ERROR_STATUS_MASK                0x00200000
+#define BELL_SBI_SYNC_TAIL                               0x3ffc
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rov_0      : 32;
+    } reg;
+} bell_sbi_sync_head_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cp_sbi_req_cmd_reg      : 23;
+        unsigned int cp_sbi_req_sbi_tbid_reg :  5;
+        unsigned int cp_sbi_req_queid_reg    :  4;
+    } reg;
+} bell_sbi_sync_dbg_vec0_predecode_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_state            :  1;
+        unsigned int send_cfg_fifo_done   :  1;
+        unsigned int send_cfifo_done      :  1;
+        unsigned int send_pfifo_done      :  1;
+        unsigned int sbi_cp_resp_cmd      :  3;
+        unsigned int sbi_cp_resp_sbi_tbid :  5;
+        unsigned int sbi_cp_resp_queid    :  4;
+        unsigned int reserved_0           : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec1_predecode_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int req_fifo_p_full  :  1;
+        unsigned int req_fifo_p_empty :  1;
+        unsigned int req_fifo_c_full  :  1;
+        unsigned int req_fifo_c_empty :  1;
+        unsigned int cfg_fifo_full    :  1;
+        unsigned int cfg_fifo_empty   :  1;
+        unsigned int resp_fifo_full   :  1;
+        unsigned int resp_fifo_empty  :  1;
+        unsigned int req_vld          :  3;
+        unsigned int grant            :  3;
+        unsigned int sbi_cmd_s0_vld   :  1;
+        unsigned int sbi_cmd_s0_rdy   :  1;
+        unsigned int sbi_cmd_s1_vld   :  1;
+        unsigned int sbi_cmd_s1_rdy   :  1;
+        unsigned int sbi_cp_resp_vld  :  1;
+        unsigned int cp_sbi_resp_rdy  :  1;
+        unsigned int cp_sbi_req_vld   :  1;
+        unsigned int sbi_cp_req_rdy   :  1;
+        unsigned int reserved_0       : 10;
+    } reg;
+} bell_sbi_sync_dbg_vec2_predecode_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_state_cmd2c_ch      :  2;
+        unsigned int sbi_field_c             :  3;
+        unsigned int stripe_start_c_cmd_done :  1;
+        unsigned int cr_req_cmd_done         :  1;
+        unsigned int cu_req_cmd_done         :  1;
+        unsigned int trigger_cr_req          :  1;
+        unsigned int trigger_cu_req          :  1;
+        unsigned int segment_ysize_c         : 16;
+        unsigned int reserved_0              :  6;
+    } reg;
+} bell_sbi_sync_dbg_vec0_cmd2c_ch_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cur_state_cmd2p_ch      :  2;
+        unsigned int sbi_field_p             :  3;
+        unsigned int stripe_start_p_cmd_done :  1;
+        unsigned int pr_req_cmd_done         :  1;
+        unsigned int pu_req_cmd_done         :  1;
+        unsigned int trigger_pr_req          :  1;
+        unsigned int trigger_pu_req          :  1;
+        unsigned int segment_ysize_p         : 16;
+        unsigned int reserved_0              :  6;
+    } reg;
+} bell_sbi_sync_dbg_vec0_cmd2p_ch_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int wr_yend0_sbcc   : 16;
+        unsigned int wr_ystart0_sbcc : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec0_sbcc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int wr_yend1_sbcc   : 16;
+        unsigned int wr_ystart1_sbcc : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec1_sbcc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rd_yend0_sbcc   : 16;
+        unsigned int rd_ystart0_sbcc : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec2_sbcc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rd_yend1_sbcc   : 16;
+        unsigned int rd_ystart1_sbcc : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec3_sbcc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int stripe_start_p_sbcc     :  1;
+        unsigned int pr_req_sbcc             :  1;
+        unsigned int pr_ack_sbcc             :  1;
+        unsigned int pu_req_sbcc             :  1;
+        unsigned int pu_ack_sbcc             :  1;
+        unsigned int stripe_start_c_sbcc     :  1;
+        unsigned int cr_req_sbcc             :  1;
+        unsigned int cr_ack_sbcc             :  1;
+        unsigned int cu_req_sbcc             :  1;
+        unsigned int cu_ack_sbcc             :  1;
+        unsigned int wr_ready_sbcc           :  1;
+        unsigned int rd_ready_sbcc           :  1;
+        unsigned int seg_wr_sbcc             :  1;
+        unsigned int seg_wr_commit_sbcc      :  1;
+        unsigned int seg_rd_sbcc             :  1;
+        unsigned int seg_rd_commit_sbcc      :  1;
+        unsigned int walker_desc_ready_sbcc  :  1;
+        unsigned int walker_desc_valid_sbcc  :  1;
+        unsigned int work_on_cur_stripe_sbcc :  1;
+        unsigned int new_stripe_stop_sbcc    :  1;
+        unsigned int stripe_wr_done_sbcc     :  1;
+        unsigned int stripe_rd_done_sbcc     :  1;
+        unsigned int seg_buf_ctrl_idle_sbcc  :  1;
+        unsigned int reserved_0              :  9;
+    } reg;
+} bell_sbi_sync_dbg_vec4_sbcc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int wr_yend0_sbcp   : 16;
+        unsigned int wr_ystart0_sbcp : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec0_sbcp_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int wr_yend1_sbcp   : 16;
+        unsigned int wr_ystart1_sbcp : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec1_sbcp_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rd_yend0_sbcp   : 16;
+        unsigned int rd_ystart0_sbcp : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec2_sbcp_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rd_yend1_sbcp   : 16;
+        unsigned int rd_ystart1_sbcp : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec3_sbcp_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int stripe_start_p_sbcp     :  1;
+        unsigned int pr_req_sbcp             :  1;
+        unsigned int pr_ack_sbcp             :  1;
+        unsigned int pu_req_sbcp             :  1;
+        unsigned int pu_ack_sbcp             :  1;
+        unsigned int stripe_start_c_sbcp     :  1;
+        unsigned int cr_req_sbcp             :  1;
+        unsigned int cr_ack_sbcp             :  1;
+        unsigned int cu_req_sbcp             :  1;
+        unsigned int cu_ack_sbcp             :  1;
+        unsigned int wr_ready_sbcp           :  1;
+        unsigned int rd_ready_sbcp           :  1;
+        unsigned int seg_wr_sbcp             :  1;
+        unsigned int seg_wr_commit_sbcp      :  1;
+        unsigned int seg_rd_sbcp             :  1;
+        unsigned int seg_rd_commit_sbcp      :  1;
+        unsigned int walker_desc_ready_sbcp  :  1;
+        unsigned int walker_desc_valid_sbcp  :  1;
+        unsigned int work_on_cur_stripe_sbcp :  1;
+        unsigned int new_stripe_stop_sbcp    :  1;
+        unsigned int stripe_wr_done_sbcp     :  1;
+        unsigned int stripe_rd_done_sbcp     :  1;
+        unsigned int seg_buf_ctrl_idle_sbcp  :  1;
+        unsigned int reserved_0              :  9;
+    } reg;
+} bell_sbi_sync_dbg_vec4_sbcp_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pattern_gen_idle :  1;
+        unsigned int wr_yid_emup      : 16;
+        unsigned int wr_xid_emup      : 15;
+    } reg;
+} bell_sbi_sync_dbg_vec0_emup_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int awlen_fifo_full_emup      :  1;
+        unsigned int awlen_fifo_empty_emup     :  1;
+        unsigned int awaddr_fifo_full_emup     :  1;
+        unsigned int awaddr_fifo_empty_emup    :  1;
+        unsigned int b_channel_fifo_full_emup  :  1;
+        unsigned int b_channel_fifo_empty_emup :  1;
+        unsigned int wdata_fifo_full_emup      :  1;
+        unsigned int wdata_fifo_empty_emup     :  1;
+        unsigned int stripe_valid_emup         :  1;
+        unsigned int addr_x_cnt_last_emup      :  1;
+        unsigned int addr_y_cnt_last_emup      :  1;
+        unsigned int aw_cnt_emup               :  2;
+        unsigned int pr_req_yid_emup           : 16;
+        unsigned int reserved_0                :  3;
+    } reg;
+} bell_sbi_sync_dbg_vec1_emup_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int addr_y_cnt_emup : 16;
+        unsigned int addr_x_cnt_emup : 15;
+        unsigned int reserved_0      :  1;
+    } reg;
+} bell_sbi_sync_dbg_vec2_emup_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_req_cnt_emup              : 16;
+        unsigned int pr_req_data_wr_done_cnt_emup : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec3_emup_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int addr_y_cnt_emuc   : 16;
+        unsigned int addr_x_cnt_emuc   : 15;
+        unsigned int stripe_valid_emuc :  1;
+    } reg;
+} bell_sbi_sync_dbg_vec0_emuc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int arlen_fifo_full_emuc   :  1;
+        unsigned int arlen_fifo_empty_emuc  :  1;
+        unsigned int araddr_fifo_full_emuc  :  1;
+        unsigned int araddr_fifo_empty_emuc :  1;
+        unsigned int vlw_fifo_full_emuc     :  1;
+        unsigned int vlw_fifo_empty_emuc    :  1;
+        unsigned int rlast_fifo_full_emuc   :  1;
+        unsigned int rlast_fifo_empty_emuc  :  1;
+        unsigned int addr_x_cnt_last_emuc   :  1;
+        unsigned int addr_y_cnt_last_emuc   :  1;
+        unsigned int ar_cnt_emuc            :  2;
+        unsigned int cr_req_yid_emuc        : 16;
+        unsigned int check_sum_idle         :  1;
+        unsigned int reserved_0             :  3;
+    } reg;
+} bell_sbi_sync_dbg_vec1_emuc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cr_req_cnt_emuc           : 16;
+        unsigned int need_send_cu_req_num_emuc : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec2_emuc_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int sbi_sync_idle     :  1;
+        unsigned int isp_emulator_idle :  1;
+        unsigned int cmd2c_ch_idle     :  1;
+        unsigned int cmd2p_ch_idle     :  1;
+        unsigned int predecode_idle    :  1;
+        unsigned int reserved_0        : 27;
+    } reg;
+} bell_sbi_sync_dbg_vec0_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_req_s0_cnt : 16;
+        unsigned int pu_req_s0_cnt : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec1_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cr_req_s0_cnt : 16;
+        unsigned int cu_req_s0_cnt : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec2_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_req_s1_cnt : 16;
+        unsigned int pu_req_s1_cnt : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec3_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int cr_req_s1_cnt : 16;
+        unsigned int cu_req_s1_cnt : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec4_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int stripe_cnt       : 16;
+        unsigned int trigger_prepare0 :  1;
+        unsigned int trigger_prepare1 :  1;
+        unsigned int reserved_0       : 14;
+    } reg;
+} bell_sbi_sync_dbg_vec5_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int stripe_ysize0      : 16;
+        unsigned int slc_ringbuf_ysize0 : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec6_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int wr_seg_init_ysize0 : 16;
+        unsigned int wr_seg_ysize0      : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec7_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int stripe_ysize1      : 16;
+        unsigned int slc_ringbuf_ysize1 : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec8_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rd_seg_init_ysize1 : 16;
+        unsigned int rd_seg_ysize1      : 16;
+    } reg;
+} bell_sbi_sync_dbg_vec9_sbi_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int mismatch_checksum_red   :  1;
+        unsigned int mismatch_checksum_green :  1;
+        unsigned int mismatch_checksum_blue  :  1;
+        unsigned int reserved_0              : 29;
+    } reg;
+} bell_sbi_sync_emuc_mismatch_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlc_pr_th : 32;
+    } reg;
+} bell_sbi_sync_sbcc_pr_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlc_pu_th : 32;
+    } reg;
+} bell_sbi_sync_sbcc_pu_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlc_cr_th : 32;
+    } reg;
+} bell_sbi_sync_sbcc_cr_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlc_cu_th : 32;
+    } reg;
+} bell_sbi_sync_sbcc_cu_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlp_pr_th : 32;
+    } reg;
+} bell_sbi_sync_sbcp_pr_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlp_pu_th : 32;
+    } reg;
+} bell_sbi_sync_sbcp_pu_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlp_cr_th : 32;
+    } reg;
+} bell_sbi_sync_sbcp_cr_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int seg_buf_ctrlp_cu_th : 32;
+    } reg;
+} bell_sbi_sync_sbcp_cu_th_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_timeout_s0_raw               :  1;
+        unsigned int pu_timeout_s0_raw               :  1;
+        unsigned int cr_timeout_s0_raw               :  1;
+        unsigned int cu_timeout_s0_raw               :  1;
+        unsigned int pr_timeout_s1_raw               :  1;
+        unsigned int pu_timeout_s1_raw               :  1;
+        unsigned int cr_timeout_s1_raw               :  1;
+        unsigned int cu_timeout_s1_raw               :  1;
+        unsigned int stripe_done_s0_raw              :  1;
+        unsigned int stripe_done_s1_raw              :  1;
+        unsigned int cmd_useless_raw                 :  1;
+        unsigned int field_mismatch_raw              :  1;
+        unsigned int cmd_stream_id_oor_raw           :  1;
+        unsigned int wr_walker_ptr_oor_s0_raw        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s0_raw :  1;
+        unsigned int rd_walker_ptr_oor_s0_raw        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s0_raw :  1;
+        unsigned int wr_walker_ptr_oor_s1_raw        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s1_raw :  1;
+        unsigned int rd_walker_ptr_oor_s1_raw        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s1_raw :  1;
+        unsigned int spiden_error_raw                :  1;
+        unsigned int reserved_0                      : 10;
+    } reg;
+} bell_sbi_sync_sbi_intr_0_int_raw_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_timeout_s0_raw               :  1;
+        unsigned int pu_timeout_s0_raw               :  1;
+        unsigned int cr_timeout_s0_raw               :  1;
+        unsigned int cu_timeout_s0_raw               :  1;
+        unsigned int pr_timeout_s1_raw               :  1;
+        unsigned int pu_timeout_s1_raw               :  1;
+        unsigned int cr_timeout_s1_raw               :  1;
+        unsigned int cu_timeout_s1_raw               :  1;
+        unsigned int stripe_done_s0_raw              :  1;
+        unsigned int stripe_done_s1_raw              :  1;
+        unsigned int cmd_useless_raw                 :  1;
+        unsigned int field_mismatch_raw              :  1;
+        unsigned int cmd_stream_id_oor_raw           :  1;
+        unsigned int wr_walker_ptr_oor_s0_raw        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s0_raw :  1;
+        unsigned int rd_walker_ptr_oor_s0_raw        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s0_raw :  1;
+        unsigned int wr_walker_ptr_oor_s1_raw        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s1_raw :  1;
+        unsigned int rd_walker_ptr_oor_s1_raw        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s1_raw :  1;
+        unsigned int spiden_error_raw                :  1;
+        unsigned int reserved_0                      : 10;
+    } reg;
+} bell_sbi_sync_sbi_intr_0_int_force_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_timeout_s0_mask               :  1;
+        unsigned int pu_timeout_s0_mask               :  1;
+        unsigned int cr_timeout_s0_mask               :  1;
+        unsigned int cu_timeout_s0_mask               :  1;
+        unsigned int pr_timeout_s1_mask               :  1;
+        unsigned int pu_timeout_s1_mask               :  1;
+        unsigned int cr_timeout_s1_mask               :  1;
+        unsigned int cu_timeout_s1_mask               :  1;
+        unsigned int stripe_done_s0_mask              :  1;
+        unsigned int stripe_done_s1_mask              :  1;
+        unsigned int cmd_useless_mask                 :  1;
+        unsigned int field_mismatch_mask              :  1;
+        unsigned int cmd_stream_id_oor_mask           :  1;
+        unsigned int wr_walker_ptr_oor_s0_mask        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s0_mask :  1;
+        unsigned int rd_walker_ptr_oor_s0_mask        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s0_mask :  1;
+        unsigned int wr_walker_ptr_oor_s1_mask        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s1_mask :  1;
+        unsigned int rd_walker_ptr_oor_s1_mask        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s1_mask :  1;
+        unsigned int spiden_error_mask                :  1;
+        unsigned int reserved_0                       : 10;
+    } reg;
+} bell_sbi_sync_sbi_intr_0_int_mask_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pr_timeout_s0_status               :  1;
+        unsigned int pu_timeout_s0_status               :  1;
+        unsigned int cr_timeout_s0_status               :  1;
+        unsigned int cu_timeout_s0_status               :  1;
+        unsigned int pr_timeout_s1_status               :  1;
+        unsigned int pu_timeout_s1_status               :  1;
+        unsigned int cr_timeout_s1_status               :  1;
+        unsigned int cu_timeout_s1_status               :  1;
+        unsigned int stripe_done_s0_status              :  1;
+        unsigned int stripe_done_s1_status              :  1;
+        unsigned int cmd_useless_status                 :  1;
+        unsigned int field_mismatch_status              :  1;
+        unsigned int cmd_stream_id_oor_status           :  1;
+        unsigned int wr_walker_ptr_oor_s0_status        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s0_status :  1;
+        unsigned int rd_walker_ptr_oor_s0_status        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s0_status :  1;
+        unsigned int wr_walker_ptr_oor_s1_status        :  1;
+        unsigned int wr_commit_walker_ptr_oor_s1_status :  1;
+        unsigned int rd_walker_ptr_oor_s1_status        :  1;
+        unsigned int rd_commit_walker_ptr_oor_s1_status :  1;
+        unsigned int spiden_error_status                :  1;
+        unsigned int reserved_0                         : 10;
+    } reg;
+} bell_sbi_sync_sbi_intr_0_int_status_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int rov_0      : 32;
+    } reg;
+} bell_sbi_sync_tail_t;
+
+#endif

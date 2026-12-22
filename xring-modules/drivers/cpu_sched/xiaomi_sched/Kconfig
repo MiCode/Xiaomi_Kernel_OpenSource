@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-2.0
+# OS-CPU Parameter
+
+menu "OS-CPU Scheduling Normalization"
+
+config OS_CPU_XRING
+	bool "Platform"
+	default n
+	help
+	  Platform state.
+
+config OS_CPU_DYNAMIC_TASK_SIZE
+       bool "Support for Dynamic Task Size"
+       default n
+       help
+         This enables Dynamic Task Size
+
+config OS_CPU_PLAT_COMMON
+	tristate "OS CPU Platform Common Module"
+	default n
+	help
+	  Platform common module for OS-CPU scheduling normalization.
+	  Provides platform abstraction layer through function pointer table.
+
+config OS_CPU_SCHED_VIP
+	tristate "OS CPU VIP Scheduler"
+	depends on XRING_PERF_ACTUATOR
+	default n
+	help
+	  VIP scheduler module for OS-CPU scheduling normalization.
+	  Provides high priority task scheduling with VIP task list,
+	  priority inheritance, and load balancing.
+
+config OS_CPU_QIS_V2
+	bool "OS CPU QoS Inheritance v2"
+	default n
+	help
+	  QoS Inheritance module v2 for OS-CPU scheduling normalization.
+	  Provides priority inheritance for synchronization primitives
+	  including mutex, rwsem, percpu_rwsem, futex, binder, fuse, and rcu.
+
+config OS_CPU_QOS_INHERIT
+	tristate "OS CPU QoS Inherit Driver"
+	depends on XRING_PERF_ACTUATOR && OS_CPU_QIS_V2
+	default n
+	help
+	  Enable qos inheritance(QI).
+	  With this feature enabled, if the task is blocked by binder request,
+	  mutex, rwsem, or futex, and its QOS is critical level, then its QOS
+	  will be inherited by binder server or lock owner task.
+
+config OS_CPU_QOS_SCHED
+	tristate "OS CPU QoS Scheduler"
+	depends on OS_CPU_QOS_INHERIT
+	default n
+	help
+	  QoS Scheduler module for OS-CPU scheduling normalization.
+	  Provides RT and VIP scheduling control through QoS events.
+
+endmenu

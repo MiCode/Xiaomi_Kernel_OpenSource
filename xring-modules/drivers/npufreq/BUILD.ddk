@@ -1,0 +1,23 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "npu_freq_drv",
+    srcs = glob(["npu_freq_drv.c"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers"
+    ],
+    module_deps = [
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/atf_shmem:atf_shmem"
+    ],
+)
+
+xring_ddk_module(
+    name = "npu_freq_qos",
+    srcs = glob(["npu_freq_qos.c"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers"
+    ],
+)

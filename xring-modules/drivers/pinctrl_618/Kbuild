@@ -1,0 +1,21 @@
+obj-$(CONFIG_XRING_PINCTRL) += pinctrl-xr.o
+
+pinctrl-xr-objs := pinctrl-xr-main.o
+
+PINCTRL_PLATFORM := o1
+ifeq ($(CONFIG_XRING_PINCTRL_O3), m)
+PINCTRL_PLATFORM := o3
+endif
+
+pinctrl-xr-objs += $(PINCTRL_PLATFORM)/xr_gpio_ops.o \
+                   $(PINCTRL_PLATFORM)/xr_iocm_ops.o \
+                   $(PINCTRL_PLATFORM)/pinctrl-$(PINCTRL_PLATFORM).o
+
+ifeq ($(CONFIG_XRING_GPIO_DEBUG), m)
+    pinctrl-xr-objs += xr_gpio_debug.o
+endif
+
+ccflags-y += -I$(KERNEL_SRC)/drivers/pinctrl
+ccflags-y += -I$(KERNEL_SRC)/drivers/gpio
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xr_arm_ffa
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xsp

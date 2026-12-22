@@ -1,0 +1,459 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2023 - 2026, X-Ring, Inc.
+ */
+
+#include <dt-bindings/xring/platform-specific/npu/include/addr_define.h>
+#include <dt-bindings/xring/platform-specific/npu/include/mid_define.h>
+
+/ {
+	hpc: hpc@E9000000 {
+		compatible = "xring,hpc";
+		#address-cells = <2>;
+		#size-cells = <2>;
+		hpc-supply = <&npu_subsys>;
+
+		hbmsz      = <0x00055000>;
+		imgmem     = <0x00000000 0x00A00000 0x00000000 0x60000000>;
+		rpcmem     = <0x00000000 0x00044000 0x00000001 0x60A00000>;
+		rsmem      = <0x00000000 0x00001000 0x00000001 0x60A44000>;
+		rpbmem     = <0x00000000 0x00010000 0x00000001 0x60A45000>;
+		hmdrmem    = <0x00000000 0x00020000 0x00000001 0x60AD0000>;
+		builtin_erase_name = ERASE_TASK_BIN_ALL_NAME;
+		builtin_erase_mem = <ERASE_TASK_BIN_ALL_ADDR ERASE_TASK_BIN_ALL_SIZE>;
+		mbox-names = "event_tx", "event_rx";
+		mboxes = <&hpc_mbox 13 2 0 MID_NPU_MCU>, <&hpc_mbox 12 0 2 MID_ACPU_CPU>;
+
+		npu-smmu-dev = <&hpc_mcu_heap>;
+		npu-bell-smmu-dev = <&hpc_cu_heap0>;
+		npu-drm-builtin-dev = <&hpc_builtin_erase_cu_heap>;
+
+		interrupt-parent = <&gic>;
+		irq-num = <2>;
+		interrupts = <GIC_SPI 176 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 37 IRQ_TYPE_LEVEL_HIGH>;
+
+		reg = <0x00 0xCF201FD8 0x00 0x04>;
+		reg-names = "sc_rsv_ns_14";
+		hw-spinlock = <83>;
+		status = "okay";
+
+		hpc-rpc {
+			compatible = "xring,hpc-rpc";
+			mbox-names = "npu2acpu", "acpu2npu";
+			mboxes = <&hpc_mbox  0 0 2 MID_ACPU_CPU>, <&hpc_mbox  6 2 0 MID_NPU_MCU>;
+			status = "okay";
+			msg-cfg = <256 512 256>;
+		};
+	};
+
+	xrp_queue: xrp_queue {
+		compatible = "xring,vdsp-task-queue";
+		num-queues = <4>;
+		queue-priorities = <0 1 2 3>;
+
+		interrupt-parent = <&gic>;
+		irq-num = <2>;
+		interrupts = <GIC_SPI 177 IRQ_TYPE_LEVEL_HIGH>, <GIC_SPI 179 IRQ_TYPE_LEVEL_HIGH>;
+
+		iova-start = <0x10300000>;
+		iova-len = <0x3FD00000>;
+		iommus = <&npu_smmu NPU_ANDROID_SID NPU_VDSP_HEAP_SSID NPU_VDSP_HEAP_DOMAIN_ID>;
+		smmu_stage1_stage2;
+		link-up-type = <0 0>;
+		mbox-names = "tx", "rx";
+		mboxes = <&hpc_mbox 11 2 1 MID_NPU_VDSP_ID>, <&hpc_mbox  5 1 2 MID_ACPU_CPU>;
+		status = "okay";
+
+		iova-info {
+			limit-4g;
+			iova-reserve = /bits/ 64 <0x10000000 0x300000 0x50000000 0xB0000000>;
+		};
+
+		xrp_boot_device {
+			compatible = "xring,vdsp-boot";
+			xrp-supply = <&vdsp_core>;
+		};
+	};
+
+	hpc_heap: hpc_heap {
+		compatible = "xring,hpc_heap_ctrl";
+		status = "okay";
+
+		hpc_mcu_heap: hpc_mcu_heap {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_MCU_HEAP_SSID NPU_MCU_HEAP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-start = /bits/ 64 <0x62000000>;
+			iova-len = /bits/ 64 <0x3E000000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_MCU_HEAP_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				limit-4g;
+				iova-reserve = /bits/ 64 <0x60000000 0x40000000>;
+			};
+		};
+
+		hpc_builtin_erase_cp_heap: hpc_builtin_erase_cp_heap {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_DRM_ERASE_TASK_SSID NPU_DRM_ERASE_TASK_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_DRM_ERASE_TASK_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_builtin_erase_cu_heap: hpc_builtin_erase_cu_heap {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_DRM_ERASE_TASK_SSID NPU_DRM_ERASE_TASK_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_DRM_ERASE_TASK_SSID>;
+			dynamic = <0x0>;
+			bind-smmu-dev = <&hpc_builtin_erase_cp_heap>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap0: hpc_cp_heap0 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_0_SSID NPU_BELL_HEAP_0_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_0_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap1: hpc_cp_heap1 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_1_SSID NPU_BELL_HEAP_1_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_1_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap2: hpc_cp_heap2 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_2_SSID NPU_BELL_HEAP_2_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_2_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap3: hpc_cp_heap3 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_3_SSID NPU_BELL_HEAP_3_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_3_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap4: hpc_cp_heap4 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_4_SSID NPU_BELL_HEAP_4_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_4_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap5: hpc_cp_heap5 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_5_SSID NPU_BELL_HEAP_5_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_5_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap6: hpc_cp_heap6 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_6_SSID NPU_BELL_HEAP_6_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_6_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap7: hpc_cp_heap7 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_7_SSID NPU_BELL_HEAP_7_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_7_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cp_heap8: hpc_cp_heap8 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_8_SSID NPU_BELL_HEAP_8_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_8_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+		hpc_cp_heap9: hpc_cp_heap9 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_ANDROID_SID NPU_BELL_HEAP_9_SSID NPU_BELL_HEAP_9_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_9_SSID>;
+			dynamic = <0x0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+		hpc_cu_heap0: hpc_cu_heap0 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_0_SSID NPU_BELL_HEAP_0_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_0_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap0>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap1: hpc_cu_heap1 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_1_SSID NPU_BELL_HEAP_1_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_1_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap1>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap2: hpc_cu_heap2 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_2_SSID NPU_BELL_HEAP_2_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_2_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap2>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap3: hpc_cu_heap3 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_3_SSID NPU_BELL_HEAP_3_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_3_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap3>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap4: hpc_cu_heap4 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_4_SSID NPU_BELL_HEAP_4_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_4_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap4>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap5: hpc_cu_heap5 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_5_SSID NPU_BELL_HEAP_5_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_5_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap5>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap6: hpc_cu_heap6 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_6_SSID NPU_BELL_HEAP_6_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_6_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap6>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap7: hpc_cu_heap7 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_7_SSID NPU_BELL_HEAP_7_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_7_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap7>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap8: hpc_cu_heap8 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_8_SSID NPU_BELL_HEAP_8_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_8_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap8>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_cu_heap9: hpc_cu_heap9 {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_ANDROID_SID NPU_BELL_HEAP_9_SSID NPU_BELL_HEAP_9_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_ANDROID_SID>;
+			ssid = <NPU_BELL_HEAP_9_SSID>;
+			dynamic = <0x1>;
+			bind-smmu-dev = <&hpc_cp_heap9>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_drm_cp_heap: hpc_drm_cp_heap {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_smmu NPU_DRM_SID NPU_BELL_DRM_SSID NPU_BELL_DRM_CP_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x0>;
+			sid = <NPU_DRM_SID>;
+			ssid = <NPU_BELL_DRM_SSID>;
+			dynamic = <0x0>;
+			drm_specific;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+
+		hpc_drm_cu_heap: hpc_drm_cu_heap {
+			compatible = "xring,hpc_mem_heap";
+			iommus = <&npu_bell_smmu NPU_DRM_SID NPU_BELL_DRM_SSID NPU_BELL_DRM_CU_DOMAIN_ID>;
+			smmu_stage1_stage2;
+			iova-len = /bits/ 64 <0x1FFFFE000>;
+			sid = <NPU_DRM_SID>;
+			ssid = <NPU_BELL_DRM_SSID>;
+			dynamic = <0x1>;
+			drm_specific;
+			bind-smmu-dev = <&hpc_drm_cp_heap>;
+			status = "okay";
+			iova-info {
+				iova-reserve = /bits/ 64 <0x0 0x200000000>;
+			};
+		};
+	};
+};
+
+&soc_bus {
+	hpc_mbox: hpc_mbox@D6D18000 {
+		compatible = "xring,hpc-mbox";
+		interrupt-parent = <&gic>;
+		irq-num = <1>;
+		interrupts = <GIC_SPI 173 IRQ_TYPE_LEVEL_HIGH>;
+		irq-dests = <173 2>;
+		reg = <0x00 0xD6D18000 0x00 0x4000>;
+		#mbox-cells = <4>;
+		status = "okay";
+	};
+};

@@ -1,0 +1,1183 @@
+/*
+ * Copyright (C) 2025-2026 XiaoMi, Inc.
+ *
+ * Description: head file for media2_crg
+ *
+ */
+
+#ifndef __MEDIA2_CRG_REGIF_H__
+#define __MEDIA2_CRG_REGIF_H__
+
+#define M2C_CLKGT0_SET            0x1000
+#define M2C_CLKGT0_SET_GT_ACLK_MEDIA2_BIST_SHIFT                           0
+#define M2C_CLKGT0_SET_GT_ACLK_MEDIA2_SMMU_SHIFT                           1
+#define M2C_CLKGT0_SET_GT_ACLK_MEDIA2_TBU_SHIFT                            2
+#define M2C_CLKGT0_SET_GT_CLK_MEDIA2_NOC_DATA_SHIFT                        3
+#define M2C_CLKGT0_SET_GT_CLK_MEDIA2_NOC_CFG_SHIFT                         4
+#define M2C_CLKGT0_SET_GT_PCLK_MEDIA2_CFG_SHIFT                            5
+#define M2C_CLKGT0_SET_GT_CLK_CFGBUS_MEDIA2_SUBSYS_SHIFT                   6
+#define M2C_CLKGT0_SET_GT_PCLK_CFGBUS_MEDIA2_BIST_SHIFT                    7
+#define M2C_CLKGT0_SET_GT_PCLK_CFGBUS_MEDIA2_SMMU_SHIFT                    8
+#define M2C_CLKGT0_SET_GT_CLK_M2CUB_DATA_SHIFT                             9
+#define M2C_CLKGT0_SET_GT_CLK_M2NUB_DATA_SHIFT                             10
+#define M2C_CLKGT0_SET_GT_PCLK_MEDIA2_PERF_SHIFT                           11
+#define M2C_CLKGT0_SET_GT_CLK_MEDIA2_HPM_SHIFT                             12
+#define M2C_CLKGT0_SET_GT_CLK_MEDIA2_PROCM_SHIFT                           13
+#define M2C_CLKGT0_SET_GT_PCLK_VENC_PERF_SHIFT                             14
+#define M2C_CLKGT0_SET_GT_CLK_VENC_CORE_SHIFT                              15
+#define M2C_CLKGT0_SET_GT_PCLK_VENC_CFG_SHIFT                              16
+#define M2C_CLKGT0_SET_GT_ACLK_VENC_DATA_SHIFT                             17
+#define M2C_CLKGT0_SET_GT_CLK_ISP_NOC_CFG_SHIFT                            18
+#define M2C_CLKGT0_SET_GT_CLK_ISP_NOC_DATA_SHIFT                           19
+#define M2C_CLKGT0_SET_GT_PCLK_ISP_TOP_DJTAG_SHIFT                         20
+#define M2C_CLKGT0_SET_GT_PCLK_ISP_DJTAG_SHIFT                             21
+#define M2C_CLKGT0_SET_GT_CLK_ISP_FUNC1_SHIFT                              22
+#define M2C_CLKGT0_SET_GT_CLK_ISP_FUNC2_SHIFT                              23
+#define M2C_CLKGT0_SET_GT_CLK_ISP_FUNC3_SHIFT                              24
+#define M2C_CLKGT0_CLR            0x1004
+#define M2C_CLKGT0_CLR_GT_ACLK_MEDIA2_BIST_SHIFT                           0
+#define M2C_CLKGT0_CLR_GT_ACLK_MEDIA2_SMMU_SHIFT                           1
+#define M2C_CLKGT0_CLR_GT_ACLK_MEDIA2_TBU_SHIFT                            2
+#define M2C_CLKGT0_CLR_GT_CLK_MEDIA2_NOC_DATA_SHIFT                        3
+#define M2C_CLKGT0_CLR_GT_CLK_MEDIA2_NOC_CFG_SHIFT                         4
+#define M2C_CLKGT0_CLR_GT_PCLK_MEDIA2_CFG_SHIFT                            5
+#define M2C_CLKGT0_CLR_GT_CLK_CFGBUS_MEDIA2_SUBSYS_SHIFT                   6
+#define M2C_CLKGT0_CLR_GT_PCLK_CFGBUS_MEDIA2_BIST_SHIFT                    7
+#define M2C_CLKGT0_CLR_GT_PCLK_CFGBUS_MEDIA2_SMMU_SHIFT                    8
+#define M2C_CLKGT0_CLR_GT_CLK_M2CUB_DATA_SHIFT                             9
+#define M2C_CLKGT0_CLR_GT_CLK_M2NUB_DATA_SHIFT                             10
+#define M2C_CLKGT0_CLR_GT_PCLK_MEDIA2_PERF_SHIFT                           11
+#define M2C_CLKGT0_CLR_GT_CLK_MEDIA2_HPM_SHIFT                             12
+#define M2C_CLKGT0_CLR_GT_CLK_MEDIA2_PROCM_SHIFT                           13
+#define M2C_CLKGT0_CLR_GT_PCLK_VENC_PERF_SHIFT                             14
+#define M2C_CLKGT0_CLR_GT_CLK_VENC_CORE_SHIFT                              15
+#define M2C_CLKGT0_CLR_GT_PCLK_VENC_CFG_SHIFT                              16
+#define M2C_CLKGT0_CLR_GT_ACLK_VENC_DATA_SHIFT                             17
+#define M2C_CLKGT0_CLR_GT_CLK_ISP_NOC_CFG_SHIFT                            18
+#define M2C_CLKGT0_CLR_GT_CLK_ISP_NOC_DATA_SHIFT                           19
+#define M2C_CLKGT0_CLR_GT_PCLK_ISP_TOP_DJTAG_SHIFT                         20
+#define M2C_CLKGT0_CLR_GT_PCLK_ISP_DJTAG_SHIFT                             21
+#define M2C_CLKGT0_CLR_GT_CLK_ISP_FUNC1_SHIFT                              22
+#define M2C_CLKGT0_CLR_GT_CLK_ISP_FUNC2_SHIFT                              23
+#define M2C_CLKGT0_CLR_GT_CLK_ISP_FUNC3_SHIFT                              24
+#define M2C_CLKGT0_READ           0x1008
+#define M2C_CLKGT0_READ_GT_ACLK_MEDIA2_BIST_SHIFT                          0
+#define M2C_CLKGT0_READ_GT_ACLK_MEDIA2_BIST_MASK                           0x00000001
+#define M2C_CLKGT0_READ_GT_ACLK_MEDIA2_SMMU_SHIFT                          1
+#define M2C_CLKGT0_READ_GT_ACLK_MEDIA2_SMMU_MASK                           0x00000002
+#define M2C_CLKGT0_READ_GT_ACLK_MEDIA2_TBU_SHIFT                           2
+#define M2C_CLKGT0_READ_GT_ACLK_MEDIA2_TBU_MASK                            0x00000004
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_NOC_DATA_SHIFT                       3
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_NOC_DATA_MASK                        0x00000008
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_NOC_CFG_SHIFT                        4
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_NOC_CFG_MASK                         0x00000010
+#define M2C_CLKGT0_READ_GT_PCLK_MEDIA2_CFG_SHIFT                           5
+#define M2C_CLKGT0_READ_GT_PCLK_MEDIA2_CFG_MASK                            0x00000020
+#define M2C_CLKGT0_READ_GT_CLK_CFGBUS_MEDIA2_SUBSYS_SHIFT                  6
+#define M2C_CLKGT0_READ_GT_CLK_CFGBUS_MEDIA2_SUBSYS_MASK                   0x00000040
+#define M2C_CLKGT0_READ_GT_PCLK_CFGBUS_MEDIA2_BIST_SHIFT                   7
+#define M2C_CLKGT0_READ_GT_PCLK_CFGBUS_MEDIA2_BIST_MASK                    0x00000080
+#define M2C_CLKGT0_READ_GT_PCLK_CFGBUS_MEDIA2_SMMU_SHIFT                   8
+#define M2C_CLKGT0_READ_GT_PCLK_CFGBUS_MEDIA2_SMMU_MASK                    0x00000100
+#define M2C_CLKGT0_READ_GT_CLK_M2CUB_DATA_SHIFT                            9
+#define M2C_CLKGT0_READ_GT_CLK_M2CUB_DATA_MASK                             0x00000200
+#define M2C_CLKGT0_READ_GT_CLK_M2NUB_DATA_SHIFT                            10
+#define M2C_CLKGT0_READ_GT_CLK_M2NUB_DATA_MASK                             0x00000400
+#define M2C_CLKGT0_READ_GT_PCLK_MEDIA2_PERF_SHIFT                          11
+#define M2C_CLKGT0_READ_GT_PCLK_MEDIA2_PERF_MASK                           0x00000800
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_HPM_SHIFT                            12
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_HPM_MASK                             0x00001000
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_PROCM_SHIFT                          13
+#define M2C_CLKGT0_READ_GT_CLK_MEDIA2_PROCM_MASK                           0x00002000
+#define M2C_CLKGT0_READ_GT_PCLK_VENC_PERF_SHIFT                            14
+#define M2C_CLKGT0_READ_GT_PCLK_VENC_PERF_MASK                             0x00004000
+#define M2C_CLKGT0_READ_GT_CLK_VENC_CORE_SHIFT                             15
+#define M2C_CLKGT0_READ_GT_CLK_VENC_CORE_MASK                              0x00008000
+#define M2C_CLKGT0_READ_GT_PCLK_VENC_CFG_SHIFT                             16
+#define M2C_CLKGT0_READ_GT_PCLK_VENC_CFG_MASK                              0x00010000
+#define M2C_CLKGT0_READ_GT_ACLK_VENC_DATA_SHIFT                            17
+#define M2C_CLKGT0_READ_GT_ACLK_VENC_DATA_MASK                             0x00020000
+#define M2C_CLKGT0_READ_GT_CLK_ISP_NOC_CFG_SHIFT                           18
+#define M2C_CLKGT0_READ_GT_CLK_ISP_NOC_CFG_MASK                            0x00040000
+#define M2C_CLKGT0_READ_GT_CLK_ISP_NOC_DATA_SHIFT                          19
+#define M2C_CLKGT0_READ_GT_CLK_ISP_NOC_DATA_MASK                           0x00080000
+#define M2C_CLKGT0_READ_GT_PCLK_ISP_TOP_DJTAG_SHIFT                        20
+#define M2C_CLKGT0_READ_GT_PCLK_ISP_TOP_DJTAG_MASK                         0x00100000
+#define M2C_CLKGT0_READ_GT_PCLK_ISP_DJTAG_SHIFT                            21
+#define M2C_CLKGT0_READ_GT_PCLK_ISP_DJTAG_MASK                             0x00200000
+#define M2C_CLKGT0_READ_GT_CLK_ISP_FUNC1_SHIFT                             22
+#define M2C_CLKGT0_READ_GT_CLK_ISP_FUNC1_MASK                              0x00400000
+#define M2C_CLKGT0_READ_GT_CLK_ISP_FUNC2_SHIFT                             23
+#define M2C_CLKGT0_READ_GT_CLK_ISP_FUNC2_MASK                              0x00800000
+#define M2C_CLKGT0_READ_GT_CLK_ISP_FUNC3_SHIFT                             24
+#define M2C_CLKGT0_READ_GT_CLK_ISP_FUNC3_MASK                              0x01000000
+#define M2C_CLKST0                0x100c
+#define M2C_CLKST0_ST_ACLK_MEDIA2_BIST_SHIFT                               0
+#define M2C_CLKST0_ST_ACLK_MEDIA2_BIST_MASK                                0x00000001
+#define M2C_CLKST0_ST_ACLK_MEDIA2_SMMU_SHIFT                               1
+#define M2C_CLKST0_ST_ACLK_MEDIA2_SMMU_MASK                                0x00000002
+#define M2C_CLKST0_ST_ACLK_MEDIA2_TBU_SHIFT                                2
+#define M2C_CLKST0_ST_ACLK_MEDIA2_TBU_MASK                                 0x00000004
+#define M2C_CLKST0_ST_CLK_MEDIA2_NOC_DATA_SHIFT                            3
+#define M2C_CLKST0_ST_CLK_MEDIA2_NOC_DATA_MASK                             0x00000008
+#define M2C_CLKST0_ST_CLK_MEDIA2_NOC_CFG_SHIFT                             4
+#define M2C_CLKST0_ST_CLK_MEDIA2_NOC_CFG_MASK                              0x00000010
+#define M2C_CLKST0_ST_PCLK_MEDIA2_CFG_SHIFT                                5
+#define M2C_CLKST0_ST_PCLK_MEDIA2_CFG_MASK                                 0x00000020
+#define M2C_CLKST0_ST_CLK_CFGBUS_MEDIA2_SUBSYS_SHIFT                       6
+#define M2C_CLKST0_ST_CLK_CFGBUS_MEDIA2_SUBSYS_MASK                        0x00000040
+#define M2C_CLKST0_ST_PCLK_CFGBUS_MEDIA2_BIST_SHIFT                        7
+#define M2C_CLKST0_ST_PCLK_CFGBUS_MEDIA2_BIST_MASK                         0x00000080
+#define M2C_CLKST0_ST_PCLK_CFGBUS_MEDIA2_SMMU_SHIFT                        8
+#define M2C_CLKST0_ST_PCLK_CFGBUS_MEDIA2_SMMU_MASK                         0x00000100
+#define M2C_CLKST0_ST_CLK_M2CUB_DATA_SHIFT                                 9
+#define M2C_CLKST0_ST_CLK_M2CUB_DATA_MASK                                  0x00000200
+#define M2C_CLKST0_ST_CLK_M2NUB_DATA_SHIFT                                 10
+#define M2C_CLKST0_ST_CLK_M2NUB_DATA_MASK                                  0x00000400
+#define M2C_CLKST0_ST_PCLK_MEDIA2_PERF_SHIFT                               11
+#define M2C_CLKST0_ST_PCLK_MEDIA2_PERF_MASK                                0x00000800
+#define M2C_CLKST0_ST_CLK_MEDIA2_HPM_SHIFT                                 12
+#define M2C_CLKST0_ST_CLK_MEDIA2_HPM_MASK                                  0x00001000
+#define M2C_CLKST0_ST_CLK_MEDIA2_PROCM_SHIFT                               13
+#define M2C_CLKST0_ST_CLK_MEDIA2_PROCM_MASK                                0x00002000
+#define M2C_CLKST0_ST_PCLK_VENC_PERF_SHIFT                                 14
+#define M2C_CLKST0_ST_PCLK_VENC_PERF_MASK                                  0x00004000
+#define M2C_CLKST0_ST_CLK_VENC_CORE_SHIFT                                  15
+#define M2C_CLKST0_ST_CLK_VENC_CORE_MASK                                   0x00008000
+#define M2C_CLKST0_ST_PCLK_VENC_CFG_SHIFT                                  16
+#define M2C_CLKST0_ST_PCLK_VENC_CFG_MASK                                   0x00010000
+#define M2C_CLKST0_ST_ACLK_VENC_DATA_SHIFT                                 17
+#define M2C_CLKST0_ST_ACLK_VENC_DATA_MASK                                  0x00020000
+#define M2C_CLKST0_ST_CLK_ISP_NOC_CFG_SHIFT                                18
+#define M2C_CLKST0_ST_CLK_ISP_NOC_CFG_MASK                                 0x00040000
+#define M2C_CLKST0_ST_CLK_ISP_NOC_DATA_SHIFT                               19
+#define M2C_CLKST0_ST_CLK_ISP_NOC_DATA_MASK                                0x00080000
+#define M2C_CLKST0_ST_PCLK_ISP_TOP_DJTAG_SHIFT                             20
+#define M2C_CLKST0_ST_PCLK_ISP_TOP_DJTAG_MASK                              0x00100000
+#define M2C_CLKST0_ST_PCLK_ISP_DJTAG_SHIFT                                 21
+#define M2C_CLKST0_ST_PCLK_ISP_DJTAG_MASK                                  0x00200000
+#define M2C_CLKST0_ST_CLK_ISP_FUNC1_SHIFT                                  22
+#define M2C_CLKST0_ST_CLK_ISP_FUNC1_MASK                                   0x00400000
+#define M2C_CLKST0_ST_CLK_ISP_FUNC2_SHIFT                                  23
+#define M2C_CLKST0_ST_CLK_ISP_FUNC2_MASK                                   0x00800000
+#define M2C_CLKST0_ST_CLK_ISP_FUNC3_SHIFT                                  24
+#define M2C_CLKST0_ST_CLK_ISP_FUNC3_MASK                                   0x01000000
+#define M2C_RST0_SET              0x1040
+#define M2C_RST0_SET_IP_RST_MEDIA2_BIST_N_SHIFT                            0
+#define M2C_RST0_SET_IP_RST_MEDIA2_SMMU_N_SHIFT                            1
+#define M2C_RST0_SET_IP_RST_MEDIA2_TBU_N_SHIFT                             2
+#define M2C_RST0_SET_IP_RST_MEDIA2_HPM_N_SHIFT                             3
+#define M2C_RST0_SET_IP_RST_MEDIA2_PROCM_N_SHIFT                           4
+#define M2C_RST0_SET_IP_RST_VENC_N_SHIFT                                   5
+#define M2C_RST0_SET_IP_RST_ISP_CRG_N_SHIFT                                6
+#define M2C_RST0_SET_IP_RST_ISP_N_SHIFT                                    7
+#define M2C_RST0_SET_IP_PRST_ISP_DJTAG_N_SHIFT                             8
+#define M2C_RST0_CLR              0x1044
+#define M2C_RST0_CLR_IP_RST_MEDIA2_BIST_N_SHIFT                            0
+#define M2C_RST0_CLR_IP_RST_MEDIA2_SMMU_N_SHIFT                            1
+#define M2C_RST0_CLR_IP_RST_MEDIA2_TBU_N_SHIFT                             2
+#define M2C_RST0_CLR_IP_RST_MEDIA2_HPM_N_SHIFT                             3
+#define M2C_RST0_CLR_IP_RST_MEDIA2_PROCM_N_SHIFT                           4
+#define M2C_RST0_CLR_IP_RST_VENC_N_SHIFT                                   5
+#define M2C_RST0_CLR_IP_RST_ISP_CRG_N_SHIFT                                6
+#define M2C_RST0_CLR_IP_RST_ISP_N_SHIFT                                    7
+#define M2C_RST0_CLR_IP_PRST_ISP_DJTAG_N_SHIFT                             8
+#define M2C_RST0_READ             0x1048
+#define M2C_RST0_READ_IP_RST_MEDIA2_BIST_N_SHIFT                           0
+#define M2C_RST0_READ_IP_RST_MEDIA2_BIST_N_MASK                            0x00000001
+#define M2C_RST0_READ_IP_RST_MEDIA2_SMMU_N_SHIFT                           1
+#define M2C_RST0_READ_IP_RST_MEDIA2_SMMU_N_MASK                            0x00000002
+#define M2C_RST0_READ_IP_RST_MEDIA2_TBU_N_SHIFT                            2
+#define M2C_RST0_READ_IP_RST_MEDIA2_TBU_N_MASK                             0x00000004
+#define M2C_RST0_READ_IP_RST_MEDIA2_HPM_N_SHIFT                            3
+#define M2C_RST0_READ_IP_RST_MEDIA2_HPM_N_MASK                             0x00000008
+#define M2C_RST0_READ_IP_RST_MEDIA2_PROCM_N_SHIFT                          4
+#define M2C_RST0_READ_IP_RST_MEDIA2_PROCM_N_MASK                           0x00000010
+#define M2C_RST0_READ_IP_RST_VENC_N_SHIFT                                  5
+#define M2C_RST0_READ_IP_RST_VENC_N_MASK                                   0x00000020
+#define M2C_RST0_READ_IP_RST_ISP_CRG_N_SHIFT                               6
+#define M2C_RST0_READ_IP_RST_ISP_CRG_N_MASK                                0x00000040
+#define M2C_RST0_READ_IP_RST_ISP_N_SHIFT                                   7
+#define M2C_RST0_READ_IP_RST_ISP_N_MASK                                    0x00000080
+#define M2C_RST0_READ_IP_PRST_ISP_DJTAG_N_SHIFT                            8
+#define M2C_RST0_READ_IP_PRST_ISP_DJTAG_N_MASK                             0x00000100
+#define M2C_CLKDIV0               0x1080
+#define M2C_CLKDIV0_DIV_CLK_ISP_FUNC1_SHIFT                                0
+#define M2C_CLKDIV0_DIV_CLK_ISP_FUNC1_MASK                                 0x0000003f
+#define M2C_CLKDIV0_SC_GT_CLK_ISP_FUNC1_SHIFT                              6
+#define M2C_CLKDIV0_SC_GT_CLK_ISP_FUNC1_MASK                               0x00000040
+#define M2C_CLKDIV0_DIV_CLK_ISP_FUNC2_SHIFT                                7
+#define M2C_CLKDIV0_DIV_CLK_ISP_FUNC2_MASK                                 0x00001f80
+#define M2C_CLKDIV0_SC_GT_CLK_ISP_FUNC2_SHIFT                              13
+#define M2C_CLKDIV0_SC_GT_CLK_ISP_FUNC2_MASK                               0x00002000
+#define M2C_CLKDIV1               0x1084
+#define M2C_CLKDIV1_DIV_CLK_ISP_FUNC3_SHIFT                                0
+#define M2C_CLKDIV1_DIV_CLK_ISP_FUNC3_MASK                                 0x0000003f
+#define M2C_CLKDIV1_SC_GT_CLK_ISP_FUNC3_SHIFT                              6
+#define M2C_CLKDIV1_SC_GT_CLK_ISP_FUNC3_MASK                               0x00000040
+#define M2C_CLKDIV1_DIV_CLK_MEDIA2_NOC_DATA_SHIFT                          7
+#define M2C_CLKDIV1_DIV_CLK_MEDIA2_NOC_DATA_MASK                           0x00001f80
+#define M2C_CLKDIV1_SC_GT_CLK_MEDIA2_NOC_DATA_SHIFT                        13
+#define M2C_CLKDIV1_SC_GT_CLK_MEDIA2_NOC_DATA_MASK                         0x00002000
+#define M2C_CLKDIV2               0x1088
+#define M2C_CLKDIV2_DIV_CLK_ISP_MCU_FUNC_SHIFT                             0
+#define M2C_CLKDIV2_DIV_CLK_ISP_MCU_FUNC_MASK                              0x0000003f
+#define M2C_CLKDIV2_SC_GT_CLK_ISP_MCU_FUNC_SHIFT                           6
+#define M2C_CLKDIV2_SC_GT_CLK_ISP_MCU_FUNC_MASK                            0x00000040
+#define M2C_CLKDIV2_DIV_CLK_MEDIA2_NOC_CFG_SHIFT                           7
+#define M2C_CLKDIV2_DIV_CLK_MEDIA2_NOC_CFG_MASK                            0x00001f80
+#define M2C_CLKDIV2_SC_GT_CLK_MEDIA2_NOC_CFG_SHIFT                         13
+#define M2C_CLKDIV2_SC_GT_CLK_MEDIA2_NOC_CFG_MASK                          0x00002000
+#define M2C_CLKDIV3               0x108c
+#define M2C_CLKDIV3_DIV_CLK_MEDIA2_HPM_SHIFT                               0
+#define M2C_CLKDIV3_DIV_CLK_MEDIA2_HPM_MASK                                0x0000003f
+#define M2C_CLKDIV3_SC_GT_CLK_MEDIA2_HPM_SHIFT                             6
+#define M2C_CLKDIV3_SC_GT_CLK_MEDIA2_HPM_MASK                              0x00000040
+#define M2C_CLKDIV3_DIV_CLK_VENC_CORE_SHIFT                                7
+#define M2C_CLKDIV3_DIV_CLK_VENC_CORE_MASK                                 0x00001f80
+#define M2C_CLKDIV3_SC_GT_CLK_VENC_CORE_SHIFT                              13
+#define M2C_CLKDIV3_SC_GT_CLK_VENC_CORE_MASK                               0x00002000
+#define M2C_CLKSEL0               0x1090
+#define M2C_CLKSEL0_SEL_CLK_MEDIA2_NOC_CFG_SHIFT                           0
+#define M2C_CLKSEL0_SEL_CLK_MEDIA2_NOC_CFG_MASK                            0x0000000f
+#define M2C_CLKSEL0_SEL_CLK_ISP_MCU_FUNC_SHIFT                             4
+#define M2C_CLKSEL0_SEL_CLK_ISP_MCU_FUNC_MASK                              0x000000f0
+#define M2C_CLKSEL0_SEL_CLK_VENC_CORE_SHIFT                                8
+#define M2C_CLKSEL0_SEL_CLK_VENC_CORE_MASK                                 0x00000f00
+#define M2C_CLKDIV5               0x1094
+#define M2C_CLKDIV5_SEL_CLK_ISP_FUNC1_SHIFT                                0
+#define M2C_CLKDIV5_SEL_CLK_ISP_FUNC1_MASK                                 0x0000000f
+#define M2C_CLKDIV5_SEL_CLK_ISP_FUNC2_SHIFT                                4
+#define M2C_CLKDIV5_SEL_CLK_ISP_FUNC2_MASK                                 0x000000f0
+#define M2C_CLKDIV5_SEL_CLK_ISP_FUNC3_SHIFT                                8
+#define M2C_CLKDIV5_SEL_CLK_ISP_FUNC3_MASK                                 0x00000f00
+#define M2C_CLKDIV5_SEL_CLK_MEDIA2_NOC_DATA_SHIFT                          12
+#define M2C_CLKDIV5_SEL_CLK_MEDIA2_NOC_DATA_MASK                           0x0000f000
+#define M2C_CLKST1                0x10b0
+#define M2C_CLKST1_SW_ACK_CLK_VENC_CORE_SW_SHIFT                           0
+#define M2C_CLKST1_SW_ACK_CLK_VENC_CORE_SW_MASK                            0x0000000f
+#define M2C_CLKST1_SW_ACK_CLK_ISP_MCU_FUNC_SW_SHIFT                        4
+#define M2C_CLKST1_SW_ACK_CLK_ISP_MCU_FUNC_SW_MASK                         0x000000f0
+#define M2C_CLKST1_SW_ACK_CLK_MEDIA2_NOC_CFG_SW_SHIFT                      8
+#define M2C_CLKST1_SW_ACK_CLK_MEDIA2_NOC_CFG_SW_MASK                       0x00000f00
+#define M2C_CLKST1_SW_ACK_CLK_MEDIA2_NOC_DATA_SW_SHIFT                     12
+#define M2C_CLKST1_SW_ACK_CLK_MEDIA2_NOC_DATA_SW_MASK                      0x0000f000
+#define M2C_CLKST1_SW_ACK_CLK_ISP_FUNC3_SW_SHIFT                           16
+#define M2C_CLKST1_SW_ACK_CLK_ISP_FUNC3_SW_MASK                            0x000f0000
+#define M2C_CLKST1_SW_ACK_CLK_ISP_FUNC2_SW_SHIFT                           20
+#define M2C_CLKST1_SW_ACK_CLK_ISP_FUNC2_SW_MASK                            0x00f00000
+#define M2C_CLKST1_SW_ACK_CLK_ISP_FUNC1_SW_SHIFT                           24
+#define M2C_CLKST1_SW_ACK_CLK_ISP_FUNC1_SW_MASK                            0x0f000000
+#define M2C_CLKST2                0x10b4
+#define M2C_CLKST2_DIV_DONE_CLK_VENC_CORE_SHIFT                            0
+#define M2C_CLKST2_DIV_DONE_CLK_VENC_CORE_MASK                             0x00000001
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_MCU_FUNC_SHIFT                         1
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_MCU_FUNC_MASK                          0x00000002
+#define M2C_CLKST2_DIV_DONE_CLK_MEDIA2_NOC_CFG_SHIFT                       2
+#define M2C_CLKST2_DIV_DONE_CLK_MEDIA2_NOC_CFG_MASK                        0x00000004
+#define M2C_CLKST2_DIV_DONE_CLK_MEDIA2_NOC_DATA_SHIFT                      3
+#define M2C_CLKST2_DIV_DONE_CLK_MEDIA2_NOC_DATA_MASK                       0x00000008
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_FUNC3_SHIFT                            4
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_FUNC3_MASK                             0x00000010
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_FUNC2_SHIFT                            5
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_FUNC2_MASK                             0x00000020
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_FUNC1_SHIFT                            6
+#define M2C_CLKST2_DIV_DONE_CLK_ISP_FUNC1_MASK                             0x00000040
+#define M2C_CLKST2_DIV_DONE_CLK_MEDIA2_HPM_SHIFT                           7
+#define M2C_CLKST2_DIV_DONE_CLK_MEDIA2_HPM_MASK                            0x00000080
+#define M2C_HPM0_CFG_0            0x1200
+#define M2C_HPM0_CFG_0_HPM0_RO_EN_SHIFT                                    0
+#define M2C_HPM0_CFG_0_HPM0_RO_EN_MASK                                     0x00000001
+#define M2C_HPM0_CFG_0_HPM0_RO_SEL_SHIFT                                   1
+#define M2C_HPM0_CFG_0_HPM0_RO_SEL_MASK                                    0x0000001e
+#define M2C_HPM0_CFG_0_HPM0_RO_CLK_DIV_SHIFT                               5
+#define M2C_HPM0_CFG_0_HPM0_RO_CLK_DIV_MASK                                0x000000e0
+#define M2C_HPM0_CFG_0_HPM0_AGING_EN_SHIFT                                 8
+#define M2C_HPM0_CFG_0_HPM0_AGING_EN_MASK                                  0x00000100
+#define M2C_HPM0_DOUT             0x1204
+#define M2C_HPM0_DOUT_HPM0_DOUT_SHIFT                                      0
+#define M2C_HPM0_DOUT_HPM0_DOUT_MASK                                       0x0000ffff
+#define M2C_HPM0_DOUT_HPM0_DATA_VLD_SHIFT                                  16
+#define M2C_HPM0_DOUT_HPM0_DATA_VLD_MASK                                   0x00010000
+#define M2C_HPM1_CFG_0            0x1208
+#define M2C_HPM1_CFG_0_HPM1_RO_EN_SHIFT                                    0
+#define M2C_HPM1_CFG_0_HPM1_RO_EN_MASK                                     0x00000001
+#define M2C_HPM1_CFG_0_HPM1_RO_SEL_SHIFT                                   1
+#define M2C_HPM1_CFG_0_HPM1_RO_SEL_MASK                                    0x0000001e
+#define M2C_HPM1_CFG_0_HPM1_RO_CLK_DIV_SHIFT                               5
+#define M2C_HPM1_CFG_0_HPM1_RO_CLK_DIV_MASK                                0x000000e0
+#define M2C_HPM1_CFG_0_HPM1_AGING_EN_SHIFT                                 8
+#define M2C_HPM1_CFG_0_HPM1_AGING_EN_MASK                                  0x00000100
+#define M2C_HPM1_DOUT             0x120c
+#define M2C_HPM1_DOUT_HPM1_DOUT_SHIFT                                      0
+#define M2C_HPM1_DOUT_HPM1_DOUT_MASK                                       0x0000ffff
+#define M2C_HPM1_DOUT_HPM1_DATA_VLD_SHIFT                                  16
+#define M2C_HPM1_DOUT_HPM1_DATA_VLD_MASK                                   0x00010000
+#define M2C_AUTOFSCTRL0           0x1300
+#define M2C_AUTOFSCTRL0_MEDIA2_NOC_PORT_NO_PENDING_TRANS_CFG_BYPASS_SHIFT  0
+#define M2C_AUTOFSCTRL0_MEDIA2_NOC_PORT_NO_PENDING_TRANS_CFG_BYPASS_MASK   0x0fffffff
+#define M2C_AUTOFSCTRL1           0x1304
+#define M2C_AUTOFSCTRL1_ISP_NOC_INI_NO_PENDING_TRANS_CFG_BYPASS_SHIFT      0
+#define M2C_AUTOFSCTRL1_ISP_NOC_INI_NO_PENDING_TRANS_CFG_BYPASS_MASK       0x7fffffff
+#define M2C_AUTOFSCTRL2           0x1308
+#define M2C_AUTOFSCTRL2_VENC_NOC_PORT_NO_PENDING_TRANS_CFG_BYPASS_SHIFT    0
+#define M2C_AUTOFSCTRL2_VENC_NOC_PORT_NO_PENDING_TRANS_CFG_BYPASS_MASK     0x000003ff
+#define M2C_AUTOFSCTRL2_ISP_NOC_TGT_NO_PENDING_TRANS_CFG_BYPASS_SHIFT      10
+#define M2C_AUTOFSCTRL2_ISP_NOC_TGT_NO_PENDING_TRANS_CFG_BYPASS_MASK       0x007ffc00
+#define M2C_AUTOFSCTRL3           0x130c
+#define M2C_AUTOFSCTRL3_ISP_MCU_NOC_PORT_NO_PENDING_TRANS_CFG_BYPASS_SHIFT 0
+#define M2C_AUTOFSCTRL3_ISP_MCU_NOC_PORT_NO_PENDING_TRANS_CFG_BYPASS_MASK  0x00000fff
+#define M2C_AUTOFSCTRL3_IDLE_VENC_CORE_CFG_BYPASS_SHIFT                    12
+#define M2C_AUTOFSCTRL3_IDLE_VENC_CORE_CFG_BYPASS_MASK                     0x00001000
+#define M2C_AUTOFSCTRL3_ISP_IDLE_FLAG_CFG_BYPASS_SHIFT                     13
+#define M2C_AUTOFSCTRL3_ISP_IDLE_FLAG_CFG_BYPASS_MASK                      0x00002000
+#define M2C_AUTOFSCTRL3_IDLE_FLAG_CFG_BUS_CFG_BYPASS_SHIFT                 14
+#define M2C_AUTOFSCTRL3_IDLE_FLAG_CFG_BUS_CFG_BYPASS_MASK                  0x00004000
+#define M2C_AUTOFSCTRL4           0x1310
+#define M2C_AUTOFSCTRL4_DEBOUNCE_IN_MEDIA2_NOC_CFG_SHIFT                   0
+#define M2C_AUTOFSCTRL4_DEBOUNCE_IN_MEDIA2_NOC_CFG_MASK                    0x000003ff
+#define M2C_AUTOFSCTRL4_DEBOUNCE_OUT_MEDIA2_NOC_CFG_SHIFT                  10
+#define M2C_AUTOFSCTRL4_DEBOUNCE_OUT_MEDIA2_NOC_CFG_MASK                   0x000ffc00
+#define M2C_AUTOFSCTRL4_DEBOUNCE_BYPASS_MEDIA2_NOC_CFG_SHIFT               20
+#define M2C_AUTOFSCTRL4_DEBOUNCE_BYPASS_MEDIA2_NOC_CFG_MASK                0x00100000
+#define M2C_AUTOFSCTRL4_DIV_AUTO_CLK_MEDIA2_NOC_CFG_SHIFT                  21
+#define M2C_AUTOFSCTRL4_DIV_AUTO_CLK_MEDIA2_NOC_CFG_MASK                   0x07e00000
+#define M2C_AUTOFSCTRL4_AUTOFS_EN_MEDIA2_NOC_CFG_SHIFT                     31
+#define M2C_AUTOFSCTRL4_AUTOFS_EN_MEDIA2_NOC_CFG_MASK                      0x80000000
+#define M2C_AUTOFSCTRL5           0x1314
+#define M2C_AUTOFSCTRL5_MEDIA2_NOC_PORT_NO_PENDING_TRANS_DATA_BYPASS_SHIFT 0
+#define M2C_AUTOFSCTRL5_MEDIA2_NOC_PORT_NO_PENDING_TRANS_DATA_BYPASS_MASK  0x0fffffff
+#define M2C_AUTOFSCTRL6           0x1318
+#define M2C_AUTOFSCTRL6_ISP_NOC_INI_NO_PENDING_TRANS_DATA_BYPASS_SHIFT     0
+#define M2C_AUTOFSCTRL6_ISP_NOC_INI_NO_PENDING_TRANS_DATA_BYPASS_MASK      0x7fffffff
+#define M2C_AUTOFSCTRL7           0x131c
+#define M2C_AUTOFSCTRL7_VENC_NOC_PORT_NO_PENDING_TRANS_DATA_BYPASS_SHIFT   0
+#define M2C_AUTOFSCTRL7_VENC_NOC_PORT_NO_PENDING_TRANS_DATA_BYPASS_MASK    0x000003ff
+#define M2C_AUTOFSCTRL7_ISP_NOC_TGT_NO_PENDING_TRANS_DATA_BYPASS_SHIFT     10
+#define M2C_AUTOFSCTRL7_ISP_NOC_TGT_NO_PENDING_TRANS_DATA_BYPASS_MASK      0x007ffc00
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBU_VENC_DATA_BYPASS_SHIFT          23
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBU_VENC_DATA_BYPASS_MASK           0x00800000
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBULL_DATA_BYPASS_SHIFT             24
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBULL_DATA_BYPASS_MASK              0x01000000
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBUNM1_DATA_BYPASS_SHIFT            25
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBUNM1_DATA_BYPASS_MASK             0x02000000
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBUNM0_DATA_BYPASS_SHIFT            26
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBUNM0_DATA_BYPASS_MASK             0x04000000
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBURT_DATA_BYPASS_SHIFT             27
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TBURT_DATA_BYPASS_MASK              0x08000000
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TCU_DATA_BYPASS_SHIFT               28
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_SMMU_TCU_DATA_BYPASS_MASK                0x10000000
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_DRAM_BIST_DATA_BYPASS_SHIFT              29
+#define M2C_AUTOFSCTRL7_IDLE_FLAG_DRAM_BIST_DATA_BYPASS_MASK               0x20000000
+#define M2C_AUTOFSCTRL8           0x1320
+#define M2C_AUTOFSCTRL8_ISP_MCU_NOC_PORT_NO_PENDING_TRANS_DATA_BYPASS_SHIFT 0
+#define M2C_AUTOFSCTRL8_ISP_MCU_NOC_PORT_NO_PENDING_TRANS_DATA_BYPASS_MASK  0x00000fff
+#define M2C_AUTOFSCTRL8_IDLE_VENC_CORE_DATA_BYPASS_SHIFT                   12
+#define M2C_AUTOFSCTRL8_IDLE_VENC_CORE_DATA_BYPASS_MASK                    0x00001000
+#define M2C_AUTOFSCTRL8_ISP_IDLE_FLAG_DATA_BYPASS_SHIFT                    13
+#define M2C_AUTOFSCTRL8_ISP_IDLE_FLAG_DATA_BYPASS_MASK                     0x00002000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_34_DATA_BYPASS_SHIFT    14
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_34_DATA_BYPASS_MASK     0x00004000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_33_DATA_BYPASS_SHIFT    15
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_33_DATA_BYPASS_MASK     0x00008000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_32_DATA_BYPASS_SHIFT    16
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_32_DATA_BYPASS_MASK     0x00010000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_31_DATA_BYPASS_SHIFT    17
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_31_DATA_BYPASS_MASK     0x00020000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_30_DATA_BYPASS_SHIFT    18
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_30_DATA_BYPASS_MASK     0x00040000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_29_DATA_BYPASS_SHIFT    19
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_29_DATA_BYPASS_MASK     0x00080000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_VENC_CHN_28_DATA_BYPASS_SHIFT   20
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_VENC_CHN_28_DATA_BYPASS_MASK    0x00100000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_27_DATA_BYPASS_SHIFT    21
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_27_DATA_BYPASS_MASK     0x00200000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_26_DATA_BYPASS_SHIFT    22
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_26_DATA_BYPASS_MASK     0x00400000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_25_DATA_BYPASS_SHIFT    23
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_25_DATA_BYPASS_MASK     0x00800000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_24_DATA_BYPASS_SHIFT    24
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_24_DATA_BYPASS_MASK     0x01000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_23_DATA_BYPASS_SHIFT    25
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_23_DATA_BYPASS_MASK     0x02000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_22_DATA_BYPASS_SHIFT    26
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_22_DATA_BYPASS_MASK     0x04000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_21_DATA_BYPASS_SHIFT    27
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_21_DATA_BYPASS_MASK     0x08000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_20_DATA_BYPASS_SHIFT    28
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_20_DATA_BYPASS_MASK     0x10000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_19_DATA_BYPASS_SHIFT    29
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_19_DATA_BYPASS_MASK     0x20000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_18_DATA_BYPASS_SHIFT    30
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_18_DATA_BYPASS_MASK     0x40000000
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_17_DATA_BYPASS_SHIFT    31
+#define M2C_AUTOFSCTRL8_IDLE_FLAG_PERFSTAT_ISP_CHN_17_DATA_BYPASS_MASK     0x80000000
+#define M2C_AUTOFSCTRL9           0x1324
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_LL_DATA_BYPASS_SHIFT          0
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_LL_DATA_BYPASS_MASK           0x00000001
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_NM1_DATA_BYPASS_SHIFT         1
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_NM1_DATA_BYPASS_MASK          0x00000002
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_NM0_DATA_BYPASS_SHIFT         2
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_NM0_DATA_BYPASS_MASK          0x00000004
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_RT_DATA_BYPASS_SHIFT          3
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_RT_DATA_BYPASS_MASK           0x00000008
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_TCU_DATA_BYPASS_SHIFT         4
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_MEDIA2_TCU_DATA_BYPASS_MASK          0x00000010
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_VENC_DATA_BYPASS_SHIFT               5
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_VENC_DATA_BYPASS_MASK                0x00000020
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_CMDDMA_DATA_BYPASS_SHIFT         6
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_CMDDMA_DATA_BYPASS_MASK          0x00000040
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_GPDMA_DATA_BYPASS_SHIFT          7
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_GPDMA_DATA_BYPASS_MASK           0x00000080
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_CVE_LA_DATA_BYPASS_SHIFT         8
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_CVE_LA_DATA_BYPASS_MASK          0x00000100
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_CVE_GA_DATA_BYPASS_SHIFT         9
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_CVE_GA_DATA_BYPASS_MASK          0x00000200
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_PE_P1_DATA_BYPASS_SHIFT          10
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_PE_P1_DATA_BYPASS_MASK           0x00000400
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_PE_P0_DATA_BYPASS_SHIFT          11
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_PE_P0_DATA_BYPASS_MASK           0x00000800
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_BEB_DATA_BYPASS_SHIFT            12
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_BEB_DATA_BYPASS_MASK             0x00001000
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_BEF_DATA_BYPASS_SHIFT            13
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_BEF_DATA_BYPASS_MASK             0x00002000
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_HRES1_DATA_BYPASS_SHIFT       14
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_HRES1_DATA_BYPASS_MASK        0x00004000
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_HRES0_DATA_BYPASS_SHIFT       15
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_HRES0_DATA_BYPASS_MASK        0x00008000
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_HDR_DATA_BYPASS_SHIFT         16
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_HDR_DATA_BYPASS_MASK          0x00010000
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_TOP_DATA_BYPASS_SHIFT         17
+#define M2C_AUTOFSCTRL9_IDLE_FLAG_TPC_ISP_FE_TOP_DATA_BYPASS_MASK          0x00020000
+#define M2C_AUTOFSCTRL10          0x1328
+#define M2C_AUTOFSCTRL10_DEBOUNCE_IN_MEDIA2_NOC_DATA_SHIFT                 0
+#define M2C_AUTOFSCTRL10_DEBOUNCE_IN_MEDIA2_NOC_DATA_MASK                  0x000003ff
+#define M2C_AUTOFSCTRL10_DEBOUNCE_OUT_MEDIA2_NOC_DATA_SHIFT                10
+#define M2C_AUTOFSCTRL10_DEBOUNCE_OUT_MEDIA2_NOC_DATA_MASK                 0x000ffc00
+#define M2C_AUTOFSCTRL10_DEBOUNCE_BYPASS_MEDIA2_NOC_DATA_SHIFT             20
+#define M2C_AUTOFSCTRL10_DEBOUNCE_BYPASS_MEDIA2_NOC_DATA_MASK              0x00100000
+#define M2C_AUTOFSCTRL10_DIV_AUTO_CLK_MEDIA2_NOC_DATA_SHIFT                21
+#define M2C_AUTOFSCTRL10_DIV_AUTO_CLK_MEDIA2_NOC_DATA_MASK                 0x07e00000
+#define M2C_AUTOFSCTRL10_AUTOFS_EN_MEDIA2_NOC_DATA_SHIFT                   31
+#define M2C_AUTOFSCTRL10_AUTOFS_EN_MEDIA2_NOC_DATA_MASK                    0x80000000
+#define M2C_IDLE_STATE0           0x1330
+#define M2C_IDLE_STATE0_MEDIA2_NOC_PORT_NO_PENDING_TRANS_SHIFT             0
+#define M2C_IDLE_STATE0_MEDIA2_NOC_PORT_NO_PENDING_TRANS_MASK              0x0fffffff
+#define M2C_IDLE_STATE1           0x1334
+#define M2C_IDLE_STATE1_VENC_NOC_PORT_NO_PENDING_TRANS_SHIFT               0
+#define M2C_IDLE_STATE1_VENC_NOC_PORT_NO_PENDING_TRANS_MASK                0x000003ff
+#define M2C_IDLE_STATE1_ISP_NOC_TGT_NO_PENDING_TRANS_SHIFT                 10
+#define M2C_IDLE_STATE1_ISP_NOC_TGT_NO_PENDING_TRANS_MASK                  0x007ffc00
+#define M2C_IDLE_STATE2           0x1338
+#define M2C_IDLE_STATE2_ISP_NOC_INI_NO_PENDING_TRANS_SHIFT                 0
+#define M2C_IDLE_STATE2_ISP_NOC_INI_NO_PENDING_TRANS_MASK                  0x7fffffff
+#define M2C_IDLE_STATE3           0x133c
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_34_SHIFT                0
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_34_MASK                 0x00000001
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_33_SHIFT                1
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_33_MASK                 0x00000002
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_32_SHIFT                2
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_32_MASK                 0x00000004
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_31_SHIFT                3
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_31_MASK                 0x00000008
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_30_SHIFT                4
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_30_MASK                 0x00000010
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_29_SHIFT                5
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_29_MASK                 0x00000020
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_VENC_CHN_28_SHIFT               6
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_VENC_CHN_28_MASK                0x00000040
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_27_SHIFT                7
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_27_MASK                 0x00000080
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_26_SHIFT                8
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_26_MASK                 0x00000100
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_25_SHIFT                9
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_25_MASK                 0x00000200
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_24_SHIFT                10
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_24_MASK                 0x00000400
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_23_SHIFT                11
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_23_MASK                 0x00000800
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_22_SHIFT                12
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_22_MASK                 0x00001000
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_21_SHIFT                13
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_21_MASK                 0x00002000
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_20_SHIFT                14
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_20_MASK                 0x00004000
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_19_SHIFT                15
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_19_MASK                 0x00008000
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_18_SHIFT                16
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_18_MASK                 0x00010000
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_17_SHIFT                17
+#define M2C_IDLE_STATE3_IDLE_FLAG_PERFSTAT_ISP_CHN_17_MASK                 0x00020000
+#define M2C_IDLE_STATE3_ISP_IDLE_FLAG_SHIFT                                18
+#define M2C_IDLE_STATE3_ISP_IDLE_FLAG_MASK                                 0x00040000
+#define M2C_IDLE_STATE3_IDLE_VENC_CORE_SHIFT                               19
+#define M2C_IDLE_STATE3_IDLE_VENC_CORE_MASK                                0x00080000
+#define M2C_IDLE_STATE3_ISP_MCU_NOC_PORT_NO_PENDING_TRANS_SHIFT            20
+#define M2C_IDLE_STATE3_ISP_MCU_NOC_PORT_NO_PENDING_TRANS_MASK             0xfff00000
+#define M2C_IDLE_STATE4           0x1340
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_LL_SHIFT                      0
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_LL_MASK                       0x00000001
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_NM1_SHIFT                     1
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_NM1_MASK                      0x00000002
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_NM0_SHIFT                     2
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_NM0_MASK                      0x00000004
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_RT_SHIFT                      3
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_RT_MASK                       0x00000008
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_TCU_SHIFT                     4
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_MEDIA2_TCU_MASK                      0x00000010
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_VENC_SHIFT                           5
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_VENC_MASK                            0x00000020
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_CMDDMA_SHIFT                     6
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_CMDDMA_MASK                      0x00000040
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_GPDMA_SHIFT                      7
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_GPDMA_MASK                       0x00000080
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_CVE_LA_SHIFT                     8
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_CVE_LA_MASK                      0x00000100
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_CVE_GA_SHIFT                     9
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_CVE_GA_MASK                      0x00000200
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_PE_P1_SHIFT                      10
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_PE_P1_MASK                       0x00000400
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_PE_P0_SHIFT                      11
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_PE_P0_MASK                       0x00000800
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_BEB_SHIFT                        12
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_BEB_MASK                         0x00001000
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_BEF_SHIFT                        13
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_BEF_MASK                         0x00002000
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_HRES1_SHIFT                   14
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_HRES1_MASK                    0x00004000
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_HRES0_SHIFT                   15
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_HRES0_MASK                    0x00008000
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_HDR_SHIFT                     16
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_HDR_MASK                      0x00010000
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_TOP_SHIFT                     17
+#define M2C_IDLE_STATE4_IDLE_FLAG_TPC_ISP_FE_TOP_MASK                      0x00020000
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBU_VENC_SHIFT                      18
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBU_VENC_MASK                       0x00040000
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBULL_SHIFT                         19
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBULL_MASK                          0x00080000
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBUNM1_SHIFT                        20
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBUNM1_MASK                         0x00100000
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBUNM0_SHIFT                        21
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBUNM0_MASK                         0x00200000
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBURT_SHIFT                         22
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TBURT_MASK                          0x00400000
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TCU_SHIFT                           23
+#define M2C_IDLE_STATE4_IDLE_FLAG_SMMU_TCU_MASK                            0x00800000
+#define M2C_IDLE_STATE4_MEDIA2_NOC_DATA_IDLE_STATE_SHIFT                   24
+#define M2C_IDLE_STATE4_MEDIA2_NOC_DATA_IDLE_STATE_MASK                    0x01000000
+#define M2C_IDLE_STATE4_IDLE_FLAG_DRAM_BIST_SHIFT                          25
+#define M2C_IDLE_STATE4_IDLE_FLAG_DRAM_BIST_MASK                           0x02000000
+#define M2C_AUTOFS_BYPASS0        0x1350
+#define M2C_AUTOFS_BYPASS0_AUTOFS_BYPASS_MEDIA2_NOC_CFG_SHIFT              0
+#define M2C_AUTOFS_BYPASS0_AUTOFS_BYPASS_MEDIA2_NOC_CFG_MASK               0x0000ffff
+#define M2C_AUTOFS_BYPASS1        0x1354
+#define M2C_AUTOFS_BYPASS1_AUTOFS_BYPASS_MEDIA2_NOC_DATA_SHIFT             0
+#define M2C_AUTOFS_BYPASS1_AUTOFS_BYPASS_MEDIA2_NOC_DATA_MASK              0x0000ffff
+#define M2C_CLKRST_BYPASS         0x1360
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_XUB_BYPASS_SHIFT              0
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_XUB_BYPASS_MASK               0x00000001
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_NOC_SERVICE_BYPASS_SHIFT      1
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_NOC_SERVICE_BYPASS_MASK       0x00000002
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_VENC_SUBSYS_BYPASS_SHIFT             2
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_VENC_SUBSYS_BYPASS_MASK              0x00000004
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_ISP_SUBSYS_BYPASS_SHIFT              3
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_ISP_SUBSYS_BYPASS_MASK               0x00000008
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_CFG_DCDR_BYPASS_SHIFT         4
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_CFG_DCDR_BYPASS_MASK          0x00000010
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_DRAM_BIST_WRAP_BYPASS_SHIFT   5
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_DRAM_BIST_WRAP_BYPASS_MASK    0x00000020
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_SMMU_WRAP_BYPASS_SHIFT        6
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_SMMU_WRAP_BYPASS_MASK         0x00000040
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_TPC_WRAP_BYPASS_SHIFT         7
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_TPC_WRAP_BYPASS_MASK          0x00000080
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_SID_SSID_BYPASS_SHIFT         8
+#define M2C_CLKRST_BYPASS_CLKRST_FLAG_MEDIA2_SID_SSID_BYPASS_MASK          0x00000100
+#define M2C_MEDIA2_CRG_VERSION    0x3ffc
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_aclk_media2_bist         :  1;
+        unsigned int gt_aclk_media2_smmu         :  1;
+        unsigned int gt_aclk_media2_tbu          :  1;
+        unsigned int gt_clk_media2_noc_data      :  1;
+        unsigned int gt_clk_media2_noc_cfg       :  1;
+        unsigned int gt_pclk_media2_cfg          :  1;
+        unsigned int gt_clk_cfgbus_media2_subsys :  1;
+        unsigned int gt_pclk_cfgbus_media2_bist  :  1;
+        unsigned int gt_pclk_cfgbus_media2_smmu  :  1;
+        unsigned int gt_clk_m2cub_data           :  1;
+        unsigned int gt_clk_m2nub_data           :  1;
+        unsigned int gt_pclk_media2_perf         :  1;
+        unsigned int gt_clk_media2_hpm           :  1;
+        unsigned int gt_clk_media2_procm         :  1;
+        unsigned int gt_pclk_venc_perf           :  1;
+        unsigned int gt_clk_venc_core            :  1;
+        unsigned int gt_pclk_venc_cfg            :  1;
+        unsigned int gt_aclk_venc_data           :  1;
+        unsigned int gt_clk_isp_noc_cfg          :  1;
+        unsigned int gt_clk_isp_noc_data         :  1;
+        unsigned int gt_pclk_isp_top_djtag       :  1;
+        unsigned int gt_pclk_isp_djtag           :  1;
+        unsigned int gt_clk_isp_func1            :  1;
+        unsigned int gt_clk_isp_func2            :  1;
+        unsigned int gt_clk_isp_func3            :  1;
+        unsigned int reserved_0                  :  7;
+    } reg;
+} m2c_clkgt0_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_aclk_media2_bist         :  1;
+        unsigned int gt_aclk_media2_smmu         :  1;
+        unsigned int gt_aclk_media2_tbu          :  1;
+        unsigned int gt_clk_media2_noc_data      :  1;
+        unsigned int gt_clk_media2_noc_cfg       :  1;
+        unsigned int gt_pclk_media2_cfg          :  1;
+        unsigned int gt_clk_cfgbus_media2_subsys :  1;
+        unsigned int gt_pclk_cfgbus_media2_bist  :  1;
+        unsigned int gt_pclk_cfgbus_media2_smmu  :  1;
+        unsigned int gt_clk_m2cub_data           :  1;
+        unsigned int gt_clk_m2nub_data           :  1;
+        unsigned int gt_pclk_media2_perf         :  1;
+        unsigned int gt_clk_media2_hpm           :  1;
+        unsigned int gt_clk_media2_procm         :  1;
+        unsigned int gt_pclk_venc_perf           :  1;
+        unsigned int gt_clk_venc_core            :  1;
+        unsigned int gt_pclk_venc_cfg            :  1;
+        unsigned int gt_aclk_venc_data           :  1;
+        unsigned int gt_clk_isp_noc_cfg          :  1;
+        unsigned int gt_clk_isp_noc_data         :  1;
+        unsigned int gt_pclk_isp_top_djtag       :  1;
+        unsigned int gt_pclk_isp_djtag           :  1;
+        unsigned int gt_clk_isp_func1            :  1;
+        unsigned int gt_clk_isp_func2            :  1;
+        unsigned int gt_clk_isp_func3            :  1;
+        unsigned int reserved_0                  :  7;
+    } reg;
+} m2c_clkgt0_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_aclk_media2_bist         :  1;
+        unsigned int gt_aclk_media2_smmu         :  1;
+        unsigned int gt_aclk_media2_tbu          :  1;
+        unsigned int gt_clk_media2_noc_data      :  1;
+        unsigned int gt_clk_media2_noc_cfg       :  1;
+        unsigned int gt_pclk_media2_cfg          :  1;
+        unsigned int gt_clk_cfgbus_media2_subsys :  1;
+        unsigned int gt_pclk_cfgbus_media2_bist  :  1;
+        unsigned int gt_pclk_cfgbus_media2_smmu  :  1;
+        unsigned int gt_clk_m2cub_data           :  1;
+        unsigned int gt_clk_m2nub_data           :  1;
+        unsigned int gt_pclk_media2_perf         :  1;
+        unsigned int gt_clk_media2_hpm           :  1;
+        unsigned int gt_clk_media2_procm         :  1;
+        unsigned int gt_pclk_venc_perf           :  1;
+        unsigned int gt_clk_venc_core            :  1;
+        unsigned int gt_pclk_venc_cfg            :  1;
+        unsigned int gt_aclk_venc_data           :  1;
+        unsigned int gt_clk_isp_noc_cfg          :  1;
+        unsigned int gt_clk_isp_noc_data         :  1;
+        unsigned int gt_pclk_isp_top_djtag       :  1;
+        unsigned int gt_pclk_isp_djtag           :  1;
+        unsigned int gt_clk_isp_func1            :  1;
+        unsigned int gt_clk_isp_func2            :  1;
+        unsigned int gt_clk_isp_func3            :  1;
+        unsigned int reserved_0                  :  7;
+    } reg;
+} m2c_clkgt0_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int st_aclk_media2_bist         :  1;
+        unsigned int st_aclk_media2_smmu         :  1;
+        unsigned int st_aclk_media2_tbu          :  1;
+        unsigned int st_clk_media2_noc_data      :  1;
+        unsigned int st_clk_media2_noc_cfg       :  1;
+        unsigned int st_pclk_media2_cfg          :  1;
+        unsigned int st_clk_cfgbus_media2_subsys :  1;
+        unsigned int st_pclk_cfgbus_media2_bist  :  1;
+        unsigned int st_pclk_cfgbus_media2_smmu  :  1;
+        unsigned int st_clk_m2cub_data           :  1;
+        unsigned int st_clk_m2nub_data           :  1;
+        unsigned int st_pclk_media2_perf         :  1;
+        unsigned int st_clk_media2_hpm           :  1;
+        unsigned int st_clk_media2_procm         :  1;
+        unsigned int st_pclk_venc_perf           :  1;
+        unsigned int st_clk_venc_core            :  1;
+        unsigned int st_pclk_venc_cfg            :  1;
+        unsigned int st_aclk_venc_data           :  1;
+        unsigned int st_clk_isp_noc_cfg          :  1;
+        unsigned int st_clk_isp_noc_data         :  1;
+        unsigned int st_pclk_isp_top_djtag       :  1;
+        unsigned int st_pclk_isp_djtag           :  1;
+        unsigned int st_clk_isp_func1            :  1;
+        unsigned int st_clk_isp_func2            :  1;
+        unsigned int st_clk_isp_func3            :  1;
+        unsigned int reserved_0                  :  7;
+    } reg;
+} m2c_clkst0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_media2_bist_n  :  1;
+        unsigned int ip_rst_media2_smmu_n  :  1;
+        unsigned int ip_rst_media2_tbu_n   :  1;
+        unsigned int ip_rst_media2_hpm_n   :  1;
+        unsigned int ip_rst_media2_procm_n :  1;
+        unsigned int ip_rst_venc_n         :  1;
+        unsigned int ip_rst_isp_crg_n      :  1;
+        unsigned int ip_rst_isp_n          :  1;
+        unsigned int ip_prst_isp_djtag_n   :  1;
+        unsigned int reserved_0            : 23;
+    } reg;
+} m2c_rst0_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_media2_bist_n  :  1;
+        unsigned int ip_rst_media2_smmu_n  :  1;
+        unsigned int ip_rst_media2_tbu_n   :  1;
+        unsigned int ip_rst_media2_hpm_n   :  1;
+        unsigned int ip_rst_media2_procm_n :  1;
+        unsigned int ip_rst_venc_n         :  1;
+        unsigned int ip_rst_isp_crg_n      :  1;
+        unsigned int ip_rst_isp_n          :  1;
+        unsigned int ip_prst_isp_djtag_n   :  1;
+        unsigned int reserved_0            : 23;
+    } reg;
+} m2c_rst0_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_media2_bist_n  :  1;
+        unsigned int ip_rst_media2_smmu_n  :  1;
+        unsigned int ip_rst_media2_tbu_n   :  1;
+        unsigned int ip_rst_media2_hpm_n   :  1;
+        unsigned int ip_rst_media2_procm_n :  1;
+        unsigned int ip_rst_venc_n         :  1;
+        unsigned int ip_rst_isp_crg_n      :  1;
+        unsigned int ip_rst_isp_n          :  1;
+        unsigned int ip_prst_isp_djtag_n   :  1;
+        unsigned int reserved_0            : 23;
+    } reg;
+} m2c_rst0_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_isp_func1   :  6;
+        unsigned int sc_gt_clk_isp_func1 :  1;
+        unsigned int div_clk_isp_func2   :  6;
+        unsigned int sc_gt_clk_isp_func2 :  1;
+        unsigned int reserved_0          :  2;
+        unsigned int _bm_                : 16;
+    } reg;
+} m2c_clkdiv0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_isp_func3         :  6;
+        unsigned int sc_gt_clk_isp_func3       :  1;
+        unsigned int div_clk_media2_noc_data   :  6;
+        unsigned int sc_gt_clk_media2_noc_data :  1;
+        unsigned int reserved_0                :  2;
+        unsigned int _bm_                      : 16;
+    } reg;
+} m2c_clkdiv1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_isp_mcu_func     :  6;
+        unsigned int sc_gt_clk_isp_mcu_func   :  1;
+        unsigned int div_clk_media2_noc_cfg   :  6;
+        unsigned int sc_gt_clk_media2_noc_cfg :  1;
+        unsigned int reserved_0               :  2;
+        unsigned int _bm_                     : 16;
+    } reg;
+} m2c_clkdiv2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_media2_hpm   :  6;
+        unsigned int sc_gt_clk_media2_hpm :  1;
+        unsigned int div_clk_venc_core    :  6;
+        unsigned int sc_gt_clk_venc_core  :  1;
+        unsigned int reserved_0           :  2;
+        unsigned int _bm_                 : 16;
+    } reg;
+} m2c_clkdiv3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int sel_clk_media2_noc_cfg :  4;
+        unsigned int sel_clk_isp_mcu_func   :  4;
+        unsigned int sel_clk_venc_core      :  4;
+        unsigned int reserved_0             :  4;
+        unsigned int _bm_                   : 16;
+    } reg;
+} m2c_clksel0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int sel_clk_isp_func1       :  4;
+        unsigned int sel_clk_isp_func2       :  4;
+        unsigned int sel_clk_isp_func3       :  4;
+        unsigned int sel_clk_media2_noc_data :  4;
+        unsigned int _bm_                    : 16;
+    } reg;
+} m2c_clkdiv5_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int sw_ack_clk_venc_core_sw       :  4;
+        unsigned int sw_ack_clk_isp_mcu_func_sw    :  4;
+        unsigned int sw_ack_clk_media2_noc_cfg_sw  :  4;
+        unsigned int sw_ack_clk_media2_noc_data_sw :  4;
+        unsigned int sw_ack_clk_isp_func3_sw       :  4;
+        unsigned int sw_ack_clk_isp_func2_sw       :  4;
+        unsigned int sw_ack_clk_isp_func1_sw       :  4;
+        unsigned int reserved_0                    :  4;
+    } reg;
+} m2c_clkst1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_done_clk_venc_core       :  1;
+        unsigned int div_done_clk_isp_mcu_func    :  1;
+        unsigned int div_done_clk_media2_noc_cfg  :  1;
+        unsigned int div_done_clk_media2_noc_data :  1;
+        unsigned int div_done_clk_isp_func3       :  1;
+        unsigned int div_done_clk_isp_func2       :  1;
+        unsigned int div_done_clk_isp_func1       :  1;
+        unsigned int div_done_clk_media2_hpm      :  1;
+        unsigned int reserved_0                   : 24;
+    } reg;
+} m2c_clkst2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int hpm0_ro_en      :  1;
+        unsigned int hpm0_ro_sel     :  4;
+        unsigned int hpm0_ro_clk_div :  3;
+        unsigned int hpm0_aging_en   :  1;
+        unsigned int reserved_0      :  7;
+        unsigned int _bm_            : 16;
+    } reg;
+} m2c_hpm0_cfg_0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int hpm0_dout     : 16;
+        unsigned int hpm0_data_vld :  1;
+        unsigned int reserved_0    : 15;
+    } reg;
+} m2c_hpm0_dout_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int hpm1_ro_en      :  1;
+        unsigned int hpm1_ro_sel     :  4;
+        unsigned int hpm1_ro_clk_div :  3;
+        unsigned int hpm1_aging_en   :  1;
+        unsigned int reserved_0      :  7;
+        unsigned int _bm_            : 16;
+    } reg;
+} m2c_hpm1_cfg_0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int hpm1_dout     : 16;
+        unsigned int hpm1_data_vld :  1;
+        unsigned int reserved_0    : 15;
+    } reg;
+} m2c_hpm1_dout_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int media2_noc_port_no_pending_trans_cfg_bypass : 28;
+        unsigned int reserved_0                                  :  4;
+    } reg;
+} m2c_autofsctrl0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int isp_noc_ini_no_pending_trans_cfg_bypass : 31;
+        unsigned int reserved_0                              :  1;
+    } reg;
+} m2c_autofsctrl1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int venc_noc_port_no_pending_trans_cfg_bypass : 10;
+        unsigned int isp_noc_tgt_no_pending_trans_cfg_bypass   : 13;
+        unsigned int reserved_0                                :  9;
+    } reg;
+} m2c_autofsctrl2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int isp_mcu_noc_port_no_pending_trans_cfg_bypass : 12;
+        unsigned int idle_venc_core_cfg_bypass                    :  1;
+        unsigned int isp_idle_flag_cfg_bypass                     :  1;
+        unsigned int idle_flag_cfg_bus_cfg_bypass                 :  1;
+        unsigned int reserved_0                                   : 17;
+    } reg;
+} m2c_autofsctrl3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int debounce_in_media2_noc_cfg     : 10;
+        unsigned int debounce_out_media2_noc_cfg    : 10;
+        unsigned int debounce_bypass_media2_noc_cfg :  1;
+        unsigned int div_auto_clk_media2_noc_cfg    :  6;
+        unsigned int reserved_0                     :  4;
+        unsigned int autofs_en_media2_noc_cfg       :  1;
+    } reg;
+} m2c_autofsctrl4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int media2_noc_port_no_pending_trans_data_bypass : 28;
+        unsigned int reserved_0                                   :  4;
+    } reg;
+} m2c_autofsctrl5_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int isp_noc_ini_no_pending_trans_data_bypass : 31;
+        unsigned int reserved_0                               :  1;
+    } reg;
+} m2c_autofsctrl6_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int venc_noc_port_no_pending_trans_data_bypass : 10;
+        unsigned int isp_noc_tgt_no_pending_trans_data_bypass   : 13;
+        unsigned int idle_flag_smmu_tbu_venc_data_bypass        :  1;
+        unsigned int idle_flag_smmu_tbull_data_bypass           :  1;
+        unsigned int idle_flag_smmu_tbunm1_data_bypass          :  1;
+        unsigned int idle_flag_smmu_tbunm0_data_bypass          :  1;
+        unsigned int idle_flag_smmu_tburt_data_bypass           :  1;
+        unsigned int idle_flag_smmu_tcu_data_bypass             :  1;
+        unsigned int idle_flag_dram_bist_data_bypass            :  1;
+        unsigned int reserved_0                                 :  2;
+    } reg;
+} m2c_autofsctrl7_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int isp_mcu_noc_port_no_pending_trans_data_bypass : 12;
+        unsigned int idle_venc_core_data_bypass                    :  1;
+        unsigned int isp_idle_flag_data_bypass                     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_34_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_33_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_32_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_31_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_30_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_29_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_venc_chn_28_data_bypass    :  1;
+        unsigned int idle_flag_perfstat_isp_chn_27_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_26_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_25_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_24_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_23_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_22_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_21_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_20_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_19_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_18_data_bypass     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_17_data_bypass     :  1;
+    } reg;
+} m2c_autofsctrl8_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int idle_flag_tpc_media2_ll_data_bypass    :  1;
+        unsigned int idle_flag_tpc_media2_nm1_data_bypass   :  1;
+        unsigned int idle_flag_tpc_media2_nm0_data_bypass   :  1;
+        unsigned int idle_flag_tpc_media2_rt_data_bypass    :  1;
+        unsigned int idle_flag_tpc_media2_tcu_data_bypass   :  1;
+        unsigned int idle_flag_tpc_venc_data_bypass         :  1;
+        unsigned int idle_flag_tpc_isp_cmddma_data_bypass   :  1;
+        unsigned int idle_flag_tpc_isp_gpdma_data_bypass    :  1;
+        unsigned int idle_flag_tpc_isp_cve_la_data_bypass   :  1;
+        unsigned int idle_flag_tpc_isp_cve_ga_data_bypass   :  1;
+        unsigned int idle_flag_tpc_isp_pe_p1_data_bypass    :  1;
+        unsigned int idle_flag_tpc_isp_pe_p0_data_bypass    :  1;
+        unsigned int idle_flag_tpc_isp_beb_data_bypass      :  1;
+        unsigned int idle_flag_tpc_isp_bef_data_bypass      :  1;
+        unsigned int idle_flag_tpc_isp_fe_hres1_data_bypass :  1;
+        unsigned int idle_flag_tpc_isp_fe_hres0_data_bypass :  1;
+        unsigned int idle_flag_tpc_isp_fe_hdr_data_bypass   :  1;
+        unsigned int idle_flag_tpc_isp_fe_top_data_bypass   :  1;
+        unsigned int reserved_0                             : 14;
+    } reg;
+} m2c_autofsctrl9_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int debounce_in_media2_noc_data     : 10;
+        unsigned int debounce_out_media2_noc_data    : 10;
+        unsigned int debounce_bypass_media2_noc_data :  1;
+        unsigned int div_auto_clk_media2_noc_data    :  6;
+        unsigned int reserved_0                      :  4;
+        unsigned int autofs_en_media2_noc_data       :  1;
+    } reg;
+} m2c_autofsctrl10_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int media2_noc_port_no_pending_trans : 28;
+        unsigned int reserved_0                       :  4;
+    } reg;
+} m2c_idle_state0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int venc_noc_port_no_pending_trans : 10;
+        unsigned int isp_noc_tgt_no_pending_trans   : 13;
+        unsigned int reserved_0                     :  9;
+    } reg;
+} m2c_idle_state1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int isp_noc_ini_no_pending_trans : 31;
+        unsigned int reserved_0                   :  1;
+    } reg;
+} m2c_idle_state2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int idle_flag_perfstat_isp_chn_34     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_33     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_32     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_31     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_30     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_29     :  1;
+        unsigned int idle_flag_perfstat_venc_chn_28    :  1;
+        unsigned int idle_flag_perfstat_isp_chn_27     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_26     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_25     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_24     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_23     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_22     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_21     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_20     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_19     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_18     :  1;
+        unsigned int idle_flag_perfstat_isp_chn_17     :  1;
+        unsigned int isp_idle_flag                     :  1;
+        unsigned int idle_venc_core                    :  1;
+        unsigned int isp_mcu_noc_port_no_pending_trans : 12;
+    } reg;
+} m2c_idle_state3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int idle_flag_tpc_media2_ll    :  1;
+        unsigned int idle_flag_tpc_media2_nm1   :  1;
+        unsigned int idle_flag_tpc_media2_nm0   :  1;
+        unsigned int idle_flag_tpc_media2_rt    :  1;
+        unsigned int idle_flag_tpc_media2_tcu   :  1;
+        unsigned int idle_flag_tpc_venc         :  1;
+        unsigned int idle_flag_tpc_isp_cmddma   :  1;
+        unsigned int idle_flag_tpc_isp_gpdma    :  1;
+        unsigned int idle_flag_tpc_isp_cve_la   :  1;
+        unsigned int idle_flag_tpc_isp_cve_ga   :  1;
+        unsigned int idle_flag_tpc_isp_pe_p1    :  1;
+        unsigned int idle_flag_tpc_isp_pe_p0    :  1;
+        unsigned int idle_flag_tpc_isp_beb      :  1;
+        unsigned int idle_flag_tpc_isp_bef      :  1;
+        unsigned int idle_flag_tpc_isp_fe_hres1 :  1;
+        unsigned int idle_flag_tpc_isp_fe_hres0 :  1;
+        unsigned int idle_flag_tpc_isp_fe_hdr   :  1;
+        unsigned int idle_flag_tpc_isp_fe_top   :  1;
+        unsigned int idle_flag_smmu_tbu_venc    :  1;
+        unsigned int idle_flag_smmu_tbull       :  1;
+        unsigned int idle_flag_smmu_tbunm1      :  1;
+        unsigned int idle_flag_smmu_tbunm0      :  1;
+        unsigned int idle_flag_smmu_tburt       :  1;
+        unsigned int idle_flag_smmu_tcu         :  1;
+        unsigned int media2_noc_data_idle_state :  1;
+        unsigned int idle_flag_dram_bist        :  1;
+        unsigned int reserved_0                 :  6;
+    } reg;
+} m2c_idle_state4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int autofs_bypass_media2_noc_cfg : 16;
+        unsigned int _bm_                         : 16;
+    } reg;
+} m2c_autofs_bypass0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int autofs_bypass_media2_noc_data : 16;
+        unsigned int _bm_                          : 16;
+    } reg;
+} m2c_autofs_bypass1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int clkrst_flag_media2_xub_bypass            :  1;
+        unsigned int clkrst_flag_media2_noc_service_bypass    :  1;
+        unsigned int clkrst_flag_venc_subsys_bypass           :  1;
+        unsigned int clkrst_flag_isp_subsys_bypass            :  1;
+        unsigned int clkrst_flag_media2_cfg_dcdr_bypass       :  1;
+        unsigned int clkrst_flag_media2_dram_bist_wrap_bypass :  1;
+        unsigned int clkrst_flag_media2_smmu_wrap_bypass      :  1;
+        unsigned int clkrst_flag_media2_tpc_wrap_bypass       :  1;
+        unsigned int clkrst_flag_media2_sid_ssid_bypass       :  1;
+        unsigned int reserved_0                               :  7;
+        unsigned int _bm_                                     : 16;
+    } reg;
+} m2c_clkrst_bypass_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int media2_crg_version : 32;
+    } reg;
+} m2c_media2_crg_version_t;
+
+#endif

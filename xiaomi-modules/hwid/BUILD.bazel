@@ -1,0 +1,21 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//build/kernel/xiaomi:xiaomi_ddk.bzl", "xiaomi_ddk_modules", "xiaomi_module_struct")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+xiaomi_ddk_modules(
+    name = "hwid_modules",
+    modules = [
+        xiaomi_module_struct(
+            name = "hwid",
+            srcs = [ "hwid.c", "hwid.h" ],
+            out = "hwid.ko",
+            hdrs = [ "hwid.h" ],
+            includes = [ ".", ],
+        ),
+    ],
+)

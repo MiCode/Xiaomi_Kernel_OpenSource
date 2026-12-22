@@ -1,0 +1,7 @@
+obj-$(CONFIG_XRING_GPS) += mediatek/gps_mi/
+obj-$(CONFIG_XRING_GPS_T9X) += mediatek/gps_mi_t9x/
+obj-$(CONFIG_XRING_GPS_T9X) += mediatek/gps_sync_eintcnt/
+obj-$(CONFIG_XRING_MODEM_T800) += mediatek/gpio_sap_ctrl/
+obj-$(CONFIG_XRING_MODEM_T800) += mediatek/timesync_eap/
+obj-$(CONFIG_XRING_MODEM_T800) += mediatek/wwan/
+obj-$(CONFIG_XRING_MODEM_T9X) += T9X/mediatek/

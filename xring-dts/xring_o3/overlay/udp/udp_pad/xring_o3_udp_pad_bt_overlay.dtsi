@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * bt subsystem specification for X-Ring
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+&bt {
+    fgpa-en = <0>;
+    sleep-en = <1>;
+    hub-en = <0>;
+    baudrate = <12000000>;
+    flavor-bin = "eap_f3";
+    bt-gpio = <&dw_gpio1 3 0>;	 /*gpio35  bt wake ap gpio*/
+    pinctrl-0 = <&uart0_4_txd_init>;
+    pinctrl-1 = <&uart0_4_rxd_init>;
+    pinctrl-2 = <&uart0_4_cts_init>;
+    pinctrl-3 = <&uart0_4_rts_init>;
+    pinctrl-4 = <&uart0_4_txd_default>;
+    pinctrl-5 = <&uart0_4_rxd_default>;
+    pinctrl-6 = <&uart0_4_cts_default>;
+    pinctrl-7 = <&uart0_4_rts_default>;
+    pinctrl-8 = <&gpio_198_default>; /*gpio198 bt rst en*/
+    pinctrl-9 = <&gpio_198_init>; /*gpio198 bt rst off*/
+    pinctrl-10 = <&gpio_188_default>; /*ble finding*/
+    pinctrl-11 = <&gpio_188_init>;
+};

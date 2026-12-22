@@ -1,0 +1,17 @@
+config XRING_SPMI
+	tristate "support kernel spmi"
+	select REGMAP_SPMI
+	help
+	  Say yes here to support kernel spmi
+
+config XRING_SPMI_O1
+	bool "support xring_o1 kernel spmi"
+	depends on XRING_SPMI
+	help
+	  Say yes here to support kernel spmi
+
+config XRING_SPMI_O3
+	bool "support xring_o3 kernel spmi"
+	depends on XRING_SPMI
+	help
+	  Say yes here to support kernel spmi

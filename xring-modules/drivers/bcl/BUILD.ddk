@@ -1,0 +1,72 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "cpu_hotplug_vote",
+    srcs = [
+        "cpu_hotplug_vote_main.c",
+        "cpu_hotplug_vote_sysfs.c",
+        "cpu_hotplug_vote_internal.h",
+        "cpu_hotplug_vote_trace.h",
+        "bcl_private.h",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_CPU_HOTPLUG_VOTE_DEBUG": {
+            True: [
+                "cpu_hotplug_vote_debug.c",
+            ],
+        },
+        "CONFIG_XRING_IDLE_WA": {
+            True: [
+               "xr_idle_wa.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+    ],
+    kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+    name = "bcl",
+    srcs = [
+        "bcl_core.c",
+        "bcl_power.c",
+        "bcl_dts.c",
+        "bcl_sysfs.c",
+        "bcl_internal.h",
+        "bcl_private.h",
+        "bcl_trace.h",
+        "bcl_debug.c",
+    ],
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+        "//xring-modules:xring_modules_mca_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/cpufreq:xr_cpufreq",
+        "//xring-modules/drivers/gpufreq:xr_gpufreq",
+        "//xring-modules/drivers/npufreq:npu_freq_qos",
+        "//xring-modules/drivers/npufreq:npu_freq_drv",
+        "//xring-modules/mca_common/driver/mca:mca_strategy_fg_comp",
+        "//xring-modules/mca_common/driver/mca:bq27z561",
+        "//xring-modules/mca_common/driver/mca:mca_strategy_fg_class",
+        "//xring-modules/drivers/bcl:cpu_hotplug_vote",
+        "//xring-modules/drivers/pmodel:xr_pmodel",
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/pmic:xr_pmic",
+    ],
+    kconfig = "Kconfig",
+)

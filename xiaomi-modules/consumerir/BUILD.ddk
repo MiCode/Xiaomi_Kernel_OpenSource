@@ -1,0 +1,6 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "ir_spi",
+    srcs = glob(["*.c"]), # 把目录下所有的 .c 文件都作为编译源文件
+)

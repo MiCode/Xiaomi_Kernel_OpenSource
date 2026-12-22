@@ -1,0 +1,22 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+xring_ddk_module(
+    name = "thinmd_exception",
+
+    # do not sort
+    srcs = [
+        "eap_thinmd_exception.c",
+    ],
+    # do not sort
+    copts = [
+        "-Werror",
+        "-Wno-error=format",
+        "-Wno-error=format-extra-args",
+        "-DCONFIG_MTK_THINMD_EXCEPTION",
+    ],
+
+)

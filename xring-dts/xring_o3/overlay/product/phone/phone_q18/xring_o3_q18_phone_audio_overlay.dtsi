@@ -1,0 +1,139 @@
+
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Display subsystem overlay dts for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ */
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+
+&mldo9 { /* spk && hap supply */
+	regulator-always-on;
+};
+
+&mldo5{ /* dmic supply */
+	regulator-always-on;
+};
+
+&dw_i2c0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+        clock-frequency = <1000000>;
+
+	/* TFA TOP Smart PA */
+	tfa98_1: tfa98XX@34 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reg = <0x34>;
+        	reset-gpio = <&dw_gpio7 11 0>;
+        	irq-gpio = <&dw_gpio5 25 0x0>;
+        	reset-polarity=<0>;
+        	interrupt-parent = <&dw_gpio5>;
+        	interrupts = <25 IRQ_TYPE_LEVEL_LOW>;
+        	interrupt-names = "smartpa_irq";
+		cnt-name = "tfa98xx_phone.cnt";
+		spk-sw-gpio = <&dw_gpio10 5 0>;
+	};
+	/* TFA BOT Smart PA */
+	tfa98_2: tfa98XX@36 {
+        	status = "okay";
+		compatible = "tfa,tfa98xx";
+		reg = <0x36>;
+        	irq-gpio = <&dw_gpio5 7 0x0>;
+        	interrupt-parent = <&dw_gpio5>;
+        	interrupts = <7 IRQ_TYPE_LEVEL_LOW>;
+        	interrupt-names = "smartpa_irq";
+	};
+};
+
+&dw_i2c13 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+	clock-frequency = <1000000>;
+	aw86938s: haptic_hv@59 {
+		status = "okay";
+		compatible = "awinic,haptic_hv";
+		reg = <0x59>;
+		f0_pre = <1850>;
+		irq-gpio = <&dw_gpio5 18 0>;
+		reset-gpio = <&dw_gpio5 21 0>;
+		mode = /bits/ 8 < 5 >;
+		aw8693xs_f0_cali_percent = /bits/ 8 < 10 >;
+		aw8693xs_gain_bypass = /bits/ 8 < 1 >;
+		aw8693xs_uvlo_vol_default = /bits/ 8 < 1 >;
+		aw8693xs_cont_drv1_lvl = /bits/ 8 < 0x7F >;
+		aw8693xs_cont_lra_vrms = < 900 >;
+		aw8693xs_cont_drv1_time = /bits/ 8 < 0x04 >;
+		aw8693xs_cont_drv2_time = /bits/ 8 < 0x32 >;
+		aw8693xs_cont_track_margin = /bits/ 8 < 0x0F >;
+		aw8693xs_cont_brk_gain = /bits/ 8 < 0x08 >;
+		aw8693xs_cont_brk_time = /bits/ 8 < 0x06 >;
+		aw8693xs_duration_time = /bits/ 8 < 20 30 60 >;
+		aw8693xs_d2s_gain = /bits/ 8 < 0x05 >;
+		aw8693xs_bemf_d2s_gain = /bits/ 8 < 0x02 >;
+		aw8693xs_trig_config = /bits/ 8 < 0 0 0 1 0 2 0 0
+						0 0 0 1 0 2 0 0
+						0 0 0 1 0 2 0 0 >;
+		aw8693xs_bst_vol_default = < 8500 >;
+		aw8693xs_fitting_coeff = < 600 >;
+		aw8693xs_is_enabled_track_en;
+		aw8693xs_is_enabled_low_power;
+		/* aw8693xs_is_enabled_vbat_pro; */
+		aw8693xs_is_enabled_inter_brake;
+		aw8693xs_is_enabled_auto_bst;
+		/* aw8693xs_is_enabled_one_wire; */
+	};
+};
+
+&dai_i2s9_rx {
+	status = "okay";
+	xring,audio-dp-intf = <1>;
+};
+
+&xr_audio_pinctrl {
+	status = "okay";
+	pinctrl-names =
+		"i2s0_init", "i2s0_default", "i2s0_sleep",
+		"i2s3_init", "i2s3_default", "i2s3_sleep",
+		"i2s6_init", "i2s6_default", "i2s6_sleep",
+		"i2s11_init", "i2s11_default", "i2s11_sleep",
+		"pdm0_init", "pdm0_default", "pdm0_sleep",
+		"pdm1_init", "pdm1_default", "pdm1_sleep",
+		"pdm3_init", "pdm3_default", "pdm3_sleep",
+		"default";
+	pinctrl-0 = <&i2s0_sck_init>, <&i2s0_ws_init>, <&i2s0_di_init>, <&i2s0_do_init>;
+	pinctrl-1 = <&i2s0_sck_default>, <&i2s0_ws_default>, <&i2s0_di_default>, <&i2s0_do_default>;
+	pinctrl-2 = <&i2s0_sck_sleep>, <&i2s0_ws_sleep>, <&i2s0_di_sleep>, <&i2s0_do_sleep>;
+	pinctrl-3 = <&i2s3_sck_init>, <&i2s3_ws_init>, <&i2s3_di_init>, <&i2s3_do_init>;
+	pinctrl-4 = <&i2s3_sck_default>, <&i2s3_ws_default>, <&i2s3_di_default>, <&i2s3_do_default>;
+	pinctrl-5 = <&i2s3_sck_sleep>, <&i2s3_ws_sleep>, <&i2s3_di_sleep>, <&i2s3_do_sleep>;
+	pinctrl-6 = <&i2s6_sck_init>, <&i2s6_ws_init>, <&i2s6_di_init>, <&i2s6_do_init>;
+	pinctrl-7 = <&i2s6_sck_default>, <&i2s6_ws_default>, <&i2s6_di_default>, <&i2s6_do_default>;
+	pinctrl-8 = <&i2s6_sck_sleep>, <&i2s6_ws_sleep>, <&i2s6_di_sleep>, <&i2s6_do_sleep>;
+	pinctrl-9 = <&i2s11_sck_init>, <&i2s11_ws_init>, <&i2s11_do_init>;
+	pinctrl-10 = <&i2s11_sck_default>, <&i2s11_ws_default>, <&i2s11_do_default>;
+	pinctrl-11 = <&i2s11_sck_sleep>, <&i2s11_ws_sleep>, <&i2s11_do_sleep>;
+	pinctrl-12 = <&pdm0_clk_init>, <&pdm0_data_init>;
+	pinctrl-13 = <&pdm0_clk_default>, <&pdm0_data_default>;
+	pinctrl-14 = <&pdm0_clk_sleep>, <&pdm0_data_sleep>;
+	pinctrl-15 = <&pdm1_clk_init>, <&pdm1_data_init>;
+	pinctrl-16 = <&pdm1_clk_default>, <&pdm1_data_default>;
+	pinctrl-17 = <&pdm1_clk_sleep>, <&pdm1_data_sleep>;
+	pinctrl-18 = <&pdm0_clk_init>, <&pdm0_data_init>;
+	pinctrl-19 = <&pdm0_clk_sleep>, <&pdm0_data_sleep>;
+	pinctrl-20 = <&pdm0_clk_sleep>, <&pdm0_data_sleep>;
+	pinctrl-21 = <&spk_bot_int_default>, <&spk_top_int_default>, <&spk_topbot_rst_default>, <&rev_spk_sw_default>, <&hap_int_default>, <&hap_rst_default>;
+};
+
+&dai_i2s6_tx {
+	status = "okay";
+};
+
+&xr_snd {
+	xring,product-type = <1>;
+	asoc-codec = <&tfa98_1>, <&tfa98_2>, <&aw86938s>;
+	asoc-codec-names = "tfa_top", "tfa_bot", "haptic1";
+};

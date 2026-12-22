@@ -1,0 +1,32 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "flowctrl_vote",
+    out = "flowctrl_vote.ko",
+    srcs = [
+        "flowctrl_vote_core.c",
+        "flowctrl_vote_internal.h",
+    ],
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+        "xring_o1",
+        "xring_o3",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_SYS_FLOWCTRL_VOTE_O1": {
+            True: ["xring_o1/flowctrl_vote.c"],
+        },
+        "CONFIG_XRING_SYS_FLOWCTRL_VOTE_O3": {
+            True: ["xring_o3/flowctrl_vote.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/ddr:xr_ddr",
+    ],
+)

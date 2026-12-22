@@ -1,0 +1,14 @@
+/*
+ * Copyright (C) 2024 XiaoMi, Inc.
+ */
+
+#ifndef __CPNV_PLAT_H
+#define __CPNV_PLAT_H
+
+#define CPNV_BUFFER_MAX_SIZE	280
+#define CPNV_DIY_FREQ_MAX_NUM	3
+
+#define CPNV_PLAT_NV_OFFSET		CPNV_BUFFER_MAX_SIZE
+#define CPNV_PLAT_NV_SIZE_WITH_BACKUP	(CPNV_PLAT_NV_OFFSET + CPNV_BUFFER_MAX_SIZE)
+
+#endif

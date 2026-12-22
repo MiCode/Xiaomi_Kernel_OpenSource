@@ -1,0 +1,119 @@
+# xring-modules/drivers/camera/xrisp
+XRISP_COMMON := $(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp
+
+# xring-modules/drivers/camera/xrisp/platform/o3
+XRISP_PLAT := $(XRISP_COMMON)/platform/o3
+
+ccflags-y += \
+	-I$(XRISP_PLAT)/ \
+	-I$(XRISP_PLAT)/include \
+	-I$(XRISP_PLAT)/cam_ctrl \
+	-I$(XRISP_PLAT)/cam_rproc_hw \
+	-I$(XRISP_COMMON)/ \
+	-I$(XRISP_COMMON)/include/ \
+	-I$(XRISP_COMMON)/cam_cdm \
+	-I$(XRISP_COMMON)/cam_rproc \
+	-I$(XRISP_COMMON)/cam_ipcm \
+	-I$(XRISP_COMMON)/cam_clk/dev/ \
+	-I$(XRISP_COMMON)/cam_clk/core/ \
+	-I$(XRISP_COMMON)/cam_regulator/ \
+	-I$(XRISP_COMMON)/cam_edr \
+	-I$(XRISP_COMMON)/cam_edr/include \
+	-I$(XRISP_COMMON)/../xredr/include \
+	-I$(XRISP_COMMON)/cam_sysfs \
+	-I$(XRISP_COMMON)/cam_module/include \
+	-I$(XRISP_COMMON)/cam_module/cam_parklens/ \
+	-I$(srctree)/drivers/remoteproc \
+	-I$(KERNEL_SRC)/../xring-modules/include/ \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/ \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/tee/mitee/mitee/tee \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/xsp \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific/ \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/pmic/ldo/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/common/include \
+	-DXRISP_AOC_DEBUG \
+	-DDEBUG
+
+# redefine use relative path
+XRISP_COMMON := ../..
+XRISP_PLAT := .
+
+# xr_isp.ko
+XRISP := xr_isp
+obj-$(CONFIG_XRING_ISP) += $(XRISP).o
+$(XRISP)-objs := $(XRISP_PLAT)/xrisp_top.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_cdm/xrisp_cdm.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_sysfs/xrisp_sysfs.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_sysfs/xrisp_class.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_clk/core/xrisp_clk_core_common.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_clk/core/xrisp_clk_core_top.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_clk/core/xrisp_clk_core_debugfs.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_common/xrisp_common_ioc.o
+$(XRISP)-objs += $(XRISP_PLAT)/cam_clk_hw/core/xrisp_clk_core_api.o
+$(XRISP)-objs += $(XRISP_PLAT)/cam_clk_hw/core/xrisp_clk_core_hw.o
+$(XRISP)-objs += $(XRISP_PLAT)/cam_dfx/xrisp_trace.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_cbm/xrisp_cbm.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_cbm/xrisp_cbm_buf.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_cbm/xrisp_cbm_iova.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_cbm/xrisp_cbm_debugfs.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_cbm/xrisp_cbm_sysfs.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_ipcm/xrisp_ipcm.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_ipcm/xrisp_ipcm_debug.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_ipcm/cam_ipcm_rpc/xrisp_rpc.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_ipcm/cam_ipcm_rpc/xrisp_rpc_client.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_ipcm/cam_ipcm_rpc/xrisp_rpc_heap.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_ipcm/cam_ipcm_rpc/xrisp_rpc_npu_power.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_rsc.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_subdev_mpu.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_subdev_ramlog.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_subdev_regdev.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_subdev_ipcm.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_ipc.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_debugfs.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_vdev.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rproc_virtio.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rpmsg_ping.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_rpmsg_epts.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_rproc/xrisp_mem_ops.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_module/cam_csiphy/xrisp_csiphy.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_module/cam_sensor/xrisp_sensor_dev.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_module/cam_sensor/xrisp_sensor_ctrl.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_module/cam_sensor/xrisp_sensor_debugfs.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_module/cam_utils/xrisp_sensor_utils.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_module/cam_parklens/xrisp_cam_parklens.o
+$(XRISP)-objs += $(XRISP_COMMON)/cam_priv_led/xrisp_cam_privacy_led.o
+$(XRISP)-objs += $(XRISP_PLAT)/cam_rproc_hw/xrisp_rproc_hw.o
+$(XRISP)-objs += $(XRISP_PLAT)/cam_pm_hw/xrisp_pm_hw.o
+$(XRISP)-$(CONFIG_XRING_ISP_AOC) += $(XRISP_COMMON)/cam_aoc/xrisp_aoc.o
+
+#xrisp_verify_fw.ko
+XRISP_VERIFY_FW := xrisp_verify_fw
+obj-$(CONFIG_XRING_ISP_VERIFY_FW) += $(XRISP_VERIFY_FW).o
+$(XRISP_VERIFY_FW)-objs := $(XRISP_PLAT)/cam_dfx/xrisp_verify_fw.o
+
+# xrisp_clk.ko
+XRISP_CLK := xrisp_clk
+obj-$(CONFIG_XRING_ISP_CLK) += $(XRISP_CLK).o
+$(XRISP_CLK)-objs := $(XRISP_COMMON)/cam_clk/dev/xrisp_clk_top.o
+$(XRISP_CLK)-objs += $(XRISP_COMMON)/cam_clk/dev/xrisp_clk_common.o
+$(XRISP_CLK)-objs += $(XRISP_COMMON)/cam_clk/dev/xrisp_clk_gate.o
+$(XRISP_CLK)-objs += $(XRISP_COMMON)/cam_clk/dev/xrisp_clk_divider.o
+$(XRISP_CLK)-objs += $(XRISP_COMMON)/cam_clk/dev/xrisp_clk_fixed_rate.o
+$(XRISP_CLK)-objs += $(XRISP_COMMON)/cam_clk/dev/debug/xrisp_clk_debug.o
+$(XRISP_CLK)-objs += $(XRISP_PLAT)/cam_clk_hw/dev/xrisp_clk_hw.o
+
+#xrisp_edr.ko
+EDR_ROOT := $(XRISP_COMMON)/cam_edr
+$(XRISP)-objs += $(EDR_ROOT)/cam_wdt/xrisp_wdt.o
+$(XRISP)-objs += $(EDR_ROOT)/cam_ramlog/xrisp_ramlog.o
+$(XRISP)-objs += $(EDR_ROOT)/cam_ramlog/xrisp_ringbuffer.o
+$(XRISP)-objs += $(EDR_ROOT)/cam_ipc/xrisp_ipc.o
+$(XRISP)-objs += $(EDR_ROOT)/cam_fatal/xrisp_fatal.o
+
+# xrisp_regulator.ko
+XRISP_REGULATOR := xrisp_regulator
+obj-$(CONFIG_XRING_ISP_REGULATOR) += $(XRISP_REGULATOR).o
+$(XRISP_REGULATOR)-objs += $(XRISP_PLAT)/cam_regulator_hw/xrisp_regulator_top.o
+$(XRISP_REGULATOR)-objs += $(XRISP_PLAT)/cam_regulator_hw/csi_powerflow.o
+$(XRISP_REGULATOR)-objs += $(XRISP_PLAT)/cam_regulator_hw/miniisp_powerflow.o

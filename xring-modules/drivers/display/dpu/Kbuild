@@ -1,0 +1,422 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+LINUXINCLUDE += \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/color \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/color/hw \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/buf_sync \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/chrdev \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/fence \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/iommu \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/isr \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/mm \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/timeline \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/cmdlist \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/sensorhub_aod \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dp \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dp/hw \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/cmdlist \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/cmdlist/core \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/color \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/dp \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/dpu \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/dsi \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/hw_reg \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/osal \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/common \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dsi \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dsi/drm \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dsi/backlight \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dsi/hw \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/idle_ctrl \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/mi_disp \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/power_ctrl \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dpu_res \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dpu_sec \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dpu_intr \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dpu_exception \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dksm/dpu_dfx_tc \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dpu_wb \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dpu_lowpower \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/flow_ctrl \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/wb \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/wb/veu \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/wb/veu/common \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/wb/xupe \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/dp-in/lt7911uxd \
+
+ifneq ($(filter $(TARGET_PRODUCT),xring_o3_asic),)
+ccflags-y += -DPERF_VOTE_PROFILE_EN
+ccflags-y += -DPERF_VOTE_DDR_EN
+endif
+
+XRING_PLATFORM_VERSION ?= o3
+
+LINUXINCLUDE += \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/hw_reg/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/dp/ops_$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/cmdlist/hw/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/cmdlist/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/platform/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/dpu/ops_$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/color/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/platform/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/wb/veu/platform/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/wb/xupe/platform/$(XRING_PLATFORM_VERSION) \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/display/dpu/hw/hw_reg/i2c \
+
+ccflags-y += \
+	-I$(KERNEL_SRC)/../../platform/common/mntn \
+	-I$(KERNEL_SRC)/../xring-modules/include/display \
+	-I$(KERNEL_SRC)/../xring-modules/include/ \
+	-I$(KERNEL_SRC)/../xring-uapi/
+
+xring-drm-y += dpu_drv.o \
+		dpu_kms.o \
+		dpu_crtc.o \
+		dpu_plane.o \
+		dpu_gem.o \
+		dpu_format.o \
+		dpu_dsc_helper.o \
+		dpu_cont_display.o \
+		dpu_virt_pipe.o \
+		dpu_platform_info.o \
+		dpu_dscr.o \
+
+xring-drm-y += dpu_wb/dpu_wb.o \
+		dpu_wb/dpu_wfd.o \
+		dpu_wb/dpu_dscw.o \
+
+xring-drm-y += dpu_sec/dpu_tui.o \
+		dpu_sec/dpu_sec_drm.o \
+
+xring-drm-y += dpu_res/dpu_res_mgr.o \
+		dpu_res/dpu_res_helper.o \
+		dpu_res/dpu_hw_parser.o \
+		dpu_res/dpu_dt_util.o \
+
+xring-drm-y += dpu_intr/dpu_intr_core.o \
+
+xring-drm-y += power_ctrl/dpu_power_mgr.o \
+		power_ctrl/dpu_power_helper.o \
+
+xring-drm-y += dpu_lowpower/dpu_hw_dvfs.o \
+		dpu_lowpower/dpu_core_perf.o \
+		dpu_lowpower/dpu_hw_ulps.o \
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+xring-drm-y += dpu_lowpower/dsi_deeplp11.o
+endif
+
+xring-drm-y += flow_ctrl/dpu_flow_ctrl.o \
+
+xring-drm-y += dpu_exception/dpu_exception.o \
+		dpu_exception/dpu_exception_dump.o \
+		dpu_exception/dpu_dmabuf_dfx.o \
+		dpu_exception/dpu_cpu_cfg_dump.o \
+
+xring-drm-y += dksm/dpu_dfx_tc/dpu_dfx_tc.o \
+
+xring-drm-y += dpu_exception/dpu_mdr.o \
+
+xring-drm-y += dpu_source_split.o \
+
+xring-drm-y += \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_virt_pipe_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_kms_modules_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_exception_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_stripe_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_power_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_hw_dvfs_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_core_perf_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_intr_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dsi_mipi_freq_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dsi_version_ctrl_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_res_mgr_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_crtc_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dsi_power_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_obuf_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dsi_video_read_back_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dp_auto_cg_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_flow_ctrl_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_idle_$(XRING_PLATFORM_VERSION).o \
+		platform/$(XRING_PLATFORM_VERSION)/dpu_plane_sec_$(XRING_PLATFORM_VERSION).o \
+		hw/platform/$(XRING_PLATFORM_VERSION)/dpu_hw_stripe.o \
+		dksm/dpu_dfx_tc/$(XRING_PLATFORM_VERSION)/dpu_dfx_tc_ops.o \
+
+xring-drm-y += dksm/cmdlist/dpu_cmdlist.o \
+		dksm/cmdlist/dpu_cmdlist_util.o \
+		dksm/cmdlist/dpu_cmdlist_drv.o \
+		dksm/cmdlist/dpu_cmdlist_dbg.o
+
+xring-drm-y += dksm/iommu/dksm_iommu.o \
+		dksm/mm/dksm_mem_pool.o \
+		dksm/chrdev/dksm_chrdev.o \
+		dksm/dpu_dbg.o \
+		dksm/dpu_reg_ops.o \
+		dksm/dpu_dts_desc.o
+
+xring-drm-y += dksm/timeline/dpu_timeline.o \
+		dksm/fence/dpu_acquire_fence.o \
+		dksm/fence/dpu_fence_utils.o \
+		dksm/fence/dpu_release_fence.o \
+		dksm/buf_sync/dpu_buf_sync.o \
+		dksm/isr/dpu_isr.o \
+		dksm/sensorhub_aod/dpu_sensorhub.o
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+xring-drm-y += dpu_smmu.o
+endif
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+ccflags-y += -DCONFIG_DPU_VEU_SMMU_ENABLE
+endif
+
+xring-drm-y += idle_ctrl/dpu_idle_helper.o \
+		idle_ctrl/dpu_idle_core.o \
+		idle_ctrl/dpu_idle_utils.o \
+		idle_ctrl/dpu_idle_cmd.o \
+		idle_ctrl/dpu_idle_video.o \
+
+xring-drm-y += hw/dpu_hw_mixer.o \
+		hw/dpu_hw_rch.o \
+		hw/dpu_hw_top.o \
+		hw/dpu_hw_ctl_top.o \
+		hw/dpu_hw_intr.o \
+		hw/dpu_hw_rch_top.o \
+		hw/dpu_hw_scene_ctl.o \
+		hw/dpu_hw_post_pipe_top.o \
+		hw/dpu_hw_wb_top.o \
+		hw/dpu_hw_wb.o \
+		hw/dpu_hw_wb_scaler.o \
+		hw/dpu_hw_dsc.o \
+		hw/dpu_hw_dsc_wdma.o \
+		hw/dpu_hw_dsc_rdma.o \
+		hw/dpu_hw_dsc_rdma_top.o \
+		hw/dpu_hw_glb.o \
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+xring-drm-y += hw/dpu_hw_outctrl_pre_cmps.o \
+		hw/dpu_hw_outctrl_pre_cmps_special.o \
+		hw/dpu_hw_dfx.o \
+		hw/platform/$(XRING_PLATFORM_VERSION)/dpu_hw_media1_dvfs.o \
+		hw/platform/$(XRING_PLATFORM_VERSION)/dpu_hw_lpctrl.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dvfs_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_ub_module_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dfx_ops.o
+
+endif
+
+xring-drm-y += hw/osal/dpu_addr_map.o \
+		hw/osal/dpu_addr_map_$(XRING_PLATFORM_VERSION).o \
+
+xring-drm-y += hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_ctl_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_mixer_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_rdma_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_wb_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_wb_scaler_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dmmu_tbu_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dsc_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_pipe_top_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_intr_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_tpg_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_power_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dsc_rdma_ops.o\
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dsc_rdma_top_ops.o\
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dsc_wdma_ops.o\
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_glb_ops.o \
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_init_module_ops.o\
+		hw/dpu/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_stripe_ops.o
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+xring-drm-y += hw/dpu/ops_o3/dpu_hw_outctrl_pre_cmps_ops.o \
+		hw/dpu/ops_o3/dpu_hw_outctrl_pre_cmps_special_ops.o \
+		hw/dpu/ops_o3/dpu_hw_mmu_top_ops.o \
+		hw/dpu/ops_o3/dpu_hw_lpctrl_ops.o
+endif
+
+xring-drm-y += hw/cmdlist/core/dpu_cmdlist_common.o \
+		hw/cmdlist/core/dpu_cmdlist_frame_mgr.o \
+		hw/cmdlist/core/dpu_cmdlist_node.o \
+		hw/cmdlist/$(XRING_PLATFORM_VERSION)/dpu_hw_cmdlist_ops.o \
+
+xring-drm-y += color/$(XRING_PLATFORM_VERSION)/dpu_post_color_platform.o \
+		color/$(XRING_PLATFORM_VERSION)/dpu_pre_color_platform.o \
+
+xring-drm-y += color/dpu_color.o \
+		color/dpu_pre_color.o \
+		color/dpu_post_color.o \
+		color/hw/dpu_hw_base_ops.o \
+		color/hw/dpu_hw_pre_3dlut.o \
+		color/hw/dpu_hw_tm.o \
+		color/hw/dpu_hw_pre_scaler.o \
+		color/hw/dpu_hw_prepipe_top.o \
+		color/hw/dpu_hw_pre_hist.o \
+		color/hw/dpu_hw_post_gamma.o \
+		color/hw/dpu_hw_post_3dlut.o \
+		color/hw/dpu_hw_postpq_top.o \
+		color/hw/dpu_hw_postpre_proc.o \
+		color/hw/dpu_hw_post_acad.o \
+		color/hw/dpu_hw_post_hist.o \
+		color/hw/dpu_hw_post_scaler.o \
+		color/hw/dpu_hw_pre_scaler_1d.o \
+		color/hw/dpu_hw_pre_ltm.o \
+		color/hw/dpu_hw_pre_cmlite.o \
+		color/hw/dpu_hw_pre_de.o \
+		color/hw/dpu_hw_pre_hwblur.o \
+		color/hw/dpu_hw_post_color_matrix.o \
+		color/hw/dpu_hw_post_lm.o \
+		color/hw/dpu_hw_post_cm.o \
+		color/hw/dpu_hw_post_gce.o \
+		color/hw/dpu_hw_post_de.o \
+		color/hw/dpu_hw_post_spr.o \
+		color/hw/dpu_hw_post_lpus.o \
+		color/hw/dpu_hw_post_demura.o \
+		color/hw/dpu_hw_post_demura_dcmp.o \
+		color/hw/dpu_hw_post_deburnin.o \
+		color/hw/dpu_hw_post_deburnin_dcmp.o \
+		color/hw/dpu_hw_post_rc.o \
+		color/hw/dpu_hw_post_inspect.o \
+
+xring-drm-y += hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_tm_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_scaler_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_prepipe_top_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_hist_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_gamma_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_3dlut_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_postpq_top_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_postpre_proc_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_acad_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_hist_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_scaler_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_spr_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_dcmp_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_demura_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_color_matrix_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_cm_lite_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_ltm_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_de_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_de_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_scaler_1d_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_pre_blur_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_cm_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_lm_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_gce_ops.o \
+		hw/color/ops_$(XRING_PLATFORM_VERSION)/dpu_hw_post_lpus_ops.o \
+
+xring-drm-y += dp/hw/dp_hw_ctrl.o \
+		dp/hw/$(XRING_PLATFORM_VERSION)/dp_hw_hss1.o \
+		dp/hw/$(XRING_PLATFORM_VERSION)/dp_hw_msgbus.o \
+		dp/hw/$(XRING_PLATFORM_VERSION)/dp_hw_sctrl.o \
+		dp/hw/$(XRING_PLATFORM_VERSION)/dp_hw_tmg.o
+
+xring-drm-y += hw/dp/dp_hw_ctrl_ops.o \
+		hw/dp/ops_$(XRING_PLATFORM_VERSION)/dp_hw_hss1_ops.o \
+		hw/dp/ops_$(XRING_PLATFORM_VERSION)/dp_hw_msgbus_ops.o \
+		hw/dp/ops_$(XRING_PLATFORM_VERSION)/dp_hw_sctrl_ops.o \
+		hw/dp/ops_$(XRING_PLATFORM_VERSION)/dp_hw_tmg_ops.o \
+
+xring-drm-y += dp/dp_connector.o \
+		dp/dp_aux.o \
+		dp/dp_link.o \
+		dp/dp_panel.o \
+		dp/dp_power.o \
+		dp/dp_display.o \
+		dp/dp_parser.o \
+		dp/dp_hpd.o \
+		dp/dp_hdcp.o \
+		dp/dp_audio.o \
+		dp/dp_mst.o \
+
+xring-drm-y += dsi/dsi_phy.o \
+		dsi/dsi_ctrl.o \
+		dsi/dsi_tmg.o \
+		dsi/dsi_panel.o \
+		dsi/dsi_display.o \
+		dsi/drm/dsi_host.o \
+		dsi/drm/dsi_encoder.o \
+		dsi/drm/dsi_connector.o \
+		dsi/dsi_power.o \
+		dsi/dsi_panel_event_notifier.o \
+		dsi/backlight/backlight_ktz8866.o \
+		dsi/backlight/backlight_ktz8866a.o \
+		dsi/backlight/backlight_ktz8866_k81.o \
+		dsi/backlight/backlight_ktz8866b.o \
+		dsi/dsi_backlight.o \
+		dsi/dsi_cmd_send.o \
+		dsi/dsi_mipi_freq.o \
+		dsi/dsi_esd.o
+
+xring-drm-y += dsi/hw/dsi_ctrl_hw.o \
+		dsi/hw/dsi_phy_hw.o \
+		dsi/hw/dsi_tmg_hw.o \
+		dsi/hw/dsi_version_ctrl.o \
+
+xring-drm-y += hw/dsi/ops_$(XRING_PLATFORM_VERSION)/dsi_hw_tmg_ops.o \
+		hw/dsi/ops_$(XRING_PLATFORM_VERSION)/dsi_hw_phy_ops.o \
+		hw/dsi/ops_$(XRING_PLATFORM_VERSION)/dsi_hw_ctrl_ops.o \
+		hw/dsi/ops_$(XRING_PLATFORM_VERSION)/dsi_hw_sctrl_ops.o \
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+xring-drm-y += dp-in/lt7911uxd/lt7911uxd.o
+endif
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+ccflags-y += -DCONFIG_XRING_DPU_DSI_MIPI_FREQ \
+		-DCONFIG_XRING_DPU_DSI_VIDEO_BTA \
+		-DCONFIG_XRING_DPU_DSI_ESD \
+		-DCONFIG_XRING_DPU_DSI_DEEPLP11
+endif
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+ccflags-y += -DMI_DISPLAY_MODIFY
+xring-drm-y += mi_disp/mi_disp_core.o \
+		mi_disp/mi_disp_feature.o \
+		mi_disp/mi_disp_sysfs.o \
+		mi_disp/mi_disp_file.o \
+		mi_disp/mi_disp_print.o \
+		mi_disp/mi_disp_procfs.o \
+		mi_disp/mi_disp_log.o \
+		mi_disp/mi_disp_flatmode.o\
+		mi_disp/mi_disp_parser.o \
+		mi_disp/mi_dsi_display.o \
+		mi_disp/mi_dsi_panel.o \
+		mi_disp/et5907mv-regulator.o
+endif
+
+ccflags-y += -DCONFIG_VEU_WB_ENABLE
+ccflags-y += -DCONFIG_XUPE_WB_ENABLE
+xring-drm-y += wb/wb_core.o \
+		wb/wb_log.o \
+		wb/wb_module_drv.o \
+		wb/xupe/xupe_wb_core.o \
+		wb/xupe/common/xupe_present.o \
+		wb/xupe/common/xupe_cmdlist.o \
+		wb/veu/veu_wb_core.o \
+		wb/veu/veu_cmdlist.o
+CURRENT_KBUILD_DIR := $(dir $(lastword $(MAKEFILE_LIST)))
+VEU_RELATIVE_PATH := wb/veu/platform/$(XRING_PLATFORM_VERSION)/
+VEU_PLATFORM_SRCS := $(wildcard $(CURRENT_KBUILD_DIR)$(VEU_RELATIVE_PATH)*.c)
+VEU_PLATFORM_OBJS := $(addprefix $(VEU_RELATIVE_PATH), $(notdir $(VEU_PLATFORM_SRCS:.c=.o)))
+$(info VEU_PLATFORM_OBJS: $(VEU_PLATFORM_OBJS))
+
+xring-drm-y += $(VEU_PLATFORM_OBJS)
+
+XUPE_RELATIVE_PATH := wb/xupe/platform/$(XRING_PLATFORM_VERSION)/
+XUPE_PLATFORM_SRCS := $(wildcard $(CURRENT_KBUILD_DIR)$(XUPE_RELATIVE_PATH)*.c)
+XUPE_PLATFORM_OBJS := $(addprefix $(XUPE_RELATIVE_PATH), $(notdir $(XUPE_PLATFORM_SRCS:.c=.o)))
+$(info XUPE_PLATFORM_OBJS: $(XUPE_PLATFORM_OBJS))
+
+xring-drm-y += $(XUPE_PLATFORM_OBJS)
+
+obj-$(CONFIG_DRM_XRING) += xring-drm.o
+
+ifeq ($(CONFIG_XRING_DRM_O3), y)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/ddr/include/xring_o3
+endif
+
+ccflags-y += \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/tee/mitee/mitee/tee \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific

@@ -1,0 +1,14 @@
+CONFIG_XIAOMI_IR_SPI=m
+CONFIG_XIAOMI_HALL_KEY=m
+CONFIG_XRING_PA_SIA91XX=m
+
+# wifi
+CONFIG_DISABLE_SUPPORT_WIFI_6G=y
+
+# Disable FSA4480 for yingtian
+# CONFIG_SWITCH_FSA4480 is not set
+
+# Enable txboost apt function for yingtian
+CONFIG_ENABLE_TX_BOOST_APT=y
+CONFIG_PAD_IDC=y
+

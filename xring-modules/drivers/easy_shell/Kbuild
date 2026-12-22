@@ -1,0 +1,1 @@
+obj-$(CONFIG_XRING_EASY_SHELL) += easy_shell.o

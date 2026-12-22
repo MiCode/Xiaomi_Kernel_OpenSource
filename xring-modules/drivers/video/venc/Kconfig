@@ -1,0 +1,8 @@
+if XRING_VIDEO_VPU_O3
+config XRING_VIDEO_VENC_O3
+	tristate "VENC enable xring-O3"
+	default m
+	help
+	  Choose this option if you have a XRing VPU.
+	  If M is selected the module will be called hantro enc.
+endif

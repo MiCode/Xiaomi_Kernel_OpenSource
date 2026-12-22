@@ -1,0 +1,5 @@
+config XRING_CPU_CFG
+	tristate "XRing CPU Configuration"
+	default n
+	help
+	  Provides support for XRing CPU Configuration.

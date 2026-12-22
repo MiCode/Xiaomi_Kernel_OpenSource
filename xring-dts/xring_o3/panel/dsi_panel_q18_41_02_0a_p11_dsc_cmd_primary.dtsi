@@ -1,0 +1,1422 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * DSI panel device tree for o2s testing
+ *
+ * (C) Copyright 2023 - 2024, X-Ring, Inc.
+ */
+&{/} {
+	dsi_panel_q18_41_02_0a_p11_dsc_cmd_pri: dsi_panel_q18_41_02_0a_p11_dsc_cmd_pri {
+		status = "disabled";
+		dsi-panel-name = "xiaomi q18 41 02 0a cmd mode pri dsc dsi panel";
+		dsi-panel-id = <0x0>;
+		dsi-panel-type = "dsi_cmd_mode";
+		dsi-panel-width = <1672>;
+		dsi-panel-height = <2364>;
+		dsi-panel-backlight-setting-type = "cmd";
+		dsi-panel-brightness-max-level = <16383>; // 16383
+		dsi-panel-brightness-min-level = <7>;
+		dsi-panel-brightness-init-level = <1445>; //BrightnessAlgo: original-brightness 1229 new-brightness 1445
+		dsi-panel-phy-type = "dphy";
+		dsi-panel-ipi-pll-sel = <1>; // 0:phy pll 1:dpu pll
+		dsi-panel-clk-type = "non_continuous";
+		dsi-panel-lane-number = <4>;
+		dsi-panel-lane-rate = <1160000000>; // 1.16GHz
+		dsi-panel-pixel-clock = <22546000>; //22.546MHz
+		dsi-panel-bpp = <30>;
+		dsi-panel-virtual-channel = <0>;
+		dsi-panel-bta-enable;
+		dsi-panel-eotp-enable;
+		dsi-panel-hdr-enabled;
+		dsi-panel-peak-brightness = <12500000>;
+		dsi-panel-blackness-level = <3230>;
+		dsi-panel-physical-width-dimension = <1112>;
+		dsi-panel-physical-height-dimension = <1572>;
+		dsi-panel-physical-type = "ltpo";
+		dsi-panel-te-sel = /bits/ 8 <0x0>;
+		dsi-panel-port-mask = /bits/ 8 <0x1>; // DSI-0: 0b01
+		dsi-panel-boot-up-profile = <1>; //profile-1
+		dsi-panel-lowpower-ctrl = <0x4bd>;
+		dsi-panel-frame-power-mask = <0x6>;
+		dsi-panel-frame-power-max-refresh-rate = <30>;
+		dsi-panel-idle-policy = <0x1f4>;
+		dsi-panel-deeplp11-fps-threshold = <60>;
+		dsi-panel-dsc-compression-mode = "dsc";
+		dsi-panel-dsc-version = <0x11>;
+		dsi-panel-dsc-scr-version = <0>;
+		dsi-panel-dsc-pic-width = <1672>;
+		dsi-panel-dsc-pic-height = <2364>;
+		dsi-panel-dsc-slice-height = <12>;
+		dsi-panel-dsc-slice-width = <836>;
+		dsi-panel-dsc-bpc = /bits/ 8 <10>;
+		dsi-panel-dsc-bpp = /bits/ 8 <8>;
+		dsi-panel-lockdown-info-read-command = [06 01 00 01 00 00 01 EB];
+		dsi-panel-lockdown-info-read-command-state = "dsi_hs_mode";
+		dsi-panel-lockdown-info-read-pre-tx-command = [
+			39 00 00 00 00 00 06 F0 55 AA 52 08 00
+		];
+		dsi-panel-lockdown-info-read-pre-tx-command-state = "dsi_hs_mode";
+		dsi-panel-lockdown-info-read-length = <8>;
+		dsi-panel-dsc-pps-table = [
+			11 00 00 AB 30 80 09 3C 06 88 00 0C 03 44 03 44
+			02 00 02 A3 00 20 01 5C 00 0B 00 0C 08 BB 05 78
+			18 00 10 F0 07 10 20 00 06 0F 0F 33 0E 1C 2A 38
+			46 54 62 69 70 77 79 7B 7D 7E 02 02 22 00 2A 40
+			2A BE 3A FC 3A FA 3A F8 3B 38 3B 78 3B B6 4B F6
+			4C 34 4C 74 5C 74 8C F4 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+			00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+		];
+		dsi-panel-vrr-enable;
+		dsi-panel-reset-after-lp11;
+		dsi-display-timings {
+			default_index_00 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <120>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D C0
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D C0
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 04 10 8C 00 02 00 00 00 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 C0 21 E5 CD
+										 D9 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00 21 E5 E4 F0 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D C0
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D C0
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_01 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <60>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 42
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 42
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 04 10 8C 00 02 00 00 00 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 42 21 E5 CD
+										 D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF FF FF FF FF FF FF FF FF FF FF 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 42
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 42
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_02 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <30>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 43
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 43
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 04 10 8C 00 02 00 00 00 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 43 21 E5 CD
+										 D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF FF FF FF FF FF FF FF FF FF FF 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 43
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 43
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_03 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <24>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-h-sync-skew = <0>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 44
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 44
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 04 10 8C 00 02 00 00 00 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 44 21 E5 CD
+										 D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF FF FF FF FF FF FF FF FF FF FF 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 44
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 04
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 44
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_04 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <120>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				/* ---------------------------- */
+				/* | 15 - 14 | 13 - 7 | 6 - 0 | */
+				/* ---------------------------- */
+				/* |   mode  | sf fps | min fps| */
+				/* ---------------------------- -*/
+				/* mode: 1 idle, 2 auto, 3 qsync */
+				/*   2 << 14 | 120 << 7 | 1     */
+				dsi-panel-h-sync-skew  = <48129>;
+				/* mode: 0 normal, 1 idle, 2 auto, 3 qsync, 4 diff, 5 test */
+				mi,dsi-panel-ddic-mode = "auto";
+				mi,dsi-panel-sf-framerate = <120>;
+				mi,dsi-panel-ddic-min-framerate = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					39 00 00 40 00 00 04 8C 00 00 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					39 00 00 40 00 00 04 8C 00 00 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 00 10 8C 00 02 00 00 13 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 46 21 E5 CD
+										 D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF FF FF FF FF FF FF FF FF FF FF 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					39 00 00 40 00 00 04 8C 00 00 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_05 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <90>;
+				dsi-panel-te-rate = <90>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <2>;  //DSI_VRR_LONG_V
+				dsi-panel-te-mode = <1>;
+				dsi-panel-h-sync-skew  = <0>;   //notice: reality is auto 90
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <882>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 01
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 41
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 01
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 41
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 66 A9 10 6D 00 00 41 10 68 00 00 30 29 BD 00 00 85 20 C0 0E 0E 01 20 BA DE DE 00 10 8C 00 02 00 00 13 10 35 04
+										 04 00 10 35 14 14 00 10 6D 00 00 41 21 E5 CD D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF
+										 FF FF FF FF FF FF FF FF FF FF 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 01
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 41
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 01
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 41
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_06 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <60>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				/* ---------------------------- */
+				/* | 15 - 14 | 13 - 7 | 6 - 0 | */
+				/* ---------------------------- */
+				/* |   mode  | sf fps | min fps| */
+				/* ---------------------------- -*/
+				/* mode: 1 idle, 2 auto, 3 qsync */
+				/*   2 << 14 | 60 << 7 | 1     */
+				dsi-panel-h-sync-skew  = <40449>;
+				/* mode: 0 normal, 1 idle, 2 auto, 3 qsync, 4 diff, 5 test */
+				mi,dsi-panel-ddic-mode = "auto";
+				mi,dsi-panel-sf-framerate = <60>;
+				mi,dsi-panel-ddic-min-framerate = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 47
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 47
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 00 10 8C 00 02 00 00 13 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 47 21 E5 CD
+										 D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF FF FF FF FF FF FF FF FF FF FF 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 47
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 47
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_07 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <120>;
+				dsi-panel-te-rate = <120>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <3>;
+				dsi-panel-te-mode = <1>;
+				/* ---------------------------- */
+				/* | 15 - 14 | 13 - 7 | 6 - 0 | */
+				/* ---------------------------- */
+				/* |   mode  | sf fps | min fps| */
+				/* ---------------------------- -*/
+				/* mode: 1 idle, 2 auto, 3 qsync */
+				/*   1 << 14 | 120 << 7 | 1     */
+				dsi-panel-h-sync-skew  = <31745>;
+				/* mode: 0 normal, 1 idle, 2 auto, 3 qsync, 4 diff, 5 test */
+				mi,dsi-panel-ddic-mode = "idle";
+				mi,dsi-panel-sf-framerate = <120>;
+				mi,dsi-panel-ddic-min-framerate = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>; // base vfp = vfp - vfp_ext = 2
+				dsi-panel-v-front-porch-ext = <1>;  // >1: need scanline; 1：no need scanline
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					39 00 00 40 00 00 04 8C 00 00 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					39 00 00 40 00 00 04 8C 00 00 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 09 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-90hz-switch-command = [
+					/* timming switch */
+					39 00 00 00 00 00 61 A9 20 C0 0E 0E 00 20 BA DE DE 00 10 8C 00 02 00 00 13 10 35 04 04 00 10 35 14 14 00 10 6D 00 00 46 21 E5 CD
+										 D9 FF FF FF FF FF FF FF FF FF FF FF FF FF 21 E5 E4 F0 FF FF FF FF FF FF FF FF FF FF FF FF FF 10 68 00 00 01
+										 29 BD 00 00 85 10 A2 00 0F 07 00 01 81 29 BD 00 00 84 00 00 00 00 00 00 00
+				];
+				mi,dsi-panel-timing-switch-for-90hz-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					39 00 00 40 00 00 04 8C 00 00 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 00 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* DC Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 10 00 00 00 00 10 01 00
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 10 00 00 00 00 10 01 00
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 0B 0B 0B 0B 0B
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 0C 0C 0C 0C 0C
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 0D 0D 0D 0D 0D
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0E 0E 0E 0E 0E
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6D 46
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 FF FF FF FF FF FF FF FF FF FF FF FF FF
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 00 00 00 02 E2 00
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+			default_index_08 {
+				#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_common.dtsi"
+				dsi-panel-frame-rate = <120>;
+				dsi-panel-te-rate = <360>;
+				dsi-panel-base-rate = <120>;
+				dsi-panel-vrr-type = <2>;
+				dsi-panel-te-mode = <4>;
+				dsi-panel-avr-step-rate = <360>;
+				dsi-panel-cwu-unit = <830>;
+				dsi-panel-base-cwu-num = <2>;
+				dsi-panel-em-en;
+				dsi-panel-act-skip-em-num = <1>;
+				dsi-panel-blk-skip-em-num = <3>;
+				dsi-panel-dimming = <3 1 30 1 9 33 357>;
+				dsi-panel-misync-tout = <100>;
+				/* ---------------------------- */
+				/* | 15 - 14 | 13 - 7 | 6 - 0 | */
+				/* ---------------------------- */
+				/* |   mode  | sf fps | min fps| */
+				/* ---------------------------- -*/
+				/* mode: 1 idle, 2 auto, 3 qsync */
+				/*   1 << 14 | 120 << 7 | 1     */
+				dsi-panel-h-sync-skew  = <64513>;
+				/* mode: 0 normal, 1 idle, 2 auto, 3 qsync, 4 diff, 5 test */
+				mi,dsi-panel-ddic-mode = "qsync";
+				mi,dsi-panel-sf-framerate = <120>;
+				mi,dsi-panel-ddic-min-framerate = <1>;
+				dsi-panel-h-front-porch = <13>;
+				dsi-panel-h-back-porch = <4>;
+				dsi-panel-h-pulse-width = <4>;
+				dsi-panel-v-back-porch = <24>;
+				dsi-panel-v-front-porch = <63>;
+				dsi-panel-v-front-porch-ext = <0>;  // misync mode requires ext vfp = 0
+				dsi-panel-v-pulse-width = <4>;
+				dsi-panel-timing-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 6C
+					15 00 00 00 09 00 02 6D C9
+				];
+				dsi-panel-timing-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command = [
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 6C
+					15 00 00 00 09 00 02 6D C9
+				];
+				mi,dsi-panel-timing-switch-for-dc-pwm-switch-command-state = "dsi_hs_mode";
+				mi,dsi-panel-nolp-command = [
+					//exit AOD ESD detect 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 19
+					39 00 00 40 00 00 05 BE 10 0A 00 9C
+					//exit AOD
+					05 00 00 40 00 00 01 38
+					39 00 00 40 00 00 03 51 03 CB
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 6C
+					15 00 00 00 09 00 02 6D C9
+				];
+				mi,dsi-panel-nolp-command-update = <0x51 4 2>;
+				mi,dsi-panel-nolp-command-state = "dsi_hs_mode";
+				dsi-panel-on-command = [
+					#include "dsi_panel_q18_41_02_0a_p11_dsc_cmd_primary_on_common.dtsi"
+					/* PWM Mode */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F B8
+					39 00 00 40 00 00 09 BA 22 22 22 22 22 22 22 22
+					15 00 00 40 00 00 02 6F C0
+					39 00 00 40 00 00 09 BA 22 22 22 22 22 22 22 22
+					15 00 00 40 00 00 02 6F 5A
+					39 00 00 40 00 00 09 D1 22 22 22 22 22 22 22 22
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F 08
+					39 00 00 40 00 00 06 BA 07 07 07 07 07
+					15 00 00 40 00 00 02 6F 2A
+					39 00 00 40 00 00 06 BA 08 08 08 08 08
+					15 00 00 40 00 00 02 6F 3B
+					39 00 00 40 00 00 06 BA 09 09 09 09 09
+					15 00 00 40 00 00 02 6F 4C
+					39 00 00 40 00 00 06 BA 0A 0A 0A 0A 0A
+					39 00 00 40 00 00 06 F0 55 AA 52 08 01
+					15 00 00 40 00 00 02 6F CD
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E4
+					39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+					15 00 00 40 00 00 02 6F E0
+					15 00 00 40 00 00 02 E2 04
+					/* timming switch */
+					39 00 00 40 00 00 06 F0 55 AA 52 08 00
+					15 00 00 40 00 00 02 6F 0E
+					15 00 00 40 00 00 02 C0 00
+					15 00 00 40 00 00 02 6F DE
+					15 00 00 40 00 00 02 BA 00
+					15 00 00 40 00 00 02 8C 00
+					15 00 00 40 00 00 02 6F 02
+					15 00 00 40 00 00 02 8C 13
+					15 00 00 40 00 00 02 6F 04
+					15 00 00 40 00 00 02 35 00
+					15 00 00 40 00 00 02 6F 14
+					15 00 00 40 00 00 02 35 6C
+					15 00 00 00 00 00 02 6D C9
+				];
+				dsi-panel-on-command-state = "dsi_hs_mode";
+			};
+		};
+	};
+};
+
+&dsi_panel_q18_41_02_0a_p11_dsc_cmd_pri {
+	mi,panel-id = <0x00513138 0x5041020A>;
+	mi,is-tddi-flag;
+	mi,dsi-panel-backplane-technology = "LTPO";
+	//mi,ddic-round-corner-enabled;
+	//mi,dc-feature-enabled;
+	//mi,hwc-set-doze-brightness;
+	dsi-panel-doze-brightness-disable;
+	mi,doze-hbm-dbv-level = <971>;
+	mi,doze-lbm-dbv-level = <205>;
+	mi,dsi-panel-fac-brightness-max-level = <8191>;
+	mi,max-brightness-normal = <8191>;
+	mi,pwm-flicker-improvement-by-51-threshold = <971>;
+	mi,resume-first-backlight-send-in-lp-mode;
+
+	dsi-panel-esd-check-enable;
+	dsi-panel-esd-mode = "err_int";
+	dsi-panel-esd-err-irq-0-gpio = <&dw_gpio2 2 0x2004>; // 66
+	dsi-panel-esd-err-irq-0-flag = <0x2004>;
+
+	mi,dsi-panel-wp-read-command = [06 01 00 01 00 00 01 AC];
+	mi,dsi-panel-wp-read-command-state = "dsi_hs_mode";
+	mi,dsi-panel-wp-read-pre-tx-command = [
+		15 00 00 00 00 00 02 6F 03
+	];
+	mi,dsi-panel-wp-read-pre-tx-command-state = "dsi_hs_mode";
+	mi,dsi-panel-wp-read-length = <3>;
+
+	mi,dsi-panel-cell-id-read-command = [06 01 00 01 00 00 01 AC];
+	mi,dsi-panel-cell-id-read-pre-tx-command = [
+		15 00 00 00 00 00 02 6F 0B
+	];
+	mi,dsi-panel-cell-id-read-pre-tx-command-state = "dsi_hs_mode";
+	mi,dsi-panel-cell-id-read-command-state = "dsi_hs_mode";
+	mi,dsi-panel-cell-id-read-length = <24>;
+	mi,dsi-panel-cell-id-map-use-ascii;
+
+	mi,panel-build-id-read-needed;
+	mi,panel-build-id-read-length = <1>;
+	mi,dsi-panel-build-id-read-command = [06 01 00 01 00 00 01 DA];
+	mi,dsi-panel-build-id-read-command-state = "dsi_hs_mode";
+	// used in uefi
+	dsi-panel-read-build-id-length = <1>;
+	dsi-panel-read-build-id-command = [06 01 00 01 00 00 01 DA];
+	dsi-panel-read-build-id-command-state = "dsi_hs_mode";
+
+	mi,dsi-dbi-feature-enable;
+	mi,dsi-dbi-temp1-threshold = <29>;
+	mi,dsi-dbi-temp2-threshold = <32>;
+	mi,dsi-dbi-temp3-threshold = <36>;
+	mi,dsi-dbi-temp4-threshold = <40>;
+	mi,dsi-dbi-temp5-threshold = <44>;
+	mi,dsi-dbi-temp6-threshold = <48>;
+
+	/* DC/PWM/timming switch: need some delay use cpu send */
+	mi,dsi-panel-cpu-send-dc-timing-switch-code;
+
+	/* DC/PWM timming switch: async delay send timming switch */
+	mi,dsi-panel-async-delay-send-dc-pwm-timing-switch-code;
+	mi,dsi-panel-async-dc-pwm-timing-switch-delay-ms = <1000>;
+
+	/* DC/PWM sync switch flow as below:
+	* DC->pre read->read->compare->DC sec part
+	* PWM->pre read->read->compare->PWM sec part
+
+	mi,dsi-panel-dc-sync-read-command = [06 01 00 01 00 00 01 BE];
+	mi,dsi-panel-dc-sync-read-command-state = "dsi_hs_mode";
+	mi,dsi-panel-dc-sync-read-pre-tx-command = [
+		39 00 00 40 00 00 06 F0 55 AA 52 08 04
+		15 00 00 00 00 00 02 6F 06
+	];
+	mi,dsi-panel-dc-sync-read-pre-tx-command-state = "dsi_hs_mode";
+	mi,dsi-panel-dc-sync-read-length = <1>;
+	mi,dsi-panel-dc-sync-read-index = <0>;
+	mi,dsi-panel-dc-sync-read-expect-value = /bits/ 8 <0x02>;
+	mi,dsi-panel-dc-sync-read-retry-delay-ms = <30>;
+	mi,dsi-panel-dc-sync-read-max-retry = <20>;
+	*/
+};

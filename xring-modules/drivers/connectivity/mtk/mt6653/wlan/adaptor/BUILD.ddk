@@ -1,0 +1,43 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+filegroup(
+    name = "headers",
+    srcs = glob([
+        "*.h",
+    ]),
+)
+
+xring_ddk_module(
+    name = "wmt_chrdev_wifi_connac3",
+    srcs = [
+        "wmt_cdev_wifi.c",
+        "wifi_pwr_on.c"
+    ],
+    includes = [
+        ".",
+    ],
+    hdrs = glob([
+        "*.h"
+    ]),
+    local_defines = [
+        "CFG_ANDORID_CONNINFRA_SUPPORT=0",
+        "CFG_ANDORID_CONNINFRA_COREDUMP_SUPPORT=0",
+        "CFG_SUPPORT_CONNAC3X=1",
+        "CREATE_NODE_DYNAMIC=1",
+        "MTK_WCN_WMT_STP_EXP_SYMBOL_ABSTRACT",
+        "CFG_XRING_SMMU_S2",
+    ],
+    copts = [
+        "-Werror",
+        "-Wno-missing-prototypes",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/connectivity/mtk/mt6653/conninfra:conninfra",
+    ],
+)

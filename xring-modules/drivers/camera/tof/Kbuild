@@ -1,0 +1,14 @@
+ccflags-y += \
+	-I$(KERNEL_SRC)/../xring-modules/include/ \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xrisp/cam_log \
+
+obj-$(CONFIG_XRING_ISP_TOF_VI5301) += vi5301.o
+vi5301-objs := vi5301/xrisp_tof.o
+vi5301-objs += vi5301/xrisp_tof_api.o
+vi5301-objs += vi5301/xrisp_tof_utils.o
+
+obj-$(CONFIG_XRING_ISP_TOF_STMVL53L8) += stmvl53l8.o
+stmvl53l8-objs := stmvl53l8/xrisp_tof.o
+stmvl53l8-objs += stmvl53l8/xrisp_tof_api.o
+stmvl53l8-objs += stmvl53l8/xrisp_tof_com.o
+stmvl53l8-objs += stmvl53l8/xrisp_tof_utils.o

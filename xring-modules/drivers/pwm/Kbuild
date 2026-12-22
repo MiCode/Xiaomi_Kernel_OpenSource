@@ -1,0 +1,5 @@
+obj-$(CONFIG_XRING_PWM) := xring_pwm.o
+
+xring_pwm-$(CONFIG_XRING_PWM_V1) += xring_pwm_v1.o
+xring_pwm-$(CONFIG_XRING_PWM_V2) += xring_pwm_v2.o
+

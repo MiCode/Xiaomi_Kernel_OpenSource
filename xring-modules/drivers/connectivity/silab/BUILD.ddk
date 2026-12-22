@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: BSD-2-Clause
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+xring_ddk_module(
+    name = "blepower",
+    srcs = [
+        "blepwr/blepower.c",
+    ],
+    copts = [
+        "-DCONFIG_BLE_CHIP_POWER",
+        "-Werror",
+        "-Wno-missing-prototypes",
+    ],
+)

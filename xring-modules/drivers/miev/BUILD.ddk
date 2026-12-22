@@ -1,0 +1,16 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "miev",
+    srcs = [
+        "mievent.c",
+        "mievent.h",
+        "midevice.c",
+    ],
+    kconfig = "Kconfig",
+    module_deps = [
+    ],
+    deps = [
+         "//xring-modules:xring_modules_headers",
+    ],
+)

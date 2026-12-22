@@ -1,0 +1,2 @@
+obj-$(CONFIG_SWITCH_RTL907X) += sw_rtl907x.o
+sw_rtl907x-objs := rtl907x.o

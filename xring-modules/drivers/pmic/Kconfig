@@ -1,0 +1,87 @@
+config XRING_PMIC
+	tristate "support kernel pmic"
+	help
+	  Say yes here to support kernel pmic
+
+config XRING_PMIC_O3
+	bool "XRING PMIC for O3"
+	depends on XRING_PMIC
+	help
+	  This is an option to select different configuration on platfrom O3
+
+config XRING_PMIC_SPMI
+	default m
+	tristate "support kernel pmic_spmi"
+	help
+	  Say yes here to support kernel pmic_spmi
+
+config XRING_PMIC_RTC
+	tristate "support kernel PMIC_RTC"
+	help
+	  Say yes here to support kernel pmic_rtc.
+	  It does not provide registration to the rtc subsystem,
+	  but only provides external interfaces.
+	  The main consumer driver is soc rtc.
+
+config XRING_PMIC_ADC
+	tristate "support kernel PMIC_ADC"
+	help
+	  Say yes here to support kernel pmic_adc.
+	  The adc mainly supports a bit width of 12 bits.
+	  The adc driver is registered with the iio subsystem,
+	  and provides the file node interface for read_raw.
+
+config XRING_PMIC_RGB_LED
+	tristate "support kernel PMIC_RGB_LED"
+	help
+	  Say yes here to support kernel pmic_rgb_led.
+	  The led driver is registered in the led subsystem.
+	  Provides three led devices,
+	  and supports three modes.
+
+config XRING_PMIC_DEBUG
+	tristate "Support for XRing PMIC debug"
+	depends on XRING_PMIC_SPMI && DEBUG_FS
+	help
+	  Say yes here to Support XRing PMIC debugfs
+
+config XRING_PMIC_MNTN
+	tristate "Support for XRing PMIC maintanence"
+	depends on XRING_PMIC_SPMI
+	help
+	  Say yes here to Support XRing PMIC maintanence.
+	  This driver monitor and report the PMIC exceptions.
+
+config XRING_PMIC_KEY
+	tristate "support kernel pmic_key"
+	help
+	  Say yes here to support kernel pmic_key
+
+config XRING_PMIC_COUL_DEFENSE
+	tristate "Support for XRing PMIC coul defense driver"
+	depends on XRING_PMIC
+	help
+	  Say yes here to Support XRing PMIC coul defense.
+
+config XRING_PMIC_O3_ADC
+	tristate "support kernel O3 PMIC_ADC"
+	depends on XRING_PMIC_O3 && XRING_PMIC_ADC
+	default m
+
+config XRING_PMIC_O3_MNTN
+	tristate "Support for XRing O3 PMIC maintanence"
+	depends on XRING_PMIC_O3 && XRING_PMIC_MNTN
+	default m
+
+config XRING_PMIC_O3_KEY
+	tristate "support kernel O3 pmic_key"
+	depends on XRING_PMIC_O3 && XRING_PMIC_KEY
+	default m
+
+config XRING_PMIC_COMBOKEY_LONGPRESS
+	bool "Support for XRing PMIC combokey longpress"
+	depends on XRING_PMIC_O3_KEY
+	default n
+	help
+	  Say yes here to support XRing PMIC combokey longpress functionality.
+

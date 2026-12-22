@@ -1,0 +1,282 @@
+#include <dt-bindings/xring/platform-specific/sensorhub_ddr_layout.h>
+
+/ {
+    intr_sensorhub_to_acpu: xring,sh_out_intr {
+        compatible = "xring,sh_out_intr";
+        interrupt-names = "sh_lockup_irq", "sh_wdt_irq", "sh_sysresetreq_irq";
+        interrupts = <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 343 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 175 IRQ_TYPE_LEVEL_HIGH>;
+        status = "disabled";
+    };
+
+    sensorhub: sensorhub {
+        compatible = "xring,sensorhub";
+        status = "okay";
+        chip_name = "xring_o3";
+        sh_dts_platform_info: plat_info {
+            sh_device_type = <0>;
+            sh_device_time = <0>;
+            sh_device_series = <0>;
+        };
+        chipid_check: chipid-check {
+            #address-cells = <1>;
+            #size-cells = <1>;
+            status = "okay";
+            current-chipid-reg = <0xCF05C024 0x4>;
+            supported-chipids = <0x88301100>;
+        };
+        sh_i3c: i3c {
+            compatible = "snps,dw-i3c";
+            status = "disabled";
+            sh_i3c5: i3c5 {
+                i3c-master-id = <5>;
+                i3c-slave-num = <0>;
+                i2c-slave-num = <0>;
+                status = "disabled";
+            };
+            sh_i3c6: i3c6 {
+                i3c-master-id = <6>;
+                i3c-slave-num = <0>;
+                i2c-slave-num = <0>;
+                status = "disabled";
+            };
+            sh_i3c7: i3c7 {
+                i3c-master-id = <7>;
+                i3c-slave-num = <0>;
+                i2c-slave-num = <0>;
+                status = "disabled";
+            };
+            sh_i3c8: i3c8 {
+                i3c-master-id = <8>;
+                i3c-slave-num = <0>;
+                i2c-slave-num = <0>;
+                status = "disabled";
+            };
+        };
+
+        sh_sensor_power: sensor_power {
+            status = "disabled";
+        };
+
+        sh_connectivity: conn {
+            status = "okay";
+            sh_wcn {
+                status = "okay";
+            };
+            sh_gnss {
+                status = "okay";
+            };
+            sh_modem {
+                status = "okay";
+            };
+        };
+
+        sh_uart: uart {
+            compatible = "snps,dw-uart";
+            status = "disabled";
+            sh_uart8: uart8 {
+                tx_gpio = <97>;
+                rx_gpio = <98>;
+                baud = <2400000>;
+                status = "disabled";
+            };
+            sh_uart9: uart9 {
+                tx_gpio = <54>;
+                rx_gpio = <55>;
+                baud = <921600>;
+                status = "disabled";
+            };
+            sh_uart10: uart10 {
+                tx_gpio = <101>;
+                rx_gpio = <102>;
+                baud = <921600>;
+                status = "disabled";
+            };
+            sh_uart11: uart11 {
+                tx_gpio = <18>;
+                rx_gpio = <19>;
+                baud = <4000000>;
+                status = "disabled";
+            };
+            sh_uart_dbg: uart_dbg {
+                tx_gpio = <39>;
+                rx_gpio = <40>;
+                baud = <460800>;
+                status = "disabled";
+            };
+        };
+
+        sh_spi: spi {
+            compatible = "snps,dwc-ssi";
+            #address-cells = <1>;
+            #size-cells = <0>;
+            status = "disabled";
+            sh_spi10: spi10 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+            sh_spi11: spi11 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+            sh_spi12: spi12 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+            sh_spi13: spi13 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+            sh_spi14: spi14 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+            sh_spi15: spi15 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+            sh_spi16: spi16 {
+                is_wrapper = <0>;
+                is_three_wire = <0>;
+                spi_frf = <0>;
+                slave_num = <1>;
+                status = "disabled";
+            };
+        };
+
+        shub_sensor: sensordriver {
+            compatible = "xiaomi,sensordriver";
+            status = "disabled";
+            amg: amg {
+                compatible = "sensorhub,amg";
+                status = "disabled";
+                amg1 {
+                    status = "disabled";
+                };
+            };
+
+            ois: ois {
+                compatible = "sensorhub,ois";
+                status = "disabled";
+                ois1 {
+                    status = "disabled";
+                };
+            };
+
+            mag: mag {
+                compatible = "sensorhub,mag";
+                status = "disabled";
+                mag1 {
+                    status = "disabled";
+                };
+            };
+
+            als: als {
+                compatible = "sensorhub,als";
+                status = "disabled";
+                als1 {
+                    status = "disabled";
+                };
+            };
+
+            flicker: flicker {
+                compatible = "sensorhub,flicker";
+                status = "disabled";
+                flicker1 {
+                    status = "disabled";
+                };
+            };
+
+            bar: bar {
+                compatible = "sensorhub,bar";
+                status = "disabled";
+                bar1 {
+                    status = "disabled";
+                };
+            };
+
+            sar: sar {
+                compatible = "sensorhub,sar";
+                status = "disabled";
+                sar1 {
+                    status = "disabled";
+                };
+            };
+
+            ois_gyro: ois_gyro {
+                compatible = "sensorhub,ois_gyro";
+                status = "disabled";
+                ois_gyro1 {
+                    status = "disabled";
+                };
+            };
+
+            ois_hall: ois_hall {
+                compatible = "sensorhub,ois_hall";
+                status = "disabled";
+                ois_hall1 {
+                    status = "disabled";
+                };
+                ois_hall2 {
+                    status = "disabled";
+                };
+            };
+        };
+
+        shub_virtualsensor: virtualsensor {
+            compatible = "xiaomi,virtualsensor";
+            status = "disabled";
+        };
+        shub_used_regs:used_regs {
+            compatible = "xring,sh_used_regs";
+            sh_soft_nmi = <0xCF201040>;
+            sh_dfx_dot = <0xCF201F9c>;
+            sh_aoc_on = <0xCF201FE4>;
+            sh_dfx_dump = <0xCF201F98>;
+        };
+    };
+
+    xring_firq1: xring_sh2ap_firq@CE614000 {
+        compatible = "xring,firq_sh2ap";
+        reg = <0x00 0xCE614000 0x00 0x4000>;
+        interrupts = <GIC_SPI 328 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 329 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 330 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 331 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 332 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 333 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 334 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 335 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 336 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 337 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 338 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 339 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 340 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 341 IRQ_TYPE_LEVEL_HIGH>,
+            <GIC_SPI 342 IRQ_TYPE_LEVEL_HIGH>;
+        firq_channel = <15>;
+        recv_shmem_addr = <SHUB_NS_DDR_SHM_FIRQ_ADDR 0x400>;
+        recv_shmem_size = <0x400>;
+        reg_trigger = <0x1100>;
+        status = "okay";
+    };
+};

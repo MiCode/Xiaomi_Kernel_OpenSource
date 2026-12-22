@@ -1,0 +1,40 @@
+menu "X-Ring DMA"
+
+config XRING_DW_AXI_DMA
+	tristate "X-Ring DesignWare AXI DMA support"
+	help
+	  Enable support for Synopsys DesignWare AXI DMA controller.
+	  NOTE(From Synopsys): This driver wasn't tested on 64 bit platform because
+	  of lack 64 bit platform with Synopsys DW AXI DMAC.
+	  But Xiaomi will solve that problem.
+
+config XRING_DMA_PERIPHERAL
+	tristate "X-Ring DMA periph config"
+	depends on XRING_DW_AXI_DMA
+	help
+	  Enable support for XRing DMA periph config.
+	  Scenario:
+	  1. One channel corresponds to multiple handshakes,
+	  with multiple FIFOs with different addresses, modify the handshake request signal.
+	  2.Terminate API, supporting forced abort of channel.
+	  3. Support custom TX/RX MSIZE.
+
+config XRING_DMA_V1
+	tristate "X-Ring DMA V1"
+	depends on XRING_DW_AXI_DMA
+	help
+	  Enable support for Synopsys DesignWare AXI DMA controller.
+	  NOTE(From Synopsys): This driver wasn't tested on 64 bit platform because
+	  of lack 64 bit platform with Synopsys DW AXI DMAC.
+	  But Xiaomi will solve that problem.
+
+config XRING_DMA_V2
+	tristate "X-Ring DMA V2"
+	depends on XRING_DW_AXI_DMA
+	help
+	  Enable support for Synopsys DesignWare AXI DMA controller.
+	  NOTE(From Synopsys): This driver wasn't tested on 64 bit platform because
+	  of lack 64 bit platform with Synopsys DW AXI DMAC.
+	  But Xiaomi will solve that problem.
+
+endmenu

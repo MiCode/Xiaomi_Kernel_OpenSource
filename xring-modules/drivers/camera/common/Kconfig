@@ -1,0 +1,20 @@
+config XRING_ISP_COM
+  tristate "XRing ISP Common interface"
+  default n
+  help
+    This is a common driver for XRing ISP
+
+config XRING_ISP_DEBUG
+    bool "Debug config for ISP Driver"
+
+config XRING_ISP_IO_MANAGER
+  tristate "XRing ISP IO Manager interface"
+  default n
+  help
+    This is a ISP IO Manager driver for XRing ISP
+
+config XRING_ISP_SENSOR_GROUP
+  tristate "XRing isp sensor group"
+  default n
+  help
+    ISP sensor board group judgement support

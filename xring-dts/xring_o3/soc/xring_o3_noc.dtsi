@@ -1,0 +1,389 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ *
+ */
+
+&soc_bus{
+    noc: arteris-noc {
+        compatible = "xring,arteris-noc-o3";
+        reg = <0x0 0xDE600000 0x0 0x50>,    //xrse_noc
+              <0x0 0xCC520000 0x0 0x50>,    //hss1_noc
+              <0x0 0xCB410000 0x0 0x50>,    //hss2_noc
+              <0x0 0xCB414000 0x0 0x50>,    //hss2_sub_noc
+              <0x0 0xDEF80000 0x0 0x50>,    //dma_noc
+              <0x0 0xD6DFC000 0x0 0x50>,    //npu_noc
+              <0x0 0xD7FFC000 0x0 0x50>,    //npu_cfg_noc
+              <0x0 0xD001C000 0x0 0x50>,    //dpu_noc
+              <0x0 0xD1D14000 0x0 0x50>,    //media1_noc
+              <0x0 0xD5550000 0x0 0x50>,    //media2_noc
+              <0x0 0xD53C0000 0x0 0x50>,    //isp_noc
+              <0x0 0xD5108000 0x0 0x50>,    //ispmcu_noc
+              <0x0 0xD5408000 0x0 0x50>,    //venc_noc
+              <0x0 0xCFA00000 0x0 0x50>,    //lpis_noc
+              <0x0 0xCE700000 0x0 0x50>,    //senhub_noc
+              <0x0 0xCE880000 0x0 0x50>,    //audio_noc
+              <0x0 0xDCA00000 0x0 0x50>,    //cpu_subchip
+              <0x0 0xEAF00000 0x0 0x50>,    //gpucfg_noc
+              <0x0 0xDF290000 0x0 0x50>,    //broadcast_noc
+              <0x0 0xDF28C000 0x0 0x50>,    //syscfg_noc
+              <0x0 0xDF288000 0x0 0x50>,    //sysdata_noc
+              <0x0 0xDF280000 0x0 0x50>,    //sys0_bus
+              <0x0 0xDF284000 0x0 0x50>;    //sys1_bus
+
+        interrupts  = <GIC_SPI 502 IRQ_TYPE_LEVEL_HIGH>;
+
+        bus-array = <23>;
+        bus-info-max = <500>;
+        bus-intr-exc0 = <0xDE841358>;
+        intr-mask-reg = <0xDE841350>;
+        ddr_maxl = <0x5fffffff>;
+        ddr_maxh = <0x10>;
+
+        trace-ids = <1>;
+        trace-bus-ids = <13>;
+        trace-bus-routeidmask = <0x3FF80>;
+        trace-bus-phys = <0xCFA00000>;
+        trace-bus-phys-size = <0x1000>;
+        trace-bus-atb-phys-offset = <0x008c>;
+        trace-bus-ports = <2>;
+        trace-bus-ports-phys-offset = <0x400>;
+        trace-bus-ports-phys-size = <0x400>;
+
+        errcode = "SLV",
+                "DEC",
+                "UNS",
+                "DISC",
+                "SEC",
+                "HIDE",
+                "TMO";
+
+        bus-name = "xrse",
+                "hss1",
+                "hss2",
+                "hss2_sub",
+                "dma",
+                "npu",
+                "npu_cfg",
+                "dpu",
+                "media1",
+                "media2",
+                "isp",
+                "ispmcu",
+                "venc",
+                "lpis",
+                "senhub",
+                "audio",
+                "cpu",
+                "gpu",
+                "broadcast",
+                "syscfg",
+                "sysdata",
+                "sys0",
+                "sys1";
+
+        mid-name = "N/A",
+                "lpis_mcu",
+                "sensor_m85",
+                "dsp_core0",
+                "lpis_dma",
+                "spi0_dma",
+                "spi1_dma",
+                "mini_isp",
+                "mipi_wdma",
+                "pcie0",
+                "ufs_ctrl",
+                "usb",
+                "dp_esm",
+                "n900_core1",
+                "axi_bist_bist",
+                "gic700",
+                "xctrl_cpu_mcu",
+                "sdio",
+                "peri_tcu",
+                "xrse_e100",
+                "xrse_dma",
+                "xrse_sce",
+                "sce_sec_cfg",
+                "sce_sec",
+                "dma0",
+                "usb",
+                "pcie4",
+                "dcc",
+                "xctrl_ddr",
+                "xrcp",
+                "debug_subsys",
+                "spi1_dma",
+                "xctrl_cpu_deoc",
+                "uha",
+                "ufs_esi",
+                "km",
+                "no-36",
+                "no-37",
+                "no-38",
+                "no-39",
+                "no-40",
+                "pcie1",
+                "no-42",
+                "no-43",
+                "no-44",
+                "n900_core0",
+                "axi_bist_perf",
+                "no-47",
+                "no-48",
+                "no-49",
+                "no-50",
+                "no-51",
+                "no-52",
+                "no-53",
+                "no-54",
+                "sec_comm",
+                "dma1",
+                "no-57",
+                "no-58",
+                "no-59",
+                "no-60",
+                "no-61",
+                "no-62",
+                "no-63",
+                "no-64",
+                "no-65",
+                "no-66",
+                "no-67",
+                "no-68",
+                "no-69",
+                "no-70",
+                "no-71",
+                "no-72",
+                "pcie2",
+                "no-74",
+                "no-75",
+                "no-76",
+                "cpu/pp",
+                "cpu_l",
+                "cpu_cme",
+                "cpu_m",
+                "cpu_b",
+                "cpu_wb",
+                "no-83",
+                "no-84",
+                "no-85",
+                "no-86",
+                "no-87",
+                "no-88",
+                "no-89",
+                "no-90",
+                "no-91",
+                "no-92",
+                "no-93",
+                "no-94",
+                "no-95",
+                "no-96",
+                "no-97",
+                "no-98",
+                "dsp_core1",
+                "no-100",
+                "no-101",
+                "no-102",
+                "no-103",
+                "no-104",
+                "pcie3",
+                "no-106",
+                "no-107",
+                "no-108",
+                "satelite_dma",
+                "perf_ctrl",
+                "no-111",
+                "no-112",
+                "no-113",
+                "no-114",
+                "no-115",
+                "no-116",
+                "no-117",
+                "sec_comm_cfg",
+                "no-119",
+                "no-120",
+                "no-121",
+                "no-122",
+                "no-123",
+                "no-124",
+                "no-125",
+                "no-126",
+                "no-127",
+                "no-128",
+                "no-129",
+                "sensor_dma",
+                "adsp_nne",
+                "no-132",
+                "no-133",
+                "no-134",
+                "no-135",
+                "no-136",
+                "xgmac",
+                "vdsp_id",
+                "vdsp_idma",
+                "npu_cp",
+                "npu_pid0",
+                "npu_pid1",
+                "npu_pid2",
+                "npu_pid3",
+                "npu_pid4",
+                "npu_pid5",
+                "npu_pid6",
+                "npu_pid7",
+                "npu_mcu_cfg",
+                "npu_mcu_data",
+                "npu_tcu",
+                "npu_sbi_sync",
+                "npu_bell_tcu",
+                "no-154",
+                "no-155",
+                "no-156",
+                "no-157",
+                "no-158",
+                "no-159",
+                "no-160",
+                "no-161",
+                "no-162",
+                "adsp_dma",
+                "no-164",
+                "no-165",
+                "no-166",
+                "no-167",
+                "no-168",
+                "hs2_tcu",
+                "no-170",
+                "no-171",
+                "no-172",
+                "drm_npu_pid0",
+                "drm_npu_pid1",
+                "drm_npu_pid2",
+                "drm_npu_pid3",
+                "drm_npu_pid4",
+                "drm_npu_pid5",
+                "drm_npu_pid6",
+                "drm_npu_pid7",
+                "no-181",
+                "no-182",
+                "no-183",
+                "no-184",
+                "isp_mcu",
+                "isp_dma",
+                "m2_tcu",
+                "m2_bist",
+                "no-189",
+                "no-190",
+                "no-191",
+                "dpu_bist",
+                "layer_rdma0",
+                "layer_rdma1",
+                "layer_rdma2",
+                "layer_rdma3",
+                "layer_rdma4",
+                "layer_rdma5",
+                "layer_rdma6",
+                "layer_rdma7",
+                "layer_rdma8",
+                "layer_rdma9",
+                "wb_wdma0",
+                "wb_wdma1",
+                "dsc_rdma0",
+                "dsc_wdma",
+                "cmdlist",
+                "dpu_mmu_tlb",
+                "dpu_smmu_tcu",
+                "deburnin",
+                "deburnout",
+                "veu_rdma",
+                "veu_wdma",
+                "veu_mmu_tlb",
+                "cmdlist_rdma",
+                "vdec_vpu",
+                "m1_bist",
+                "m1_tcu",
+                "venc_vpu",
+                "krake",
+                "gpu_tcu",
+                "demura_rdma",
+                "no-223",
+                "no-224",
+                "drm_layer_rdma0",
+                "drm_layer_rdma1",
+                "drm_layer_rdma2",
+                "drm_layer_rdma3",
+                "drm_layer_rdma4",
+                "drm_layer_rdma5",
+                "drm_layer_rdma6",
+                "drm_layer_rdma7",
+                "drm_layer_rdma8",
+                "drm_layer_rdma9",
+                "drm_wb_wdma0",
+                "drm_wb_wdma1",
+                "no-237",
+                "no-238",
+                "no-239",
+                "no-240",
+                "no-241",
+                "drm_deburnin",
+                "drm_deburnout",
+                "drm_veu_rdma",
+                "drm_veu_wdma",
+                "no-246",
+                "no-247",
+                "drm_vdec_vpu",
+                "no-249",
+                "no-250",
+                "drm_venc_vpu",
+                "drm_krake";
+
+        bus_idle_addr = <0xCF201414    //xrse_noc
+                         0xCF201414    //hss1_noc
+                         0xCF20141C    //hss2_noc
+                         0xCF20141C    //hss2_sub_noc
+                         0xCF201434    //dma_noc
+                         0xD7F02008    //npu_noc
+                         0xD7F02008    //npu_cfg_noc
+                         0xDE841410    //dpu_noc
+                         0xDE841410    //media1_noc
+                         0xDE841410    //media2_noc
+                         0xD5F09004    //isp_noc
+                         0xD5F0900C    //ispmcu_noc
+                         0xD5F09004    //venc_noc
+                         0xDE841410    //lpis_noc
+                         0xCF201404    //senhub_noc
+                         0xCF201404    //audio_noc
+                         0xDE841410    //cpu_subchip
+                         0xCF20140C    //gpucfg_noc
+                         0xDE841410    //broadcast_noc
+                         0xDE841410    //syscfg_noc
+                         0xDE841410    //sysdata_noc
+                         0xDE841410    //sys0_bus
+                         0xDE841410>;  //sys1_bus
+
+        bus_idle_mask = <0x0C    //xrse_noc
+                         0x03    //hss1_noc
+                         0x03    //hss2_noc
+                         0x03    //hss2_sub_noc
+                         0x03    //dma_noc
+                         0xC00   //npu_noc
+                         0xC00   //npu_cfg_noc
+                         0x03    //dpu_noc
+                         0x03    //media1_noc
+                         0x03    //media2_noc
+                         0x30    //isp_noc
+                         0x0C    //ispmcu_noc
+                         0x03    //venc_noc
+                         0x03    //lpis_noc
+                         0x03    //senhub_noc
+                         0x0C    //audio_noc
+                         0x03    //cpu_subchip
+                         0x0C    //gpucfg_noc
+                         0x03    //broadcast_noc
+                         0x03    //syscfg_noc
+                         0x03    //sysdata_noc
+                         0x03    //sys0_bus
+                         0x03>;  //sys1_bus
+
+        status = "okay";
+    };
+};

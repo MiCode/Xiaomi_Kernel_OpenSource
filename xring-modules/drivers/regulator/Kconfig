@@ -1,0 +1,41 @@
+config XRING_REGULATOR
+	tristate "Support for XRing regulator"
+	help
+	  Say yes here to Support XRing kernel regulator
+config XRING_IP_REGULATOR
+	tristate "Support for XRing ip regulator"
+	default m
+	help
+	  Say yes here to Support kernel regulator
+
+config XRING_PMIC_REGULATOR
+	tristate "Support for XRing PMIC regulator"
+	default m
+	help
+	  Say yes here to Support kernel PMIC regulator, to support power supply
+	  from PMIC. Supported features: get/set voltage, get/set power mode,
+	  enable/disable power. And currently, secure power not support yet,
+	  and will be supported in the future
+
+config XRING_BOB_REGULATOR
+	default m
+	tristate "Support for XRing BuckBoost regulator"
+	help
+	  Say yes here to Support kernel buckboost regulator
+
+config XRING_VIRT_REGULATOR
+	default m
+	tristate "Support for XRing virtual regulator"
+	help
+	  Say yes here to Support xring virutal regulator
+
+config XRING_VOLT_SWITCH_MNG
+	tristate "Support for XRing volt switch manager"
+	help
+	  Say yes here to Support kernel volt switch manager driver
+
+config XRING_REGULATOR_O3
+	bool "XRING REGULATOR for O3"
+	depends on XRING_REGULATOR
+	help
+	  This is an option to select different configuration on platfrom O3

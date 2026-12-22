@@ -1,0 +1,6 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xring_ramdisk",
+    srcs = glob(["*.c"]),
+)

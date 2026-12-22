@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# QoS Inheritance and Speedlock
+#
+
+config XRING_LBMNT
+	tristate "Support for XRing Lbmnt Driver"
+	default n
+	help
+	  Enable Lbmnt Driver.
+	  With the feature enabled, the latency and bandwidth statistic
+	  for the user specified cpu and partid can be fetched from the
+	  Lbmnt IP periodically. The period can be set from user space by
+	  sys node.
+

@@ -1,0 +1,14 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "spi-apb-drv",
+    srcs = glob(["*.c", "*.h"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    hdrs = [ "spi_apb_interface.h" ],
+    includes = [ "." ],
+)
+

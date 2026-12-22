@@ -1,0 +1,27 @@
+load("@kleaf//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "fbe",
+    srcs = [
+        "fbe_ca.c",
+        "model_protection.c",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_FBE_TEST": {
+            True: ["fbe_ca_test.c"],
+        },
+        "CONFIG_XRING_MODEL_CA_TEST": {
+            True: ["model_protection_test.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/tee:mitee",
+        "//xring-modules/secure/securelib:securelib",
+    ],
+    kconfig = "Kconfig",
+)

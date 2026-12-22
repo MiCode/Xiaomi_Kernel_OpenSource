@@ -1,0 +1,9 @@
+# gki 内核中的配置放在本文件
+# 用于编译出原生内核中的某个 ko
+
+#wlan
+CONFIG_CFG80211=m
+CONFIG_NL80211_TESTMODE=y
+
+#增加此配置用于配置DRM_DISPLAY_HELPER 编译drm_display_helper.ko
+CONFIG_DRM_PARADE_PS8640=m

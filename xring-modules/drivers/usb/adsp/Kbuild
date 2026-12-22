@@ -1,0 +1,4 @@
+obj-$(CONFIG_XRING_USB_ADSP) := xring_usb_adsp_stub.o
+xring_usb_adsp_stub-y := recovery_stub.o
+
+obj-$(CONFIG_USB_ADSP_V2) += v2/

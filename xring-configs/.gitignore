@@ -1,0 +1,16 @@
+fstab.*
+fstab.xring_o3_fpga
+
+# 6.6/6.12 support common line
+o1/o1_gki.fragment
+o3/o3_gki.fragment
+o3/o3_gki.fragment.cdc
+o3/o3_gki.fragment.common
+o3/o3_gki.fragment.phone_pad
+xiaomi/build/modules_list.bzl
+xiaomi/dijun/xiaomi_deconfig.dijun
+xiaomi/jinghu/xiaomi_deconfig.jinghu
+xiaomi/violin/xiaomi_deconfig.violin
+xiaomi/lhasa/xiaomi_deconfig.lhasa
+xiaomi/yingtian/xiaomi_deconfig.yingtian
+xiaomi/xiaomi_deconfig.common

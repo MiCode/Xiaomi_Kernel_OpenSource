@@ -1,0 +1,28 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "shub_app_router",
+    srcs = glob([
+        "*.c",
+        "app_data_transfer/*.c",
+        "app_data_transfer/inc/*.h",
+        "app_data_transfer/private_inc/*.h",
+        "app_dfx/*.c",
+        "app_dfx/inc/*.h",
+        "app_router_multiplex/*.c",
+        "app_router_multiplex/inc/*.h",
+    ]),
+    copts = [
+    ],
+    kconfig = "Kconfig.618",
+    conditional_srcs = {
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+        "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+    ],
+)

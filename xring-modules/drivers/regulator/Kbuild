@@ -1,0 +1,25 @@
+# xr_regulator.ko
+obj-$(CONFIG_XRING_REGULATOR) += xr_regulator.o
+
+xr_regulator-objs:= xr_regulator_main.o
+
+xr_regulator-$(CONFIG_XRING_IP_REGULATOR) += xr_ip_regulator_core.o
+
+xr_regulator-$(CONFIG_XRING_BOB_REGULATOR) += xr_bob_regulator.o
+
+xr_regulator-$(CONFIG_XRING_PMIC_REGULATOR) += xr_pmic_regulator.o
+
+xr_regulator-$(CONFIG_XRING_VIRT_REGULATOR) += xr_virt_regulator.o
+
+xr_regulator-$(CONFIG_XRING_REGULATOR_O3) += xring_o3/xr_regulator_platform.o
+xr_regulator-$(CONFIG_XRING_REGULATOR_O3) += xring_o3/xr_ip_regulator_gpc.o
+xr_regulator-$(CONFIG_XRING_REGULATOR_O3) += xring_o3/xr_ip_regulator_apsw.o
+xr_regulator-$(CONFIG_XRING_REGULATOR_O3) += xring_o3/power_flow.o
+
+ccflags-y += -I$(KERNEL_SRC)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xsp
+
+
+# xr_volt_switch_mng.ko
+obj-$(CONFIG_XRING_VOLT_SWITCH_MNG) += xr_volt_switch_mng.o
+xr_volt_switch_mng-objs := volt_switch_mng.o

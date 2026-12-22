@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * DDR INFO specification for X-Ring Xring_o3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+/ {
+	ddr_info {
+		compatible = "xring,ddr_info";
+		ddr_info_reg = <0xCF201FA8 0xCF201FB4 0xCF201FB8>;
+		rank_num = <0 1 0x2>;
+		dram_type = <1 15 0x8000>;
+		vendor = <2 0 0xFF>;
+		capacity = <2 8 0x3F00>;
+		width_type = <2 14 0xC000>;
+		status = "okay";
+	};
+};

@@ -1,0 +1,8 @@
+shub_boot_prepare-objs += shub_dts.o
+shub_boot_prepare-$(CONFIG_XRING_SH_AOC_CAM_O3) += shub_parse_aoc_dts_o3.o
+shub_boot_prepare-objs += shub_boot_core.o
+shub_boot_prepare-objs += shub_notifier.o
+shub_boot_prepare-objs += sensor/shub_sensor_power.o
+shub_boot_prepare-$(CONFIG_XRING_SH_AOD_DISPLAY) += shub_parse_display_dts.o
+shub_boot_prepare-$(CONFIG_XRING_SH_MULTI_OIS) += shub_parse_multi_ois_dts.o
+obj-$(CONFIG_XRING_SH_BOOT) := shub_boot_prepare.o

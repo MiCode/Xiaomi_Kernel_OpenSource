@@ -1,0 +1,37 @@
+config XRING_PCIE_PLATFORM_O1
+	tristate "support kernel PCIe O1"
+	default n
+	help
+	  Say yes here to support kernel PCIe O1
+	  This is the O1 driver.
+
+config XRING_PCIE_PLATFORM_O3
+tristate "support kernel PCIe O3"
+	default n
+	help
+	  Say yes here to support kernel PCIe O3
+	  This is the O3 driver.
+
+config XRING_PCIE
+	tristate "support kernel PCIe"
+	default n
+	help
+	  Say yes here to support kernel PCIe
+	  This is the host driver.
+	  This driver can also be built as a module.  If so, the module
+	  will be called pcie-xring-host.
+
+config XRING_PCIE_DEVICE
+	tristate "support kernel PCIe device for test"
+	help
+	  Say yes here to support kernel PCIe device for test
+	  This is the device driver. For test only.
+	  This driver can also be built as a module.  If so,
+	  the modulewill be called pcie-xring-device.
+
+config XRING_PCIE_TEST
+	tristate "support kernel PCIe test"
+	help
+	  Say yes here to support kernel PCIe test
+	  This is the test node. For test only.
+

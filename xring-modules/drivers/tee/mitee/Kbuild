@@ -1,0 +1,1 @@
+obj-$(CONFIG_XRING_MITEE_SUPPORT) += mitee/

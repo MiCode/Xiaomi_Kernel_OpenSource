@@ -1,0 +1,5 @@
+config XRING_PRIVACY_KEY
+	tristate "support xring privacy key"
+	help
+	  Say yes here to support xring privacy key
+

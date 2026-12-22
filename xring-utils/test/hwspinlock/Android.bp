@@ -1,0 +1,6 @@
+cc_binary {
+    name: "xring_hwlock_user_test",
+    soc_specific: true,
+    srcs: ["xring_hwlock_user_test.c"],
+    stl: "none",
+}

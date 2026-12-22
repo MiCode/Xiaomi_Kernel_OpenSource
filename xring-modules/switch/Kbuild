@@ -1,0 +1,8 @@
+ifneq ($(CONFIG_MCA_XRING),)
+	LINUXINCLUDE += -I$(KERNEL_SRC)/../xring-modules/include/inc
+	LINUXINCLUDE += -I$(KERNEL_SRC)/../xring-modules/mca
+else
+	LINUXINCLUDE += -I$(KERNEL_SRC)/../xring-modules/mca_common/driver/mca
+endif
+
+obj-$(CONFIG_SWITCH_FSA4480) := fsa4480-i2c.o

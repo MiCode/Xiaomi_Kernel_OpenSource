@@ -1,0 +1,35 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+xring_ddk_module(
+            name = "nanosic_driver",
+            srcs = glob([
+                "*.c",
+                "*.h",
+            ]),
+            out = "nanosic_driver.ko",
+  copts = [
+                "-D__linux__",
+                "-DCONFIG_KEYBOARD_XIAOMI_YINGTIAN",
+                "-Wno-error=missing-prototypes",
+                "-Iinclude/linux",
+                "-Iinclude/linux/drm",
+            ],
+            deps = [
+                "//xring-modules:xring_modules_headers",
+            ],
+            module_deps = [
+                "//xiaomi-modules/hwid:hwid",
+                "//xiaomi-modules/keyboard_driver/yingtian/xiaomi_keyboard_driver:xiaomi_keyboard_driver",
+                "//xring-modules/drivers/display/dpu:xring-drm",
+                "//xring-modules/mca_common/driver/mca:nanosic_platform",
+            ],
+            hdrs = glob([
+                "*.h",
+            ]),
+            includes = ["."],
+)
+

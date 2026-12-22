@@ -1,0 +1,98 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "sched-walt",
+    srcs = [
+        "boost.c",
+        "core_ctl.c",
+        "cpufreq.c",
+        "ed_task.c",
+        "global_boost.c",
+        "input-boost.c",
+        "perf_trace_counters.h",
+        "prior_affinity_config_trace.h",
+        "prior_affinity_config.c",
+        "sched_avg.c",
+        "sysctl.c",
+        "top_task.c",
+        "trace.c",
+        "trace.h",
+        "walt_cfs.c",
+        "walt_halt.c",
+        "walt_lb.c",
+        "walt_rsv.c",
+        "walt_rt.c",
+        "walt_tp.c",
+        "walt.c",
+        "walt.h",
+        "xr_debug.c",
+        "xr_walt.c",
+        "xr_walt.h",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_SCHED_VIP": {
+            True: [
+                "trace_vip_sched.h",
+                "vip_sched.c",
+                "vip_sched.h",
+            ],
+        },
+        "CONFIG_OS_CPU_SCHED_VIP": {
+            True: [
+                "//xring-modules/drivers/cpu_sched/xiaomi_sched:common/vip_sched/vip_sched.h",
+            ],
+        },
+        "CONFIG_XRING_WALT_AMU": {
+            True: [
+               "walt_amu.c",
+            ],
+        },
+        "CONFIG_XRING_RT_TRACKER": {
+            True: [
+               "rt_tracker/rt_tracker_info.c",
+               "rt_tracker/rt_tracker_ops.c",
+               "rt_tracker/rt_tracker.c",
+               "rt_tracker/rt_tracker.h",
+               "rt_tracker/trace_rt_tracker.h",
+            ],
+        },
+        "CONFIG_XRING_CPUINFO_TRIM": {
+            True: [
+               "cpuinfo.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/perf/perf_actuator:perf_actuator",
+        "//xring-modules/drivers/cpufreq:xr_cpufreq",
+        "//xring-modules/drivers/bcl:cpu_hotplug_vote",
+        "//xring-modules/drivers/clk:xr-clk",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_plat_common",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_vip_sched",
+    ],
+    kconfig = "Kconfig",
+    hdrs = [ "walt.h", "xr_walt.h", "vip_sched.h",],
+    includes = [ "." ],
+)
+
+xring_ddk_module(
+    name = "sched-penalty",
+    srcs = [
+        "penalty.c",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+    },
+    module_deps = [
+    ],
+    kconfig = "Kconfig",
+)

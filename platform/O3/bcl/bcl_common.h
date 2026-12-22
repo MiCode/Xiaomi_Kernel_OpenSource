@@ -1,0 +1,15 @@
+/*
+ * Copyright (C) 2026 XiaoMi, Inc.
+ */
+#ifndef __XR_BCL_COMMON_H__
+#define __XR_BCL_COMMON_H__
+
+#define BCL_CPU_MPMIC_ADDR1		0x1465
+#define BCL_CPU_MPMIC_ADDR2		0x1466
+#define BCL_GPU_MPMIC_ADDR		0x1467
+#define BCL_NPU_MPMIC_ADDR		0x1468
+#define BCL_BAT_VOLT1_MPMIC_ADDR1	0x1469
+#define BCL_BAT_VOLT2_MPMIC_ADDR2	0x146A
+#define BCL_PERI_MPMIC_ADDR		0x146B
+
+#endif

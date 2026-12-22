@@ -1,0 +1,236 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ */
+#include <dt-bindings/xring/platform-specific/pmic/pmic_regulator_def.h>
+#include <dt-bindings/xring/platform-specific/ip_regulator_define.h>
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+
+&{/} {
+    freq-level {
+        status = <2>;
+    };
+};
+
+&perf_mon {
+    status = "okay";
+    memory-region = <&perf>;
+    accu-convert = <104>; /* FPGA:10M, ASIC:104M */
+};
+
+&xring_ipc {
+    status = "okay";
+};
+
+&pinctrl {
+    status = "okay";
+};
+
+&dw_gpio9 {
+    status = "okay";
+};
+
+&serial0 {
+    status = "okay";
+};
+
+&serial2 {
+    status = "okay";
+};
+
+&serial3 {
+    status = "okay";
+};
+
+&serial4 {
+    status = "okay";
+};
+
+&serial5 {
+    status = "okay";
+};
+
+&dw_i2c0 {
+    scl-gpios = <&dw_gpio7 0 0>;
+    sda-gpios = <&dw_gpio7 1 0>;
+};
+
+&dw_i2c1 {
+    scl-gpios = <&dw_gpio7 26 0>;
+    sda-gpios = <&dw_gpio7 27 0>;
+};
+
+&dw_i2c2 {
+    scl-gpios = <&dw_gpio7 28 0>;
+    sda-gpios = <&dw_gpio7 29 0>;
+};
+
+&dw_i2c3 {
+    scl-gpios = <&dw_gpio4 4 0>;
+    sda-gpios = <&dw_gpio4 5 0>;
+};
+
+&dw_i2c4 {
+    scl-gpios = <&dw_gpio4 6 0>;
+    sda-gpios = <&dw_gpio4 7 0>;
+};
+
+&dw_i2c5 {
+    scl-gpios = <&dw_gpio4 8 0>;
+    sda-gpios = <&dw_gpio4 9 0>;
+};
+
+&dw_i2c6 {
+    scl-gpios = <&dw_gpio7 2 0>;
+    sda-gpios = <&dw_gpio7 3 0>;
+};
+
+&dw_i2c7 {
+    scl-gpios = <&dw_gpio4 10 0>;
+    sda-gpios = <&dw_gpio4 11 0>;
+};
+
+&dw_i2c8 {
+    scl-gpios = <&dw_gpio5 30 0>;
+    sda-gpios = <&dw_gpio5 31 0>;
+};
+
+&dw_i2c9 {
+    scl-gpios = <&dw_gpio7 4 0>;
+    sda-gpios = <&dw_gpio7 5 0>;
+};
+
+&dw_i2c10 {
+    scl-gpios = <&dw_gpio4 12 0>;
+    sda-gpios = <&dw_gpio4 13 0>;
+};
+
+&dw_i2c11 {
+    scl-gpios = <&dw_gpio4 14 0>;
+    sda-gpios = <&dw_gpio4 15 0>;
+};
+
+&dw_i2c12 {
+    scl-gpios = <&dw_gpio4 20 0>;
+    sda-gpios = <&dw_gpio4 21 0>;
+};
+
+&dw_i2c13 {
+    scl-gpios = <&dw_gpio4 16 0>;
+    sda-gpios = <&dw_gpio4 17 0>;
+};
+
+&dw_i2c14 {
+    scl-gpios = <&dw_gpio4 18 0>;
+    sda-gpios = <&dw_gpio4 19 0>;
+};
+
+&dw_i2c15 {
+    scl-gpios = <&dw_gpio9 1 0>;
+    sda-gpios = <&dw_gpio9 2 0>;
+};
+
+&dw_i2c16 {
+    scl-gpios = <&dw_gpio9 3 0>;
+    sda-gpios = <&dw_gpio9 4 0>;
+};
+
+&dw_i2c17 {
+    scl-gpios = <&dw_gpio9 5 0>;
+    sda-gpios = <&dw_gpio9 6 0>;
+};
+
+&dw_i2c18 {
+    scl-gpios = <&dw_gpio9 7 0>;
+    sda-gpios = <&dw_gpio9 8 0>;
+};
+
+&dw_i2c19 {
+    scl-gpios = <&dw_gpio9 9 0>;
+    sda-gpios = <&dw_gpio9 10 0>;
+};
+
+&dw_i2c28 {
+    scl-gpios = <&dw_gpio0 14 0>;
+    sda-gpios = <&dw_gpio0 15 0>;
+};
+
+&dw_i2c29 {
+    scl-gpios = <&dw_gpio0 16 0>;
+    sda-gpios = <&dw_gpio0 17 0>;
+};
+
+&ufs {
+    status = "okay";
+};
+
+&lldo6 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&mldo4 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&hldo2 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&sensorhub {
+    status = "okay";
+    sensor_power {
+        status = "okay";
+        power-supply = <&lldo6 &mldo4 &hldo2>;
+        power-id-volt = <MPMIC_LLDO6 1200000 MPMIC_MLDO4 1800000 MPMIC_HLDO2 3300000>;
+    };
+    uart {
+        status = "okay";
+        uart8 {
+            status = "okay";
+        };
+
+        uart9 {
+            status = "okay";
+        };
+
+        uart10 {
+            status = "okay";
+        };
+
+        uart11 {
+            status = "okay";
+        };
+
+        uart_dbg {
+            status = "okay";
+        };
+    };
+    i3c {
+        status = "okay";
+        i3c5 {
+            i3c-slave-num = <1>;
+            i2c-slave-num = <0>;
+            status = "okay";
+        };
+        i3c7 {
+            i3c-slave-num = <0>;
+            i2c-slave-num = <1>;
+            status = "okay";
+        };
+        i3c8 {
+            i3c-slave-num = <0>;
+            i2c-slave-num = <1>;
+            status = "okay";
+        };
+    };
+};
+
+&xring_dpu {
+    status = "okay";
+};

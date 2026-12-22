@@ -1,0 +1,67 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "xring_dt-bindings",
+    srcs = glob(
+      [
+        "include/dt-bindings/**",
+      ],
+      exclude = [ ".git/**", ],
+    ),
+
+    visibility = [ "//visibility:public" ],
+)
+
+ddk_headers(
+    name = "xring_modules_headers",
+    hdrs = glob([ "include/**/*.h" ]),
+    includes = [
+        "include",
+        "include/soc/xring",
+        "include/soc/xring/securelib",
+        "include/dt-bindings/xring/platform-specific",
+        "include/dt-bindings/xring/common/smc_id",
+        "include/dt-bindings/xring/common/tsens",
+        "include/dt-bindings/xring/platform-specific/tsens",
+        "include/dt-bindings/xring/common/mntn",
+        "include/dt-bindings/xring/platform-specific/mntn",
+        "include/dt-bindings/xring/common/archit",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+ddk_headers(
+    name = "xring_modules_headers_o3",
+    hdrs = glob(["include/**/*.h"]),
+    includes = [
+        "include/dt-bindings/xring/common/clk/include/xring_o3",
+        "include/dt-bindings/xring/common/pmu/include/xring_o3",
+        "include/dt-bindings/xring/common/ddr/include/xring_o3",
+        "include/dt-bindings/xring",
+        "drivers/clk/platform/xring_o3",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+ddk_headers(
+    name = "xring_modules_hwid_headers",
+    hdrs = glob([
+        "hwid/*.h",
+    ]),
+    includes = [
+        "hwid",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+ddk_headers(
+    name = "xring_modules_mca_headers",
+    hdrs = glob([
+        "mca_common/include/**/*.h",
+    ]),
+    includes = [
+        "mca_common/include",
+    ],
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+* Copyright 2023 XiaoMi
+*
+*/
+
+#include "xring_o3_clock.dtsi"
+#include "xring_o3_reset.dtsi"
+#include <dt-bindings/xring/xr-o3-clock.h>
+
+&soc_bus{
+    serial0: dwuart0@DEA00000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_PCLK_UART0_ABRG_MST>, <&xr_clk XR_CLK_UART0>;
+        clock-names = "pclk_uart0_abrg", "clk_uart0";
+        clock-frequency = <208900000>;
+        resets = <&peri_rst XR_PERI_RST_UART0>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEA00000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        dmas = <&dmac0 21 30>, <&dmac0 22 29>;
+        dma-names = "rx", "tx";
+        uart-tx-dma-enable;
+        status = "disabled";
+    };
+
+    /* serial1 is the kernel console UART, status is controlled by base DTS directly */
+    serial1: dwuart5@DEAC0000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_PCLK_UART5_ABRG_MST>, <&xr_clk XR_CLK_UART5>;
+        clock-names = "pclk_uart5_abrg", "clk_uart5";
+        clock-frequency = <38400000>;
+        resets = <&peri_rst XR_PERI_RST_UART5>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEAC0000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        status = "okay";
+    };
+
+    serial2: dwuart2@DEA08000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_PCLK_UART2_ABRG_MST>, <&xr_clk XR_CLK_UART2>;
+        clock-names = "pclk_uart2_abrg", "clk_uart2";
+        clock-frequency = <208900000>;
+        resets = <&peri_rst XR_PERI_RST_UART2>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEA08000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        dmas = <&dmac0 25 34>, <&dmac0 26 33>;
+        dma-names = "rx", "tx";
+        uart-tx-dma-enable;
+        status = "disabled";
+    };
+
+    serial3: dwuart3@DEA0C000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_PCLK_UART3_ABRG_MST>, <&xr_clk XR_CLK_UART3>;
+        clock-names = "pclk_uart3_abrg", "clk_uart3";
+        clock-frequency = <70220000>;
+        resets = <&peri_rst XR_PERI_RST_UART3>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 144 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEA0C000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        status = "disabled";
+    };
+
+    serial4: dwuart4@DEA10000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_PCLK_UART4_ABRG_MST>, <&xr_clk XR_CLK_UART4>;
+        clock-names = "pclk_uart4_abrg", "clk_uart4";
+        clock-frequency = <38400000>;
+        resets = <&peri_rst XR_PERI_RST_UART4>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEA10000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        dmas = <&dmac0 27 36>, <&dmac0 28 35>;
+        dma-names = "rx", "tx";
+        uart-tx-dma-enable;
+        status = "disabled";
+    };
+
+    serial5: dwuart1@DEA04000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_PCLK_UART1_ABRG_MST>, <&xr_clk XR_CLK_UART1>;
+        clock-names = "pclk_uart1_abrg", "clk_uart1";
+        clock-frequency = <208900000>;
+        resets = <&peri_rst XR_PERI_RST_UART1>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEA04000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        dmas = <&dmac0 23 32>, <&dmac0 24 31>;
+        dma-names = "rx", "tx";
+        uart-tx-dma-enable;
+        status = "disabled";
+    };
+
+    serial6: dwuart6@DEAC4000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_CLK_UART6>, <&xr_clk XR_CLK_UART6>;
+        clock-names = "pclk_uart6_abrg", "clk_uart6";
+        clock-frequency = <38400000>;
+        resets = <&peri_rst XR_PERI_RST_UART6>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 146 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEAC4000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        status = "disabled";
+    };
+
+    serial7: dwuart7@DEAC8000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_CLK_UART7>, <&xr_clk XR_CLK_UART7>;
+        clock-names = "pclk_uart7_abrg", "clk_uart7";
+        clock-frequency = <38400000>;
+        resets = <&peri_rst XR_PERI_RST_UART7>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xDEAC8000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        status = "disabled";
+    };
+
+    serial8: dwuart12@CF25C000 {
+        compatible = "xring,dw-apb-uart";
+        clocks = <&xr_clk XR_CLK_UART12>, <&xr_clk XR_CLK_UART12>;
+        clock-names = "pclk_uart12_abrg", "clk_uart12";
+        clock-frequency = <49150000>;
+        resets = <&lpis_rst XR_LPIS_RST_UART12>;
+        reset-names = "rst";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 693 IRQ_TYPE_LEVEL_HIGH>;
+        reg = <0x00 0xCF25C000 0x00 0x1000>;
+        reg-shift = <2>;
+        reg-io-width = <4>;
+        dmas = <&dmac0 31 40>, <&dmac0 32 39>;
+        dma-names = "rx", "tx";
+        uart-tx-dma-enable;
+        status = "disabled";
+    };
+};

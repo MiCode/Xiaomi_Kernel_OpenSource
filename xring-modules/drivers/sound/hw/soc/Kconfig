@@ -1,0 +1,17 @@
+menu "X-Ring Audio Soc Device"
+
+config XRING_SND_SOC_V3_0
+	tristate "X-Ring audio soc version 3.0"
+	default n
+	help
+		This feature supports build soc drivers.
+		Include all soc driver.
+
+config XRING_AUDIO_HW_SOC
+	tristate "X-Ring audio soc driver"
+	default m
+	help
+		This feature supports build soc drivers.
+		Include all soc driver.
+
+endmenu

@@ -1,0 +1,23 @@
+ccflags-y += \
+        -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include \
+
+ifeq ($(CONFIG_XRING_SND_SOC_V3_0),y)
+ccflags-y += \
+        -I$(KERNEL_SRC)/../xring-modules/drivers/sound/include/V3
+endif
+
+xring_audio_hw_soc-objs := audif/xr-audif-drv.o
+
+xring_audio_hw_soc-objs += audif/V3/xr-audif-hw.o
+
+
+xring_audio_hw_soc-objs += regulator/xr-audio-regulator-drv.o
+
+xring_audio_hw_soc-objs += i2s/xr-i2s-drv.o
+xring_audio_hw_soc-objs += i2s/V3/xr-i2s-interface.o
+
+xring_audio_hw_soc-objs += ../../common/xr-audio-log.o
+
+xring_audio_hw_soc-objs += hw-soc-init.o
+
+obj-$(CONFIG_XRING_AUDIO_HW_SOC) += xring_audio_hw_soc.o

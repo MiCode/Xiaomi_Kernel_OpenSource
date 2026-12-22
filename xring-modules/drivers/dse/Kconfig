@@ -1,0 +1,13 @@
+config XRING_DSE
+	tristate "Support for XRing Design Space Exploration Driver"
+	default n
+	help
+	  This enables the XRing Design Space Exploration Driver.
+
+config XRING_DSE_MPMM_RO
+	tristate "Support for MPMM Registers Read-only"
+	default n
+	depends on XRING_DSE
+	help
+	  Only querying MPMM registers is supported in
+	  the XRing Design Space Exploration Driver.

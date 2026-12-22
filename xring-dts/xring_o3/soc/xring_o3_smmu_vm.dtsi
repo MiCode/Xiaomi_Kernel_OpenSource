@@ -1,0 +1,59 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Copyright (C) 2024-2025 XiaoMi, Inc.
+ *
+ */
+
+&{/} {
+    smmu_aliases: smmu_aliases {
+        compatible = "xring,smmu_aliases";
+        xrsmmu_num = <8>;
+        xrsmmu0 = &media1_smmu;
+        xrsmmu1 = &dpu_smmu;
+        xrsmmu2 = &hss2_smmu;
+        xrsmmu3 = &gpu_smmu;
+        xrsmmu4 = &peri_smmu;
+        xrsmmu5 = &media2_smmu;
+        xrsmmu6 = &npu_smmu;
+        xrsmmu7 = &npu_bell_smmu;
+    };
+
+    smmu_hyp_vms: smmu-hyp-vms {
+        compatible = "xring,smmu-hyp-vms";
+        /* vm-no-map-ranges = <IPA.high IPA.low size.high size.low> */
+        s2-bypass-sid = /bits/ 8 <3 43>;
+
+        linux-vm-0 {
+            compatible = "xring,smmu-vm";
+            media1_smmu = /bits/ 8 <2 21 22>;
+            dpu_smmu = /bits/ 8 <4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20>;
+            hss2_smmu = /bits/ 8 <2 28 29 30 31 32 35>;
+            gpu_smmu = /bits/ 8 <0>;
+            peri_smmu = /bits/ 8 <0 2 23 24 25 26 27 37>;
+            media2_smmu = /bits/ 8 <2>;
+            npu_smmu = /bits/ 8 <2>;
+            npu_bell_smmu = /bits/ 8 <2>;
+            /* identity-map(IPA=PA) = <IPA.high IPA.low size.high size.low> */
+            //identity-map-mode = <0x7>; /* 0x7 = rwx */
+            /* identity-unmap = <IPA.high IPA.low size.high size.low> */
+        };
+
+        drm {
+            compatible = "xring,smmu-vm";
+            media1_smmu = /bits/ 8 <42 61 62>;
+            dpu_smmu = /bits/ 8 <44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60>;
+            gpu_smmu = /bits/ 8 <1>;
+            /* identity-map(IPA=PA) = <IPA.high IPA.low size.high size.low> */
+            //identity-map-mode = <0x7>; /* 0x7 = rwx */
+            /* identity-unmap = <IPA.high IPA.low size.high size.low> */
+        };
+
+        mitee {
+            compatible = "xring,smmu-vm";
+            media2_smmu = /bits/ 8 <82>;
+            /* identity-map(IPA=PA) = <IPA.high IPA.low size.high size.low> */
+            //identity-map-mode = <0x7>; /* 0x7 = rwx */
+            /* identity-unmap = <IPA.high IPA.low size.high size.low> */
+        };
+    };
+};

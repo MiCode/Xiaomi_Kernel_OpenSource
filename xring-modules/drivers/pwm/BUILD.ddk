@@ -1,0 +1,12 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xring_pwm",
+    srcs = [ "xring_pwm_v2.c"],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)
+
+

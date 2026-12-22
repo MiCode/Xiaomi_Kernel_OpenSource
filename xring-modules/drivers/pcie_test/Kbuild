@@ -1,0 +1,14 @@
+obj-$(CONFIG_XRING_PCIE_CYCLE) := pcie-xring-cycle.o
+obj-$(CONFIG_XRING_PCIE_EP) += pcie-xring-ep.o
+
+ifeq ($(CONFIG_XRING_PCIE_PLATFORM_O1), y)
+pcie-xring-cycle-objs := xring_o1/pcie-xring-sysfs.o
+pcie-xring-ep-objs := xring_o1/pcie-xring-ep.o
+endif
+
+ifeq ($(CONFIG_XRING_PCIE_PLATFORM_O3), y)
+pcie-xring-cycle-objs := xring_o3/pcie-xring-cycle.o
+pcie-xring-ep-objs := xring_o3/pcie-xring-ep.o
+endif
+
+ccflags-y += -I$(KERNEL_SRC)/drivers/pci/controller/dwc

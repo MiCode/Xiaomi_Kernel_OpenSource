@@ -1,0 +1,29 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_mpam",
+    out = "xring_mpam.ko",
+    srcs = glob([
+        "src/*.c",
+        "include/**/*.h",
+    ]),
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+        "include",
+    ],
+    copts = [],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/cpu_sched/qis:xr-qs",
+        "//xring-modules/drivers/cpu_sched/qis:xr-qi",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_qs",
+        "//xring-modules/drivers/cpu_sched/xiaomi_sched:os_cpu_qi",
+    ],
+)

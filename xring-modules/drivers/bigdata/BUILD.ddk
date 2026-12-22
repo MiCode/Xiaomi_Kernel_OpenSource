@@ -1,0 +1,28 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+	name = "xr_bigdata",
+	srcs = [
+		"bigdata.c",
+		"bigdata_sysfs.c",
+		"bigdata_rpc.c",
+		"include/bigdata_rpc.h",
+		"include/bigdata_priv.h",
+	],
+	includes = [
+		".",
+		"include",
+	],
+	copts = [],
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+		"//xring-uapi:xring_uapi_headers",
+	],
+	module_deps = [
+		"//xring-modules/drivers/vote_mng:xr_vote_mng",
+		"//xring-modules/drivers/timestamp:xr_timestamp",
+	],
+	kconfig = "Kconfig",
+)

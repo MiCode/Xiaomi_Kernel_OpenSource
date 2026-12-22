@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * ATF dmd for X-Ring O3
+ *
+ * (C) Copyright 2025 - 2026, X-Ring, Inc.
+ *
+ * Yuyue <yuyue27@xiaomi.com>
+ */
+
+/ {
+	atf_dmd: atf_dmd {
+		compatible = "xring,atf_dmd";
+		interrupt-parent = <&gic>;
+		irq-num = <1>;
+		interrupts = <GIC_SPI 682 IRQ_TYPE_LEVEL_HIGH>;
+	};
+};

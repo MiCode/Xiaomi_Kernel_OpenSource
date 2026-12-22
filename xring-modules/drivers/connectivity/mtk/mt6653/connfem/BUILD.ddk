@@ -1,0 +1,44 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+filegroup(
+    name = "headers",
+    srcs = glob([
+        "include/**/*.h",
+    ]),
+)
+
+xring_ddk_module(
+    name = "connfem",
+    srcs = [
+        "connfem_api.c",
+        "connfem_cfg.c",
+        "connfem_container.c",
+        "connfem_dt_parser.c",
+        "connfem_epaelna.c",
+        "connfem_module.c",
+        "connfem_sku.c",
+        "connfem_subsys_bt.c",
+        "connfem_subsys_common.c",
+        "connfem_subsys_wifi.c"
+    ],
+    includes = [
+        "include",
+    ],
+    hdrs = glob([
+        "**/*.h"
+    ]),
+    local_defines = [
+        "CONNFEM_TEST_ENABLED=0",
+        "CONNFEM_DBG=1"
+    ],
+    copts = [
+        "-Wall",
+        "-Werror",
+    ]
+)

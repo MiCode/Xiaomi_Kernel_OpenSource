@@ -1,0 +1,552 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * camera subsystem overlay dts for X-Ring Franklin
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ */
+
+#include <dt-bindings/xring/xrisp/xrisp_rproc_dt.h>
+#include <dt-bindings/xring/platform-specific/dfx_memory_layout.h>
+#include <dt-bindings/xring/platform-specific/wldo/wldo_regulator_def.h>
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+#include <dt-bindings/xring/platform-specific/xrisp_sensorgroup_def.h>
+#include <dt-bindings/gpio/gpio.h>
+// #define XRISP_IOMMU_BYPASS
+// #define XRISP_CHIPBACK_SOCKET_BOARD
+
+&{/reserved-memory} {
+	#address-cells = <2>;
+	#size-cells = <2>;
+#ifdef XRISP_IOMMU_BYPASS
+	xrisp_boot_mem: xrisp_boot_mem@80000000 {
+		reg = <0x0 0x80000000 0X0 0x5c00000>;
+		no-map;
+	};
+#endif
+
+	// xrisp_media_mem: xrisp_media_mem@100000000 {
+	// 	reg = <0x1 0x0 0X0 0x80000000>;
+	// 	no-map;
+	// };
+};
+
+
+
+#ifdef XRISP_IOMMU_BYPASS
+&xrisp_rproc {
+	status = "okay";
+	iommu-bypass;
+	boot-addr = <0x0 0x80000000>;
+	xrisp,device-memory {
+		fw-boot {
+			bootable;
+			mem-type = <RPROC_MEM_TYPE_RESVERED>;
+			memory-region = <&xrisp_boot_mem>;
+		};
+		fw-buf {
+			mem-type = <RPROC_MEM_TYPE_RESVERED>;
+			memory-region = <&xrisp_media_mem>;
+		};
+	};
+};
+#else
+&xrisp_rproc {
+	status = "okay";
+	boot-addr = <0x0 0x80000000>;
+	iommus = <&media2_smmu 0x2 0x3 0x1>;
+	smmu_stage1_stage2;
+	iova-info {
+		iova-reserve= /bits/ 64 <0x0 0x100000000>;
+	};
+	xrisp,device-memory {
+		/*r82 ddr low 0x0000_0000 ~ 0x8FFF_FFFF (2.25GB)*/
+		/* ---------------------------------------------
+		 * | region  |    start    |   end       | size |
+		 * ---------------------------------------------
+		 * |sec (aon)| 0x0010_0000 | 0x4000_0000 | ~1GB |
+		 * ---------------------------------------------
+		 * |dma pool l|0x4000_0000 | 0x8000_0000 | 1GB  |
+		 * ---------------------------------------------
+		 * | fw code | 0x8000_0000 | 0x89E0_0000 | 158MB |
+		 * ---------------------------------------------
+		 * |log trace| 0x8F80_0000 | 0x8FE0_0000 | 6MB |
+		 * ---------------------------------------------
+		 * |ipcm_shm | 0x8FE0_0000 | 0x8FF0_0000 | 1MB  |
+		 * ---------------------------------------------
+		 * |src table| 0x8FF0_0000 | 0x8FF4_0000 | 256KB|
+		 * ---------------------------------------------
+		 * | dfx mem | 0x8FF4_0000 | 0x8FF8_0000 | 256KB|
+		 * -------------------------------------------- */
+		/* r82 ddr hight 0x1_0000_0000 ~ 0x8_4000_0000  */
+		/* --------------------------------------------
+		 * |dma poll h|0x1_0000_0000|0x2_0000_0000| 4GB |
+		 * ----------------------------------------------*/
+		#address-cells = <2>;
+		#size-cells = <2>;
+		fw-boot {
+			bootable;
+			mem-type = <RPROC_MEM_TYPE_DMABUF>;
+			/* iova for smmu enable */
+			iova = <0x0 0x80000000>;
+			size = <0x0 0x9E00000>;
+		};
+		// fw-buf {
+		// 	mem-type = <RPROC_MEM_TYPE_RESVERED>;
+		// 	iova = <0x1 0x00000000>;
+		// 	size = <0x0 0x80000000>;
+		// 	memory-region = <&xrisp_media_mem>;
+		// };
+		ramlog {
+			mem-type = <RPROC_MEM_TYPE_DMABUF>;
+			iova = <0x0 0x8f800000>;
+			size = <0x0 0x600000>;
+		};
+		isp-dfx-mem {
+			mem-type = <RPROC_MEM_TYPE_EXTRA>;
+			iova = <0x0 0x8ff40000>;
+			size = <0x0 DFX_MEM_ISP_SIZE>;
+			acpu-phy = <0x0 DFX_MEM_ISP_ADDR>;
+			mcu-phy = <0x0 DFX_MEM_ISP_ADDR>;
+		};
+		ipcm_shm {
+			hold-alloc; /* alloc when driver probe for cma */
+			mem-type = <RPROC_MEM_TYPE_CMA>;
+			iova = <0x0 0x8fe00000>;
+			size = <0x0 0x100000>;
+		};
+		rsc-table {
+			// hold-alloc; /* alloc when driver probe for cma */
+			mem-type = <RPROC_MEM_TYPE_CMA>;
+			iova = <0x0 0x8ff00000>;
+			size = <0x0 0x40000>;
+		};
+	};
+};
+#endif
+
+&xrisp_cdm {
+	status = "okay";
+};
+
+&xrisp_ipcm {
+	status = "okay";
+};
+
+&xrisp_dfx {
+	status = "okay";
+};
+
+&xrisp_pm {
+	status = "okay";
+};
+
+&xrisp_regulator_csi {
+	status = "okay";
+};
+
+&xrisp_regulator_miniisp {
+	status = "okay";
+};
+
+&xrisp_aoc {
+	cam-id-tab = <1>; // front_cam0
+	cam-pos-tab = <2>;
+	cam-width-tab = <2>;
+	status = "okay";
+};
+
+&xrisp_clk {
+	status = "okay";
+};
+
+&xrisp_clk_m2_crgctrl {
+	status = "okay";
+};
+
+&xrisp_clk_isp_crg {
+	status = "okay";
+};
+
+&xrisp_clk_isp_mcu {
+	status = "okay";
+};
+
+&xrisp_cam_clk {
+	status = "okay";
+};
+
+&dw_i2c18 {
+	status = "okay";
+};
+
+&dw_i2c28 {
+	status = "okay";
+};
+
+&dw_i2c29 {
+	status = "okay";
+};
+
+&xrisp_io_mgr {
+	status = "okay";
+};
+
+&xrisp_csiphy {
+	status = "okay";
+	rgltr-supported;
+	csi-fixvp = "csi_power";
+	volt-names = "csi-fixvp";
+	rgltr-min-voltage = <0>;
+	rgltr-max-voltage = <0>;
+	rgltr-load-current = <0>;
+	vote-mngs = <&m2_arbiter_lpctrl VOTE_MNG_M2_LPCTRL_CH2>;
+	vote-mng-names = "csi_clk_vote";
+	csi-pu = <&xrcsi_pu>;
+	csi-pd = <&xrcsi_pd>;
+};
+
+&xrisp_et5907mv1 {
+	status = "okay";
+	gpio-names = "LDO_RST";
+	gpios = <&dw_gpio7 31 0>;    /* gpio_206 */
+	gpio-req-tab-idx = <0>;
+	pinctrl-names ="pin_active", "pin_sleep";
+	pinctrl-0 = <&gpio_205_default &gpio_206_default>;
+	pinctrl-1 = <&gpio_205_sleep &gpio_206_sleep>;
+	sensorgroup-type = <SENSOR_GROUP_BASE>;
+	regulator-names = "WL0_LDO1", "WL0_LDO2", "WL0_LDO3",
+		"WL0_LDO4", "WL0_LDO5", "WL0_LDO6", "WL0_LDO7";
+	WL0_LDO1: WL0_LDO1 {
+		regulator-name = "WL0_LDO1";
+		regulator-regaddr   = <0x4>;
+		regulator-id = <WL0_LDO1_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL0_LDO2: WL0_LDO2 {
+		regulator-name = "WL0_LDO2";
+		regulator-regaddr   = <0x5>;
+		regulator-id = <WL0_LDO2_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL0_LDO3: WL0_LDO3 {
+		regulator-name = "WL0_LDO3";
+		regulator-regaddr   = <0x6>;
+		regulator-id = <WL0_LDO3_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL0_LDO4: WL0_LDO4 {
+		regulator-name = "WL0_LDO4";
+		regulator-regaddr   = <0x7>;
+		regulator-id = <WL0_LDO4_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL0_LDO5: WL0_LDO5 {
+		regulator-name = "WL0_LDO5";
+		regulator-regaddr   = <0x8>;
+		regulator-id = <WL0_LDO5_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL0_LDO6: WL0_LDO6 {
+		regulator-name = "WL0_LDO6";
+		regulator-regaddr   = <0x9>;
+		regulator-id = <WL0_LDO6_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL0_LDO7: WL0_LDO7 {
+		regulator-name = "WL0_LDO7";
+		regulator-regaddr   = <0xA>;
+		regulator-id = <WL0_LDO7_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+};
+
+&xrisp_et5907mv2 {
+	status = "okay";
+	gpio-names = "LDO_RST";
+	gpios = <&dw_gpio0 29 0>;    /* gpio_029 */
+	gpio-req-tab-idx = <0>;
+	pinctrl-names ="pin_active", "pin_sleep";
+	pinctrl-0 = <&gpio_090_default &gpio_029_default>;
+	pinctrl-1 = <&gpio_090_sleep &gpio_029_sleep>;
+	sensorgroup-type = <SENSOR_GROUP_BASE>;
+	regulator-names = "WL1_LDO1", "WL1_LDO2", "WL1_LDO3",
+		"WL1_LDO4", "WL1_LDO5", "WL1_LDO6", "WL1_LDO7";
+	WL1_LDO1: WL1_LDO1 {
+		regulator-name = "WL1_LDO1";
+		regulator-regaddr   = <0x4>;
+		regulator-id = <WL1_LDO1_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL1_LDO2: WL1_LDO2 {
+		regulator-name = "WL1_LDO2";
+		regulator-regaddr   = <0x5>;
+		regulator-id = <WL1_LDO2_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL1_LDO3: WL1_LDO3 {
+		regulator-name = "WL1_LDO3";
+		regulator-regaddr   = <0x6>;
+		regulator-id = <WL1_LDO3_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL1_LDO4: WL1_LDO4 {
+		regulator-name = "WL1_LDO4";
+		regulator-regaddr   = <0x7>;
+		regulator-id = <WL1_LDO4_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL1_LDO5: WL1_LDO5 {
+		regulator-name = "WL1_LDO5";
+		regulator-regaddr   = <0x8>;
+		regulator-id = <WL1_LDO5_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL1_LDO6: WL1_LDO6 {
+		regulator-name = "WL1_LDO6";
+		regulator-regaddr   = <0x9>;
+		regulator-id = <WL1_LDO6_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL1_LDO7: WL1_LDO7 {
+		regulator-name = "WL1_LDO7";
+		regulator-regaddr   = <0xA>;
+		regulator-id = <WL1_LDO7_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+};
+
+&xrisp_et5907mv3 {
+	status = "okay";
+	gpio-names = "LDO_RST";
+	gpios = <&dw_gpio2 13 0>;    /* gpio_077 */
+	gpio-req-tab-idx = <0>;
+	pinctrl-names ="pin_active", "pin_sleep";
+	pinctrl-0 = <&gpio_093_default &gpio_077_default>;
+	pinctrl-1 = <&gpio_093_sleep &gpio_077_sleep>;
+	sensorgroup-type = <SENSOR_GROUP_BASE>;
+	regulator-names = "WL2_LDO1", "WL2_LDO2", "WL2_LDO3",
+		"WL2_LDO4", "WL2_LDO5", "WL2_LDO6", "WL2_LDO7";
+	WL2_LDO1: WL2_LDO1  {
+		regulator-name = "WL2_LDO1";
+		regulator-regaddr   = <0x4>;
+		regulator-id = <WL2_LDO1_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL2_LDO2: WL2_LDO2 {
+		regulator-name = "WL2_LDO2";
+		regulator-regaddr   = <0x5>;
+		regulator-id = <WL2_LDO2_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL2_LDO3: WL2_LDO3 {
+		regulator-name = "WL2_LDO3";
+		regulator-regaddr   = <0x6>;
+		regulator-id = <WL2_LDO3_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL2_LDO4: WL2_LDO4 {
+		regulator-name = "WL2_LDO4";
+		regulator-regaddr   = <0x7>;
+		regulator-id = <WL2_LDO4_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL2_LDO5: WL2_LDO5 {
+		regulator-name = "WL2_LDO5";
+		regulator-regaddr   = <0x8>;
+		regulator-id = <WL2_LDO5_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL2_LDO6: WL2_LDO6 {
+		regulator-name = "WL2_LDO6";
+		regulator-regaddr   = <0x9>;
+		regulator-id = <WL2_LDO6_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL2_LDO7: WL2_LDO7 {
+		regulator-name = "WL2_LDO7";
+		regulator-regaddr   = <0xA>;
+		regulator-id = <WL2_LDO7_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+};
+
+// OV50X wide
+&xrcam_sensor0 {
+	status = "okay";
+	rgltr-supported;
+	cam_vana  = "WL1_LDO4";
+	cam_vdig  = "WL1_LDO2";
+	cam_vio   = "lldo3";
+	cam_vois  = "WL2_LDO6";
+	cam_bob2  = "WL2_LDO3";  // CAM_W4_OIS_3P3
+	volt-names = "cam_vana", "cam_vdig", "cam_vio", "cam_vois", "cam_bob2";
+	rgltr-min-voltage = <2800000 900000 1200000 3300000 3300000>;
+	rgltr-max-voltage = <2800000 900000 1200000 3300000 3300000>;
+	rgltr-load-current = <195000 10000 990000 10000 600000>;
+	pinctrl-supported;
+	pinctrl-names = "cam_active", "cam_sleep";
+	pinctrl-0 = <&cam_mclk2_default &gpio_259_default &gpio_169_default &gpio_210_default
+		&i3c3_scl_default &i3c3_sda_default>;
+	pinctrl-1 = <&cam_mclk2_sleep &gpio_259_sleep &gpio_169_sleep &gpio_210_sleep
+		&i3c3_scl_sleep &i3c3_sda_sleep>;
+	gpios =
+		<&dw_gpio5 23 0>,   // GPIO_164 MCLK
+		<&dw_gpio11 1 0>,   // GPIO_259 AVDD, bob1
+		<&dw_gpio5 28 0>,   // GPIO_169 VAF
+		<&dw_gpio9 0  0>;   // GPIO_210 Reset
+	gpio-bob1   = <1>;
+	gpio-af     = <2>;
+	gpio-rst    = <3>;
+	gpio-req-tab-idx = <1 2 3>;
+	gpio-req-tab-flags = <0 0 0>;
+	gpio-req-tab-label = "gpio_bob1", "gpio_af", "gpio_rst";
+	clk-supported;
+	clocks = <&xr_clk XR_CLK_CAM2>;
+	clock-names = "cam_mclk";
+	clock-cntl-level = "normal";
+	clock-rates = <38400000>;
+	sensor-pu = <&xrcam0_sensor_pu>;
+	sensor-pd = <&xrcam0_sensor_pd>;
+	sensorgroup-type = <SENSOR_GROUP_BASE>;
+};
+
+// ov32c
+&xrcam_sensor1 {
+	status = "okay";
+	pinctrl-supported;
+	pinctrl-names = "cam_active", "cam_sleep";
+	pinctrl-0 = <&gpio_041_default &gpio_044_default &gpio_053_default
+		&gpio_071_default &gpio_075_default &i3c7_scl_default &i3c7_sda_default>;
+	pinctrl-1 = <&gpio_041_sleep &gpio_044_sleep &gpio_053_sleep
+		&gpio_071_sleep &gpio_075_sleep &i3c7_scl_sleep &i3c7_sda_sleep>;
+	gpios =
+		<&dw_gpio1 9  0>,    // gpio_041 reset
+		<&dw_gpio1 12 0>,    // gpio_044 dvdd
+		<&dw_gpio1 21 0>,    // gpio_053 avdd
+		<&dw_gpio2 7  0>,    // gpio_071 mclk_en oscillator
+		<&dw_gpio2 11 0>;   //  gpio_075 iovdd
+	gpio-rst   = <0>;
+	gpio-dvdd  = <1>;
+	gpio-vana  = <2>;
+	gpio-mclk  = <3>;
+	gpio-vio   = <4>;
+	gpio-req-tab-idx = <0 1 2 3 4>;
+	gpio-req-tab-flags = <0 0 0 0 0>;
+	gpio-req-tab-label = "gpio_rst", "gpio_dvdd", "gpio_vana", "gpio_mclk", "gpio_vio";
+	sensor-pu = <&xrcam1_sensor_pu>;
+	sensor-pd = <&xrcam1_sensor_pd>;
+	sensorgroup-type = <SENSOR_GROUP_BASE>;
+};
+
+&pinctrl_configs {
+	gpio_137_pulldown: gpio_137_pulldown {
+		mux {
+			pins = "PAD_GPIO_137";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_137";
+			bias-pull-down;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+	gpio_137_pullup: gpio_137_pullup {
+		mux {
+			pins = "PAD_GPIO_137";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_137";
+			bias-pull-up;
+			drive-strength= <1>;
+			slew-rate= <0>;
+			input-schmitt-disable;
+			input-enable;
+		};
+	};
+};
+
+&soc_bus {
+	xrcsi_pu: xrcsi_pu_setting {
+		seq-names = "csi_fixvp", "csi_clk";
+		seq-table = <1 0>;
+		seq-delay = <5 5>;
+		seq-val   = <0 0>;
+	};
+
+	xrcsi_pd: xrcsi_pd_setting {
+		seq-names = "csi_clk", "csi_fixvp";
+		seq-table = <0 1>;
+		seq-delay = <2 2>;
+		seq-val   = <0 0>;
+	};
+
+	xrcam1_sensor_pu: xrcam1_sensor_pu_setting {
+		seq-names = "sensor_camio", "sensor_avdd",
+			"sensor_dvdd", "sensor_mclk", "sensor_reset";
+		seq-table = <5 1 0 9 8>;
+		seq-delay = <10 10 10 20 30>;
+		seq-val   = <0 0 0 0 0>;
+	};
+
+	xrcam1_sensor_pd: xrcam1_sensor_pd_setting {
+		seq-names = "sensor_mclk", "sensor_reset", "sensor_dvdd",
+			"sensor_avdd", "sensor_camio";
+		seq-table = <9 8 0 1 5>;
+		seq-delay = <5 5 5 5 5>;
+		seq-val   = <0 0 0 0 0>;
+	};
+
+	// OV50X wide
+	xrcam0_sensor_pu: xrcam0_sensor_pu_setting {
+		seq-names = "sensor_camio", "sensor_bob1", "sensor_avdd", "sensor_dvdd",
+			"sensor_af", "sensor_bob2", "sensor_vois", "sensor_mclk", "sensor_reset";
+		seq-table = <5 2 1 0 3 6 4 9 8>;
+		seq-delay = <6 6 6 6 6 6 6 8 30>;
+		seq-val   = <0 0 0 0 0 0 0 0 0>;
+	};
+
+	xrcam0_sensor_pd: xrcam0_sensor_pd_setting {
+		seq-names = "sensor_mclk", "sensor_reset", "sensor_vois", "sensor_bob2",
+			"sensor_af", "sensor_dvdd", "sensor_avdd", "sensor_bob1", "sensor_camio";
+		seq-table = <9 8 4 6 3 0 1 2 5>;
+		seq-delay = <1 1 1 0 0 0 0 0 0>;
+		seq-val   = <0 0 0 0 0 0 0 0 0>;
+	};
+
+	sensor_group: sensor_group {
+		compatible = "xrisp,sensor_group";
+		pinctrl-names = "sensor_group_init", "sensor_group_pulldown",
+				"sensor_group_pullup";
+		pinctrl-0 = <&gpio_137_init>;
+		pinctrl-1 = <&gpio_137_pulldown>;
+		pinctrl-2 = <&gpio_137_pullup>;
+		group_gpio = <&dw_gpio4 28 0>;   //GPIO_137
+
+		status = "okay";
+	};
+};

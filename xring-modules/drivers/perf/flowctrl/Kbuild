@@ -1,0 +1,9 @@
+obj-$(CONFIG_XRING_SYS_FLOWCTRL) += flowctrl.o
+
+flowctrl-objs := flowctrl_core.o
+
+flowctrl-$(CONFIG_XRING_SYS_FLOWCTRL_O1) := xring_o1/flowctrl_cfg.o
+
+flowctrl-$(CONFIG_XRING_SYS_FLOWCTRL_O3) += xring_o3/flowctrl_cfg.o
+
+ccflags-y += -I$(KERNEL_SRC)/include/linux

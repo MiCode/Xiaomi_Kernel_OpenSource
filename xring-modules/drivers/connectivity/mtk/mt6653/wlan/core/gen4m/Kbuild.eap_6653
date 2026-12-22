@@ -1,0 +1,17 @@
+# Sources path
+KO_CODE_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+
+# KO specfied attributes
+WLAN_CHIP_ID := 6653
+MTK_COMBO_CHIP := MT6653
+CONNAC_VER := 3_0
+CONFIG_MTK_COMBO_WIFI_HIF := pcie
+MTK_ANDROID_WMT := y
+MTK_ANDROID_EMI := y
+CONFIG_MTK_EAP := y
+CONFIG_WIFI_PCIE_L2_MOBILE_ONLY := y
+#CONFIG_MTK_WIFI_DEBUG := y
+
+MODULE_NAME := wlan_drv_gen4m_eap_6653
+CONFIG_WLAN_PLATFORM := xring
+include $(KO_CODE_PATH)/Kbuild.main

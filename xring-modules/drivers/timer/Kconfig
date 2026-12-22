@@ -1,0 +1,14 @@
+menu "XRING TIMER Driver"
+
+config XRING_TIMER
+	tristate "Support for XRing timer"
+	help
+	  Say yes here to Support kernel timer
+
+config XRING_TIMER_O3
+	tristate "Support for XRing f3 timer"
+	depends on XRING_TIMER
+	help
+	  Say yes here to Support f3 kernel timer adapter
+
+endmenu

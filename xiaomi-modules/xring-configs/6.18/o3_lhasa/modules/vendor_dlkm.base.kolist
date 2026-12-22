@@ -1,0 +1,41 @@
+# mi_net
+sla.ko
+minet.ko
+matt.ko
+miscore.ko
+ftun.ko
+miicmpfilter.ko
+
+# sfp
+sfp_core.ko
+
+adv4101_config.ko
+hung_task_enhance.ko
+hung_task_demo.ko
+mqs_device.ko
+mqs_test.ko
+mi_mtdoops.ko
+hung_wp_screen.ko
+pm_test.ko
+mi_stack.ko
+mi_ubt.ko
+mi_ubt_test.ko
+printk_enhance.ko
+mi_io_monitor.ko
+hardwareinfo.ko
+rss_monitor.ko
+init_monitor.ko
+ir_spi.ko
+mi_fp.ko
+xiaomi_touch_lhasa.ko
+nt38900_touch.ko
+goodix_core_9926.ko
+
+# rf_chip
+xring_t_chip_gpio.ko
+mi_t_chip_jtag.ko
+
+#powerinsight
+powerinsight.ko
+xr_powerinsight.ko
+xr_powerinsight_gpu_freq_stats.ko

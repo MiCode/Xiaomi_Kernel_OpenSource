@@ -1,0 +1,433 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Display subsystem overlay dts for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ */
+#include "../../../panel/fake_dsi_panel.dtsi"
+#include "../../../panel/fake_dsi_panel_second.dtsi"
+#include "../../../panel/dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd.dtsi"
+#include "../../../panel/dsi_panel_o81a_36_02_0a_dualdsi_dsc_lcd_video.dtsi"
+#include "../../../panel/dsi_panel_k81_42_02_0a_video.dtsi"
+#include "../../../panel/dsi_panel_q18_41_02_0a_dsc_cmd_primary.dtsi"
+#include <dt-bindings/xring/platform-specific/pmic/pmic_regulator_def.h>
+
+&dsi_panel_q18_41_02_0a_dsc_cmd_pri {
+	status = "okay";
+
+	// 184: pmic reset, 160: dvdd, 187: reset
+	pinctrl-names = "work", "sleep";
+	pinctrl-0 = <&gpio_066_default &gpio_184_default &gpio_160_default &gpio_187_default>;
+	pinctrl-1 = <&gpio_066_sleep &gpio_184_sleep &gpio_160_sleep &gpio_187_sleep>;
+
+	/* used in kernel
+	 * dsi-panel-power-seq: the sequence of the power on IO property name
+	 * dsi-panel-power-type: the power supply type
+	 * dsi-panel-power-on-state: the power on state sequeue pair <level delay>
+	 * level:   0-pull down  1-pull up
+	 * delay:   the delay(ms) after IO operation
+	 */
+	dsi-panel-pmic-reset-gpio = <&dw_gpio7 9 0>; // 184
+	dsi-panel-vddio-supply = <&mldo7>;
+	dsi-panel-dvdd-en-gpio = <&dw_gpio5 19 0>; // 160
+	dsi-panel-vci-en-supply = <&hldo3>;
+	dsi-panel-power-seq =
+				"dsi-panel-pmic-reset",
+				"dsi-panel-vddio",
+				"dsi-panel-dvdd-en",
+				"dsi-panel-vci-en";
+	dsi-panel-power-type = "GPIO", "LDO", "GPIO", "LDO";
+	dsi-panel-power-on-state = <1 1>, <1 1>, <1 1>, <1 10>;
+	dsi-panel-power-off-state = <0 1>, <0 1>, <0 1>, <0 1>;
+
+	dsi-panel-reset-gpio = <&dw_gpio7 12 0>;  // 187
+	dsi-panel-reset-state = <1 10>, <0 2>, <1 10>;
+
+	/* used in uefi
+	 * Sequence Pattern: io_type io_id seq_num level_0 delay_0 [level_1 delay_1 ...]
+	 * io_type: 0-INVALID 1-GPIO 2-LDO
+	 * seq_num: number of sequeue pair{level delay}
+	 * level:   0-pull down  1-pull up
+	 * delay:   the delay(ms) after IO operation
+	 */
+	dsi-panel-power-on-seq =
+					<1 184 1 1 2>,                       /* pmic reset */
+					<2 MPMIC_MLDO7 1 1 2>,               /* vddio */
+					<1 160 1 1 2>,                       /* dvdd_en */
+					<2 MPMIC_HLDO3 1 1 10>;              /* vci */
+
+	dsi-panel-reset-on-seq = <1 187 3 1 10 0 2 1 10>;    /* reset */
+
+	dsi-panel-power-off-seq =
+					<2 MPMIC_HLDO3 1 0 2>,               /* vci */
+					<1 160 1 0 2>,                       /* dvdd_en 160 */
+					<2 MPMIC_MLDO7 1 0 2>,               /* vddio */
+					<1 184 1 0 2>;                       /* pmic reset */
+
+	dsi-panel-reset-off-seq = <1 187 1 0 2>;             /* reset  187 */
+
+	dsi-panel-port-mask = /bits/ 8 <0x01>; // DSI-0 0b01
+	dsi-panel-idle-policy = <0x0>;
+	dsi-panel-aod-enable;
+	partial-update-enabled;
+	dsi-panel-disable-te-func-switch;
+};
+
+&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd {
+	status = "okay";
+	pinctrl-names = "work", "sleep";
+
+	pinctrl-0 = <&gpio_028_default  &gpio_081_default &gpio_160_default &gpio_183_default &gpio_187_default>;
+	pinctrl-1 = <&gpio_028_sleep  &gpio_081_sleep &gpio_160_sleep &gpio_183_sleep &gpio_187_sleep>;
+
+	/* used in kernel
+	 * dsi-panel-power-seq: the sequence of the power on IO property name
+	 * dsi-panel-power-type: the power supply type
+	 * dsi-panel-power-on-state: the power on state sequeue pair <level delay>
+	 * level:   0-pull down  1-pull up
+	 * delay:   the delay(ms) after IO operation
+	 */
+
+	dsi-panel-vbat-en-gpio = <&dw_gpio7 8 0>; // 183 12V_VIN
+	dsi-panel-vddio-supply = <&mldo7>;
+	dsi-panel-dvdd-en-gpio = <&dw_gpio5 19 0>; // 160
+	dsi-panel-vci-en-supply = <&hldo5>;
+	dsi-panel-power-seq = "dsi-panel-vbat-en",
+				"dsi-panel-vddio",
+				"dsi-panel-dvdd-en",
+				"dsi-panel-vci-en";
+	dsi-panel-power-type =  "GPIO", "LDO", "GPIO", "LDO";
+	dsi-panel-power-on-state = <1 1>, <1 1>, <1 1>, <1 10>;
+	dsi-panel-power-off-state = <0 1>, <0 8>, <0 5>, <0 1>;
+
+	dsi-panel-reset-gpio = <&dw_gpio7 12 0>;  // 187
+	dsi-panel-reset-state = <1 1>, <0 1>, <1 10>;
+
+	/* used in uefi
+	 * Sequence Pattern: io_type io_id seq_num level_0 delay_0 [level_1 delay_1 ...]
+	 * io_type: 0-INVALID 1-GPIO 2-LDO
+	 * seq_num: number of sequeue pair{level delay}
+	 * level:   0-pull down  1-pull up
+	 * delay:   the delay(ms) after IO operation
+	 */
+	dsi-panel-power-on-seq = <1 183 1 1 1>, /* vbat_en */
+				<2 MPMIC_MLDO7 1 1 1>, /* vddio */
+				<1 160 1 1 1>, /* dvdd_en */
+				<2 MPMIC_HLDO5 1 1 10>; /* vci */
+	dsi-panel-reset-on-seq = <1 187 3 1 1 0 1 1 10>; /* reset */
+
+	dsi-panel-power-off-seq = <2 MPMIC_HLDO5 1 0 1>, /* vci */
+				<1 160 1 0 1>, /* dvdd_en */
+				<2 MPMIC_MLDO7 1 0 5>, /* vddio */
+				<1 183 1 0 1>; /* vbat_en */
+	dsi-panel-reset-off-seq = <1 187 1 0 2>; /* reset */
+
+	dsi-panel-port-mask = /bits/ 8 <0x03>; // DSI-0 and DSI-1: 0b0011
+	dsi-panel-idle-policy = <0x0>;
+	//partial-update-enabled;
+	dsi-panel-disable-te-func-switch;
+};
+
+&dsi_panel_o81a_0a_dualdsi_dsc_lcd_video {
+	status = "okay";
+
+	pinctrl-names = "work", "sleep";
+	pinctrl-0 = <&gpio_028_default &gpio_030_default &gpio_081_default &gpio_160_default &gpio_182_default &gpio_183_default>;
+	pinctrl-1 = <&gpio_028_sleep &gpio_030_sleep &gpio_081_sleep &gpio_160_sleep &gpio_182_sleep &gpio_183_sleep>;
+
+	/* used in kernel */
+	dsi-panel-vddio-supply = <&mldo7>;
+	dsi-panel-hw-en-gpio = <&dw_gpio7 7 0>; // 182
+	dsi-panel-en-p-gpio = <&dw_gpio5 19 0>; // 160
+	dsi-panel-en-n-gpio = <&dw_gpio7 8 0>;  // 183
+
+	dsi-panel-power-seq = "dsi-panel-vddio",
+			      "dsi-panel-hw-en",
+			      "dsi-panel-en-p",
+			      "dsi-panel-en-n";
+	dsi-panel-power-type = "LDO", "GPIO", "GPIO", "GPIO";
+	dsi-panel-power-on-state = <1 1>, <1 1>, <1 1>, <1 1>;
+	dsi-panel-power-off-state = <0 1>, <0 1>, <0 1>, <0 1>;
+
+	dsi-panel-reset-gpio = <&dw_gpio0 30 0>; // 30
+	dsi-panel-reset-state = <1 1>, <0 3>, <1 10>;
+
+	/* used in uefi */
+	dsi-panel-power-on-seq =  <2 MPMIC_MLDO7 1 1 2>, /* vddio */
+				  <1 182 1 1 1>, /* i2c hw_en */
+				  <1 160 1 1 1>, /* i2c en_p */
+				  <1 183 1 1 1>; /* i2c en_n */
+
+	dsi-panel-reset-on-seq = <1 30 3 1 1 0 3 1 10>; /* reset */
+
+	dsi-panel-power-off-seq = <1 183 1 0 1>, /* i2c en_n */
+				  <1 160 1 0 1>, /* i2c en_p */
+				  <1 182 1 0 1>, /* i2c hw_en */
+				  <2 MPMIC_MLDO7 1 0 2>; /* vddio */
+
+	dsi-panel-reset-off-seq = <1 30 1 0 2>; /* reset */
+
+	dsi-panel-port-mask = /bits/ 8 <0x3>; // DSI-0 and DSI-1: 0b0011
+	dsi-panel-idle-policy = <0x1c5>;
+
+	dsi-panel-esd-check-enable;
+	dsi-panel-esd-mode = "err_int";
+	dsi-panel-esd-err-irq-0-gpio = <&dw_gpio0 28 0x2004>; // 28
+	/* IRQF_ONESHOT | IRQF_TRIGGER_HIGH */
+	dsi-panel-esd-err-irq-0-flag = <0x2004>;
+	dsi-panel-esd-err-irq-1-gpio = <&dw_gpio2 17 0x2004>; // 81
+	/* IRQF_ONESHOT | IRQF_TRIGGER_HIGH */
+	dsi-panel-esd-err-irq-1-flag = <0x2004>;
+	dsi-panel-status-command = [06 01 00 01 00 00 01 AB];
+	dsi-panel-status-command-state = "dsi_hs_mode";
+	dsi-panel-status-value = <0x0 0x0>;
+	dsi-panel-status-length = <2>;
+};
+
+&dsi_panel_k81_42_02_0a_video {
+	status = "okay";
+
+	pinctrl-names = "work", "sleep";
+	pinctrl-0 = <&gpio_028_default &gpio_030_default &gpio_160_default &gpio_182_default &gpio_183_default>;
+	pinctrl-1 = <&gpio_028_sleep &gpio_030_sleep &gpio_160_sleep &gpio_182_sleep &gpio_183_sleep>;
+
+	/* used in kernel */
+	dsi-panel-vddio-supply = <&mldo7>;
+	dsi-panel-hw-en-gpio = <&dw_gpio7 7 0>; //  182
+	dsi-panel-en-p-gpio = <&dw_gpio5 19 0>; //  160
+	dsi-panel-en-n-gpio = <&dw_gpio7 8 0>;  //  183
+
+	dsi-panel-power-seq = "dsi-panel-vddio",
+			      "dsi-panel-hw-en",
+			      "dsi-panel-en-p",
+			      "dsi-panel-en-n";
+	dsi-panel-power-type = "LDO", "GPIO", "GPIO", "GPIO";
+	dsi-panel-power-on-state = <1 1>,<1 2>, <1 1>, <1 1>;
+	dsi-panel-power-off-state = <0 1>, <0 1>, <0 1>, <0 1>;
+
+	dsi-panel-reset-gpio = <&dw_gpio0 30 0>; // 30
+	dsi-panel-reset-state = <1 1>, <0 3>, <1 10>;
+
+	/* used in uefi */
+	dsi-panel-power-on-seq =  <2 MPMIC_MLDO7 1 1 2>, /* vddio */
+				  <1 182 1 1 2>, /* i2c hw_en */
+				  <1 160 1 1 1>, /* i2c en_p */
+				  <1 183 1 1 1>; /* i2c en_n */
+
+	dsi-panel-reset-on-seq = <1 30 3 1 1 0 3 1 10>; /* reset */
+
+	dsi-panel-power-off-seq = <1 183 1 0 1>, /* i2c en_n */
+				  <1 160 1 0 1>, /* i2c en_p */
+				  <1 182 1 0 1>, /* i2c hw_en */
+				  <2 MPMIC_MLDO7 1 0 2>; /* vddio */
+
+	dsi-panel-reset-off-seq = <1 30 1 0 2>; /* reset */
+
+	dsi-panel-port-mask = /bits/ 8 <0x3>; // DSI-0 and DSI-1: 0b0011
+	dsi-panel-idle-policy = <0x0>;
+};
+
+&fake_dsi_panel {
+	status = "okay";
+	dsi-panel-port-mask = /bits/ 8 <0x01>; // 0001
+	dsi-panel-idle-policy = <0x0>;
+};
+
+&fake_dsi_panel_sec {
+	status = "okay";
+	dsi-panel-port-mask = /bits/ 8 <0x02>; // DSI-1: 0002
+};
+
+&xring_veu_wb {
+	status = "okay";
+};
+
+&pinctrl_configs {
+	/* Only for display O80 */
+	gpio_187_default: gpio_187_default {
+		mux {
+			pins = "PAD_GPIO_187";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_187";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+	gpio_187_sleep: gpio_187_sleep {
+		mux {
+			pins = "PAD_GPIO_187";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_187";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+	gpio_066_default: gpio_066_default {
+		mux {
+			pins = "PAD_GPIO_066";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_066";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+	gpio_066_sleep: gpio_066_sleep {
+		mux {
+			pins = "PAD_GPIO_066";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_066";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+	gpio_184_default: gpio_184_default {
+		mux {
+			pins = "PAD_GPIO_184";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_184";
+			bias-disable;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			output-low;
+		};
+	};
+	gpio_184_sleep: gpio_184_sleep {
+		mux {
+			pins = "PAD_GPIO_184";
+			function = "GPIO";
+		};
+		pinconf {
+			pins = "PAD_GPIO_184";
+			bias-pull-down;
+			input-schmitt-disable;
+			drive-strength = <1>;
+			slew-rate = <0>;
+			input-enable;
+		};
+	};
+};
+
+&xring_obuf {
+	obuf_mem_layout {
+		obuf@0 {
+			index = <0>;
+			mem_size = <3>;
+			mem_ids = <0 1 2>;
+		};
+
+		obuf@1 {
+			index = <1>;
+			mem_size = <3>;
+			mem_ids = <4 5 6>;
+		};
+
+		obuf@2 {
+			index = <2>;
+			mem_size = <2>;
+			mem_ids = <7 8>;
+		};
+	};
+};
+
+&xring_dsi_display {
+	/*
+	 * The `lcd_detect_type` property has three options:
+	 * 0: Detect by lcd_name
+	 * 1: Detect by lcd_gpio_id
+	 * 2: Detect by lcd_build_id
+	 */
+	lcd_detect_type = <1>;
+	lcd_vddio_id = <MPMIC_MLDO7>;
+	lcd_gpio_id = <137>;
+	lcd_name = "dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd", "dsi_panel_o81a_0a_dualdsi_dsc_lcd_video";
+	// low: 0, hight: 1, float: 2
+	lcd_id = <1 2>;
+
+	dsi-panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+			<&dsi_panel_o81a_0a_dualdsi_dsc_lcd_video>,
+			<&dsi_panel_k81_42_02_0a_video>,
+			<&dsi_panel_q18_41_02_0a_dsc_cmd_pri>,
+			<&fake_dsi_panel>;
+};
+
+&dw_i2c10 {
+	nanosic@4c {
+		dsi-panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+			<&fake_dsi_panel>;
+	};
+};
+
+&{/} {
+	thermal_screen: thermal-screen {
+		panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+			<&fake_dsi_panel>;
+	};
+
+	fingerprint_screen: fingerprint-screen {
+		panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+			<&fake_dsi_panel>;
+	};
+
+	charge_screen: charge-screen {
+		panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+			<&fake_dsi_panel>;
+	};
+
+	wifi_screen: wifi-screen {
+		panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+			<&fake_dsi_panel>;
+	};
+};
+
+// TODO: enabled this when tp is okay
+// &dw_spi9 {
+// 	xiaomi_touch@0 {
+// 		dsi-panel = <&dsi_panel_o80_42_02_0a_p3_dualdsi_dsc_cmd>,
+// 			<&fake_dsi_panel>;
+// 	};
+// };
+
+&xring_dp_display {
+	max-link-rate = <3>; //8.1G
+	init-swing-level = <1>;
+	init-preemp-level = <0>;
+	signal-table = <0 2 0 0 64 6>, /* link_rate, swing_lvl, preemp_lvl, pre, main, post */
+			<0 2 1 0 74 22>,
+			<1 1 2 0 70 26>;
+};
+
+// for suspend
+&mldo7 {
+	regulator-state-mem {
+		regulator-on-in-suspend;
+	};
+};
+
+&hldo5 {
+	regulator-state-mem {
+		regulator-on-in-suspend;
+	};
+};

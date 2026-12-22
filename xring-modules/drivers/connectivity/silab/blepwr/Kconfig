@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config BLE_CHIP_POWER
+    tristate "New Ble rfkill interface support"
+    depends on RFKILL
+    help
+        Say Y to get the standard rfkill interface of Bluetooth

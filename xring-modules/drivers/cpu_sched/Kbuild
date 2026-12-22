@@ -1,0 +1,15 @@
+obj-y += amu/
+obj-y += avs/
+obj-y += cpucfg/
+obj-y += pmt/
+obj-y += pmu/
+obj-y += pmu_partid/
+obj-y += ras/
+obj-y += walt/
+obj-y += dvfs_gov/
+obj-y += mpam/
+obj-y += qis/
+obj-y += touch_boost/
+obj-y += gic_routing/
+obj-y += lbmnt/
+obj-y += xiaomi_sched/

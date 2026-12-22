@@ -1,0 +1,10 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "hall_key",
+    srcs = glob(["*.c"]),
+    deps = ["//xring-modules:xring_modules_headers"],
+    module_deps = [
+        "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+    ],
+)

@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+#
+
+config XRING_PERF_ACTUATOR
+	tristate "perf actuator interface"
+	default n
+	help
+	  perf actuator
+
+config XRING_CPU_PG
+	tristate "Support for XRing Cpu PG"
+	depends on XRING_PERF_ACTUATOR
+	default n
+	help
+	  This enables the XRing Cpu PG.
+
+config XRING_SET_SOFT_CPU_PG_ENG
+	tristate "Support for XRing Set Soft Cpu PG ENG"
+	depends on XRING_CPU_PG
+	default n
+	help
+	  This enables the XRing Set Soft Cpu PG ENG.
+
+config XRING_FBT
+	tristate "xr fbt interface"
+	depends on XRING_PERF_ACTUATOR
+	default n
+	help
+	  xr fbt interface

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config DRM_XRING
+	tristate "DRM support for Xring DPU"
+	depends on DRM
+	depends on DRM_KMS_HELPER
+	select DRM_DISPLAY_HELPER
+	select DRM_DISPLAY_DP_HELPER
+	default n
+	help
+	  Choose this option if you have a XRing DPU.
+	  If M is selected the module will be called xring-drm.
+
+config XRING_DRM_O3
+	bool "Support for XRing O3 Platform"
+	help
+	  Hardware init/exit for XRing O3 DRM Driver.
+
+	  Say Y if you want to support XRing O3 Platform.

@@ -1,0 +1,25 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "fsa4480-i2c",
+    srcs = [
+        "fsa4480-i2c.c",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers", # 引用 xring-modules/include/ 下的头文件，定义在 xring-modules/BUILD.bazel 里
+        "//xring-modules:xring_modules_mca_headers",
+    ],
+    module_deps = [
+        "//xring-modules/mca_common/driver/mca:mca_log",
+        "//xring-modules/mca_common/driver/mca:mca_event",
+        "//xring-modules/mca_common/driver/mca:mca_workqueue",
+        "//xring-modules/mca_common/driver/mca:mca_platform_buckchg_class",
+        "//xring-modules/mca_common/driver/mca:mca_protocol_pd_class",
+        "//xring-modules/mca_common/driver/mca:mca_lpd_detect",
+        "//xring-modules/mca_common/driver/mca:external_tcpc",
+    ],
+    includes = [ "." ],
+)

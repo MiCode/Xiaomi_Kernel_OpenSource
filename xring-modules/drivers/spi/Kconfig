@@ -1,0 +1,20 @@
+menu "XRING SPI Driver"
+
+config XRING_SPI
+	tristate "Support xring spi driver"
+	help
+	  Say yes here to support kerner xring spi driver
+
+config SPI_DW_APB
+      bool "Support Synopsys DW_APB_SSI SPI Controller"
+      depends on XRING_SPI
+	help
+	  Say yes if you want to support dw_apb_ssi controller.
+
+config SPI_DWC_SSI
+      bool "Support Synopsys DWC_SSI SPI Controller"
+      depends on XRING_SPI
+	help
+	  Say yes if you want to support dwc_ssi controller.
+
+endmenu

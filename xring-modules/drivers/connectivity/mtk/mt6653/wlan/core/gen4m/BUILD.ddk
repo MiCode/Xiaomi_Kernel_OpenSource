@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: BSD-2-Clause
+load(":module_definition.bzl","gen4m_modules")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+filegroup(
+    name = "srcs_xring",
+    srcs = glob(
+        [
+            "os/linux/plat/f3/*.c",
+            "os/linux/plat/fpga/*.c",
+            "os/linux/plat/xring/*.c",
+            "os/linux/plat/xring/*.h",
+        ],
+        allow_empty = True,
+    )
+)
+
+filegroup(
+    name = "srcs_nan",
+    srcs = glob(
+        ["nan/**/*.c", "wpa_supp/**/*.c", "os/**/*nan*.c"],
+    )
+)
+filegroup(
+    name = "gen4m_headers",
+    srcs = glob(
+        [
+            "include/*.h",
+            #workaround: use DDK unsafe header by:
+            #tools/bazel run //xring/o3_udp:dist_eng \
+            #   --allow_ddk_unsafe_headers \
+            #   --//build/kernel/kleaf:user_ddk_unsafe_headers=//common:common_kernel_sources
+            #"include/k618_ddk/wireless/*.h",
+            "include/chips/*.h",
+            "include/chips/coda/*.h",
+            "include/chips/coda/mt6653/*.h",
+            "include/chips/connfem/*.h",
+            "include/dvt/*.h",
+            "include/mgmt/*.h",
+            "include/nan/*.h",
+            "include/nic/*.h",
+            "include/wpa_supp/*.h",
+            "include/wpa_supp/src/ap/*.h",
+            "include/wpa_supp/src/common/*.h",
+            "include/wpa_supp/src/crypto/*.h",
+            "include/wpa_supp/src/eapol_auth/*.h",
+            "include/wpa_supp/src/eapol_supp/*.h",
+            "include/wpa_supp/src/rsn_supp/*.h",
+            "include/wpa_supp/src/utils/*.h",
+            "include/wpa_supp/wpa_supplicant/*.h",
+            "os/*.h",
+            "os/linux/hif/axi/include/*.h",
+            "os/linux/hif/common/include/*.h",
+            "os/linux/hif/pcie/include/*.h",
+            "os/linux/include/*.h",
+            "os/linux/plat/xring/*.h",
+            "prealloc/include/*.h",
+            "reset/include/*.h",
+            "wlan_service/glue/hal/include/*.h",
+            "wlan_service/glue/osal/include/*.h",
+            "wlan_service/include/*.h",
+            "wlan_service/service/include/*.h",
+        ],
+    )
+)
+platforms = [
+    "eap_6653",
+]
+
+gen4m_modules(platforms)

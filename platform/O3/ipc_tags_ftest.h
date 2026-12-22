@@ -1,0 +1,30 @@
+
+/*
+ * Copyright (C) 2023 XiaoMi, Inc.
+ *
+ */
+
+#ifndef __IPC_TAGS_FTEST_H__
+#define __IPC_TAGS_FTEST_H__
+
+enum FTEST_IPC_CMD {
+    FTEST_IPC_RT_LOG = 0,
+    FTEST_IPC_NORT_LOG,
+    FTEST_IPC_LIST_RST,
+    FTEST_IPC_CASE_RST,
+    FTEST_IPC_WFI_RST,
+    FTEST_IPC_ATE_INIT_STA,
+    FTEST_IPC_CMD_MAX
+};
+
+enum FTEST_IPC_TAG {
+    FTEST_IPC_BM_TAG = 100,
+    FTEST_IPC_ATE_TAG,
+    FTEST_IPC_SLT_TAG,
+    FTEST_IPC_ATE_CMD_TAG,
+    FTEST_IPC_ISP_CMD_TAG,
+    FTEST_IPC_ISP_WFI_TAG,
+    FTEST_IPC_MAX_TAG
+};
+
+#endif

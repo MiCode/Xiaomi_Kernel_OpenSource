@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: GPL-2.0
+
+menuconfig XRING_USB
+	tristate "XRing USB Driver Support"
+	depends on OF
+	help
+	  USB Driver for XRing Platform.
+	  This driver act as a glue driver for dwc3.
+
+	  To compile this driver as a builtin driver, choose Y here.
+	  To compile this driver as a module, choose M here.
+
+if XRING_USB
+config XRING_USB_RESET
+	tristate "XRing USB Reset Driver Support"
+	depends on OF
+	help
+	  Build the driver for XRing USB Reset.
+	  This driver offer reset controller for XRing USB Module.
+
+	  To compile this driver as a builtin driver, choose Y here.
+	  To compile this driver as a module, choose M here.
+
+config XRING_USB_REPEATER
+	tristate "XRing USB Repeater Driver Suppor"
+	depends on OF
+	depends on I2C
+	help
+	  Build the driver for USB 2.0 Repeater.
+	  This driver do hardware config of Repeater.
+
+	  To compile this driver as a builtin driver, choose Y here.
+	  To compile this driver as a module, choose M here.
+
+config XRING_USB_PHY
+	tristate "XRing USB Phy Driver Support"
+	depends on OF
+	help
+	  Build the driver for XRing USB Phy.
+	  This driver do hardware config of USB Phy,
+	  and also act as hook of dwc3 driver.
+
+	  To compile this driver as a builtin driver, choose Y here.
+	  To compile this driver as a module, choose M here.
+
+config XRING_USB_O1
+	bool "Support for XRing O1 Platform"
+	help
+	  Hardware init/exit for XRing O1 USB Driver.
+	  This driver offer hardware poweron, poweroff and
+	  initialization config for XRing O1 USB.
+
+	  Say Y if you want to support XRing Platform.
+
+config XRING_USB_O3
+	bool "Support for XRing O3 Platform"
+	help
+	  Hardware init/exit for XRing O3 USB Driver.
+	  This driver offer hardware poweron, poweroff and
+	  initialization config for XRing O3 USB.
+
+	  Say Y if you want to support XRing Platform.
+
+config XRING_USB_SUBSYS
+	bool "Support for XRing O3 Platform"
+	help
+	  This config controls the enable/disable of voting mechanism
+	  for common configurations of the USB and DP modules.
+
+	  Say Y if you want to support XRing Platform.
+
+config XRING_USB_SMMU
+	bool "Support for XRing O3 Platform"
+	help
+	  This config controls the enable/disable of smmu config for dwc3.
+
+	  Say Y if you want to support XRing Platform.
+
+config XRING_USB_DEBUG
+	bool "XRing USB debug"
+	depends on DEBUG_FS=y
+	help
+	  Debugfs for XRing USB Driver.
+	  This driver offer state switch, test cases and
+	  other dfx function for XRing USB.
+
+	  Say Y if you want to support XRing USB debug.
+
+config XRING_USB_RESET_DMD
+	bool "USB Hub & Mass Storage reset DMD reporting"
+	depends on XRING_DMD_ERRNO_CDC
+	depends on KPROBES
+	help
+	  Enable DMD fault reporting when USB Hub or Mass Storage devices
+	  trigger usb_reset_device(). Uses kretprobe to intercept reset
+	  calls and filters by device type whitelist (Hub: bDeviceClass
+	  0x09, Mass Storage: bInterfaceClass 0x08).
+
+	  Hub and Mass Storage drivers do not call usb_reset_device()
+	  during probe, so all resets are guaranteed to be error recovery.
+
+	  Say Y if you want USB Hub/Storage reset events reported via DMD.
+
+endif
+
+config XRING_USB_DWC3
+	tristate "DesignWare USB3 DRD Core Support"
+	depends on (USB || USB_GADGET) && HAS_DMA
+	depends on (EXTCON || EXTCON=n)
+	select XRING_USB_XHCI_PLATFORM if USB_XHCI_HCD
+	select USB_ROLE_SWITCH if USB_DWC3_DUAL_ROLE
+	help
+	  Say Y or M here if your system has a Dual Role SuperSpeed
+	  USB controller based on the DesignWare USB3 IP Core.
+
+	  If you choose to build this driver as a dynamically linked
+	  module, the module will be called dwc3.ko.
+
+config XRING_USB_XHCI_HCD
+	tristate "xHCI HCD (USB 3.0) support"
+	depends on HAS_DMA && HAS_IOMEM
+	help
+	  The eXtensible Host Controller Interface (xHCI) is standard for USB 3.0
+	  "SuperSpeed" host controller hardware.
+
+	  To compile this driver as a module, choose M here: the
+	  module will be called xhci-hcd.
+
+config XRING_USB_ADSP_USE_CMA
+	bool "Support for XRing O3 Platform"
+	depends on GCMA=y
+	help
+	  This config controls usb adsp usb cma or not.
+
+	  Say Y if you want to support XRing Platform.

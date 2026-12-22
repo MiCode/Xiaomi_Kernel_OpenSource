@@ -1,0 +1,36 @@
+/*
+ * Copyright (C) 2024 XiaoMi, Inc.
+ */
+#ifndef __GPU_LP_DEFINE_H__
+#define __GPU_LP_DEFINE_H__
+
+enum GPU_LP_DEV_ID {
+	GPU_LP_DEV_TOP_ID = 0,
+	GPU_LP_DEV_CORE_ID,
+	GPU_LP_DEV_ID_MAX
+};
+
+#define GPU_SLT_SYNC_POWER		0
+#define GPU_SLT_SYNC_GET_PROF		1
+#define GPU_SLT_SYNC_GET_MAX_PROF	2
+#define GPU_SLT_SYNC_GET_FREQ		3
+#define GPU_SLT_SYNC_GET_VOLT		4
+#define GPU_SLT_SYNC_SET_PROF		5
+#define GPU_SLT_SYNC_SET_FREQ		6
+#define GPU_SLT_SYNC_SET_VOLT		7
+#define GPU_SLT_SYNC_SET_VOLT_BIAS	8
+#define GPU_SLT_SET_VDCS_EN		9
+#define GPU_SLT_SET_VDCS_PI_VD_CODE	10
+#define GPU_SLT_GET_VDCS_VD_DROP	11
+#define GPU_SLT_SYNC_MAX		12
+
+#define GPU_POWER_ON			1
+#define GPU_POWER_OFF			0
+
+#define GPU_LOGIC_VOLT			0
+#define GPU_MEM_VOLT			1
+
+#define XCTRLCPU_ATE_SYNC_RD		0
+#define XCTRLCPU_ATE_SYNC_MAX		1
+
+#endif

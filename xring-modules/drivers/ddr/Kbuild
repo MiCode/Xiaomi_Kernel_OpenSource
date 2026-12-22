@@ -1,0 +1,22 @@
+obj-$(CONFIG_XRING_DDR_DRIVER) += xr_ddr.o
+xr_ddr-$(CONFIG_XRING_DDR_DRIVER):= ddr_main.o
+
+xr_ddr-$(CONFIG_XRING_DDR_INFO) += ddr_info/ddr_info.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/smc_id \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/tsens \
+	-I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific/tsens \
+	-I$(KERNEL_SRC)/drivers/devfreq \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/ddr \
+	-I$(KERNEL_SRC)
+
+ifeq ($(CONFIG_XRING_DDR_V2), m)
+	xr_ddr-$(CONFIG_XRING_DDR_VOTE_DEV) += ddr_vote_dev/v2/ddr_vote_dev.o
+	xr_ddr-$(CONFIG_XRING_DDR_DEVFREQ) += ddr_devfreq/v2/ddr_devfreq.o ddr_devfreq/v2/ddr_pub_res_ops.o
+	xr_ddr-$(CONFIG_XRING_DDR_FLUX) += ddr_flux/v2/ddr_flux.o
+	xr_ddr-$(CONFIG_XRING_XCTRL_DDR_SYNC) += xctrl_ddr_sync/xctrl_ddr_sync.o
+
+	ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/ddr/include/xring_o3
+	ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/clk/include/xring_o3
+endif

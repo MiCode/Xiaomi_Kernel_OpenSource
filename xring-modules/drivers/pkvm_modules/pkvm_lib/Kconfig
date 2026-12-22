@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config XRING_PKVM_LIB
+	tristate "pKVM lib support for EL2 vendor module"
+	depends on KVM && ARM64
+	help
+	  Enable pkvm_lib in pKVM(EL2).
+	  Unified management of common logic for PKVM vendor modules, including but not limited to shared memory mapping.

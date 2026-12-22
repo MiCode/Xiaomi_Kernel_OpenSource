@@ -1,0 +1,34 @@
+load("@kleaf//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_bootup_track_stage1",
+    srcs = [
+        "bootup_track_stage1.c",
+    ],
+    includes = ["."],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+    ],
+)
+
+xring_ddk_module(
+    name = "xr_bootup_track_stage2",
+    srcs = [
+        "bootup_track_stage2.c",
+    ],
+    includes = ["."],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/miev:miev",
+    ],
+)

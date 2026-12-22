@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0-only
+# Copyright (C) 2022-2024 XiaoMi, Inc.
+
+ccflags-y += -I$(KERNEL_SRC)/kernel/sched
+
+# OS-CPU scheduler
+ccflags-$(CONFIG_OS_CPU_SCHED_VIP) += -I$(srctree)/$(src)/../xiaomi_sched/common
+ccflags-$(CONFIG_OS_CPU_SCHED_VIP) += -I$(srctree)/$(src)/../xiaomi_sched/common/vip_sched
+ccflags-$(CONFIG_OS_CPU_SCHED_VIP) += -I$(srctree)/$(src)/../../include
+ccflags-$(CONFIG_OS_CPU_PLAT_COMMON) += -I$(srctree)/$(src)/../xiaomi_sched/common/plat_common
+ccflags-$(CONFIG_OS_CPU_PLAT_COMMON) += -I$(srctree)/$(src)/../../include
+
+# WALT based scheduler
+obj-$(CONFIG_XRING_SCHED_WALT) += sched-walt.o
+sched-walt-objs := walt.o boost.o sched_avg.o walt_halt.o core_ctl.o trace.o input-boost.o sysctl.o walt_lb.o walt_rt.o walt_cfs.o walt_tp.o xr_walt.o xr_debug.o prior_affinity_config.o cpufreq.o global_boost.o ed_task.o top_task.o walt_rsv.o
+sched-walt-$(CONFIG_XRING_SCHED_VIP) += vip_sched.o
+sched-walt-$(CONFIG_XRING_WALT_AMU) += walt_amu.o
+sched-walt-$(CONFIG_XRING_RT_TRACKER) += rt_tracker/rt_tracker.o rt_tracker/rt_tracker_ops.o rt_tracker/rt_tracker_info.o
+sched-walt-$(CONFIG_XRING_CPUINFO_TRIM) += cpuinfo.o
+
+# SAGT
+obj-$(CONFIG_XRING_SCHED_WALT) += sched-penalty.o
+sched-penalty-$(CONFIG_XRING_SCHED_WALT) := penalty.o

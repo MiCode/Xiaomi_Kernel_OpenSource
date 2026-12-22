@@ -1,0 +1,17 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "oops_demo",
+    srcs = [
+        "oops_demo.c",
+    ],
+    kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+    name = "rcu_demo",
+    srcs = [
+        "rcu_demo.c",
+    ],
+    kconfig = "Kconfig",
+)

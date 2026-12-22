@@ -1,0 +1,22 @@
+load("//build/bazel_mgk_rules:mgk_ko.bzl", "define_mgk_ko")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+define_mgk_ko(
+    name = "thinmd_exception",
+    srcs = glob([
+        "*.c",
+		"*.h",
+		"Makefile",
+		"Kbuild",
+		"**/*.c",
+		"**/*.h",
+		"**/Makefile",
+		"**/Kbuild",
+    ]),
+)
+

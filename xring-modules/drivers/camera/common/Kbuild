@@ -1,0 +1,15 @@
+ccflags-y += \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/common/include \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/common \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/camera/xredr/include \
+	-I$(KERNEL_SRC)/../xring-modules/include \
+	-DDEBUG
+
+subdir-ccflags-y += $(ccflags-y)
+
+XRISPCOM := xrisp_com
+obj-$(CONFIG_XRING_ISP_COM) += $(XRISPCOM).o
+$(XRISPCOM)-objs := xrisp_com_top.o
+$(XRISPCOM)-objs += cam_log/xrisp_log.o
+$(XRISPCOM)-$(CONFIG_XRING_ISP_IO_MANAGER)   += io_mgr/xrisp_io_mgr.o
+$(XRISPCOM)-$(CONFIG_XRING_ISP_SENSOR_GROUP) += sensor_group/xrisp_sensorgroup.o

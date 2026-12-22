@@ -1,0 +1,3 @@
+config XRING_KDUMP_TEST
+        tristate "Support for XRing kdump test"
+        default n

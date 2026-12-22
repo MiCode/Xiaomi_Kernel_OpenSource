@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ */
+#include <dt-bindings/xring/xr-bits.h>
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/xring/xr-o3-clock.h>
+
+// for rgmii config
+&ethernet0 {
+    status = "disabled";
+    phy-mode = "rgmii-rxid";
+    /* RGMII Max speed */
+    max-speed = <1000>;
+
+    /* MDC Clock Config */
+    snps,clk-csr = <0>;
+
+    reset = <0x0020 BIT(1) ACTIVE_LOW>,
+            <0x0020 BIT(3) ACTIVE_LOW>,
+            <0x0020 BIT(4) ACTIVE_LOW>,
+            <0x0020 BIT(5) ACTIVE_LOW>,
+            <0x0020 BIT(10) ACTIVE_LOW>;
+    reset-names = "rst_tbu", "rst_eth", "rst_sctrl", "rst_xgmac", "rst_fpga";
+
+    // has-pps;
+
+    snps,mtl-rx-config = <&mtl_rx_setup>;
+    snps,mtl-tx-config = <&mtl_tx_setup>;
+
+    fixed-link {
+        speed = <1000>;
+        full-duplex;
+        pause;
+    };
+
+    /* DMA RX Queues Config */
+    mtl_rx_setup: rx-queues-config {
+        snps,rx-queues-to-use = <8>;
+        snps,rx-sched-sp; // Strict priority scheduler must not selected DCB
+
+        queue0 {
+            snps,dcb-algorithm;
+            snps,priority = <0x1>;
+            snps,map-to-dma-channel = <0>;
+        };
+
+        queue1 {
+            snps,dcb-algorithm;
+            snps,priority = <0x2>;
+            snps,map-to-dma-channel = <1>;
+        };
+
+        queue2 {
+            snps,dcb-algorithm;
+            snps,priority = <0x4>;
+            snps,map-to-dma-channel = <2>;
+        };
+
+        queue3 {
+            snps,dcb-algorithm;
+            snps,priority = <0x8>;
+            snps,map-to-dma-channel = <3>;
+        };
+
+        queue4 {
+            snps,dcb-algorithm;
+            snps,priority = <0x10>;
+            snps,map-to-dma-channel = <4>;
+        };
+
+        queue5 {
+            snps,route-ptp;
+            snps,priority = <0x20>;
+            snps,map-to-dma-channel = <5>;
+        };
+
+        queue6 {
+            snps,avb-algorithm;
+            snps,route-avcp;
+            snps,map-to-dma-channel = <6>;
+        };
+
+        queue7 {
+            snps,avb-algorithm;
+            snps,priority = <0x80>;
+            snps,map-to-dma-channel = <7>;
+        };
+    };
+
+    /* DMA TX Queues Config */
+    mtl_tx_setup: tx-queues-config {
+        snps,tx-queues-to-use = <8>;
+        snps,tx-sched-sp; // Strict priority scheduler must not selected DCB
+
+        queue0 {
+            snps,dcb-algorithm;
+            snps,priority = <0>;
+        };
+
+        queue1 {
+            snps,dcb-algorithm;
+            snps,priority = <1>;
+        };
+
+        queue2 {
+            snps,dcb-algorithm;
+            snps,priority = <2>;
+        };
+
+        queue3 {
+            snps,dcb-algorithm;
+            snps,priority = <3>;
+        };
+
+        queue4 {
+            snps,dcb-algorithm;
+            snps,priority = <4>;
+        };
+
+        queue5 {
+            snps,tbs;
+            snps,dcb-algorithm;
+        };
+
+        queue6 {
+            snps,avb-algorithm;
+            snps,send_slope = <0x333>;
+            snps,idle_slope = <0xCCC>;
+            snps,high_credit = <0x4C1998>;
+            snps,low_credit = <0x983333>;
+        };
+
+        queue7 {
+            snps,avb-algorithm;
+            snps,send_slope = <0xB33>;
+            snps,idle_slope = <0x4CC>;
+            snps,high_credit = <0x391333>;
+            snps,low_credit = <0x852CCC>;
+        };
+    };
+};
+
+&ethernet0_xpcs {
+    status = "disabled";
+};

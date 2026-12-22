@@ -1,0 +1,3 @@
+obj-y += common/
+obj-y += gpu_freq_stats/
+obj-y += gpu_stats/

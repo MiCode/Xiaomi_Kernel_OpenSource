@@ -1,0 +1,45 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+    name = "powerinsight_common_hdrs",
+    hdrs = [
+        "powerinsight_gpu.h",
+        "powerinsight_plat.h",
+        "powerinsight_ioctl.h",
+        "powerinsight_gpu_stats.h",
+        "utils/powerinsight_utils.h",
+        "utils/powerinsight_hashtable.h",
+    ],
+    includes = [
+        ".",
+        "utils",
+    ],
+)
+
+xring_ddk_module(
+    name = "xr_powerinsight",
+    out = "xr_powerinsight.ko",
+    srcs = [
+        "powerinsight.c",
+        "powerinsight_gpu.h",
+        "powerinsight_gpu_stats.c",
+        "powerinsight_gpu_stats.h",
+        "powerinsight_ioctl.h",
+        "powerinsight_plat.h",
+        "utils/powerinsight_utils.c",
+        "utils/powerinsight_utils.h",
+        "utils/powerinsight_hashtable.c",
+        "utils/powerinsight_hashtable.h",
+    ],
+    copts = [
+        "-I$(KERNEL_SRC)/drivers/powerinsight/common",
+        "-I$(KERNEL_SRC)/drivers/powerinsight/common/utils",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    kconfig = "Kconfig",
+)

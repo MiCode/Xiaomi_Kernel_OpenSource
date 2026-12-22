@@ -1,0 +1,718 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * Smmu subsystem specification for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+&soc_bus {
+    media1_smmu: media1_smmu@D1800000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xD1800000 0x00 0x100000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0xD9 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0xDB IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0xDD IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+
+        media1_smmu_tcu: media1_smmu_tcu@D1900000 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xD1900000 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        vdec_smmu_tbu: vdec_smmu_tbu@D1C08000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD1C08000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        veu_smmu_tbu: veu_smmu_tbu@D11030A8 {
+                compatible = "xring,smmu_tbu";
+                reg = <0x00 0xD11030A8 0x00 0x1C>;
+                reg-name = "base";
+                status = "okay";
+        };
+        vdec_smmu_tbu_bypass:vdec_smmu_tbu_bypass@D1C0A004 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD1C0A004 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        veu_smmu_tbu_bypass: veu_smmu_tbu_bypass@D11030A0 {
+                compatible = "xring,smmu_tbu_bypass";
+                reg = <0x00 0xD11030A0 0x00 0x8>;
+                reg-name = "base";
+                status = "okay";
+        };
+    };
+
+    dpu_smmu: dpu_smmu@D0200000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xD0200000 0x00 0x40000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0x1D3 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x1D4 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x1D5 IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+
+        dpu_smmu_tcu: dpu_smmu_tcu@D0000200 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xD0000200 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        //p1h0 tbu0、tbu1
+        dpu_smmu_tbu0: dpu_smmu_tbu0@D04030A8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD04030A8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        dpu_smmu_tbu1: dpu_smmu_tbu1@D04030F8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD04030F8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        //p2 tbu2、tbu3
+        dpu_smmu_tbu2: dpu_smmu_tbu2@D06030A8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD06030A8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        dpu_smmu_tbu3: dpu_smmu_tbu3@D06030F8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD06030F8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+
+        //p1h1 tbu4、tbu5
+        dpu_smmu_tbu4: dpu_smmu_tbu4@D0C030A8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD0C030A8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        dpu_smmu_tbu5: dpu_smmu_tbu5@D0C030F8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD0C030F8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+
+        //p0 tbu6
+        dpu_smmu_tbu6: dpu_smmu_tbu6@D00830A8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD00830A8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        dpu_smmu_tbu0_bypass: dpu_smmu_tbu0_bypass@D04030A0 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD04030A0 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        dpu_smmu_tbu1_bypass: dpu_smmu_tbu1_bypass@D04030F0 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD04030F0 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        dpu_smmu_tbu2_bypass: dpu_smmu_tbu2_bypass@D06030A0 {
+                compatible = "xring,smmu_tbu_bypass";
+                reg = <0x00 0xD06030A0 0x00 0x8>;
+                reg-name = "base";
+                status = "okay";
+            };
+        dpu_smmu_tbu3_bypass: dpu_smmu_tbu3_bypass@D06030F0 {
+                compatible = "xring,smmu_tbu_bypass";
+                reg = <0x00 0xD06030F0 0x00 0x8>;
+                reg-name = "base";
+                status = "okay";
+        };
+        dpu_smmu_tbu4_bypass: dpu_smmu_tbu4_bypass@D0C030A0 {
+                compatible = "xring,smmu_tbu_bypass";
+                reg = <0x00 0xD0C030A0 0x00 0x8>;
+                reg-name = "base";
+                status = "okay";
+        };
+        dpu_smmu_tbu5_bypass: dpu_smmu_tbu5_bypass@D0C030F0 {
+                compatible = "xring,smmu_tbu_bypass";
+                reg = <0x00 0xD0C030F0 0x00 0x8>;
+                reg-name = "base";
+                status = "okay";
+        };
+        dpu_smmu_tbu6_bypass: dpu_smmu_tbu6_bypass@D00830A0 {
+                compatible = "xring,smmu_tbu_bypass";
+                reg = <0x00 0xD00830A0 0x00 0x8>;
+                reg-name = "base";
+                status = "okay";
+        };
+    };
+
+    hss2_smmu: hss2_smmu@C8C00000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xC8C00000 0x00 0x200000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0x24F IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x251 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x253 IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+
+        hss2_smmu_tcu: hss2_smmu_tcu@C8F18000 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xC8F18000 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu0: hss2_smmu_tbu0@C8F19000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xC8F19000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu1: hss2_smmu_tbu1@C8F1901C {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xC8F1901C 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu2: hss2_smmu_tbu2@C8F19038 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xC8F19038 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu3: hss2_smmu_tbu3@C8F19054 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xC8F19054 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu4: hss2_smmu_tbu4@C8F19070 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xC8F19070 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        //hss2_smmu_tbu_pcie4
+        hss2_smmu_tbu5: hss2_smmu_tbu5@CA91C014 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xCA91C014 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        // hss2_smmu_tbu_eth
+        hss2_smmu_tbu6: hss2_smmu_tbu6@CA91D014 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xCA91D014 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu0_bypass:hss2_smmu_tbu0_bypass@C8F1B000 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xC8F1B000 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu1_bypass:hss2_smmu_tbu1_bypass@C8F1B008 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xC8F1B008 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu2_bypass:hss2_smmu_tbu2_bypass@C8F1B010 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xC8F1B010 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu3_bypass:hss2_smmu_tbu3_bypass@C8F1B018 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xC8F1B018 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu4_bypass:hss2_smmu_tbu4_bypass@C8F1B020 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xC8F1B020 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu5_bypass:hss2_smmu_tbu5_bypass@CA91E004 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xCA91E004 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        hss2_smmu_tbu6_bypass:hss2_smmu_tbu6_bypass@CA91F004 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xCA91F004 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+    };
+
+    gpu_smmu: gpu_smmu@EB000000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xEB000000 0x00 0x200000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0x2BA IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x309 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x30B IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+
+        gpu_smmu_tcu: gpu_smmu_tcu@EB200000 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xEB200000 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu0: gpu_smmu_tbu0@EB201000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xEB201000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu1: gpu_smmu_tbu1@EB20101C {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xEB20101C 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu2: gpu_smmu_tbu2@EB201038 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xEB201038 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu3: gpu_smmu_tbu3@EB201054 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xEB201054 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu0_bypass:gpu_smmu_tbu0_bypass@EB203000 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xEB203000 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu1_bypass:gpu_smmu_tbu1_bypass@EB203008 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xEB203008 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu2_bypass:gpu_smmu_tbu2_bypass@EB203010 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xEB203010 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_tbu3_bypass:gpu_smmu_tbu3_bypass@EB203018 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xEB203018 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        gpu_smmu_peri_crg:gpu_smmu_peri_crg@DE850000 {
+            compatible = "xring,smmu_peri_crg";
+            reg = <0x00 0xDE850000 0x00 0x4000>;
+            reg-name = "base";
+            status = "okay";
+        };
+    };
+
+    peri_smmu: peri_smmu@DF000000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xDF000000 0x00 0x200000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0x304 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x306 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x308 IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+        peri_smmu_tcu: peri_smmu_tcu@DF200000 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xDF200000 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        peri_smmu_tbu0: peri_smmu_tbu0@DF201000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xDF201000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        peri_smmu_tbu1: peri_smmu_tbu1@DF20101C {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xDF20101C 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        peri_smmu_tbu2: peri_smmu_tbu2@DF201038 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xDF201038 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+            adb400-flag;
+        };
+
+        peri_smmu_tbu0_bypass:peri_smmu_tbu0_bypass@DF203000 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xDF203000 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        peri_smmu_tbu1_bypass:peri_smmu_tbu1_bypass@DF203008 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xDF203008 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        peri_smmu_tbu2_bypass:peri_smmu_tbu2_bypass@DF203010 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xDF203010 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+
+        peri_smmu_tbu2_adb400: peri_smmu_tbu2_adb400@DF201200 {
+            compatible = "xring,smmu_tbu_adb400";
+            reg = <0x00 0xDF201200 0x00 0x18>;
+            reg-name = "base";
+            status = "okay";
+        };
+    };
+
+    media2_smmu: media2_smmu@D5600000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xD5600000 0x00 0x180000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0x126 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x128 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x12A IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+
+        media2_smmu_tcu: media2_smmu_tcu@D5780000 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xD5780000 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tburt: isp_smmu_tburt@D5781000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD5781000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tbunm0: isp_smmu_tbunm0@D578101C {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD578101C 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tbunm1: isp_smmu_tbunm1@D5781038 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD5781038 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tbull: isp_smmu_tbull@D5781054 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD5781054 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        venc_smmu_tbu: venc_smmu_tbu@D540C000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD540C000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tburt_bypass:isp_smmu_tburt_bypass@D5783000 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD5783000 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tbunm0_bypass:isp_smmu_tbunm0_bypass@D5783008 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD5783008 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tbunm1_bypass:isp_smmu_tbunm1_bypass@D5783010 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD5783010 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        isp_smmu_tbull_bypass:isp_smmu_tbull_bypass@D5783018 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD5783018 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        venc_smmu_tbu_bypass:venc_smmu_tbu_bypass@D540E004 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD540E004 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+    };
+
+    npu_smmu: npu_smmu@D6800000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xD6800000 0x00 0x100000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0xCB IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0xCD IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0xCF IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+
+        npu_smmu_tcu: npu_smmu_tcu@D6A00000 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xD6A00000 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu4: npu_smmu_tbu4@D6A01070 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A01070 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu5: npu_smmu_tbu5@D6A0108C {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A0108C 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+
+        npu_smmu_tbu6: npu_smmu_tbu6@D6A010A8 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A010A8 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu7: npu_smmu_tbu7@D6A010C4 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A010C4 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu4_bypass:npu_smmu_tbu4_bypass@D6A03020 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03020 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu5_bypass:npu_smmu_tbu5_bypass@D6A03028 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03028 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu6_bypass:npu_smmu_tbu6_bypass@D6A03030 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03030 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_smmu_tbu7_bypass:npu_smmu_tbu7_bypass@D6A03038 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03038 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+    };
+
+    npu_bell_smmu: npu_bell_smmu@D6900000 {
+        compatible = "arm,smmu-v3";
+        reg = <0x00 0xD6900000 0x00 0x100000>;
+        #size-cells = <2>;
+        #address-cells = <2>;
+        clock-names = "core";
+        interrupt-names = "eventq\0cmdq-sync\0gerror";
+        interrupts = <GIC_SPI 0x1B1 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x1B3 IRQ_TYPE_LEVEL_HIGH
+        GIC_SPI 0x1B5 IRQ_TYPE_LEVEL_HIGH>;
+        #iommu-cells = <0x03>;
+        ranges;
+
+        ARM_SMMU_IDR0 = <0x080F7E0F>;
+        ARM_SMMU_IDR1 = <0x0E739D08>;
+        ARM_SMMU_IDR3 = <0x0000003C>;
+        ARM_SMMU_IDR5 = <0x00200072>;
+
+        status = "okay";
+        npu_bell_smmu_tcu: npu_bell_smmu_tcu@D6A00080 {
+            compatible = "xring,smmu_tcu";
+            reg = <0x00 0xD6A00080 0x00 0x400>;
+            reg-name = "base";
+            status = "okay";
+            adb400-flag;
+        };
+        npu_bell_smmu_tbu0: npu_bell_smmu_tbu0@D6A01000 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A01000 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+            adb400-flag;
+        };
+        npu_bell_smmu_tbu1: npu_bell_smmu_tbu1@D6A0101C {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A0101C 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+            adb400-flag;
+        };
+        npu_bell_smmu_tbu2: npu_bell_smmu_tbu2@D6A01038 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A01038 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+            adb400-flag;
+        };
+        npu_bell_smmu_tbu3: npu_bell_smmu_tbu3@D6A01054 {
+            compatible = "xring,smmu_tbu";
+            reg = <0x00 0xD6A01054 0x00 0x1C>;
+            reg-name = "base";
+            status = "okay";
+            adb400-flag;
+        };
+
+        npu_bell_smmu_tbu0_bypass:npu_bell_smmu_tbu0_bypass@D6A03000 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03000 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_bell_smmu_tbu1_bypass:npu_bell_smmu_tbu1_bypass@D6A03008 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03008 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_bell_smmu_tbu2_bypass:npu_bell_smmu_tbu2_bypass@D6A03010 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03010 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+        npu_bell_smmu_tbu3_bypass:npu_bell_smmu_tbu3_bypass@D6A03018 {
+            compatible = "xring,smmu_tbu_bypass";
+            reg = <0x00 0xD6A03018 0x00 0x8>;
+            reg-name = "base";
+            status = "okay";
+        };
+
+        npu_bell_smmu_tbu0_adb400: npu_bell_smmu_tbu0_adb400@D6A01200 {
+                compatible = "xring,smmu_tbu_adb400";
+                reg = <0x00 0xD6A01200 0x00 0x14>;
+                reg-name = "base";
+                status = "okay";
+        };
+        npu_bell_smmu_tbu1_adb400: npu_bell_smmu_tbu1_adb400@D6A01218 {
+                compatible = "xring,smmu_tbu_adb400";
+                reg = <0x00 0xD6A01218 0x00 0x14>;
+                reg-name = "base";
+                status = "okay";
+        };
+        npu_bell_smmu_tbu2_adb400: npu_bell_smmu_tbu2_adb400@D6A01230 {
+                compatible = "xring,smmu_tbu_adb400";
+                reg = <0x00 0xD6A01230 0x00 0x14>;
+                reg-name = "base";
+                status = "okay";
+        };
+        npu_bell_smmu_tbu3_adb400: npu_bell_smmu_tbu3_adb400@D6A01248 {
+                compatible = "xring,smmu_tbu_adb400";
+                reg = <0x00 0xD6A01248 0x00 0x14>;
+                reg-name = "base";
+                status = "okay";
+        };
+    };
+};

@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ */
+
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include <dt-bindings/xring/xr-usb-reset.h>
+#include <dt-bindings/xring/xr-usb-hsphy.h>
+#include <dt-bindings/xring/xr-usb-combophy.h>
+
+&{/} {
+    model = "XiaoMi Xring_o3 Q1 PHONE";
+    compatible = "XiaoMi,Xring_o3-q1-phone";
+
+    wp_panel: wp_panel {
+        compatible = "wp,wp_panel";
+        status = "okay";
+    };
+};
+
+&usb {
+    num-bulk-clks = <15>;
+    clocks = <&xr_clk XR_CLK_USB_CONTROLLER_REF>, <&xr_clk XR_CLK_USB_BUS_EARLY>,
+             <&xr_clk XR_CLK_USB_EUSB_REF>, <&xr_clk XR_CLK_USB_REF_ALT>,
+             <&xr_clk XR_PCLK_USB_EUSB_APB>, <&xr_clk XR_PCLK_EUSB_ABRG_SLV>,
+	     <&xr_clk XR_PCLK_USB_COMBOPHY_SRAM>, <&xr_clk XR_PCLK_USB_COMBOPHY_APB0>,
+	     <&xr_clk XR_PCLK_USB_COMBOPHY_APB1>, <&xr_clk XR_PCLK_USB_COMBOPHY_TCA>,
+	     <&xr_clk XR_CLK_USB_COMBOPHY_FW>, <&xr_clk XR_PCLK_USBCTRL_TPC>,
+	     <&xr_clk XR_PCLK_USB_PERF_STAT>, <&xr_clk XR_CLK_HSS1_NOC_USB>,
+             <&xr_clk XR_PCLK_USB_SUBSYS_SCTRL_APB>;
+    clock-names = "usbc_ref_clk", "usb_bus_early_clk",
+                  "eusbphy_ref_clk", "combophy_ref_clk",
+                  "eusbphy_apb_clk", "eusbphy_abrg_clk",
+		  "combophy_sram_clk", "combophy_apb0_clk",
+		  "combophy_apb1_clk", "combophy_tca_clk",
+		  "combophy_fw_clk", "usbctrl_tpc_clk",
+		  "usb_perf_clk", "hss1_noc_clk",
+		  "usbsctrl_apb_clk";
+
+    resets = <&usb_reset USB_RESET_IDX_USBSYS_GLB>, <&usb_reset USB_RESET_IDX_USBSYS_APB>,
+	     <&usb_reset USB_IDX_VBUS_VALID>, <&usb_reset USB_RESET_IDX_USB_CONTROLLER>;
+    reset-names = "usbsys_glb_reset", "usbsys_apb_reset",
+		  "usb_vbus_valid", "usb_controller_reset";
+
+    phys = <&usb_hsphy USB_HSPHY_IDX_XR_USB>, <&usb_combophy USB_COMBOPHY_IDX_XR_USB>;
+    phy-names = "usb2-phy", "usb3-phy";
+
+    u3-eye-param-host = <0x9600 0xC0007E00 0x80032608 0xa000007F>;
+    u3-eye-param-device = <0x9600 0xC0007E00 0x80032608 0xa000007F>;
+    support-usb-adsp;
+    en-u1u2-at-5g;
+};
+
+&dwc3 {
+    phys = <&usb_hsphy USB_HSPHY_IDX_DWC3>, <&usb_combophy USB_COMBOPHY_IDX_DWC3>;
+    phy-names = "usb2-phy", "usb3-phy";
+    snps,usb3_lpm_capable;
+    snps,dis-u1-entry-quirk;
+    snps,dis-u2-entry-quirk;
+    maximum-speed = "super-speed-plus";
+};
+
+&usb_hsphy {
+    status = "okay";
+};
+
+&usb_combophy {
+    status = "okay";
+};
+
+&usb_adsp {
+    status = "okay";
+};
+
+&dw_sdio {
+    clocks = <&xr_clk XR_CLK_HSS2_SDIO>, <&xr_clk XR_HCLK_SDIO_SC_GT>;
+    pinctrl-0 = <&sdio_clk_init>, <&sdio_cmd_init>,
+                <&sdio_data0_init>, <&sdio_data1_init>,
+                <&sdio_data2_init>, <&sdio_data3_init>;
+    pinctrl-1 = <&sdio_clk_default>, <&sdio_cmd_default>,
+                <&sdio_data0_default>, <&sdio_data1_default>,
+                <&sdio_data2_default>, <&sdio_data3_default>;
+    pinctrl-2 = <&sdio_clk_sleep>, <&sdio_cmd_sleep>,
+                <&sdio_data0_sleep>, <&sdio_data1_sleep>,
+                <&sdio_data2_sleep>, <&sdio_data3_sleep>;
+    pinctrl-names = "init", "default", "sleep";
+    status = "okay";
+};

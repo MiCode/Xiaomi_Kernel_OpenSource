@@ -1,0 +1,213 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2023 XiaoMi
+ *
+ */
+
+#include "xring_o3.dtsi"
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include <dt-bindings/xring/platform-specific/xr_reset_resource.h>
+
+&soc_bus{
+    dw_spi2: spi@DEB10000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI2>, <&xr_clk XR_PCLK_SPI2>, <&xr_clk XR_CLK_SPI2_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <16>;
+        resets = <&peri_rst XR_PERI_RST_SPI2>;
+        reset-names = "rst";
+        reg = <0x00 0xDEB10000 0x00 0x4000>;
+        interrupts = <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac0 16 23>, <&dmac0 15 24>;
+        dma-names = "tx", "rx";
+        status = "disabled";
+    };
+
+    dw_spi3: spi@DEB98000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI3>, <&xr_clk XR_PCLK_SPI3>, <&xr_clk XR_CLK_SPI3_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <16>;
+        resets = <&peri_rst XR_PERI_RST_SPI3>;
+        reset-names = "rst";
+        reg = <0x00 0xDEB98000 0x00 0x4000>;
+        interrupts = <GIC_SPI 91 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac1 9 8>, <&dmac1 4 9>;
+        dma-names = "tx", "rx";
+        status = "disabled";
+    };
+
+    dw_spi4: spi@DEB9C000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI4>, <&xr_clk XR_PCLK_SPI4>, <&xr_clk XR_CLK_SPI4_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <16>;
+        resets = <&peri_rst XR_PERI_RST_SPI4>;
+        reset-names = "rst";
+        reg = <0x00 0xDEB9C000 0x00 0x4000>;
+        interrupts = <GIC_SPI 124 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac1 10 10>, <&dmac1 7 11>;
+        dma-names = "tx", "rx";
+        status = "disabled";
+    };
+
+    dw_spi5: spi@DEB14000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI5>, <&xr_clk XR_PCLK_SPI5>, <&xr_clk XR_CLK_SPI5_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <16>;
+        resets = <&peri_rst XR_PERI_RST_SPI5>;
+        reset-names = "rst";
+        reg = <0x0 0xDEB14000 0x0 0x4000>;
+        interrupts = <GIC_SPI 125 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac0 18 25>, <&dmac0 17 26>;
+        dma-names = "tx", "rx";
+        status = "disabled";
+    };
+
+    dw_spi6: spi@DEBA0000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI6>, <&xr_clk XR_PCLK_SPI6>, <&xr_clk XR_CLK_SPI6_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <16>;
+        resets = <&peri_rst XR_PERI_RST_SPI6>;
+        reset-names = "rst";
+        reg = <0x0 0xDEBA0000 0x0 0x4000>;
+        interrupts = <GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac0 20 27>, <&dmac0 19 28>;
+        dma-names = "tx", "rx";
+        status = "disabled";
+    };
+
+    dw_spi8: spi@DEB1C000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI8>, <&xr_clk XR_PCLK_SPI8>, <&xr_clk XR_CLK_SPI8_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <16>;
+        resets = <&peri_rst XR_PERI_RST_SPI8>;
+        reset-names = "rst";
+        reg = <0x0 0xDEB1C000 0x0 0x4000>;
+        interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac1 8 14>, <&dmac1 13 15>;
+        dma-names = "tx", "rx";
+        status = "disabled";
+    };
+
+    dw_spi10: spi@CF110000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI10>, <&xr_clk XR_PCLK_SPI10>, <&xr_clk XR_CLK_SPI10_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <5>;
+        resets = <&lms_rst XR_LMS_PRST_SPI10>;
+        reset-names = "prst";
+        reg = <0x0 0xCF110000 0x0 0x4000>;
+        interrupts = <GIC_SPI 577 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac1 22 25>, <&dmac1 21 26>;
+        dma-names = "tx", "rx";
+        always-on;
+        status = "disabled";
+    };
+
+    dw_spi11: spi@CF114000 {
+        compatible = "snps,dwc-ssi-2.02a";
+        clocks = <&xr_clk XR_CLK_SPI11>, <&xr_clk XR_PCLK_SPI11>, <&xr_clk XR_CLK_SPI11_DIV>;
+        clock-names = "clk", "pclk", "clk_div";
+        crg-div-max = <64>;
+        crg-div-min = <5>;
+        resets = <&lms_rst XR_LMS_PRST_SPI11>;
+        reset-names = "prst";
+        reg = <0x0 0xCF114000 0x0 0x4000>;
+        interrupts = <GIC_SPI 578 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        dmas = <&dmac1 24 27>, <&dmac1 23 28>;
+        dma-names = "tx", "rx";
+        always-on;
+        status = "disabled";
+    };
+
+    dw_spi15: spi@CF130000 {
+        compatible = "snps,spi-dma";
+        clocks = <&xr_clk XR_CLK_SPI15_DMA>, <&xr_clk XR_PCLK_SPI15_DMA>,
+                 <&xr_clk XR_CLK_SPI15_DMA_DIV>, <&xr_clk XR_ACLK_SPI15_DMA> ;
+        clock-names = "clk", "pclk", "clk_div", "aclk";
+        crg-div-max = <64>;
+        crg-div-min = <5>;
+        resets = <&lms_rst XR_LMS_PRST_SPI15_DMA>;
+        reset-names = "prst";
+        reg = <0x0 0xCF130000 0x0 0x4000>;
+        interrupts = <GIC_SPI 581 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        always-on;
+        status = "disabled";
+    };
+
+    dw_spi16: spi@CF134000 {
+        compatible = "snps,spi-dma";
+        clocks = <&xr_clk XR_CLK_SPI16_DMA>, <&xr_clk XR_PCLK_SPI16_DMA>,
+                 <&xr_clk XR_CLK_SPI16_DMA_DIV>, <&xr_clk XR_ACLK_SPI16_DMA>;
+        clock-names = "clk", "pclk", "clk_div", "aclk";
+        crg-div-max = <64>;
+        crg-div-min = <5>;
+        resets = <&lms_rst XR_LMS_PRST_SPI16_DMA>;
+        reset-names = "prst";
+        reg = <0x0 0xCF134000 0x0 0x4000>;
+        interrupts = <GIC_SPI 582 IRQ_TYPE_LEVEL_HIGH>;
+        reg-io-width = <4>;
+        num-cs = <1>;
+        #address-cells = <1>;
+        #size-cells = <0>;
+        always-on;
+        status = "disabled";
+    };
+
+    spi2apb: spi2apb {
+        bus-id = <4>;
+        spi-max-frequency = <1000>;
+        spi-bits-per-word = <8>;
+        spi-cpol = <0>;
+        spi-cpha = <0>;
+        spi-cs-pin = <150>;
+        status = "okay";
+    };
+};

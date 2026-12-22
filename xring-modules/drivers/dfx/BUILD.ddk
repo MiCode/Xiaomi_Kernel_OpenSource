@@ -1,0 +1,110 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_dfx",
+
+    srcs = [
+        "xr_dfx_main.c",
+        "xr_dfx_main.h",
+    ],
+
+    conditional_srcs = {
+        "CONFIG_XRING_TRACE_HOOK": {
+            True: [
+                "trace_hook/trace_hook_set.c",
+                "trace_hook/hook_ringbuffer.c",
+                "trace_hook/hook_ringbuffer.h",
+            ],
+        },
+        "CONFIG_XRING_DFX_SWITCH": {
+            True: [
+                "dfx_switch/dfx_switch.c",
+            ],
+        },
+        "CONFIG_XRING_MDR": {
+            True: [
+                "mdr/mdr.c",
+                "mdr/mdr_adapter_ap.c",
+                "mdr/mdr_common.c",
+                "mdr/mdr_dump.c",
+                "mdr/mdr_exception_core.c",
+                "mdr/mdr_field_core.c",
+                "mdr/mdr_flush_cache.c",
+                "mdr/mdr_ip_mntn.c",
+                "mdr/mdr_module_core.c",
+                "mdr/mdr_save_exception.c",
+                "mdr/mdr_subsys_log.c",
+                "mdr/mdr_subsys_rst.c",
+                "mdr/mdr_syserr_core.c",
+                "mdr/mdr_adapter_ap.h",
+                "mdr/mdr_common.h",
+                "mdr/mdr_dump.h",
+                "mdr/mdr_exception_core.h",
+                "mdr/mdr_field_core.h",
+                "mdr/mdr_flush_cache.h",
+                "mdr/mdr.h",
+                "mdr/mdr_module_core.h",
+                "mdr/mdr_print.h",
+                "mdr/mdr_subsys_log.h",
+                "mdr/mdr_subsys_rst.h",
+                "mdr/mdr_syserr_core.h",
+            ],
+        },
+        "CONFIG_XRING_MEMDUMP": {
+            True: [
+                "memdump/mdump.c",
+                "memdump/logbuf.c",
+                "memdump/mdump.h",
+            ],
+        },
+        "CONFIG_XRING_REBOOT_REASON": {
+            True: [
+                "reboot/reboot_reason.c",
+                "reboot/reboot_reason.h",
+            ],
+        },
+        "CONFIG_XRING_FASTBOOTLOG_SAVE": {
+            True: [
+                "fastbootlog_save/fastbootlog_save.c",
+            ],
+        },
+    },
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+    ],
+)
+
+xring_ddk_module(
+    name = "dfx_switch_rw",
+
+    srcs = [
+        "dfx_switch/dfx_switch_rw.c",
+    ],
+
+    conditional_srcs = {
+
+    },
+
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/nv:xr_nv",
+    ],
+)
+
+

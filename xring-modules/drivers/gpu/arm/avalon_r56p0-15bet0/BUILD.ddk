@@ -1,0 +1,357 @@
+# SPDX-License-Identifier: GPL-2.0 WITH Linux-syscall-note
+#
+# (C) COPYRIGHT 2025-2026 ARM Limited. All rights reserved.
+#
+# This program is free software and is provided to you under the terms of the
+# GNU General Public License version 2 as published by the Free Software
+# Foundation, and any use by you of this program is subject to the terms
+# of such GNU license.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program; if not, you can access it online at
+# http://www.gnu.org/licenses/gpl-2.0.html.
+#
+#
+
+load(
+    "@kleaf//build/kernel/kleaf:kernel.bzl",
+    "ddk_headers",
+    "ddk_module",
+)
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//xring-modules/drivers/gpu/arm/avalon_r56p0-15bet0/config:cflags.bzl", "CFLAGS_MODULE", "COPTS_KBASE")
+
+package(
+    default_visibility = [
+        "//:__subpackages__",
+        "@kleaf//common:__pkg__",
+    ],
+)
+
+genrule(
+    name = "remove_mali_kconfig_ext_prefix",
+    srcs = ["Kconfig"],
+    outs = ["post_process.kconfig"],
+    cmd = "sed -e '/MALI_KCONFIG_EXT_PREFIX/d' $(location Kconfig) > $@",
+    visibility = ["//visibility:public"],
+)
+
+
+ddk_headers(
+    name = "kbase_kernel_headers",
+    hdrs = [
+        ":midgard_headers",
+        # "//:kernel_headers",
+        # "//drivers/gpu/arm:mali_arbitration_shared_config_defaults",
+        "@kleaf//common:all_headers",
+    ],
+    # defconfigs = ["//config/fragment:kbase_defconfig"],
+    kconfigs = [":midgard_kconfig"],
+)
+
+ddk_headers(
+    name = "midgard_headers",
+    hdrs = glob(["**/*.h"]),
+    includes = [
+        ".",
+        "backend/gpu",
+        "context",
+        "csf",
+        "csf/ipa_control",
+        "debug",
+        "debug/backend",
+        "device",
+        "gpu",
+        "hw_access",
+        "hw_access/regmap",
+        "hwcnt",
+        "hwcnt/backend",
+        "ipa",
+        "ipa/backend",
+        "mmu",
+        "mmu/backend",
+        "thirdparty",
+        "tl",
+        "midgard/include",
+        "platform/xring",
+    ] + select({
+        # "//conditions:default": ["platform/devicetree"],
+        # "//config:mali_platform_name_meson": ["platform/meson"],
+        # "//config:mali_platform_name_vexpress": ["platform/vexpress"],
+        # "//config:mali_platform_name_vexpress_1xv7_a57": ["platform/vexpress_1xv7_a57"],
+        # "//config:mali_platform_name_vexpress_6xvirtex7_10mhz": ["platform/vexpress_6xvirtex7_10mhz"],
+        "//conditions:default": ["platform/xring"],
+    }),
+)
+
+filegroup(
+    name = "midgard_kconfig",
+    srcs = [
+        "post_process.kconfig",
+    ] + select({
+        # "//config:mali_debug_kutf": ["//drivers/gpu/arm/midgard/tests:kutf_kconfig"],
+        "//conditions:default": [],
+    }),
+)
+
+xring_ddk_module(
+    name = "mali_kbase",
+    srcs = glob(
+               ["*.c"],
+               exclude = [
+                   "mali_kbase_pbha_debugfs.c",
+                   "mali_kbase_fence_ops.c",
+                   "mali_kbase_sync_file.c",
+                   "mali_kbase_sync_common.c",
+                   "mali_power_gpu_work_period_trace.c",
+                   "mali_kbase_gpu_metrics.c",
+                   "mali_kbase_moduleprops.c",
+                   "mali_kbase_power_debugfs.c",
+                   "mali_kbase_regs_dump_debugfs.c",
+                   "mali_kbase_regs_dump_debugfs_am.c",
+                   "mali_kbase_fpga_sysctl.c",
+               ],
+           ) + glob(
+               ["backend/gpu/*.c"],
+               exclude = [
+                   "backend/gpu/mali_kbase_pm_always_on_demand.c",
+                   "backend/gpu/mali_kbase_devfreq.c",
+                   "backend/gpu/mali_kbase_model_linux.c",
+                   "backend/gpu/mali_kbase_model_dummy.c",
+               ],
+           ) + glob(
+               [
+                   "context/*.c",
+                   "context/backend/*.c",
+               ],
+           ) + glob(
+               [
+                   "csf/*.c",
+                   "csf/ipa_control/*.c",
+               ],
+               exclude = [
+                   "csf/mali_kbase_csf_firmware_no_mali.c",
+                   "csf/mali_kbase_csf_fw_io_no_mali.c",
+                   "csf/mali_kbase_csf_firmware.c",
+                   "csf/mali_kbase_csf_fw_io.c",
+                   "csf/mali_kbase_debug_csf_fault.c",
+                   "csf/mali_kbase_csf_protected_memory.c",
+               ],
+           ) + glob(
+               [
+                   "debug/*.c",
+                   "debug/backend/*.c",
+               ],
+               exclude = [
+                   "debug/backend/mali_kbase_debug_coresight_csf.c",
+               ],
+           ) + glob(
+               [
+                   "device/*.c",
+                   "device/backend/*.c",
+               ],
+           ) + glob(
+               [
+                   "gpu/*.c",
+                   "gpu/backend/*.c",
+               ],
+           ) + glob(
+               [
+                   "hw_access/*.c",
+                   "hw_access/regmap/*.c",
+               ],
+           ) + glob(
+               [
+                   "hwcnt/*.c",
+                   "hwcnt/backend/*.c",
+               ],
+           ) + glob(
+               [
+                   "mmu/*.c",
+                   "mmu/backend/*.c",
+               ],
+           ) + glob(
+               ["thirdparty/*.c"],
+           ) + glob(
+               [
+                   "tl/*.c",
+                   "tl/backend/*.c",
+               ],
+               exclude = [
+                   "tl/mali_kbase_timeline_test.c",
+               ],
+           ) +
+           select({
+               # "//conditions:default": glob(["platform/devicetree/*.c"]),
+               # "//config:mali_platform_name_meson": glob(["platform/meson/*.c"]),
+               # "//config:mali_platform_name_vexpress": glob(["platform/vexpress/*.c"]),
+               # "//config:mali_platform_name_vexpress_1xv7_a57": glob(["platform/vexpress_1xv7_a57/*.c"]),
+               # "//config:mali_platform_name_vexpress_6xvirtex7_10mhz": glob(["platform/vexpress_6xvirtex7_10mhz/*.c"]),
+               "//conditions:default": ["platform/xring/mali_kbase_config_platform.c",
+                                        "platform/xring/mali_kbase_xr_pm.c",
+                                        "platform/xring/mali_kbase_xr_debugfs.c",
+                                        "platform/xring/mali_kbase_xr_hw_access.c",
+                                        "platform/xring/mali_kbase_gpu_memory_procfs.c"],
+           }) +
+           select({
+               # "//config:mali_coresight": ["debug/backend/mali_kbase_debug_coresight_csf.c"],
+               "//conditions:default": [],
+           }),
+    out = "mali_kbase.ko",
+    hdrs = [
+        ":kbase_kernel_headers",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers",
+        "//xring-modules/drivers/camera/xredr:xrisp_edr_headers",
+    ],
+    conditional_srcs = {
+        "CONFIG_DEBUG_FS": {
+            True: [
+                "mali_kbase_pbha_debugfs.c",
+                "csf/mali_kbase_debug_csf_fault.c",
+                # "ipa/mali_kbase_ipa_debugfs.c",
+            ],
+        },
+        "CONFIG_SYNC_FILE": {
+            True: [
+                "mali_kbase_fence_ops.c",
+                "mali_kbase_sync_file.c",
+                "mali_kbase_sync_common.c",
+            ],
+        },
+        "CONFIG_MALI_TRACE_POWER_GPU_WORK_PERIOD": {
+            True: [
+                "mali_power_gpu_work_period_trace.c",
+                "mali_kbase_gpu_metrics.c",
+            ],
+        },
+        "CONFIG_MALI_NO_MALI": {
+            True: [
+                "backend/gpu/mali_kbase_model_linux.c",
+                "backend/gpu/mali_kbase_model_dummy.c",
+                "csf/mali_kbase_csf_firmware_no_mali.c",
+                "csf/mali_kbase_csf_fw_io_no_mali.c",
+            ],
+            False: [
+                "csf/mali_kbase_csf_firmware.c",
+                "csf/mali_kbase_csf_fw_io.c",
+            ],
+        },
+        "CONFIG_MALI_REAL_HW": {
+            True: [
+                "hw_access/backend/mali_kbase_hw_access_real_hw.c",
+            ],
+            False: [
+                "hw_access/backend/mali_kbase_hw_access_model_linux.c",
+            ],
+        },
+        "CONFIG_MALI_DEVFREQ": {
+            True: [
+                "backend/gpu/mali_kbase_devfreq.c",
+                "ipa/mali_kbase_ipa_simple.c",
+                "ipa/mali_kbase_ipa.c",
+                "ipa/backend/mali_kbase_ipa_counter_csf.c",
+                "ipa/backend/mali_kbase_ipa_counter_common_csf.c",
+            ] + glob([
+                "ipa/*.h",
+                "ipa/backend/*.h",
+            ]),
+        },
+        "CONFIG_MALI_MIDGARD_DVFS": {
+            True: [
+                "platform/xring/mali_kbase_xr_dvfs.c",
+            ]
+        },
+        "CONFIG_MALI_XR_SLC": {
+            True: [
+                "platform/xring/mali_kbase_xr_slc.c",
+            ]
+        },
+        "CONFIG_MALI_XR_SMART_GAMING": {
+            True: [
+                "platform/xring/mali_kbase_xr_smart_gaming.c",
+            ]
+        },
+        "CONFIG_MALI_XR_MDR": {
+            True: [
+                "platform/xring/mali_kbase_xr_mdr.c",
+            ]
+        },
+        "CONFIG_MIEV": {
+            True: [
+                "platform/xring/mali_kbase_xr_mi_event.c",
+            ]
+        },
+        "CONFIG_MALI_XR_GPU_POWER_BACKUP": {
+            True: [
+                "platform/xring/mali_kbase_xr_power_backup.c",
+            ]
+        },
+        "CONFIG_MALI_XR_VIRTUAL_DEVFREQ": {
+            True: [
+                "platform/xring/mali_kbase_xr_virtual_freq.c",
+            ]
+        },
+        "CONFIG_MALI_XR_CORE_HOTPLUG": {
+            True: [
+                "platform/xring/mali_kbase_xr_core_hotplug.c",
+            ]
+        },
+        "CONFIG_MALI_XR_THERMAL_CONTROL": {
+            True: [
+                "platform/xring/mali_kbase_xr_thermal_control.c",
+            ]
+        },
+        "CONFIG_MALI_XR_BCL_CONTROL": {
+            True: [
+                "platform/xring/mali_kbase_xr_bcl.c",
+            ]
+        },
+        "CONFIG_MALI_XR_PG_SUPPORT": {
+            True: [
+                "platform/xring/mali_kbase_xr_pg.c",
+            ]
+        },
+        "CONFIG_MALI_XR_GPU_PROTECTED_MEMORY": {
+            True: [
+                "platform/xring/mali_kbase_xr_csf_protected_memory.c",
+                "platform/xring/mali_kbase_xr_protected_memory_allocator.c",
+            ],
+            False: [
+                "csf/mali_kbase_csf_protected_memory.c",
+            ]
+        },
+        "CONFIG_MALI_XR_GPU_DEBUG": {
+            True: [
+                "platform/xring/mali_kbase_xr_gpu_debug.c",
+            ]
+        },
+    },
+    copts = CFLAGS_MODULE + COPTS_KBASE,
+    module_deps = [
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/gpufreq:xr_gpufreq",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/noc:xring-noc",
+        "//xring-modules/drivers/thermal:xring_thermal",
+        "//xring-modules/drivers/thermal:gpu_hotplug_cdev",
+        "//xring-modules/drivers/xr_mem:xr_mem_s1",
+        "//xring-modules/drivers/xr_mem/slc:xring_slc",
+        "//xring-modules/drivers/perf/perf_actuator:perf_actuator",
+        "//xring-modules/drivers/miev:miev",
+        "//xring-modules/drivers/bcl:bcl",
+        "//xring-modules/drivers/camera/xredr:xrisp_edr",
+        "//xring-modules/drivers/ddr:xr_ddr",
+        "//xring-modules/drivers/clk:xr-clk",
+    ],
+    kconfig = "Kconfig",
+    # kernel_build = "@kleaf//common:kernel",
+)

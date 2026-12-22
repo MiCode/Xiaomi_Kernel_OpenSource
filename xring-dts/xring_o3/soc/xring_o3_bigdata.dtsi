@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Bigdata specification for X-Ring
+ *
+ * (C) Copyright 2024 - 2025, X-Ring, Inc.
+ *
+ */
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+#include "xring_o3_vote_mng.dtsi"
+/ {
+	bigdata: bigdata {
+		compatible = "xring,bigdata";
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH1>;
+		vote-mng-names = "bigdata_vote";
+		status = "okay";
+	};
+};

@@ -1,0 +1,70 @@
+menu "DDR Drivers"
+
+# ddr_driver
+config XRING_DDR_DRIVER
+	tristate "Support for XRing DDR Driver"
+	help
+	  This enables the XRing DDR Driver.
+
+# platform
+config XRING_DDR_V2
+	tristate "Support for XRing DDR V2"
+	depends on XRING_DDR_DRIVER
+	help
+	  This enables the XRing DDR V2.
+
+# ddr_info
+config XRING_DDR_INFO
+	tristate "Support for XRing DDR Info Driver"
+	depends on XRING_DDR_DRIVER
+	help
+	  This enables the XRing DDR Info Driver.
+
+# ddr_devfreq
+config XRING_DDR_DEVFREQ
+	tristate "Support for XRing DDR Devfreq Driver"
+	depends on XRING_DDR_DRIVER
+	select PM_DEVFREQ
+	select DEVFREQ_GOV_POWERSAVE
+	select XRING_VOTE_MNG
+	help
+	  This enables the XRing DDR devfreq driver.
+
+config XRING_DDR_DEVFREQ_V2
+	tristate "Support for XRing DDR Devfreq Driver V2"
+	depends on XRING_DDR_V2 && XRING_DDR_DEVFREQ
+	default m
+
+# ddr_flux
+config XRING_DDR_FLUX
+	tristate "Support for XRing ddr flux Driver"
+	depends on XRING_DDR_DRIVER
+	help
+	  This enables the XRing ddr flux Driver.
+
+config XRING_DDR_FLUX_V2
+	tristate "Support for XRing ddr flux Driver V2"
+	depends on XRING_DDR_V2 && XRING_DDR_FLUX
+	default m
+
+# xctrl_ddr_sync
+config XRING_XCTRL_DDR_SYNC
+	tristate "Support for XRing XCTRL DDR SYNC Driver"
+	depends on XRING_DDR_DRIVER
+	help
+	  This enables the XRing XCTRL DDR SYNC Driver.
+
+# ddr_vote_dev
+config XRING_DDR_VOTE_DEV
+	tristate "Support for XRing DDR Vote Dev Driver"
+	depends on XRING_DDR_DRIVER
+	select XRING_VOTE_MNG
+	help
+	  This enables the XRing DDR devfreq driver.
+
+config XRING_DDR_VOTE_DEV_V2
+	tristate "Support for XRing DDR Vote Dev Driver V2"
+	depends on XRING_DDR_V2 && XRING_DDR_VOTE_DEV
+	default m
+
+endmenu

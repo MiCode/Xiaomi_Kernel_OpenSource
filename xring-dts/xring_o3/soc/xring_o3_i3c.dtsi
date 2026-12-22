@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+* Copyright 2023 XiaoMi
+*
+*/
+
+#include "xring_o3.dtsi"
+#include "xring_o3_clock.dtsi"
+#include "xring_o3_reset.dtsi"
+#include "xring_o3_dmac.dtsi"
+
+&soc_bus{
+    i3c0: i3c-master@DEBA4000 {
+        compatible = "snps,dw-i3c-master-1.00a";
+        #address-cells = <3>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEBA4000 0x0 0x1000>;
+        interrupts = <GIC_SPI 147 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "pclk_i3c", "clk_i3c";
+        clocks = <&xr_clk XR_PCLK_I3C0>, <&xr_clk XR_CLK_I3C0>;
+        reset-names = "rst";
+        resets = <&peri_rst XR_PERI_RST_I3C0>;
+        i3c-id = <0>;
+        status = "disabled";
+    };
+
+    i3c1: i3c-master@DEBA8000 {
+        compatible = "snps,dw-i3c-master-1.00a";
+        #address-cells = <3>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEBA8000 0x0 0x1000>;
+        interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "pclk_i3c", "clk_i3c";
+        reset-names = "prst", "rst";
+        i3c-id = <1>;
+        status = "disabled";
+    };
+
+    i3c2: i3c-master@DEBAC000 {
+        compatible = "snps,dw-i3c-master-1.00a";
+        #address-cells = <3>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEBAC000 0x0 0x1000>;
+        interrupts = <GIC_SPI 148 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "pclk_i3c", "clk_i3c";
+        clocks = <&xr_clk XR_PCLK_I3C2>, <&xr_clk XR_CLK_I3C2>;
+        reset-names = "rst";
+        resets = <&peri_rst XR_PERI_RST_I3C2>;
+        hw-spinlock = <33>;
+        i3c-id = <2>;
+        status = "disabled";
+    };
+
+    i3c3: i3c-master@DEBB0000 {
+        compatible = "snps,dw-i3c-master-1.00a";
+        #address-cells = <3>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEBB0000 0x0 0x1000>;
+        interrupts = <GIC_SPI 149 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "pclk_i3c", "clk_i3c";
+        clocks = <&xr_clk XR_PCLK_I3C3>, <&xr_clk XR_CLK_I3C3>;
+        reset-names = "rst";
+        resets = <&peri_rst XR_PERI_RST_I3C3>;
+        hw-spinlock = <34>;
+        i3c-id = <3>;
+        status = "disabled";
+    };
+
+    i3c4: i3c-master@DEBB4000 {
+        compatible = "snps,dw-i3c-master-1.00a";
+        #address-cells = <3>;
+        #size-cells = <0>;
+        reg = <0x0 0xDEBB4000 0x0 0x1000>;
+        interrupts = <GIC_SPI 150 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "pclk_i3c", "clk_i3c";
+        clocks = <&xr_clk XR_PCLK_I3C4>, <&xr_clk XR_CLK_I3C4>;
+        reset-names = "rst";
+        resets = <&peri_rst XR_PERI_RST_I3C4>;
+        hw-spinlock = <35>;
+        i3c-id = <4>;
+        status = "disabled";
+    };
+
+    i3c5: i3c-master@CF100000 {
+        compatible = "snps,dw-i3c-master-1.00a";
+        #address-cells = <3>;
+        #size-cells = <0>;
+        reg = <0x0 0xCF100000 0x0 0x1000>;
+        interrupts = <GIC_SPI 573 IRQ_TYPE_LEVEL_HIGH>;
+        clock-names = "pclk_i3c", "clk_i3c";
+        clocks = <&xr_clk XR_PCLK_I3C5>, <&xr_clk XR_CLK_I3C5>;
+        reset-names = "rst";
+        resets = <&lms_rst XR_LMS_RST_I3C5>;
+        i3c-id = <5>;
+        status = "disabled";
+    };
+};

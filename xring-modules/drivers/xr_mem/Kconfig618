@@ -1,0 +1,200 @@
+menu "XRing Memory Subsystem"
+
+config XR_MEM_STAGE1
+        tristate "Xring Memory Module STAGE 1"
+        default n
+        help
+          Build the memory module insmod in stage1.
+
+# mem_adapter
+config XRING_MEM_ADAPTER
+        bool "XRING MEM ADAPTER"
+        depends on XR_MEM_STAGE1
+        help
+          Choose this option to enable xring mem adapter.
+          When enable this option, you get APIs from os adapter to get
+          meminfo, do memory reclaim, kill process, do cache operation, do TLB
+          operations and so on ...
+
+config XRING_HEAP_DMA_MAP
+        bool "XRING HEAP DMA MAP"
+        help
+          Choose this option to enable xring heap dma map.
+          When enable this option, dma_map_sgtable will be replaced by
+          xring_iommu_map_dmabuf to get iova when a device has an iommu behind,
+          and then can AFBC feature can be enabled by this operation.
+
+# heaps
+config XRING_DMABUF_HEAPS
+        bool "XRING DMA-BUF Heaps"
+        depends on XR_MEM_STAGE1 && DMABUF_HEAPS && GENERIC_ALLOCATOR && XRING_MEM_ADAPTER
+        help
+          Choose this option to enable dma-buf Multi heap. This heap is
+          backed by the Generic Allocator.
+          When enable this option, you will get many char device in /dev/dma_heap
+          When alloc from these heap like cma heap or system heap
+          you will get dma-buf which is physically contiguous.
+
+config XRING_NEED_CHANGE_MAPPING
+        bool "XRING Need Change Mapping"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to change memory property from normal memory to
+          device memory, this will avoid speculate access in using protected
+
+config XRING_HEAP_DEBUG
+        bool "XRING HEAP DEBUG"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to enable xring heap debug,
+          this will print all xring heaps.
+          And print xring heaps information include
+          name, base and size in /sys/devices/platform/xring_multi_heaps.
+
+config XRING_SECURE_HEAP
+        bool "XRING SECURE HEAP"
+        depends on XRING_MITEE_SUPPORT
+        default n
+        help
+          Choose this option to enable secure heap.
+          rigth now, we support xring_cpa for DRM, xring_isp_faceid
+          for faceid sence, xring_npu_dym for npu user case,
+          xring_tui_font and xring_tui_display for trust ui sence.
+
+config XRING_HEAP_ALLOC_MAX_TIMEOUT
+        bool "XRING HEAP ALLOC MAX TIMEOUT"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to indicate this is a slow machine.
+          This will set max timeout of heap allocation.
+          If not set this option, xring meminfo module will print info
+          when heap spends too much time on allocation.
+
+config XRING_HEAP_NOC_DFX
+        bool "XRING HEAP NOC DFX"
+        depends on XRING_DMABUF_HEAPS
+        default n
+        help
+          Selecting this option indicates that this is a machine with NOC anomalies.
+          Here, each dynamic protection/security memory will be labeled on the kernel
+          side to check who remaps the protection or security memory on the kernel side.
+          This option is only enabled in the eng version and is not set in the user version.
+
+config XRING_NEED_FFA_MEM_LEND
+        bool "XRING HEAP NEED CALL FFA MEM LEND"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to lend heap memory to tee, it will send ffa memory handle to tee.
+          or use teec cmd to send sglist to tee in old version.
+
+choice
+        prompt "CPA HEAP version"
+        depends on XRING_DMABUF_HEAPS
+        default XRING_CPA_HEAP
+
+config XRING_CPA_HEAP
+        bool "CPA HEAP"
+        help
+          Choose this option to o1 cpa heap, it will compile cpa_heap.c
+
+config XRING_CPB_HEAP
+        bool "CPB HEAP"
+        help
+          Choose this option to o3 cpb heap, it will compile cpb_heap.c
+
+endchoice
+
+# meminfo
+config XRING_MEMINFO
+        bool "XRING MEMINFO"
+        depends on XR_MEM_STAGE1
+        help
+          Choose this option to enable xring memory dfx.
+
+# memtrack
+config XRING_MEMTRACK
+        bool "XRING MEMTRACK"
+        depends on XR_MEM_STAGE1
+        help
+          Choose this option to enable xring memory track.
+
+# mm_event
+config XRING_MM_EVENT
+        bool "XRING MEMORY EVENT"
+        depends on XR_MEM_STAGE1
+        default n
+        depends on MIEV
+        help
+          Big data tracking in memory, connected to miev
+
+config XR_SUPPORT_MI_LOW_LAT_MEM
+	bool "MI LOW LAT MEM"
+	depends on XR_MEM_STAGE1
+	default n
+	help
+	  support mi low lat mem
+
+config XR_MEM_STAGE2
+    tristate "Xring Memory Module STAGE 2"
+    default n
+    help
+      Build the memory module insmod in stage2.
+
+# lowmemorykiller
+config XRING_LMK
+        bool "XRING LMK MODULE"
+        depends on XR_MEM_STAGE2
+        help
+          Choose this option to enable xring lowmemorykiller.
+          When the system enters a low memory scenario or user mode
+          actively triggers recycling, this module will be called to
+          kill the process.
+
+config XRING_LMK_MULIT_KILL
+        bool "XRING LMK MULIT KILL ENABLE"
+        depends on XRING_LMK
+        help
+          Choose this option to enable xring lowmemorykiller mulit killer.
+          After turning on this function, each killing process will be checked
+          and killed according to the multi-kill configuration issued by the user.
+          The relevant configurations include the number of killing processes, timeout delay, etc.
+
+
+# abord_mm_opt
+config XRING_MM_ABORD
+        bool "XRING MEM ABORD"
+        depends on XR_MEM_STAGE2
+        help
+          Choose this option to enable mem abord opt.
+          When enable this option, you will use APIs from os adapter to abord
+          madvise or compactd in certain scenarios to improve performance,
+          and so on ...
+
+# kshrink_slabd
+config XRING_KSHRINK_SLABD
+        bool "XRING KSHRINK SLABD"
+        depends on XR_MEM_STAGE2
+        help
+          Choose this option to enable kshrink slabd.
+          When the system enters a low memory scenario or the user actively
+          triggers recycling, shrink_slab will be executed asynchronously to
+          reduce the synchronization waiting time.
+
+# mm_event
+config XRING_MM_EVENT
+        bool "XRING MEMORY EVENT"
+        depends on XR_MEM_STAGE2
+        default n
+        depends on MIEV
+        help
+          Big data tracking in memory, connected to miev
+
+# fault_ahead
+config XRING_FAULT_AHEAD
+        bool "XRING FAULT AHEAD"
+        depends on XR_MEM_STAGE2
+        default n
+        help
+          Choose this option to enable file fault_ahead feature.
+
+endmenu

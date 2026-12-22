@@ -1,0 +1,3 @@
+config XRING_HUNGTASK_TEST
+        tristate "Support for XRing hungtask test"
+        default n

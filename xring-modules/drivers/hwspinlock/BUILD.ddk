@@ -1,0 +1,19 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_hwspinlock",
+    srcs = glob(["*.c"]),
+    copts = [
+    ],
+    kconfig = "Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    includes = [ "." ],
+
+)
+

@@ -1,0 +1,9 @@
+
+# load gpio driver
+# 默认路径加载 (4k 模式)
+on init && property:ro.boot.hardware.cpu.pagesize=4096
+    insmod /vendor/lib/modules/gpio_sap_ctrl.ko
+
+# 16k 路径加载
+on init && property:ro.boot.hardware.cpu.pagesize=16384
+    insmod /vendor/lib/modules/16k-mode/gpio_sap_ctrl.ko

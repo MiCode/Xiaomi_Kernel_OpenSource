@@ -1,0 +1,291 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2022 XiaoMi
+ */
+
+#include <dt-bindings/xring/xr-heaps-dts.h>
+#include <dt-bindings/xring/platform-specific/memory_layout.h>
+#include <dt-bindings/xring/platform-specific/bl31_memory_def.h>
+
+&{/} {
+    reserved-memory {
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+        zero: rsv_mem_zero {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0X0 0X0 0x10000>;
+            no-map;
+        };
+        memdump_reserve: rsv_mem_memdump_reserve {
+            reg = <0X0 0x10000 0X0 0x800000>;
+            no-map;
+        };
+        pstore: rsv_mem_pstore {
+            reg = <0X0 0x810000 0X0 0x200000>;
+        };
+        xsps: rsv_mem_xsps {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x12e00000 0X0 0x800000>;
+            no-map;
+        };
+        bl31: rsv_mem_bl31 {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x13600000 0X0 PLAT_BL31_SEC_SIZE>;
+            no-map;
+        };
+        bl31_nosec: rsv_mem_bl31_nosec {
+            reg = <0X0 PLAT_BL31_NONSEC_ADDR 0X0 PLAT_BL31_NONSEC_SIZE>;
+            no-map;
+        };
+        xspm: rsv_mem_xspm {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x5a000000 0X0 0x1400000>;
+            no-map;
+        };
+        m85_image: rsv_mem_m85_image {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x14400000 0X0 0x200000>;
+            no-map;
+        };
+        m85_run: rsv_mem_m85_run {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x14600000 0X0 0xa00000>;
+            no-map;
+        };
+        sec_isp_load: rsv_mem_sec_isp_load {
+            reg = <0X0 0x15000000 0X0 0xc00000>;
+            no-map;
+        };
+        isp_aoc: rsv_mem_isp_aoc {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x15c00000 0X0 0xe00000>;
+            no-map;
+        };
+        teeos: rsv_mem_teeos {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x16a00000 0X0 0xc000000>;
+            no-map;
+        };
+        pkvm_guest_firmware {};
+        tee: rsv_mem_tee {
+            reg = <0X0 0x22b00000 0X0 0x400000>;
+        };
+        sec_lpctrl: rsv_mem_sec_lpctrl {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x22f00000 0X0 0x100000>;
+            no-map;
+        };
+        dpu_hdcp: rsv_mem_dpu_hdcp {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x23000000 0X0 0x50000>;
+            no-map;
+        };
+        xrse_rsv: rsv_mem_xrse_rsv {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x23050000 0X0 0x200000>;
+            no-map;
+        };
+        sec_dtb: rsv_mem_sec_dtb {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x23250000 0X0 0x40000>;
+            no-map;
+        };
+        sec_sensorhub: rsv_mem_sec_sensorhub {
+            compatible = "pkvm,protected-region";
+            reg = <0X0 0x23290000 0X0 0xf00000>;
+            no-map;
+        };
+        ns_sensorhub: rsv_mem_ns_sensorhub {
+            reg = <0X0 0x24190000 0X0 0x500000>;
+            no-map;
+        };
+        dpu_logo: rsv_mem_dpu_logo {
+            reg = <0X0 0x24690000 0X0 0x10000000>;
+        };
+        perf_data: rsv_mem_perf_data {
+            reg = <0X0 0x37090000 0X0 0x10000>;
+            no-map;
+        };
+        adsp_run: rsv_mem_adsp_run {
+            reg = <0X0 0x370a0000 0X0 0x2500000>;
+            no-map;
+        };
+        adsp_share: rsv_mem_adsp_share {
+            reg = <0X0 0x3d2a0000 0X0 0x300000>;
+            no-map;
+        };
+        ufs_param: rsv_mem_ufs_param {
+            reg = <0X0 0x59b90000 0X0 0x10000>;
+            no-map;
+        };
+        ddr_xctrl: rsv_mem_ddr_xctrl {
+            reg = <0X0 0x59da0000 0X0 0x50000>;
+            no-map;
+        };
+        xhee: rsv_mem_xhee {
+            reg = <0X0 0x59e00000 0X0 0x10000>;
+            no-map;
+        };
+        cpu_scandump: rsv_mem_cpu_scandump {
+            reg = <0X0 0x6a000000 0X0 0x290000>;
+            no-map;
+            status = "disabled";
+        };
+        perf: rsv_mem_perf {
+            compatible = "rsv_mem_perf";
+            alloc-ranges = <0x1 0X0 0X0 0x80000000>;
+            size = <0X0 0x20000000>;
+            status = "disabled";
+        };
+        wifi_mem: rsv_mem_wifi_reserve {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x1 0X0>;
+            size = <0X0 0x1900000>;
+            alignment = <0X0 0x1000000>;
+            no-map;
+        };
+        wifi_tx_mem: rsv_mem_wifi_tx {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x1 0X0>;
+            size = <0X0 0x2000000>;
+            alignment = <0X0 0x1000000>;
+            reusable;
+            guarantee;
+        };
+        wifi_misc_mem: rsv_mem_wifi_misc {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x1 0X0>;
+            size = <0X0 0xca0000>;
+            alignment = <0X0 0x1000000>;
+            no-map;
+        };
+        wifi_rx_mem: rsv_mem_wifi_rx {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x1 0X0>;
+            size = <0X0 0x5400000>;
+            alignment = <0X0 0x1000000>;
+            reusable;
+        };
+        ddr_trace: rsv_mem_ddr_trace {
+            compatible = "rsv_mem_ddr_trace";
+            alloc-ranges = <0x1 0X0 0X0 0x80000000>;
+            size = <0X0 0x40000000>;
+            status = "disabled";
+        };
+        aoc_dump: rsv_mem_aoc_dump {
+            compatible = "rsv_mem_aoc_dump";
+            alloc-ranges = <0x1 0X0 0X0 0x80000000>;
+            size = <0X0 0x1000000>;
+            status = "disabled";
+        };
+        ddr_share: rsv_mem_ddr_share {
+            compatible = "rsv_mem_ddr_share";
+            alloc-ranges = <0x1 0X0 0X0 0x80000000>;
+            size = <0X0 0x200000>;
+            status = "disabled";
+        };
+
+        xring_pvm_cma: xring_pvm {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x8 0x40000000>;
+            size = <0X0 0x400000>;
+            reusable;
+        };
+        xring_isp_faceid_cma: xring_isp_faceid {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x8 0x40000000>;
+            size = <0X0 0xa000000>;
+            reusable;
+        };
+        xring_heap_drm_cma: xring_heap_drm {
+            compatible = "shared-dma-pool";
+            alloc-ranges = <0X0 0X0 0x8 0x40000000>;
+            size = <0X0 0x4c00000>;
+            reusable;
+        };
+        default_cma: linux,cma {
+            compatible = "shared-dma-pool";
+            reg = <0X0 0x5f800000 0X0 0x6c00000>;
+            reusable;
+            linux,cma-default;
+        };
+        adsp_share_cma: adsp_share_gcma {
+            compatible = "shared-dma-pool";
+            reg = <0X0 0x3d600000 0X0 0x2800000>;
+            reusable;
+            guarantee;
+        };
+        adsp_share_cma2: adsp_share_gcma2 {
+            compatible = "shared-dma-pool";
+            reg = <0X0 0x3fe00000 0X0 0xe00000>;
+            reusable;
+            guarantee;
+        };
+    };
+
+    xring_meminfo {
+        compatible = "xring,meminfo";
+        status = "okay";
+    };
+
+    xring_dmabuf_helper {
+        compatible = "xring,dmabuf-helper";
+        status = "okay";
+    };
+
+    xring_multi_heaps {
+        compatible = "xring,multi-heaps";
+        #address-cells = <2>;
+        #size-cells = <2>;
+        ranges;
+
+        xring_isp_faceid {
+            compatible = "xring,isp_faceid";
+            memory-region = <&xring_isp_faceid_cma>;
+            heap-type = <SGA_HEAP>;
+            heap-size = <0xa000000>;
+            per-alloc-size = <0X0 PER_ALLOC_SIZE>;
+            pre-alloc-attr = <0x1>;
+            subregion-size = <0X0 SUBREGION_SIZE>;
+            append-size = <0X0 APPEND_SIZE>;
+            heap-attr = <HEAP_SECURE>;
+            heap-case = <0>;
+            heap-scene = <HEAP_SECURE_FACEID>;
+            status = "okay";
+        };
+        xring_cpa {
+            compatible = "xring,cpa";
+            memory-region = <&default_cma>;
+            heap-attr = <HEAP_PROTECT>;
+            heap-type = <CPA_HEAP>;
+            heap-case = <PMPU_PROTECTED_CASE>;
+            heap-scene = <HEAP_PROTECT_DRM>;
+            status = "okay";
+        };
+        xring_drm {
+            compatible = "xring,drm";
+            memory-region = <&xring_heap_drm_cma>;
+            heap-attr = <HEAP_NORMAL>;
+            heap-type = <CMA_HEAP>;
+            heap-case = <NORMAL_CASE>;
+            status = "okay";
+        };
+        xring_cma_default {
+            compatible = "xring,cma_heap";
+            memory-region = <&default_cma>;
+            heap-attr = <HEAP_NORMAL>;
+            heap-type = <CMA_HEAP>;
+            heap-case = <NORMAL_CASE>;
+            status = "okay";
+        };
+        xring_system {
+            compatible = "xring,system_heap";
+            memory-region = <&default_cma>;
+            heap-attr = <HEAP_NORMAL>;
+            heap-type = <SYSTEM_HEAP>;
+            heap-case = <NORMAL_CASE>;
+            status = "okay";
+        };
+    };
+};

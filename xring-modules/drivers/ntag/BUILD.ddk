@@ -1,0 +1,21 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "ntag_i2c",
+    out = "ntag_i2c.ko",
+    srcs = [
+        "ntag_common.c",
+        "ntag_common.h",
+        "ntag_i2c_drv.c",
+        "ntag_i2c_drv.h",
+    ],
+    copts = [
+        "-DDYNAMIC_DEBUG_MODULE",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

@@ -1,0 +1,64 @@
+load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@bazel_skylib//rules:write_file.bzl", "write_file")
+load("//xring/kleaf:xring_build.bzl", "xring_variant_build")
+load(":modules_list.bzl", "get_ddk_modules", "get_gki_modules")
+load("//xring/o3_udp:modules_list.bzl", "BUILD_CONFIG_CONTENT")
+load("//xring/o3_udp:modules_list.bzl", "BASE_CMDLINE_USER")
+load("//xring/o3_udp:modules_list.bzl", "BASE_BOOTCONFIG")
+
+# Export ddk.defconfig and gki.fragment files
+exports_files(
+    [
+        "ddk.defconfig",
+        "gki.fragment",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+_CURRENT_PKG_PATH = package_name()
+
+_TARGET_NAME = _CURRENT_PKG_PATH.split("/")[-1]
+
+# Modules will be selected dynamically based on variant
+_VENDOR_BOOT_BASE_KOLIST = ["//xring/o3_udp/modules:vendor_boot.base.kolist", "//xring/o3_yingtian/modules:vendor_boot.base.kolist"]
+
+_VENDOR_BOOT_BLOCKLIST = ["//xring/o3_udp/modules:vendor_boot.blocklist", "//xring/o3_yingtian/modules:vendor_boot.blocklist"]
+
+_RECOVERY_KOLIST = _VENDOR_BOOT_BASE_KOLIST + ["//xring/o3_udp/modules:recovery.kolist", "//xring/o3_yingtian/modules:recovery.kolist"]
+
+_VENDOR_DLKM_BASE_KOLIST = ["//xring/o3_udp/modules:vendor_dlkm.base.kolist", "//xring/o3_yingtian/modules:vendor_dlkm.base.kolist"]
+
+_VENDOR_DLKM_BLOCKLIST = ["//xring/o3_udp/modules:vendor_dlkm.blocklist", "//xring/o3_yingtian/modules:vendor_dlkm.blocklist"]
+
+_SYSTEM_DLKM_BLOCKLIST = ["//xring/o3_udp/modules:system_dlkm.blocklist", "//xring/o3_yingtian/modules:system_dlkm.blocklist"]
+
+# Create build.config.xring.o3 from content
+write_file(
+    name = "build_config_xring_o3",
+    out = "build.config.xring.o3",
+    content = BUILD_CONFIG_CONTENT,
+)
+
+_VEDNOR_FSTAB ="fstab.xring_o3_asic"
+
+# User Build
+xring_variant_build(
+    build_config = ":build_config_xring_o3",
+    ddk_modules_list = get_ddk_modules("user"),
+    defconfig_fragments = [ "//xring/o3_udp:gki.fragment", "gki.fragment" ],
+    gki_modules = get_gki_modules("user"),
+    kernel_vendor_cmdline = BASE_CMDLINE_USER,
+    project_name = _TARGET_NAME,
+    recovery_kolist = _RECOVERY_KOLIST,
+    system_dlkm_blocklist = _SYSTEM_DLKM_BLOCKLIST,
+    variant_name = "user",
+    vendor_boot_blocklist = _VENDOR_BOOT_BLOCKLIST,
+    vendor_boot_kolist = _VENDOR_BOOT_BASE_KOLIST,
+    vendor_bootconfig = BASE_BOOTCONFIG + ["androidboot.selinux=enforcing"],
+    vendor_dlkm_blocklist = _VENDOR_DLKM_BLOCKLIST,
+    vendor_dlkm_kolist = _VENDOR_DLKM_BASE_KOLIST,
+    vendor_fstab = _VEDNOR_FSTAB,
+    ddk_module_defconfig_fragments = ["//xring/o3_udp:ddk.defconfig", "ddk.defconfig"],
+    kmi_symbol_list = "//common:gki/aarch64/symbols/xiaomi",
+    additional_kmi_symbol_lists = ["//common:gki/aarch64/symbols/xring"],
+)

@@ -1,0 +1,11 @@
+config 	XRING_PM_COMM
+	tristate "support sr/doze common use"
+	default n
+	help
+	  Say yes here to support kernel doze vote debug
+
+config XRING_SYS_PM_S2IDLE
+	bool "XRING_SYS_PM_S2IDLE for xring_o3"
+	default n
+	help
+	  This is an option to select different configuration on platfrom xring_o3

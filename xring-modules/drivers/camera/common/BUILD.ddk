@@ -1,0 +1,41 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+ddk_headers(
+    name = "xrisp_common_headers",
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)
+
+xring_ddk_module(
+    name = "xrisp_com",
+    srcs = [
+            "xrisp_com_top.c",
+            "cam_log/xrisp_log.c"
+    ] + glob(["**/*.h"]),
+    conditional_srcs = {
+        "CONFIG_XRING_ISP_IO_MANAGER": {
+            True: ["io_mgr/xrisp_io_mgr.c"]
+        },
+        "CONFIG_XRING_ISP_SENSOR_GROUP": {
+            True: ["sensor_group/xrisp_sensorgroup.c"],
+        },
+    },
+    copts = [
+        "-DDEBUG",
+    ],
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+        "include",
+    ],
+    deps = [
+        ":xrisp_common_headers",
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/camera/xredr:xrisp_edr_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/camera/xredr:xrisp_edr"
+    ],
+)

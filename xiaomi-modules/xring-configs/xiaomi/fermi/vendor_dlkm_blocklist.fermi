@@ -1,0 +1,5 @@
+blocklist wlan_drv_gen4m_mt7921pcie
+blocklist wlan_drv_gen4m_mt7921pcie_mtreset
+blocklist wlan_drv_gen4m_mt7921pcie_prealloc
+blocklist btmtk_uart_unify_7921
+blocklist blepower

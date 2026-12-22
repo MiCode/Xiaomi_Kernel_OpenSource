@@ -1,0 +1,3 @@
+obj-$(CONFIG_KERNEL_GUARDIAN) := kernel_guardian.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include

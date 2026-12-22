@@ -1,0 +1,38 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+xring_ddk_module(
+    name = "xr_doze",
+    srcs = [
+        "doze.c",
+        "doze_private.h",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_DOZE_O1": {
+            True: [
+                "xring_o1/doze_cfg.c",
+            ],
+        },
+        "CONFIG_XRING_DOZE_O3": {
+            True: [
+                "xring_o3/doze_cfg.c",
+            ],
+        },
+        "CONFIG_XRING_DOZE_DEBUG": {
+            True: [
+                "doze_debug.c",
+            ],
+        },
+    },
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    kconfig = "Kconfig",
+    module_deps = [
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/pm_comm:xr_pm_comm",
+    ],
+)
+

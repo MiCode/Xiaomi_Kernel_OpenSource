@@ -1,0 +1,21 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+ 
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "gps_scp",
+    srcs = ["gps2scp.c",],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    copts = [
+        "-Werror",
+        "-Wno-error=format",
+        "-Wno-error=format-extra-args",
+        "-DCFG_XRING_SENSORHUB",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/sensorhub/connectivity:shub_conn_ipc_if",
+    ],
+
+)

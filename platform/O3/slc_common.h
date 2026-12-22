@@ -1,0 +1,126 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+
+#ifndef __SLC_COMMON_H__
+#define __SLC_COMMON_H__
+
+#define NETLINK_SLC		24
+
+#define SLC_DUMP_MAGIC	0x636c7373
+#define SLC_DFX_INFO_MAGIC	0x66647873
+#define SLCLOGSAVE_OK	"slclogsave_ok"
+#define SLC_DUMP_MAX_SIZE	(64 * 1024 * 1024)
+enum nlmsg_flags
+{
+	SLC_GET_PID_FLAG = 0x5a5a,
+	SLC_LOGSAVE_FLAG,
+};
+
+#define evt_to_cfg(event) ((event) + 0xA0)
+#define cfg_to_evt(config) ((config) - 0xA0)
+
+enum slc_pmu_event {
+
+	SLC_EVT_SLV_ACCESS = 0,
+	SLC_EVT_MST_ACCESS = 1,
+	SLC_EVT_CACHE_MISS = 2,
+	SLC_EVT_ALLOC = 3,
+	SLC_EVT_ALLOC_INVALID = 4,
+	SLC_EVT_WR_NFILL_ALLOC = 5,
+	SLC_EVT_ALLOC_DIRTY = 6,
+	SLC_EVT_HZD_ADDR_BUSYWAY = 7,
+	SLC_EVT_HZD_ECC = 8,
+
+	SLC_EVT_CACHE_MISS_RATE = 9,
+	NR_SLC_EVENT,
+};
+
+enum slc_pmu_trans_type {
+	SLC_PMU_WRITE = 0,
+	SLC_PMU_READ = 1,
+	SLC_PMU_CUP_CMO = 2,
+	SLC_PMU_CFGCMO = 3,
+	SLC_PMU_VWDB_CMO = 4,
+	SLC_PMU_VWDB_EVICT = 5,
+};
+
+enum slc_read_mode {
+	SLC_READ_NO_ALLOC = 0,
+	SLC_READ_ALLOC = 1,
+	SLC_READ_CLEAN_INVALID = 2,
+	SLC_READ_INVALID = 3,
+	SLC_READ_MODE_MAX = 4,
+};
+
+enum slc_write_mode {
+	SLC_WRITE_NO_ALLOC = 0,
+	SLC_WRITE_ALLOC = 1,
+	SLC_WRITE_NOFILL = 2,
+	SLC_WRITE_MODE_MAX = 3,
+};
+
+enum slc_replace_policy {
+	SLC_REPLACE_BIP = 0,
+	SLC_REPLACE_SRRIP = 1,
+	SLC_REPLACE_DIP = 2,
+	SLC_REPLACE_DRRIP = 3,
+	NR_SLC_REPLACE = 4,
+};
+
+enum cmo_ops_type {
+	CMO_CLEAN = 0,
+	CMO_CLEAN_INVALID = 1,
+	CMO_INVALID = 2,
+	CMO_TYPE_MAX,
+};
+
+enum cmo_ops_dim {
+	CMO_WAY = 0,
+	CMO_PARTID = 1,
+	CMO_ADDR_64 = 2,
+	CMO_ADDR_128 = 3,
+	CMO_WAY_PARTID = 4,
+	CMO_WAY_MAX,
+};
+
+enum cmo_sync_type {
+	CMO_EVENT = 1,
+	CMO_INTR = 2,
+	CMO_SYNC_TYPE_MAX,
+};
+
+enum PARTID_ALLOC_POLICY_SEL {
+	SW_CFG_SEL = 0,
+	HW_PORT_TRANS_SEL = 1,
+	ALLOC_POLICY_SEL_MAX,
+};
+
+enum slc_partid {
+	PARTID_ONE_WAKE = 0,
+	PARTID_NPU_1 = 1,
+	PARTID_NPU_2 = 2,
+	PARTID_NPU_3 = 3,
+	PARTID_GPU_1 = 4,
+	PARTID_GPU_2 = 5,
+	PARTID_GPU_3 = 6,
+	PARTID_VPU_1 = 7,
+	PARTID_VPU_2 = 8,
+	PARTID_AINR = 9,
+	PARTID_DPU = 10,
+	PARTID_ADSP = 11,
+	PARTID_AOC_NO_RETENTION = 12,
+	PARTID_SMMU = 13,
+	PARTID_ISP = 14,
+	PARTID_AOC_RETENTION = 15,
+	PARTID_MAX = 16,
+	PARTID_L3_0 = 16,
+	PARTID_L3_1 = 17,
+	PARTID_L3_2 = 18,
+	PARTID_L3_3 = 19,
+	PARTID_L3_4 = 20,
+	PARTID_L3_5 = 21,
+	PARTID_L3_6 = 22,
+	PARTID_L3_7 = 23,
+	NR_PARTID,
+};
+
+#endif

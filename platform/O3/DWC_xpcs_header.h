@@ -1,0 +1,1742 @@
+
+#define VS_MMD1_BaseAddress 0x780000
+
+#define SR_VSMMD_PMA_ID1 (VS_MMD1_BaseAddress + 0x0)
+#define SR_VSMMD_PMA_ID1_RegisterSize 32
+#define SR_VSMMD_PMA_ID1_RegisterResetValue 0x0
+#define SR_VSMMD_PMA_ID1_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_PMA_ID1_PMADOUI_3_18_BitAddressOffset 0
+#define SR_VSMMD_PMA_ID1_PMADOUI_3_18_RegisterSize 16
+
+#define SR_VSMMD_PMA_ID2 (VS_MMD1_BaseAddress + 0x4)
+#define SR_VSMMD_PMA_ID2_RegisterSize 32
+#define SR_VSMMD_PMA_ID2_RegisterResetValue 0x0
+#define SR_VSMMD_PMA_ID2_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_PMA_ID2_PMADRN_3_0_BitAddressOffset 0
+#define SR_VSMMD_PMA_ID2_PMADRN_3_0_RegisterSize 4
+
+#define SR_VSMMD_PMA_ID2_PMADMMN_5_0_BitAddressOffset 4
+#define SR_VSMMD_PMA_ID2_PMADMMN_5_0_RegisterSize 6
+
+#define SR_VSMMD_PMA_ID2_PMADOUI_19_24_BitAddressOffset 10
+#define SR_VSMMD_PMA_ID2_PMADOUI_19_24_RegisterSize 6
+
+#define SR_VSMMD_DEV_ID1 (VS_MMD1_BaseAddress + 0x8)
+#define SR_VSMMD_DEV_ID1_RegisterSize 32
+#define SR_VSMMD_DEV_ID1_RegisterResetValue 0x0
+#define SR_VSMMD_DEV_ID1_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_DEV_ID1_VSDOUI_3_18_BitAddressOffset 0
+#define SR_VSMMD_DEV_ID1_VSDOUI_3_18_RegisterSize 16
+
+#define SR_VSMMD_DEV_ID2 (VS_MMD1_BaseAddress + 0xc)
+#define SR_VSMMD_DEV_ID2_RegisterSize 32
+#define SR_VSMMD_DEV_ID2_RegisterResetValue 0x0
+#define SR_VSMMD_DEV_ID2_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_DEV_ID2_VSDRN_3_0_BitAddressOffset 0
+#define SR_VSMMD_DEV_ID2_VSDRN_3_0_RegisterSize 4
+
+#define SR_VSMMD_DEV_ID2_VSDMMN_5_0_BitAddressOffset 4
+#define SR_VSMMD_DEV_ID2_VSDMMN_5_0_RegisterSize 6
+
+#define SR_VSMMD_DEV_ID2_VSDOUI_19_24_BitAddressOffset 10
+#define SR_VSMMD_DEV_ID2_VSDOUI_19_24_RegisterSize 6
+
+#define SR_VSMMD_PCS_ID1 (VS_MMD1_BaseAddress + 0x10)
+#define SR_VSMMD_PCS_ID1_RegisterSize 32
+#define SR_VSMMD_PCS_ID1_RegisterResetValue 0x7996
+#define SR_VSMMD_PCS_ID1_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_PCS_ID1_PCSDOUI_3_18_BitAddressOffset 0
+#define SR_VSMMD_PCS_ID1_PCSDOUI_3_18_RegisterSize 16
+
+#define SR_VSMMD_PCS_ID2 (VS_MMD1_BaseAddress + 0x14)
+#define SR_VSMMD_PCS_ID2_RegisterSize 32
+#define SR_VSMMD_PCS_ID2_RegisterResetValue 0xced0
+#define SR_VSMMD_PCS_ID2_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_PCS_ID2_PCSDRN_3_0_BitAddressOffset 0
+#define SR_VSMMD_PCS_ID2_PCSDRN_3_0_RegisterSize 4
+
+#define SR_VSMMD_PCS_ID2_PCSDMMN_5_0_BitAddressOffset 4
+#define SR_VSMMD_PCS_ID2_PCSDMMN_5_0_RegisterSize 6
+
+#define SR_VSMMD_PCS_ID2_PCSDOUI_19_24_BitAddressOffset 10
+#define SR_VSMMD_PCS_ID2_PCSDOUI_19_24_RegisterSize 6
+
+#define SR_VSMMD_AN_ID1 (VS_MMD1_BaseAddress + 0x18)
+#define SR_VSMMD_AN_ID1_RegisterSize 32
+#define SR_VSMMD_AN_ID1_RegisterResetValue 0x0
+#define SR_VSMMD_AN_ID1_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_AN_ID1_ANDOUI_3_18_BitAddressOffset 0
+#define SR_VSMMD_AN_ID1_ANDOUI_3_18_RegisterSize 16
+
+#define SR_VSMMD_AN_ID2 (VS_MMD1_BaseAddress + 0x1c)
+#define SR_VSMMD_AN_ID2_RegisterSize 32
+#define SR_VSMMD_AN_ID2_RegisterResetValue 0x0
+#define SR_VSMMD_AN_ID2_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_AN_ID2_ANDRN_3_0_BitAddressOffset 0
+#define SR_VSMMD_AN_ID2_ANDRN_3_0_RegisterSize 4
+
+#define SR_VSMMD_AN_ID2_ANDMMN_5_0_BitAddressOffset 4
+#define SR_VSMMD_AN_ID2_ANDMMN_5_0_RegisterSize 6
+
+#define SR_VSMMD_AN_ID2_ANDOUI_19_24_BitAddressOffset 10
+#define SR_VSMMD_AN_ID2_ANDOUI_19_24_RegisterSize 6
+
+#define SR_VSMMD_STS (VS_MMD1_BaseAddress + 0x20)
+#define SR_VSMMD_STS_RegisterSize 32
+#define SR_VSMMD_STS_RegisterResetValue 0x8000
+#define SR_VSMMD_STS_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_STS_Reserved_13_0_BitAddressOffset 0
+#define SR_VSMMD_STS_Reserved_13_0_RegisterSize 14
+
+#define SR_VSMMD_STS_VSDP_BitAddressOffset 14
+#define SR_VSMMD_STS_VSDP_RegisterSize 2
+
+#define SR_VSMMD_CTRL (VS_MMD1_BaseAddress + 0x24)
+#define SR_VSMMD_CTRL_RegisterSize 32
+#define SR_VSMMD_CTRL_RegisterResetValue 0x4
+#define SR_VSMMD_CTRL_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_CTRL_AN_MMD_EN_BitAddressOffset 0
+#define SR_VSMMD_CTRL_AN_MMD_EN_RegisterSize 1
+
+#define SR_VSMMD_CTRL_PCS_XS_MMD_EN_BitAddressOffset 1
+#define SR_VSMMD_CTRL_PCS_XS_MMD_EN_RegisterSize 1
+
+#define SR_VSMMD_CTRL_MII_MMD_EN_BitAddressOffset 2
+#define SR_VSMMD_CTRL_MII_MMD_EN_RegisterSize 1
+
+#define SR_VSMMD_CTRL_PMA_MMD_EN_BitAddressOffset 3
+#define SR_VSMMD_CTRL_PMA_MMD_EN_RegisterSize 1
+
+#define SR_VSMMD_CTRL_FASTSIM_BitAddressOffset 4
+#define SR_VSMMD_CTRL_FASTSIM_RegisterSize 1
+
+#define SR_VSMMD_CTRL_PD_CTRL_BitAddressOffset 5
+#define SR_VSMMD_CTRL_PD_CTRL_RegisterSize 1
+
+#define SR_VSMMD_CTRL_Reserved_15_6_BitAddressOffset 6
+#define SR_VSMMD_CTRL_Reserved_15_6_RegisterSize 10
+
+#define SR_VSMMD_PKGID1 (VS_MMD1_BaseAddress + 0x38)
+#define SR_VSMMD_PKGID1_RegisterSize 32
+#define SR_VSMMD_PKGID1_RegisterResetValue 0x0
+#define SR_VSMMD_PKGID1_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_PKGID1_MMDPOUI_3_18_BitAddressOffset 0
+#define SR_VSMMD_PKGID1_MMDPOUI_3_18_RegisterSize 16
+
+#define SR_VSMMD_PKGID2 (VS_MMD1_BaseAddress + 0x3c)
+#define SR_VSMMD_PKGID2_RegisterSize 32
+#define SR_VSMMD_PKGID2_RegisterResetValue 0x0
+#define SR_VSMMD_PKGID2_RegisterResetMask 0xffffffff
+
+#define SR_VSMMD_PKGID2_MMDPRN_3_0_BitAddressOffset 0
+#define SR_VSMMD_PKGID2_MMDPRN_3_0_RegisterSize 4
+
+#define SR_VSMMD_PKGID2_MMDPMMN_5_0_BitAddressOffset 4
+#define SR_VSMMD_PKGID2_MMDPMMN_5_0_RegisterSize 6
+
+#define SR_VSMMD_PKGID2_MMDPOUI_19_24_BitAddressOffset 10
+#define SR_VSMMD_PKGID2_MMDPOUI_19_24_RegisterSize 6
+
+#define VS_MII_MMD_BaseAddress 0x7c0000
+
+#define SR_MII_CTRL (VS_MII_MMD_BaseAddress + 0x0)
+#define SR_MII_CTRL_RegisterSize 32
+#define SR_MII_CTRL_RegisterResetValue 0x140
+#define SR_MII_CTRL_RegisterResetMask 0xffffffff
+
+#define SR_MII_CTRL_Reserved_4_0_BitAddressOffset 0
+#define SR_MII_CTRL_Reserved_4_0_RegisterSize 5
+
+#define SR_MII_CTRL_SS5_BitAddressOffset 5
+#define SR_MII_CTRL_SS5_RegisterSize 1
+
+#define SR_MII_CTRL_SS6_BitAddressOffset 6
+#define SR_MII_CTRL_SS6_RegisterSize 1
+
+#define SR_MII_CTRL_Reserved_7_BitAddressOffset 7
+#define SR_MII_CTRL_Reserved_7_RegisterSize 1
+
+#define SR_MII_CTRL_DUPLEX_MODE_BitAddressOffset 8
+#define SR_MII_CTRL_DUPLEX_MODE_RegisterSize 1
+
+#define SR_MII_CTRL_RESTART_AN_BitAddressOffset 9
+#define SR_MII_CTRL_RESTART_AN_RegisterSize 1
+
+#define SR_MII_CTRL_Reserved_10_BitAddressOffset 10
+#define SR_MII_CTRL_Reserved_10_RegisterSize 1
+
+#define SR_MII_CTRL_LPM_BitAddressOffset 11
+#define SR_MII_CTRL_LPM_RegisterSize 1
+
+#define SR_MII_CTRL_AN_ENABLE_BitAddressOffset 12
+#define SR_MII_CTRL_AN_ENABLE_RegisterSize 1
+
+#define SR_MII_CTRL_SS13_BitAddressOffset 13
+#define SR_MII_CTRL_SS13_RegisterSize 1
+
+#define SR_MII_CTRL_LBE_BitAddressOffset 14
+#define SR_MII_CTRL_LBE_RegisterSize 1
+
+#define SR_MII_CTRL_RST_BitAddressOffset 15
+#define SR_MII_CTRL_RST_RegisterSize 1
+
+#define SR_MII_STS (VS_MII_MMD_BaseAddress + 0x4)
+#define SR_MII_STS_RegisterSize 32
+#define SR_MII_STS_RegisterResetValue 0x109
+#define SR_MII_STS_RegisterResetMask 0xffffffff
+
+#define SR_MII_STS_EXT_REG_CAP_BitAddressOffset 0
+#define SR_MII_STS_EXT_REG_CAP_RegisterSize 1
+
+#define SR_MII_STS_Reserved_1_BitAddressOffset 1
+#define SR_MII_STS_Reserved_1_RegisterSize 1
+
+#define SR_MII_STS_LINK_STS_BitAddressOffset 2
+#define SR_MII_STS_LINK_STS_RegisterSize 1
+
+#define SR_MII_STS_AN_ABL_BitAddressOffset 3
+#define SR_MII_STS_AN_ABL_RegisterSize 1
+
+#define SR_MII_STS_RF_BitAddressOffset 4
+#define SR_MII_STS_RF_RegisterSize 1
+
+#define SR_MII_STS_AN_CMPL_BitAddressOffset 5
+#define SR_MII_STS_AN_CMPL_RegisterSize 1
+
+#define SR_MII_STS_MF_PRE_SUP_BitAddressOffset 6
+#define SR_MII_STS_MF_PRE_SUP_RegisterSize 1
+
+#define SR_MII_STS_UN_DIR_ABL_BitAddressOffset 7
+#define SR_MII_STS_UN_DIR_ABL_RegisterSize 1
+
+#define SR_MII_STS_EXT_STS_ABL_BitAddressOffset 8
+#define SR_MII_STS_EXT_STS_ABL_RegisterSize 1
+
+#define SR_MII_STS_HD100T_BitAddressOffset 9
+#define SR_MII_STS_HD100T_RegisterSize 1
+
+#define SR_MII_STS_FD100T_BitAddressOffset 10
+#define SR_MII_STS_FD100T_RegisterSize 1
+
+#define SR_MII_STS_HD10ABL_BitAddressOffset 11
+#define SR_MII_STS_HD10ABL_RegisterSize 1
+
+#define SR_MII_STS_FD10ABL_BitAddressOffset 12
+#define SR_MII_STS_FD10ABL_RegisterSize 1
+
+#define SR_MII_STS_HD100ABL_BitAddressOffset 13
+#define SR_MII_STS_HD100ABL_RegisterSize 1
+
+#define SR_MII_STS_FD100ABL_BitAddressOffset 14
+#define SR_MII_STS_FD100ABL_RegisterSize 1
+
+#define SR_MII_STS_ABL100T4_BitAddressOffset 15
+#define SR_MII_STS_ABL100T4_RegisterSize 1
+
+#define SR_MII_DEV_ID1 (VS_MII_MMD_BaseAddress + 0x8)
+#define SR_MII_DEV_ID1_RegisterSize 32
+#define SR_MII_DEV_ID1_RegisterResetValue 0x7996
+#define SR_MII_DEV_ID1_RegisterResetMask 0xffffffff
+
+#define SR_MII_DEV_ID1_VS_MII_DEV_OUI_3_18_BitAddressOffset 0
+#define SR_MII_DEV_ID1_VS_MII_DEV_OUI_3_18_RegisterSize 16
+
+#define SR_MII_DEV_ID2 (VS_MII_MMD_BaseAddress + 0xc)
+#define SR_MII_DEV_ID2_RegisterSize 32
+#define SR_MII_DEV_ID2_RegisterResetValue 0xced0
+#define SR_MII_DEV_ID2_RegisterResetMask 0xffffffff
+
+#define SR_MII_DEV_ID2_VS_MMD_DEV_RN_3_0_BitAddressOffset 0
+#define SR_MII_DEV_ID2_VS_MMD_DEV_RN_3_0_RegisterSize 4
+
+#define SR_MII_DEV_ID2_VS_MMD_DEV_MMN_5_0_BitAddressOffset 4
+#define SR_MII_DEV_ID2_VS_MMD_DEV_MMN_5_0_RegisterSize 6
+
+#define SR_MII_DEV_ID2_VS_MMD_DEV_OUI_19_24_BitAddressOffset 10
+#define SR_MII_DEV_ID2_VS_MMD_DEV_OUI_19_24_RegisterSize 6
+
+#define SR_MII_AN_ADV (VS_MII_MMD_BaseAddress + 0x10)
+#define SR_MII_AN_ADV_RegisterSize 32
+#define SR_MII_AN_ADV_RegisterResetValue 0x20
+#define SR_MII_AN_ADV_RegisterResetMask 0xffffffff
+
+#define SR_MII_AN_ADV_Reserved_4_0_BitAddressOffset 0
+#define SR_MII_AN_ADV_Reserved_4_0_RegisterSize 5
+
+#define SR_MII_AN_ADV_FD_BitAddressOffset 5
+#define SR_MII_AN_ADV_FD_RegisterSize 1
+
+#define SR_MII_AN_ADV_HD_BitAddressOffset 6
+#define SR_MII_AN_ADV_HD_RegisterSize 1
+
+#define SR_MII_AN_ADV_PAUSE_BitAddressOffset 7
+#define SR_MII_AN_ADV_PAUSE_RegisterSize 2
+
+#define SR_MII_AN_ADV_Reserved_11_9_BitAddressOffset 9
+#define SR_MII_AN_ADV_Reserved_11_9_RegisterSize 3
+
+#define SR_MII_AN_ADV_RF_BitAddressOffset 12
+#define SR_MII_AN_ADV_RF_RegisterSize 2
+
+#define SR_MII_AN_ADV_Reserved_14_BitAddressOffset 14
+#define SR_MII_AN_ADV_Reserved_14_RegisterSize 1
+
+#define SR_MII_AN_ADV_NP_BitAddressOffset 15
+#define SR_MII_AN_ADV_NP_RegisterSize 1
+
+#define SR_MII_LP_BABL (VS_MII_MMD_BaseAddress + 0x14)
+#define SR_MII_LP_BABL_RegisterSize 32
+#define SR_MII_LP_BABL_RegisterResetValue 0x0
+#define SR_MII_LP_BABL_RegisterResetMask 0xffffffff
+
+#define SR_MII_LP_BABL_Reserved_4_0_BitAddressOffset 0
+#define SR_MII_LP_BABL_Reserved_4_0_RegisterSize 5
+
+#define SR_MII_LP_BABL_LP_FD_BitAddressOffset 5
+#define SR_MII_LP_BABL_LP_FD_RegisterSize 1
+
+#define SR_MII_LP_BABL_LP_HD_BitAddressOffset 6
+#define SR_MII_LP_BABL_LP_HD_RegisterSize 1
+
+#define SR_MII_LP_BABL_LP_PAUSE_BitAddressOffset 7
+#define SR_MII_LP_BABL_LP_PAUSE_RegisterSize 2
+
+#define SR_MII_LP_BABL_Reserved_11_9_BitAddressOffset 9
+#define SR_MII_LP_BABL_Reserved_11_9_RegisterSize 3
+
+#define SR_MII_LP_BABL_LP_RF_BitAddressOffset 12
+#define SR_MII_LP_BABL_LP_RF_RegisterSize 2
+
+#define SR_MII_LP_BABL_LP_ACK_BitAddressOffset 14
+#define SR_MII_LP_BABL_LP_ACK_RegisterSize 1
+
+#define SR_MII_LP_BABL_LP_NP_BitAddressOffset 15
+#define SR_MII_LP_BABL_LP_NP_RegisterSize 1
+
+#define SR_MII_AN_EXPN (VS_MII_MMD_BaseAddress + 0x18)
+#define SR_MII_AN_EXPN_RegisterSize 32
+#define SR_MII_AN_EXPN_RegisterResetValue 0x0
+#define SR_MII_AN_EXPN_RegisterResetMask 0xffffffff
+
+#define SR_MII_AN_EXPN_Reserved_0_BitAddressOffset 0
+#define SR_MII_AN_EXPN_Reserved_0_RegisterSize 1
+
+#define SR_MII_AN_EXPN_PG_RCVD_BitAddressOffset 1
+#define SR_MII_AN_EXPN_PG_RCVD_RegisterSize 1
+
+#define SR_MII_AN_EXPN_LD_NP_ABL_BitAddressOffset 2
+#define SR_MII_AN_EXPN_LD_NP_ABL_RegisterSize 1
+
+#define SR_MII_AN_EXPN_Reserved_15_3_BitAddressOffset 3
+#define SR_MII_AN_EXPN_Reserved_15_3_RegisterSize 13
+
+#define SR_MII_EXT_STS (VS_MII_MMD_BaseAddress + 0x3c)
+#define SR_MII_EXT_STS_RegisterSize 32
+#define SR_MII_EXT_STS_RegisterResetValue 0xc000
+#define SR_MII_EXT_STS_RegisterResetMask 0xffffffff
+
+#define SR_MII_EXT_STS_Reserved_11_0_BitAddressOffset 0
+#define SR_MII_EXT_STS_Reserved_11_0_RegisterSize 12
+
+#define SR_MII_EXT_STS_CAP_1G_T_HD_BitAddressOffset 12
+#define SR_MII_EXT_STS_CAP_1G_T_HD_RegisterSize 1
+
+#define SR_MII_EXT_STS_CAP_1G_T_FD_BitAddressOffset 13
+#define SR_MII_EXT_STS_CAP_1G_T_FD_RegisterSize 1
+
+#define SR_MII_EXT_STS_CAP_1G_X_HD_BitAddressOffset 14
+#define SR_MII_EXT_STS_CAP_1G_X_HD_RegisterSize 1
+
+#define SR_MII_EXT_STS_CAP_1G_X_FD_BitAddressOffset 15
+#define SR_MII_EXT_STS_CAP_1G_X_FD_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL (VS_MII_MMD_BaseAddress + 0x1c20)
+#define SR_MII_TIME_SYNC_ABL_RegisterSize 32
+#define SR_MII_TIME_SYNC_ABL_RegisterResetValue 0x340f
+#define SR_MII_TIME_SYNC_ABL_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_ABL_MII_RX_DLY_ABL_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_ABL_MII_RX_DLY_ABL_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_MII_TX_DLY_ABL_BitAddressOffset 1
+#define SR_MII_TIME_SYNC_ABL_MII_TX_DLY_ABL_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_FINE_RX_DLY_BitAddressOffset 2
+#define SR_MII_TIME_SYNC_ABL_FINE_RX_DLY_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_FINE_TX_DLY_BitAddressOffset 3
+#define SR_MII_TIME_SYNC_ABL_FINE_TX_DLY_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_Reserved_9_4_BitAddressOffset 4
+#define SR_MII_TIME_SYNC_ABL_Reserved_9_4_RegisterSize 6
+
+#define SR_MII_TIME_SYNC_ABL_TXRX_NUC_BitAddressOffset 10
+#define SR_MII_TIME_SYNC_ABL_TXRX_NUC_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_MLS_BitAddressOffset 11
+#define SR_MII_TIME_SYNC_ABL_MLS_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_TREF_FS_BitAddressOffset 12
+#define SR_MII_TIME_SYNC_ABL_TREF_FS_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_TREF_SFD_BitAddressOffset 13
+#define SR_MII_TIME_SYNC_ABL_TREF_SFD_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_ABL_Reserved_15_14_BitAddressOffset 14
+#define SR_MII_TIME_SYNC_ABL_Reserved_15_14_RegisterSize 2
+
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_LWR (VS_MII_MMD_BaseAddress + 0x1c24)
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_LWR_RegisterSize 32
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_LWR_RegisterResetValue 0x43
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_LWR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_LWR_MII_TX_MAX_DLY_LWR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_LWR_MII_TX_MAX_DLY_LWR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_UPR (VS_MII_MMD_BaseAddress + 0x1c28)
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_UPR_RegisterSize 32
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_UPR_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_UPR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_UPR_MII_TX_MAX_DLY_UPR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_TX_MAX_DLY_UPR_MII_TX_MAX_DLY_UPR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_LWR (VS_MII_MMD_BaseAddress + 0x1c2c)
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_LWR_RegisterSize 32
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_LWR_RegisterResetValue 0x3d
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_LWR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_LWR_MII_TX_MIN_DLY_LWR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_LWR_MII_TX_MIN_DLY_LWR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_UPR (VS_MII_MMD_BaseAddress + 0x1c30)
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_UPR_RegisterSize 32
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_UPR_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_UPR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_UPR_MII_TX_MIN_DLY_UPR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_TX_MIN_DLY_UPR_MII_TX_MIN_DLY_UPR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_LWR (VS_MII_MMD_BaseAddress + 0x1c34)
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_LWR_RegisterSize 32
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_LWR_RegisterResetValue 0x76
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_LWR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_LWR_MII_RX_MAX_DLY_LWR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_LWR_MII_RX_MAX_DLY_LWR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_UPR (VS_MII_MMD_BaseAddress + 0x1c38)
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_UPR_RegisterSize 32
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_UPR_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_UPR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_UPR_MII_RX_MAX_DLY_UPR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_RX_MAX_DLY_UPR_MII_RX_MAX_DLY_UPR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_LWR (VS_MII_MMD_BaseAddress + 0x1c3c)
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_LWR_RegisterSize 32
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_LWR_RegisterResetValue 0x50
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_LWR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_LWR_MII_RX_MIN_DLY_LWR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_LWR_MII_RX_MIN_DLY_LWR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_UPR (VS_MII_MMD_BaseAddress + 0x1c40)
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_UPR_RegisterSize 32
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_UPR_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_UPR_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_UPR_MII_RX_MIN_DLY_UPR_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_RX_MIN_DLY_UPR_MII_RX_MIN_DLY_UPR_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_TX_MAX_FINE_DLY (VS_MII_MMD_BaseAddress + 0x1c44)
+#define SR_MII_TIME_SYNC_TX_MAX_FINE_DLY_RegisterSize 32
+#define SR_MII_TIME_SYNC_TX_MAX_FINE_DLY_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_TX_MAX_FINE_DLY_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_TX_MAX_FINE_DLY_TX_FINE_MAXDLY_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_TX_MAX_FINE_DLY_TX_FINE_MAXDLY_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_TX_MIN_FINE_DLY (VS_MII_MMD_BaseAddress + 0x1c48)
+#define SR_MII_TIME_SYNC_TX_MIN_FINE_DLY_RegisterSize 32
+#define SR_MII_TIME_SYNC_TX_MIN_FINE_DLY_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_TX_MIN_FINE_DLY_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_TX_MIN_FINE_DLY_TX_FINE_MINDLY_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_TX_MIN_FINE_DLY_TX_FINE_MINDLY_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_RX_MAX_FINE_DLY (VS_MII_MMD_BaseAddress + 0x1c4c)
+#define SR_MII_TIME_SYNC_RX_MAX_FINE_DLY_RegisterSize 32
+#define SR_MII_TIME_SYNC_RX_MAX_FINE_DLY_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_RX_MAX_FINE_DLY_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_RX_MAX_FINE_DLY_RX_FINE_MAXDLY_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_RX_MAX_FINE_DLY_RX_FINE_MAXDLY_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_RX_MIN_FINE_DLY (VS_MII_MMD_BaseAddress + 0x1c50)
+#define SR_MII_TIME_SYNC_RX_MIN_FINE_DLY_RegisterSize 32
+#define SR_MII_TIME_SYNC_RX_MIN_FINE_DLY_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_RX_MIN_FINE_DLY_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_RX_MIN_FINE_DLY_RX_FINE_MINDLY_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_RX_MIN_FINE_DLY_RX_FINE_MINDLY_RegisterSize 16
+
+#define SR_MII_TIME_SYNC_CFG (VS_MII_MMD_BaseAddress + 0x1c54)
+#define SR_MII_TIME_SYNC_CFG_RegisterSize 32
+#define SR_MII_TIME_SYNC_CFG_RegisterResetValue 0x0
+#define SR_MII_TIME_SYNC_CFG_RegisterResetMask 0xffffffff
+
+#define SR_MII_TIME_SYNC_CFG_Reserved_12_0_BitAddressOffset 0
+#define SR_MII_TIME_SYNC_CFG_Reserved_12_0_RegisterSize 13
+
+#define SR_MII_TIME_SYNC_CFG_DDMP_SEL_BitAddressOffset 13
+#define SR_MII_TIME_SYNC_CFG_DDMP_SEL_RegisterSize 1
+
+#define SR_MII_TIME_SYNC_CFG_Reserved_15_14_BitAddressOffset 14
+#define SR_MII_TIME_SYNC_CFG_Reserved_15_14_RegisterSize 2
+
+#define VR_MII_DIG_CTRL1 (VS_MII_MMD_BaseAddress + 0x20000)
+#define VR_MII_DIG_CTRL1_RegisterSize 32
+#define VR_MII_DIG_CTRL1_RegisterResetValue 0x2400
+#define VR_MII_DIG_CTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_DIG_CTRL1_PHY_MODE_CTRL_BitAddressOffset 0
+#define VR_MII_DIG_CTRL1_PHY_MODE_CTRL_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_BYP_PWRUP_BitAddressOffset 1
+#define VR_MII_DIG_CTRL1_BYP_PWRUP_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_EN_2_5G_MODE_BitAddressOffset 2
+#define VR_MII_DIG_CTRL1_EN_2_5G_MODE_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_CL37_TMR_OVR_RIDE_BitAddressOffset 3
+#define VR_MII_DIG_CTRL1_CL37_TMR_OVR_RIDE_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_DTXLANED_0_BitAddressOffset 4
+#define VR_MII_DIG_CTRL1_DTXLANED_0_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_Reserved_5_BitAddressOffset 5
+#define VR_MII_DIG_CTRL1_Reserved_5_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_PRE_EMP_BitAddressOffset 6
+#define VR_MII_DIG_CTRL1_PRE_EMP_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_MSK_RD_ERR_BitAddressOffset 7
+#define VR_MII_DIG_CTRL1_MSK_RD_ERR_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_INIT_BitAddressOffset 8
+#define VR_MII_DIG_CTRL1_INIT_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_MAC_AUTO_SW_BitAddressOffset 9
+#define VR_MII_DIG_CTRL1_MAC_AUTO_SW_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_CS_EN_BitAddressOffset 10
+#define VR_MII_DIG_CTRL1_CS_EN_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_PWRSV_BitAddressOffset 11
+#define VR_MII_DIG_CTRL1_PWRSV_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_CL37_BP_BitAddressOffset 12
+#define VR_MII_DIG_CTRL1_CL37_BP_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_EN_VSMMD1_BitAddressOffset 13
+#define VR_MII_DIG_CTRL1_EN_VSMMD1_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_R2TLBE_BitAddressOffset 14
+#define VR_MII_DIG_CTRL1_R2TLBE_RegisterSize 1
+
+#define VR_MII_DIG_CTRL1_VR_RST_BitAddressOffset 15
+#define VR_MII_DIG_CTRL1_VR_RST_RegisterSize 1
+
+#define VR_MII_AN_CTRL (VS_MII_MMD_BaseAddress + 0x20004)
+#define VR_MII_AN_CTRL_RegisterSize 32
+#define VR_MII_AN_CTRL_RegisterResetValue 0x0
+#define VR_MII_AN_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_AN_CTRL_MII_AN_INTR_EN_BitAddressOffset 0
+#define VR_MII_AN_CTRL_MII_AN_INTR_EN_RegisterSize 1
+
+#define VR_MII_AN_CTRL_PCS_MODE_BitAddressOffset 1
+#define VR_MII_AN_CTRL_PCS_MODE_RegisterSize 2
+
+#define VR_MII_AN_CTRL_TX_CONFIG_BitAddressOffset 3
+#define VR_MII_AN_CTRL_TX_CONFIG_RegisterSize 1
+
+#define VR_MII_AN_CTRL_SGMII_LINK_STS_BitAddressOffset 4
+#define VR_MII_AN_CTRL_SGMII_LINK_STS_RegisterSize 1
+
+#define VR_MII_AN_CTRL_Reserved_7_5_BitAddressOffset 5
+#define VR_MII_AN_CTRL_Reserved_7_5_RegisterSize 3
+
+#define VR_MII_AN_CTRL_MII_CTRL_BitAddressOffset 8
+#define VR_MII_AN_CTRL_MII_CTRL_RegisterSize 1
+
+#define VR_MII_AN_CTRL_IND_TX_EN_BitAddressOffset 9
+#define VR_MII_AN_CTRL_IND_TX_EN_RegisterSize 1
+
+#define VR_MII_AN_CTRL_Reserved_15_10_BitAddressOffset 10
+#define VR_MII_AN_CTRL_Reserved_15_10_RegisterSize 6
+
+#define VR_MII_AN_INTR_STS (VS_MII_MMD_BaseAddress + 0x20008)
+#define VR_MII_AN_INTR_STS_RegisterSize 32
+#define VR_MII_AN_INTR_STS_RegisterResetValue 0xa
+#define VR_MII_AN_INTR_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_AN_INTR_STS_CL37_ANCMPLT_INTR_BitAddressOffset 0
+#define VR_MII_AN_INTR_STS_CL37_ANCMPLT_INTR_RegisterSize 1
+
+#define VR_MII_AN_INTR_STS_CL37_ANSGM_STS_BitAddressOffset 1
+#define VR_MII_AN_INTR_STS_CL37_ANSGM_STS_RegisterSize 4
+
+#define VR_MII_AN_INTR_STS_LP_EEE_CAP_BitAddressOffset 5
+#define VR_MII_AN_INTR_STS_LP_EEE_CAP_RegisterSize 1
+
+#define VR_MII_AN_INTR_STS_LP_CK_STP_BitAddressOffset 6
+#define VR_MII_AN_INTR_STS_LP_CK_STP_RegisterSize 1
+
+#define VR_MII_AN_INTR_STS_Reserved_7_BitAddressOffset 7
+#define VR_MII_AN_INTR_STS_Reserved_7_RegisterSize 1
+
+#define VR_MII_AN_INTR_STS_USXG_AN_STS_BitAddressOffset 8
+#define VR_MII_AN_INTR_STS_USXG_AN_STS_RegisterSize 7
+
+#define VR_MII_AN_INTR_STS_Reserved_15_BitAddressOffset 15
+#define VR_MII_AN_INTR_STS_Reserved_15_RegisterSize 1
+
+#define VR_MII_TC (VS_MII_MMD_BaseAddress + 0x2000c)
+#define VR_MII_TC_RegisterSize 32
+#define VR_MII_TC_RegisterResetValue 0x0
+#define VR_MII_TC_RegisterResetMask 0xffffffff
+
+#define VR_MII_TC_TP_BitAddressOffset 0
+#define VR_MII_TC_TP_RegisterSize 2
+
+#define VR_MII_TC_TPE_BitAddressOffset 2
+#define VR_MII_TC_TPE_RegisterSize 1
+
+#define VR_MII_TC_Reserved_15_3_BitAddressOffset 3
+#define VR_MII_TC_Reserved_15_3_RegisterSize 13
+
+#define VR_MII_DIG_CTRL3 (VS_MII_MMD_BaseAddress + 0x20010)
+#define VR_MII_DIG_CTRL3_RegisterSize 32
+#define VR_MII_DIG_CTRL3_RegisterResetValue 0x8
+#define VR_MII_DIG_CTRL3_RegisterResetMask 0xffffffff
+
+#define VR_MII_DIG_CTRL3_TICD_BitAddressOffset 0
+#define VR_MII_DIG_CTRL3_TICD_RegisterSize 1
+
+#define VR_MII_DIG_CTRL3_RICE_BitAddressOffset 1
+#define VR_MII_DIG_CTRL3_RICE_RegisterSize 1
+
+#define VR_MII_DIG_CTRL3_CICD_BitAddressOffset 2
+#define VR_MII_DIG_CTRL3_CICD_RegisterSize 1
+
+#define VR_MII_DIG_CTRL3_EN_XGM2PT5G_BitAddressOffset 3
+#define VR_MII_DIG_CTRL3_EN_XGM2PT5G_RegisterSize 1
+
+#define VR_MII_DIG_CTRL3_Reserved_15_4_BitAddressOffset 4
+#define VR_MII_DIG_CTRL3_Reserved_15_4_RegisterSize 12
+
+#define VR_MII_DBG_CTRL (VS_MII_MMD_BaseAddress + 0x20014)
+#define VR_MII_DBG_CTRL_RegisterSize 32
+#define VR_MII_DBG_CTRL_RegisterResetValue 0x2000
+#define VR_MII_DBG_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_DBG_CTRL_RESTAR_SYNC_0_BitAddressOffset 0
+#define VR_MII_DBG_CTRL_RESTAR_SYNC_0_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_SUPRESS_LOS_DET_BitAddressOffset 4
+#define VR_MII_DBG_CTRL_SUPRESS_LOS_DET_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_SUPRESS_EEE_LOS_DET_BitAddressOffset 5
+#define VR_MII_DBG_CTRL_SUPRESS_EEE_LOS_DET_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_RX_DT_EN_CTL_BitAddressOffset 6
+#define VR_MII_DBG_CTRL_RX_DT_EN_CTL_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_RX_SYNC_CTL_BitAddressOffset 7
+#define VR_MII_DBG_CTRL_RX_SYNC_CTL_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_TX_PMBL_CTL_BitAddressOffset 8
+#define VR_MII_DBG_CTRL_TX_PMBL_CTL_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_RX_PMBL_CTL_BitAddressOffset 9
+#define VR_MII_DBG_CTRL_RX_PMBL_CTL_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_SS_CORE_EN_BitAddressOffset 10
+#define VR_MII_DBG_CTRL_SS_CORE_EN_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_TS_MODE_BitAddressOffset 11
+#define VR_MII_DBG_CTRL_TS_MODE_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_PCH_MODE_BitAddressOffset 12
+#define VR_MII_DBG_CTRL_PCH_MODE_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_LOS_SEL_BitAddressOffset 13
+#define VR_MII_DBG_CTRL_LOS_SEL_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_Reserved_14_BitAddressOffset 14
+#define VR_MII_DBG_CTRL_Reserved_14_RegisterSize 1
+
+#define VR_MII_DBG_CTRL_RX_LNK_MODE_BitAddressOffset 15
+#define VR_MII_DBG_CTRL_RX_LNK_MODE_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0 (VS_MII_MMD_BaseAddress + 0x20018)
+#define VR_MII_EEE_MCTRL0_RegisterSize 32
+#define VR_MII_EEE_MCTRL0_RegisterResetValue 0x899c
+#define VR_MII_EEE_MCTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_EEE_MCTRL0_LTX_EN_BitAddressOffset 0
+#define VR_MII_EEE_MCTRL0_LTX_EN_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_LRX_EN_BitAddressOffset 1
+#define VR_MII_EEE_MCTRL0_LRX_EN_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_TX_QUIET_EN_BitAddressOffset 2
+#define VR_MII_EEE_MCTRL0_TX_QUIET_EN_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_RX_QUIET_EN_BitAddressOffset 3
+#define VR_MII_EEE_MCTRL0_RX_QUIET_EN_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_TX_EN_CTRL_BitAddressOffset 4
+#define VR_MII_EEE_MCTRL0_TX_EN_CTRL_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_Reserved_5_BitAddressOffset 5
+#define VR_MII_EEE_MCTRL0_Reserved_5_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_SIGN_BIT_BitAddressOffset 6
+#define VR_MII_EEE_MCTRL0_SIGN_BIT_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_RX_EN_CTRL_BitAddressOffset 7
+#define VR_MII_EEE_MCTRL0_RX_EN_CTRL_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL0_MULT_FACT_100NS_BitAddressOffset 8
+#define VR_MII_EEE_MCTRL0_MULT_FACT_100NS_RegisterSize 4
+
+#define VR_MII_EEE_MCTRL0_CLKSTOP_BitAddressOffset 12
+#define VR_MII_EEE_MCTRL0_CLKSTOP_RegisterSize 4
+
+#define VR_MII_EEE_TXTIMER (VS_MII_MMD_BaseAddress + 0x20020)
+#define VR_MII_EEE_TXTIMER_RegisterSize 32
+#define VR_MII_EEE_TXTIMER_RegisterResetValue 0x0
+#define VR_MII_EEE_TXTIMER_RegisterResetMask 0xffffffff
+
+#define VR_MII_EEE_TXTIMER_TSL_RES_BitAddressOffset 0
+#define VR_MII_EEE_TXTIMER_TSL_RES_RegisterSize 6
+
+#define VR_MII_EEE_TXTIMER_Reserved_15_6_BitAddressOffset 6
+#define VR_MII_EEE_TXTIMER_Reserved_15_6_RegisterSize 10
+
+#define VR_MII_EEE_RXTIMER (VS_MII_MMD_BaseAddress + 0x20024)
+#define VR_MII_EEE_RXTIMER_RegisterSize 32
+#define VR_MII_EEE_RXTIMER_RegisterResetValue 0x0
+#define VR_MII_EEE_RXTIMER_RegisterResetMask 0xffffffff
+
+#define VR_MII_EEE_RXTIMER_RES_100U_BitAddressOffset 0
+#define VR_MII_EEE_RXTIMER_RES_100U_RegisterSize 8
+
+#define VR_MII_EEE_RXTIMER_TWR_RES_BitAddressOffset 8
+#define VR_MII_EEE_RXTIMER_TWR_RES_RegisterSize 6
+
+#define VR_MII_EEE_RXTIMER_Reserved_15_14_BitAddressOffset 14
+#define VR_MII_EEE_RXTIMER_Reserved_15_14_RegisterSize 2
+
+#define VR_MII_LINK_TIMER_CTRL (VS_MII_MMD_BaseAddress + 0x20028)
+#define VR_MII_LINK_TIMER_CTRL_RegisterSize 32
+#define VR_MII_LINK_TIMER_CTRL_RegisterResetValue 0x0
+#define VR_MII_LINK_TIMER_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_LINK_TIMER_CTRL_CL37_LINK_TIME_BitAddressOffset 0
+#define VR_MII_LINK_TIMER_CTRL_CL37_LINK_TIME_RegisterSize 16
+
+#define VR_MII_EEE_MCTRL1 (VS_MII_MMD_BaseAddress + 0x2002c)
+#define VR_MII_EEE_MCTRL1_RegisterSize 32
+#define VR_MII_EEE_MCTRL1_RegisterResetValue 0x0
+#define VR_MII_EEE_MCTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_EEE_MCTRL1_TRN_LPI_BitAddressOffset 0
+#define VR_MII_EEE_MCTRL1_TRN_LPI_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL1_TXEN_EA_TMR_BitAddressOffset 1
+#define VR_MII_EEE_MCTRL1_TXEN_EA_TMR_RegisterSize 6
+
+#define VR_MII_EEE_MCTRL1_Reserved_7_BitAddressOffset 7
+#define VR_MII_EEE_MCTRL1_Reserved_7_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL1_TRN_RXLPI_BitAddressOffset 8
+#define VR_MII_EEE_MCTRL1_TRN_RXLPI_RegisterSize 1
+
+#define VR_MII_EEE_MCTRL1_Reserved_15_9_BitAddressOffset 9
+#define VR_MII_EEE_MCTRL1_Reserved_15_9_RegisterSize 7
+
+#define VR_MII_DIG_STS (VS_MII_MMD_BaseAddress + 0x20040)
+#define VR_MII_DIG_STS_RegisterSize 32
+#define VR_MII_DIG_STS_RegisterResetValue 0x10
+#define VR_MII_DIG_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_DIG_STS_Reserved_0_BitAddressOffset 0
+#define VR_MII_DIG_STS_Reserved_0_RegisterSize 1
+
+#define VR_MII_DIG_STS_LB_ACTIVE_BitAddressOffset 1
+#define VR_MII_DIG_STS_LB_ACTIVE_RegisterSize 1
+
+#define VR_MII_DIG_STS_PSEQ_STATE_BitAddressOffset 2
+#define VR_MII_DIG_STS_PSEQ_STATE_RegisterSize 3
+
+#define VR_MII_DIG_STS_RXFIFO_UNDF_BitAddressOffset 5
+#define VR_MII_DIG_STS_RXFIFO_UNDF_RegisterSize 1
+
+#define VR_MII_DIG_STS_RXFIFO_OVF_BitAddressOffset 6
+#define VR_MII_DIG_STS_RXFIFO_OVF_RegisterSize 1
+
+#define VR_MII_DIG_STS_Reserved_9_7_BitAddressOffset 7
+#define VR_MII_DIG_STS_Reserved_9_7_RegisterSize 3
+
+#define VR_MII_DIG_STS_LRX_STATE_BitAddressOffset 10
+#define VR_MII_DIG_STS_LRX_STATE_RegisterSize 3
+
+#define VR_MII_DIG_STS_LTX_STATE_BitAddressOffset 13
+#define VR_MII_DIG_STS_LTX_STATE_RegisterSize 3
+
+#define VR_MII_ICG_ERRCNT1 (VS_MII_MMD_BaseAddress + 0x20044)
+#define VR_MII_ICG_ERRCNT1_RegisterSize 32
+#define VR_MII_ICG_ERRCNT1_RegisterResetValue 0x0
+#define VR_MII_ICG_ERRCNT1_RegisterResetMask 0xffffffff
+
+#define VR_MII_ICG_ERRCNT1_EC0_BitAddressOffset 0
+#define VR_MII_ICG_ERRCNT1_EC0_RegisterSize 8
+
+#define VR_MII_ICG_ERRCNT1_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_ICG_ERRCNT1_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_EEE_STS (VS_MII_MMD_BaseAddress + 0x20058)
+#define VR_MII_EEE_STS_RegisterSize 32
+#define VR_MII_EEE_STS_RegisterResetValue 0x42
+#define VR_MII_EEE_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_EEE_STS_Reserved_0_BitAddressOffset 0
+#define VR_MII_EEE_STS_Reserved_0_RegisterSize 1
+
+#define VR_MII_EEE_STS_LPMS_BitAddressOffset 1
+#define VR_MII_EEE_STS_LPMS_RegisterSize 1
+
+#define VR_MII_EEE_STS_Reserved_5_2_BitAddressOffset 2
+#define VR_MII_EEE_STS_Reserved_5_2_RegisterSize 4
+
+#define VR_MII_EEE_STS_CSC_BitAddressOffset 6
+#define VR_MII_EEE_STS_CSC_RegisterSize 1
+
+#define VR_MII_EEE_STS_Reserved_7_BitAddressOffset 7
+#define VR_MII_EEE_STS_Reserved_7_RegisterSize 1
+
+#define VR_MII_EEE_STS_RXLPII_BitAddressOffset 8
+#define VR_MII_EEE_STS_RXLPII_RegisterSize 1
+
+#define VR_MII_EEE_STS_TXLPII_BitAddressOffset 9
+#define VR_MII_EEE_STS_TXLPII_RegisterSize 1
+
+#define VR_MII_EEE_STS_RXLPIR_BitAddressOffset 10
+#define VR_MII_EEE_STS_RXLPIR_RegisterSize 1
+
+#define VR_MII_EEE_STS_TXLPIR_BitAddressOffset 11
+#define VR_MII_EEE_STS_TXLPIR_RegisterSize 1
+
+#define VR_MII_EEE_STS_Reserved_15_12_BitAddressOffset 12
+#define VR_MII_EEE_STS_Reserved_15_12_RegisterSize 4
+
+#define VR_MII_EEE_WKERR (VS_MII_MMD_BaseAddress + 0x2005c)
+#define VR_MII_EEE_WKERR_RegisterSize 32
+#define VR_MII_EEE_WKERR_RegisterResetValue 0x0
+#define VR_MII_EEE_WKERR_RegisterResetMask 0xffffffff
+
+#define VR_MII_EEE_WKERR_EEE_WEC_BitAddressOffset 0
+#define VR_MII_EEE_WKERR_EEE_WEC_RegisterSize 16
+
+#define VR_MII_MISC_STS (VS_MII_MMD_BaseAddress + 0x20060)
+#define VR_MII_MISC_STS_RegisterSize 32
+#define VR_MII_MISC_STS_RegisterResetValue 0x0
+#define VR_MII_MISC_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_MISC_STS_BIT_SFT_BitAddressOffset 0
+#define VR_MII_MISC_STS_BIT_SFT_RegisterSize 4
+
+#define VR_MII_MISC_STS_Reserved_15_4_BitAddressOffset 4
+#define VR_MII_MISC_STS_Reserved_15_4_RegisterSize 12
+
+#define VR_MII_DIG_STS2 (VS_MII_MMD_BaseAddress + 0x2006c)
+#define VR_MII_DIG_STS2_RegisterSize 32
+#define VR_MII_DIG_STS2_RegisterResetValue 0x1
+#define VR_MII_DIG_STS2_RegisterResetMask 0xffffffff
+
+#define VR_MII_DIG_STS2_RXCTLFSM_BitAddressOffset 0
+#define VR_MII_DIG_STS2_RXCTLFSM_RegisterSize 3
+
+#define VR_MII_DIG_STS2_Reserved_15_3_BitAddressOffset 3
+#define VR_MII_DIG_STS2_Reserved_15_3_RegisterSize 13
+
+#define VR_MII_DBG_STS (VS_MII_MMD_BaseAddress + 0x20070)
+#define VR_MII_DBG_STS_RegisterSize 32
+#define VR_MII_DBG_STS_RegisterResetValue 0x0
+#define VR_MII_DBG_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_DBG_STS_AN37ST_BitAddressOffset 0
+#define VR_MII_DBG_STS_AN37ST_RegisterSize 3
+
+#define VR_MII_DBG_STS_Reserved_15_3_BitAddressOffset 3
+#define VR_MII_DBG_STS_Reserved_15_3_RegisterSize 13
+
+#define VR_MII_RX_LSTS (VS_MII_MMD_BaseAddress + 0x20080)
+#define VR_MII_RX_LSTS_RegisterSize 32
+#define VR_MII_RX_LSTS_RegisterResetValue 0x0
+#define VR_MII_RX_LSTS_RegisterResetMask 0xffffffff
+
+#define VR_MII_RX_LSTS_Reserved_3_0_BitAddressOffset 0
+#define VR_MII_RX_LSTS_Reserved_3_0_RegisterSize 4
+
+#define VR_MII_RX_LSTS_SIG_DET_0_BitAddressOffset 4
+#define VR_MII_RX_LSTS_SIG_DET_0_RegisterSize 1
+
+#define VR_MII_RX_LSTS_SIG_DET_3_1_BitAddressOffset 5
+#define VR_MII_RX_LSTS_SIG_DET_3_1_RegisterSize 3
+
+#define VR_MII_RX_LSTS_RX_PLL_STATE_0_BitAddressOffset 8
+#define VR_MII_RX_LSTS_RX_PLL_STATE_0_RegisterSize 1
+
+#define VR_MII_RX_LSTS_RX_PLL_STATE_3_1_BitAddressOffset 9
+#define VR_MII_RX_LSTS_RX_PLL_STATE_3_1_RegisterSize 3
+
+#define VR_MII_RX_LSTS_RX_VALID_0_BitAddressOffset 12
+#define VR_MII_RX_LSTS_RX_VALID_0_RegisterSize 1
+
+#define VR_MII_RX_LSTS_RX_VALID_3_1_BitAddressOffset 13
+#define VR_MII_RX_LSTS_RX_VALID_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0 (VS_MII_MMD_BaseAddress + 0x200c0)
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_RegisterResetValue 0x1000
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TXBCN_EN_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TXBCN_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TXBCN_EN_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TXBCN_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_INV_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_INV_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_INV_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_INV_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_RST_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_RST_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_RST_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_RST_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_DT_EN_0_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_DT_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_DT_EN_3_1_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL0_TX_DT_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1 (VS_MII_MMD_BaseAddress + 0x200c4)
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_RegisterResetValue 0x1000
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_DET_RX_REQ_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_DET_RX_REQ_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_DET_RX_REQ_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_DET_RX_REQ_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_VBOOST_EN_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_VBOOST_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_Reserved_11_BitAddressOffset 11
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_Reserved_11_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_TX_CLK_RDY_0_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_TX_CLK_RDY_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_TX_CLK_RDY_3_1_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_TX_GENCTRL1_TX_CLK_RDY_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_TX_GENCTRL2 (VS_MII_MMD_BaseAddress + 0x200c8)
+#define VR_MII_MP_25G_TX_GENCTRL2_RegisterSize 32
+#define VR_MII_MP_25G_TX_GENCTRL2_RegisterResetValue 0x0
+#define VR_MII_MP_25G_TX_GENCTRL2_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_REQ_0_BitAddressOffset 0
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_REQ_0_RegisterSize 1
+
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_REQ_3_1_BitAddressOffset 1
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_REQ_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_LPD_0_BitAddressOffset 4
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_LPD_0_RegisterSize 1
+
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_LPD_3_1_BitAddressOffset 5
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_LPD_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_XFER_3_1_BitAddressOffset 9
+#define VR_MII_MP_25G_TX_GENCTRL2_TX_XFER_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_TX_GENCTRL2_TXCLK_DSW_0_BitAddressOffset 12
+#define VR_MII_MP_25G_TX_GENCTRL2_TXCLK_DSW_0_RegisterSize 1
+
+#define VR_MII_MP_25G_TX_GENCTRL2_Reserved_15_13_BitAddressOffset 13
+#define VR_MII_MP_25G_TX_GENCTRL2_Reserved_15_13_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL (VS_MII_MMD_BaseAddress + 0x200d4)
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_RegisterResetValue 0x0
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX0_PSTATE_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX0_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX1_PSTATE_BitAddressOffset 2
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX1_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX2_PSTATE_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX2_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX3_PSTATE_BitAddressOffset 6
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX3_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX_DISABLE_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX_DISABLE_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX_DISABLE_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_TX_DISABLE_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_Reserved_15_12_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_TX_POWER_STATE_CTRL_Reserved_15_12_RegisterSize 4
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0 (VS_MII_MMD_BaseAddress + 0x200d8)
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_RegisterResetValue 0x3000
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_TX_EQ_PRE_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_TX_EQ_PRE_RegisterSize 6
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_Reserved_7_6_BitAddressOffset 6
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_Reserved_7_6_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_TX_EQ_MAIN_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_TX_EQ_MAIN_RegisterSize 6
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_Reserved_15_14_BitAddressOffset 14
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL0_Reserved_15_14_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1 (VS_MII_MMD_BaseAddress + 0x200dc)
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_RegisterResetValue 0x0
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_TX_EQ_POST_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_TX_EQ_POST_RegisterSize 6
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_TX_EQ_OVR_RIDE_BitAddressOffset 6
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_TX_EQ_OVR_RIDE_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_TX_EQ_DEF_CTRL_BitAddressOffset 7
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_TX_EQ_DEF_CTRL_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_CA_TX_EQ_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_CA_TX_EQ_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_Reserved_15_9_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_TX_EQ_CTRL1_Reserved_15_9_RegisterSize 7
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3 (VS_MII_MMD_BaseAddress + 0x200f0)
+#define VR_MII_Consumer_20G_TX_GENCTRL3_RegisterSize 32
+#define VR_MII_Consumer_20G_TX_GENCTRL3_RegisterResetValue 0x0
+#define VR_MII_Consumer_20G_TX_GENCTRL3_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_T_RCAL_FR_EN_0_BitAddressOffset 0
+#define VR_MII_Consumer_20G_TX_GENCTRL3_T_RCAL_FR_EN_0_RegisterSize 1
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_3_1_BitAddressOffset 1
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_3_1_RegisterSize 3
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_T_RCAL_SK_EN_0_BitAddressOffset 4
+#define VR_MII_Consumer_20G_TX_GENCTRL3_T_RCAL_SK_EN_0_RegisterSize 1
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_7_5_BitAddressOffset 5
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_7_5_RegisterSize 3
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_TX_L2L_DSW_0_BitAddressOffset 8
+#define VR_MII_Consumer_20G_TX_GENCTRL3_TX_L2L_DSW_0_RegisterSize 1
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_11_9_BitAddressOffset 9
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_11_9_RegisterSize 3
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_HP_PROT_0_BitAddressOffset 12
+#define VR_MII_Consumer_20G_TX_GENCTRL3_HP_PROT_0_RegisterSize 1
+
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_15_13_BitAddressOffset 13
+#define VR_MII_Consumer_20G_TX_GENCTRL3_Reserved_15_13_RegisterSize 3
+
+#define VR_MII_MP_32G_TX_CNTX_CTRL0 (VS_MII_MMD_BaseAddress + 0x200f8)
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_RegisterSize 32
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_RegisterResetValue 0x11
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_TX_CNTX_SEL_0_BitAddressOffset 0
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_TX_CNTX_SEL_0_RegisterSize 8
+
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_MP_32G_TX_CNTX_CTRL0_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_MP_12G_16G_25G_TX_STS (VS_MII_MMD_BaseAddress + 0x20100)
+#define VR_MII_MP_12G_16G_25G_TX_STS_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_TX_STS_RegisterResetValue 0x0
+#define VR_MII_MP_12G_16G_25G_TX_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_TX_STS_TX_ACK_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_TX_STS_TX_ACK_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_STS_TX_ACK_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_TX_STS_TX_ACK_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_STS_DETRX_RSLT_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_TX_STS_DETRX_RSLT_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_TX_STS_DETRX_RSLT_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_TX_STS_DETRX_RSLT_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_TX_STS_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_TX_STS_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0 (VS_MII_MMD_BaseAddress + 0x20140)
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RegisterResetValue 0x101
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_TERM_EN_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_TERM_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_TERM_EN_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_TERM_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_ALIGN_EN_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_ALIGN_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_ALIGN_EN_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_ALIGN_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_DT_EN_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_DT_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_DT_EN_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_DT_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_CLKSFT_0_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_CLKSFT_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_CLKSFT_3_1_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL0_RX_CLKSFT_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1 (VS_MII_MMD_BaseAddress + 0x20144)
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RegisterResetValue 0x100
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_INV_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_INV_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_INV_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_INV_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_RST_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_RST_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_RST_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_RST_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_TERM_ACDC_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_TERM_ACDC_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_TERM_ACDC_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_TERM_ACDC_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_DIV16P5_CLK_EN_0_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_DIV16P5_CLK_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_DIV16P5_CLK_EN_3_1_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_RX_GENCTRL1_RX_DIV16P5_CLK_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_RX_GENCTRL2 (VS_MII_MMD_BaseAddress + 0x20148)
+#define VR_MII_MP_25G_RX_GENCTRL2_RegisterSize 32
+#define VR_MII_MP_25G_RX_GENCTRL2_RegisterResetValue 0x0
+#define VR_MII_MP_25G_RX_GENCTRL2_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_REQ_0_BitAddressOffset 0
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_REQ_0_RegisterSize 1
+
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_REQ_3_1_BitAddressOffset 1
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_REQ_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_LPD_0_BitAddressOffset 4
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_LPD_0_RegisterSize 1
+
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_LPD_3_1_BitAddressOffset 5
+#define VR_MII_MP_25G_RX_GENCTRL2_RX_LPD_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_RX_GENCTRL2_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_MP_25G_RX_GENCTRL2_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4 (VS_MII_MMD_BaseAddress + 0x20150)
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RegisterSize 32
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RegisterResetValue 0x0
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RX_MRGN_CLR_0_BitAddressOffset 0
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RX_MRGN_CLR_0_RegisterSize 1
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_Reserved_3_1_BitAddressOffset 1
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_Reserved_3_1_RegisterSize 3
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RX_MRGN_IN_PRG_0_BitAddressOffset 4
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RX_MRGN_IN_PRG_0_RegisterSize 1
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_Reserved_7_5_BitAddressOffset 5
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_Reserved_7_5_RegisterSize 3
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RX_LB_SEL_0_BitAddressOffset 8
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_RX_LB_SEL_0_RegisterSize 1
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_Reserved_15_9_BitAddressOffset 9
+#define VR_MII_MP_32G_RX_MRGN_CTRL4_Reserved_15_9_RegisterSize 7
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL (VS_MII_MMD_BaseAddress + 0x20154)
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RegisterResetValue 0x0
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX0_PSTATE_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX0_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX1_PSTATE_BitAddressOffset 2
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX1_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX2_PSTATE_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX2_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX3_PSTATE_BitAddressOffset 6
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX3_PSTATE_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX_DISABLE_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX_DISABLE_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX_DISABLE_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_RX_DISABLE_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_EEE_OVR_RIDE_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_EEE_OVR_RIDE_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_Reserved_15_12_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_RX_POWER_STATE_CTRL_Reserved_15_12_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL (VS_MII_MMD_BaseAddress + 0x20158)
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_RegisterResetValue 0x0
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_TRACK_EN_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_TRACK_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_TRACK_EN_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_TRACK_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_SSC_EN_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_SSC_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_SSC_EN_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_CDR_SSC_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_VCO_LOW_FREQ_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_VCO_LOW_FREQ_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_VCO_LOW_FREQ_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_VCO_LOW_FREQ_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_Reserved_15_12_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_RX_CDR_CTRL_Reserved_15_12_RegisterSize 4
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL0 (VS_MII_MMD_BaseAddress + 0x20160)
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_RegisterSize 32
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_RegisterResetValue 0x0
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_MRGN_VDAC_0_BitAddressOffset 0
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_MRGN_VDAC_0_RegisterSize 9
+
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_Reserved_15_9_BitAddressOffset 9
+#define VR_MII_MP_32G_RX_MRGN_CTRL0_Reserved_15_9_RegisterSize 7
+
+#define VR_MII_MP_32G_RX_EQ_CTRL4 (VS_MII_MMD_BaseAddress + 0x20170)
+#define VR_MII_MP_32G_RX_EQ_CTRL4_RegisterSize 32
+#define VR_MII_MP_32G_RX_EQ_CTRL4_RegisterResetValue 0x0
+#define VR_MII_MP_32G_RX_EQ_CTRL4_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_RX_EQ_CTRL4_Reserved_11_0_BitAddressOffset 0
+#define VR_MII_MP_32G_RX_EQ_CTRL4_Reserved_11_0_RegisterSize 12
+
+#define VR_MII_MP_32G_RX_EQ_CTRL4_RX_AD_REQ_BitAddressOffset 12
+#define VR_MII_MP_32G_RX_EQ_CTRL4_RX_AD_REQ_RegisterSize 1
+
+#define VR_MII_MP_32G_RX_EQ_CTRL4_Reserved_15_13_BitAddressOffset 13
+#define VR_MII_MP_32G_RX_EQ_CTRL4_Reserved_15_13_RegisterSize 3
+
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5 (VS_MII_MMD_BaseAddress + 0x20174)
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RegisterSize 32
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RegisterResetValue 0x0
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_Reserved_11_0_BitAddressOffset 0
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_Reserved_11_0_RegisterSize 12
+
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RX_ADPT_PROG_0_BitAddressOffset 12
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RX_ADPT_PROG_0_RegisterSize 1
+
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RX_AD_PROG_3_1_BitAddressOffset 13
+#define VR_MII_Consumer_20G_RX_EQ_CTRL5_RX_AD_PROG_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_STS (VS_MII_MMD_BaseAddress + 0x20180)
+#define VR_MII_MP_12G_16G_25G_RX_STS_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_RX_STS_RegisterResetValue 0x110
+#define VR_MII_MP_12G_16G_25G_RX_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_RX_ACK_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_RX_STS_RX_ACK_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_RX_ACK_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_RX_STS_RX_ACK_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_LF_SD_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_RX_STS_LF_SD_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_LF_SD_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_RX_STS_LF_SD_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_HF_SD_0_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_RX_STS_HF_SD_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_HF_SD_3_1_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_RX_STS_HF_SD_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_RX_STS_Reserved_15_12_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_RX_STS_Reserved_15_12_RegisterSize 4
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0 (VS_MII_MMD_BaseAddress + 0x20184)
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RegisterSize 32
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RegisterResetValue 0x0
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX0_PPM_DRIFT_BitAddressOffset 0
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX0_PPM_DRIFT_RegisterSize 6
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_Reserved_6_BitAddressOffset 6
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_Reserved_6_RegisterSize 1
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX0_PPM_DRIFT_VLD_BitAddressOffset 7
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX0_PPM_DRIFT_VLD_RegisterSize 1
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX1_PPM_DRIFT_BitAddressOffset 8
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX1_PPM_DRIFT_RegisterSize 6
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_Reserved_14_BitAddressOffset 14
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_Reserved_14_RegisterSize 1
+
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX1_PPM_DRIFT_VLD_BitAddressOffset 15
+#define VR_MII_MP_16G_25G_RX_PPM_STS0_RX1_PPM_DRIFT_VLD_RegisterSize 1
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL (VS_MII_MMD_BaseAddress + 0x20194)
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_RegisterSize 32
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_RegisterResetValue 0x1100
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_LF_EN_0_BitAddressOffset 0
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_LF_EN_0_RegisterSize 1
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_3_1_BitAddressOffset 1
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_3_1_RegisterSize 3
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_7_5_BitAddressOffset 5
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_7_5_RegisterSize 3
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_HF_EN_0_BitAddressOffset 8
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_HF_EN_0_RegisterSize 1
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_11_9_BitAddressOffset 9
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_11_9_RegisterSize 3
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_HF_FLT_DIS_0_BitAddressOffset 12
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_HF_FLT_DIS_0_RegisterSize 1
+
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_15_13_BitAddressOffset 13
+#define VR_MII_Consumer_10G_RX_SIGDET_CTRL_Reserved_15_13_RegisterSize 3
+
+#define VR_MII_MP_32G_RX_MRGN_STS0 (VS_MII_MMD_BaseAddress + 0x201a4)
+#define VR_MII_MP_32G_RX_MRGN_STS0_RegisterSize 32
+#define VR_MII_MP_32G_RX_MRGN_STS0_RegisterResetValue 0x0
+#define VR_MII_MP_32G_RX_MRGN_STS0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_RX_MRGN_STS0_RX_MRGN_ERR_0_BitAddressOffset 0
+#define VR_MII_MP_32G_RX_MRGN_STS0_RX_MRGN_ERR_0_RegisterSize 8
+
+#define VR_MII_MP_32G_RX_MRGN_STS0_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_MP_32G_RX_MRGN_STS0_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0 (VS_MII_MMD_BaseAddress + 0x201ac)
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RegisterSize 32
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RegisterResetValue 0x0
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RX0_MARGIN_IQ_BitAddressOffset 0
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RX0_MARGIN_IQ_RegisterSize 7
+
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_Reserved_7_BitAddressOffset 7
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_Reserved_7_RegisterSize 1
+
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RX0_DELTA_IQ_BitAddressOffset 8
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_RX0_DELTA_IQ_RegisterSize 4
+
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_Reserved_15_12_BitAddressOffset 12
+#define VR_MII_MP_16G_25G_RX_IQ_CTRL0_Reserved_15_12_RegisterSize 4
+
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL (VS_MII_MMD_BaseAddress + 0x201c0)
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_RegisterResetValue 0x1
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_MPLL_EN_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_MPLL_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_MPLL_EN_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_MPLL_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_MPLLB_SEL_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_MPLLB_SEL_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_MPLL_CMN_CTRL_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_Consumer_20G_MPLLA_CTRL0 (VS_MII_MMD_BaseAddress + 0x201c4)
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_RegisterSize 32
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_RegisterResetValue 0x0
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_Reserved_14_0_BitAddressOffset 0
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_Reserved_14_0_RegisterSize 15
+
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_MPLLA_CAL_DIS_BitAddressOffset 15
+#define VR_MII_Consumer_20G_MPLLA_CTRL0_MPLLA_CAL_DIS_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLA_CTRL1 (VS_MII_MMD_BaseAddress + 0x201c8)
+#define VR_MII_MP_32G_MPLLA_CTRL1_RegisterSize 32
+#define VR_MII_MP_32G_MPLLA_CTRL1_RegisterResetValue 0x0
+#define VR_MII_MP_32G_MPLLA_CTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_MPLLA_CTRL1_RCAL_FRC_BitAddressOffset 0
+#define VR_MII_MP_32G_MPLLA_CTRL1_RCAL_FRC_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLA_CTRL1_RCAL_SKP_BitAddressOffset 1
+#define VR_MII_MP_32G_MPLLA_CTRL1_RCAL_SKP_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLA_CTRL1_RCAL_BK_SEL_BitAddressOffset 2
+#define VR_MII_MP_32G_MPLLA_CTRL1_RCAL_BK_SEL_RegisterSize 2
+
+#define VR_MII_MP_32G_MPLLA_CTRL1_Reserved_13_4_BitAddressOffset 4
+#define VR_MII_MP_32G_MPLLA_CTRL1_Reserved_13_4_RegisterSize 10
+
+#define VR_MII_MP_32G_MPLLA_CTRL1_SSC_EN_BitAddressOffset 14
+#define VR_MII_MP_32G_MPLLA_CTRL1_SSC_EN_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLA_CTRL1_Reserved_15_BitAddressOffset 15
+#define VR_MII_MP_32G_MPLLA_CTRL1_Reserved_15_RegisterSize 1
+
+#define VR_MII_Consumer_20G_MPLLB_CTRL0 (VS_MII_MMD_BaseAddress + 0x201d0)
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_RegisterSize 32
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_RegisterResetValue 0x8000
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_Reserved_14_0_BitAddressOffset 0
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_Reserved_14_0_RegisterSize 15
+
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_MPLLB_CAL_DIS_BitAddressOffset 15
+#define VR_MII_Consumer_20G_MPLLB_CTRL0_MPLLB_CAL_DIS_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLB_CTRL1 (VS_MII_MMD_BaseAddress + 0x201d4)
+#define VR_MII_MP_32G_MPLLB_CTRL1_RegisterSize 32
+#define VR_MII_MP_32G_MPLLB_CTRL1_RegisterResetValue 0x0
+#define VR_MII_MP_32G_MPLLB_CTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_MPLLB_CTRL1_RCAL_FRC_BitAddressOffset 0
+#define VR_MII_MP_32G_MPLLB_CTRL1_RCAL_FRC_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLB_CTRL1_RCAL_SKP_BitAddressOffset 1
+#define VR_MII_MP_32G_MPLLB_CTRL1_RCAL_SKP_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLB_CTRL1_RCAL_BK_SEL_BitAddressOffset 2
+#define VR_MII_MP_32G_MPLLB_CTRL1_RCAL_BK_SEL_RegisterSize 2
+
+#define VR_MII_MP_32G_MPLLB_CTRL1_Reserved_13_4_BitAddressOffset 4
+#define VR_MII_MP_32G_MPLLB_CTRL1_Reserved_13_4_RegisterSize 10
+
+#define VR_MII_MP_32G_MPLLB_CTRL1_SSC_EN_BitAddressOffset 14
+#define VR_MII_MP_32G_MPLLB_CTRL1_SSC_EN_RegisterSize 1
+
+#define VR_MII_MP_32G_MPLLB_CTRL1_Reserved_15_BitAddressOffset 15
+#define VR_MII_MP_32G_MPLLB_CTRL1_Reserved_15_RegisterSize 1
+
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL (VS_MII_MMD_BaseAddress + 0x201dc)
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_RegisterSize 32
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_RegisterResetValue 0x0
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_MPLLA_CNTX_SEL_BitAddressOffset 0
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_MPLLA_CNTX_SEL_RegisterSize 8
+
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_Consumer_20G_MPLLA_CNTX_CTRL_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL (VS_MII_MMD_BaseAddress + 0x201e0)
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_RegisterSize 32
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_RegisterResetValue 0x12
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_MPLLB_CNTX_SEL_BitAddressOffset 0
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_MPLLB_CNTX_SEL_RegisterSize 8
+
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_Consumer_20G_MPLLB_CNTX_CTRL_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0 (VS_MII_MMD_BaseAddress + 0x20240)
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RegisterResetValue 0x4000
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_TX2RX_LB_EN_0_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_TX2RX_LB_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_TX2RX_LB_EN_3_1_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_TX2RX_LB_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RX2TX_LB_EN_0_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RX2TX_LB_EN_0_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RX2TX_LB_EN_3_1_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RX2TX_LB_EN_3_1_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RX_VREF_CTRL_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RX_VREF_CTRL_RegisterSize 5
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RTUNE_REQ_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_RTUNE_REQ_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_CR_PARA_SEL_BitAddressOffset 14
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_CR_PARA_SEL_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_PLL_CTRL_BitAddressOffset 15
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL0_PLL_CTRL_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL (VS_MII_MMD_BaseAddress + 0x20244)
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_RegisterSize 32
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_RegisterResetValue 0x29
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_CLK_EN_BitAddressOffset 0
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_CLK_EN_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_USE_PAD_BitAddressOffset 1
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_USE_PAD_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_Reserved_2_BitAddressOffset 2
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_Reserved_2_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_RANGE_BitAddressOffset 3
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_RANGE_RegisterSize 4
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_Reserved_7_BitAddressOffset 7
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_Reserved_7_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_RPT_CLK_EN_BitAddressOffset 8
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_REF_RPT_CLK_EN_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_ALT_LP_CLK_SEL_BitAddressOffset 9
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_ALT_LP_CLK_SEL_RegisterSize 1
+
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_Reserved_15_10_BitAddressOffset 10
+#define VR_MII_Consumer_20G_REF_CLK_CTRL_Reserved_15_10_RegisterSize 6
+
+#define VR_MII_MP_32G_RX_CNTX_CTRL0 (VS_MII_MMD_BaseAddress + 0x20248)
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_RegisterSize 32
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_RegisterResetValue 0x12
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_RX_CNTX_SEL_0_BitAddressOffset 0
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_RX_CNTX_SEL_0_RegisterSize 8
+
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_MP_32G_RX_CNTX_CTRL0_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL (VS_MII_MMD_BaseAddress + 0x20258)
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_RegisterSize 32
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_RegisterResetValue 0x11
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_CMN_CNTX_SEL_BitAddressOffset 0
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_CMN_CNTX_SEL_RegisterSize 8
+
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_Reserved_15_8_BitAddressOffset 8
+#define VR_MII_Consumer_20G_CMN_CNTX_CTRL_Reserved_15_8_RegisterSize 8
+
+#define VR_MII_MP_32G_LN_LINK_CTRL (VS_MII_MMD_BaseAddress + 0x2025c)
+#define VR_MII_MP_32G_LN_LINK_CTRL_RegisterSize 32
+#define VR_MII_MP_32G_LN_LINK_CTRL_RegisterResetValue 0x0
+#define VR_MII_MP_32G_LN_LINK_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_32G_LN_LINK_CTRL_LINK_NUM_0_BitAddressOffset 0
+#define VR_MII_MP_32G_LN_LINK_CTRL_LINK_NUM_0_RegisterSize 4
+
+#define VR_MII_MP_32G_LN_LINK_CTRL_Reserved_15_4_BitAddressOffset 4
+#define VR_MII_MP_32G_LN_LINK_CTRL_Reserved_15_4_RegisterSize 12
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS (VS_MII_MMD_BaseAddress + 0x20260)
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RegisterResetValue 0x200
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_FOM_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_MISC_STS_FOM_RegisterSize 8
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RTUNE_ACK_BitAddressOffset 8
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RTUNE_ACK_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_MPLLA_STS_BitAddressOffset 9
+#define VR_MII_MP_12G_16G_25G_MISC_STS_MPLLA_STS_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_MPLLB_STS_BitAddressOffset 10
+#define VR_MII_MP_12G_16G_25G_MISC_STS_MPLLB_STS_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_REF_CLKDET_RESULT_BitAddressOffset 11
+#define VR_MII_MP_12G_16G_25G_MISC_STS_REF_CLKDET_RESULT_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RX_ADPT_ACK_BitAddressOffset 12
+#define VR_MII_MP_12G_16G_25G_MISC_STS_RX_ADPT_ACK_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_MISC_STS_Reserved_15_13_BitAddressOffset 13
+#define VR_MII_MP_12G_16G_25G_MISC_STS_Reserved_15_13_RegisterSize 3
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL1 (VS_MII_MMD_BaseAddress + 0x20264)
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL1_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL1_RegisterResetValue 0xffff
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL1_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL1_RX_LNK_UP_TIME_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_MISC_CTRL1_RX_LNK_UP_TIME_RegisterSize 16
+
+#define VR_MII_MP_12G_16G_25G_SRAM (VS_MII_MMD_BaseAddress + 0x2026c)
+#define VR_MII_MP_12G_16G_25G_SRAM_RegisterSize 32
+#define VR_MII_MP_12G_16G_25G_SRAM_RegisterResetValue 0x1
+#define VR_MII_MP_12G_16G_25G_SRAM_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_12G_16G_25G_SRAM_INIT_DN_BitAddressOffset 0
+#define VR_MII_MP_12G_16G_25G_SRAM_INIT_DN_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_SRAM_EXT_LD_DN_BitAddressOffset 1
+#define VR_MII_MP_12G_16G_25G_SRAM_EXT_LD_DN_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_SRAM_BTLD_BYP_BitAddressOffset 2
+#define VR_MII_MP_12G_16G_25G_SRAM_BTLD_BYP_RegisterSize 2
+
+#define VR_MII_MP_12G_16G_25G_SRAM_ENF_LN_RST_BitAddressOffset 4
+#define VR_MII_MP_12G_16G_25G_SRAM_ENF_LN_RST_RegisterSize 1
+
+#define VR_MII_MP_12G_16G_25G_SRAM_Reserved_15_5_BitAddressOffset 5
+#define VR_MII_MP_12G_16G_25G_SRAM_Reserved_15_5_RegisterSize 11
+
+#define VR_MII_MP_16G_25G_MISC_CTRL2 (VS_MII_MMD_BaseAddress + 0x20270)
+#define VR_MII_MP_16G_25G_MISC_CTRL2_RegisterSize 32
+#define VR_MII_MP_16G_25G_MISC_CTRL2_RegisterResetValue 0x0
+#define VR_MII_MP_16G_25G_MISC_CTRL2_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_16G_25G_MISC_CTRL2_REF_CLK_DET_EN_BitAddressOffset 8
+#define VR_MII_MP_16G_25G_MISC_CTRL2_REF_CLK_DET_EN_RegisterSize 1
+
+#define VR_MII_MP_16G_25G_MISC_CTRL2_Reserved_15_9_BitAddressOffset 9
+#define VR_MII_MP_16G_25G_MISC_CTRL2_Reserved_15_9_RegisterSize 7
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL (VS_MII_MMD_BaseAddress + 0x202c8)
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RegisterSize 32
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RegisterResetValue 0x0
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RegisterResetMask 0xffffffff
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RCAL_FR_EN_0_BitAddressOffset 0
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RCAL_FR_EN_0_RegisterSize 1
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL_Reserved_3_1_BitAddressOffset 1
+#define VR_MII_MP_25G_RX_RECAL_CTRL_Reserved_3_1_RegisterSize 3
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RCAL_SK_EN_0_BitAddressOffset 4
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RCAL_SK_EN_0_RegisterSize 1
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL_Reserved_7_5_BitAddressOffset 5
+#define VR_MII_MP_25G_RX_RECAL_CTRL_Reserved_7_5_RegisterSize 3
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RX0_BNK_SEL_BitAddressOffset 8
+#define VR_MII_MP_25G_RX_RECAL_CTRL_RX0_BNK_SEL_RegisterSize 2
+
+#define VR_MII_MP_25G_RX_RECAL_CTRL_Reserved_15_10_BitAddressOffset 10
+#define VR_MII_MP_25G_RX_RECAL_CTRL_Reserved_15_10_RegisterSize 6
+
+#define VR_MII_DIG_CTRL2 (VS_MII_MMD_BaseAddress + 0x20384)
+#define VR_MII_DIG_CTRL2_RegisterSize 32
+#define VR_MII_DIG_CTRL2_RegisterResetValue 0x0
+#define VR_MII_DIG_CTRL2_RegisterResetMask 0xffffffff
+
+#define VR_MII_DIG_CTRL2_RX_POL_INV_0_BitAddressOffset 0
+#define VR_MII_DIG_CTRL2_RX_POL_INV_0_RegisterSize 1
+
+#define VR_MII_DIG_CTRL2_Reserved_3_1_BitAddressOffset 1
+#define VR_MII_DIG_CTRL2_Reserved_3_1_RegisterSize 3
+
+#define VR_MII_DIG_CTRL2_TX_POL_INV_0_BitAddressOffset 4
+#define VR_MII_DIG_CTRL2_TX_POL_INV_0_RegisterSize 1
+
+#define VR_MII_DIG_CTRL2_Reserved_15_5_BitAddressOffset 5
+#define VR_MII_DIG_CTRL2_Reserved_15_5_RegisterSize 11
+
+#define VR_MII_DIG_ERRCNT_SEL (VS_MII_MMD_BaseAddress + 0x20388)
+#define VR_MII_DIG_ERRCNT_SEL_RegisterSize 32
+#define VR_MII_DIG_ERRCNT_SEL_RegisterResetValue 0x0
+#define VR_MII_DIG_ERRCNT_SEL_RegisterResetMask 0xffffffff
+
+#define VR_MII_DIG_ERRCNT_SEL_COR_BitAddressOffset 0
+#define VR_MII_DIG_ERRCNT_SEL_COR_RegisterSize 1
+
+#define VR_MII_DIG_ERRCNT_SEL_Reserved_3_1_BitAddressOffset 1
+#define VR_MII_DIG_ERRCNT_SEL_Reserved_3_1_RegisterSize 3
+
+#define VR_MII_DIG_ERRCNT_SEL_INV_EC_EN_BitAddressOffset 4
+#define VR_MII_DIG_ERRCNT_SEL_INV_EC_EN_RegisterSize 1
+
+#define VR_MII_DIG_ERRCNT_SEL_Reserved_15_5_BitAddressOffset 5
+#define VR_MII_DIG_ERRCNT_SEL_Reserved_15_5_RegisterSize 11

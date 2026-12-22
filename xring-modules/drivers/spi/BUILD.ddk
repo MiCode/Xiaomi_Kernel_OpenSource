@@ -1,0 +1,35 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_spi_mmio",
+    srcs = [
+        "spi-xr-mmio.c",
+        "spi-dw-core.c",
+        "spi-dw-dma.c",
+        "spi-xr.h",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig",
+
+    conditional_srcs = {
+        "CONFIG_SPI_DW_APB": {
+            True: [
+                "spi-xr-core.c",
+                "spi-xr-dma.c",
+            ],
+        },
+        "CONFIG_SPI_DWC_SSI": {
+                True: ["spi-dw-idma.c"],
+        },
+    },
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    includes = [ "." ],
+)
+

@@ -1,0 +1,43 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Copyright (C) 2023 XiaoMi, Inc.
+ */
+
+#ifndef XRISP_SGM38121_H
+#define XRISP_SGM38121_H
+
+#define SGM38121_ID_ADDR       0x00
+#define SGM38121_EN_ADDR       0x0E
+
+#define SGM38121_DVDD1_ADDR     0x03
+#define SGM38121_DVDD2_ADDR     0x04
+#define SGM38121_AVDD1_ADDR     0x05
+#define SGM38121_AVDD2_ADDR     0x06
+
+#define SGM38121_RESET_ADDR    0x02
+#define SGM38121_UVP_ADDR      0x15
+#define SGM38121_OCP_ADDR      0x16
+#define SGM38121_VIN_UVP_ADDR  0x17
+#define SGM38121_MAX_ADDR      0x0F
+
+#define SGM38121_ID                0x80
+
+#define SGM38121_RESET_SD_ENABLE   0x06
+#define SGM38121_RESET_SD_DISABLE  0x07
+#define SGM38121_MAX_VAL           0xFF
+
+#define SGM38121_LDOL_MIN_VOLT_UV    528000
+#define SGM38121_LDOL_MAX_VOLT_UV    1504000
+#define SGM38121_LDOL_STEP_VOLT_UV   8000
+#define SGM38121_LDOL_MIN_VOLT_VAL   3
+#define SGM38121_LDOL_MAX_VOLT_VAL   125
+
+#define SGM38121_LDOH_MIN_VOLT_UV    1504000
+#define SGM38121_LDOH_MAX_VOLT_UV    3424000
+#define SGM38121_LDOH_STEP_VOLT_UV   8000
+#define SGM38121_LDOH_MIN_VOLT_VAL   15
+#define SGM38121_LDOH_MAX_VOLT_VAL   255
+
+extern int xrisp_sgm38121_ldo_init(void);
+extern void xrisp_sgm38121_ldo_exit(void);
+#endif /* XRISP_SGM38121_H */

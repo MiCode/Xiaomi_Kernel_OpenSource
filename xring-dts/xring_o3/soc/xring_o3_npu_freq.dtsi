@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * NPU devfreq specification for X-Ring Franklin3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+
+/ {
+	npufreq: npu_freq {
+		compatible = "xring,npu_freq";
+		operating-points-v2 = <&aicore_opp_table>;
+		governor_name = "npu_freq_qos";
+		vote-mngs = <&m2_arbiter_lpctrl VOTE_MNG_M2_XCTRLCPU_CH1>;
+		vote-mng-names = "npu_freq_vote";
+		vote_min_ch = <0x0>;
+		vote_max_ch = <0x0>;
+		status = "okay";
+	};
+
+	aicore_opp_table: aicore-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		opp-0 {
+			opp-hz = /bits/ 64 <440000000>;
+		};
+
+		opp-1 {
+			opp-hz = /bits/ 64 <620000000>;
+		};
+
+		opp-2 {
+			opp-hz = /bits/ 64 <850000000>;
+		};
+
+		opp-3 {
+			opp-hz = /bits/ 64 <1094000000>;
+		};
+
+		opp-4 {
+			opp-hz = /bits/ 64 <1280000000>;
+		};
+
+		opp-5 {
+			opp-hz = /bits/ 64 <1530000000>;
+		};
+	};
+};

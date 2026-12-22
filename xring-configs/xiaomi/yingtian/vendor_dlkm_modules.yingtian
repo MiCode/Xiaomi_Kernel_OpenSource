@@ -1,0 +1,7 @@
+xiaomi_touch_yingtian.ko
+nt36536e_tc_touch.ko
+ir_spi.ko
+ntag_i2c.ko
+xiaomi_keyboard_driver.ko
+nanosic_driver.ko
+mi_fp.ko

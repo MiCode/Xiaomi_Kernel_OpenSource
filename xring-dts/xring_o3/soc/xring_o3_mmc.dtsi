@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+* Copyright 2024 XiaoMi
+*
+*/
+
+&soc_bus{
+    dw_mmc: dwcmshc_sdhci@B8000000 {
+		compatible = "xring,dwcmshc-sdhci";
+		reg = <0x00 0xB8000000 0x00 0x4000>;
+		interrupts = <GIC_SPI 59 IRQ_TYPE_LEVEL_HIGH>;
+		clock-names = "core", "bus";
+		bus-width = <0x08>;
+		power-supply = <&hss2_subsys>;
+		status = "disabled";
+    };
+};

@@ -1,0 +1,7 @@
+config KERNEL_GUARDIAN
+	tristate "Kernel hot code/data L3 cache warming guardian"
+	default m
+	help
+	  Periodically prefetches hot kernel cachelines into L3 cache
+	  based on a binary config file of hot offsets relative to _text.
+	  Supports adaptive interval via PMU cache miss monitoring.

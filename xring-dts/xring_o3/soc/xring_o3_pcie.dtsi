@@ -1,0 +1,597 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2023 XiaoMi
+ *
+ */
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/xring/xr-o3-clock.h>
+
+#include "xring_o3_clock.dtsi"
+
+&soc_bus{
+    pcie0: pcie@c8000000 {
+        compatible = "xring,dw-pcie0";
+        device_type = "pci";
+        bus-range = <0x00 0x00>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        reg = <0x00 0xc8000000 0x00 0x1000>,
+              <0x00 0xf8000000 0x00 0x20000>,
+              <0x00 0xc8800000 0x00 0x10000>,
+              <0x00 0xc8060000 0x00 0x20000>,
+              <0x00 0xc8f00000 0x00 0x4000>,
+              <0x00 0xc8820000 0x00 0x4000>;
+        reg-names = "dbi", "config", "pci_ctrl", "atu", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <2>;
+        linux,pci-domain = <0>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x1c>;
+        smmu_sid_size = <64>;
+        smmu_bypass = <1>;
+        tbu_bypass_name = "hss2_smmu_tbu0_bypass";
+        device-vendor-id = <0x30031d72>;
+        interrupts = <GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 56 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr", "msi";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n";
+        crg_rst_info =   <0x20 12 0>,  <0x20 2 1>,       <0x20 1 1>,
+                         <0x30 12 1>,  <0x20 14 1>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 0>; //<offset shift>
+        clock-names = "clk_pcie_fw",                              "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                        "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                        "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                   "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                 "pclk_pcie_tpc",
+                      "clk_pcie_pll",                             "clk_pcie_phy1_fw",
+                      "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE0_FW>,                  <&xr_clk XR_CLK_PCIE0_AUX>,
+                      <&xr_clk XR_ACLK_PCIE0_AXI_SLV>,            <&xr_clk XR_ACLK_PCIE0_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB0_APB>,            <&xr_clk XR_CLK_HSS2_NOC_PCIE0>,
+                      <&xr_clk XR_ACLK_PCIE0_AXI_ABRG_MST>,       <&xr_clk XR_PCLK_PCIE0_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE0_TBU>,           <&xr_clk XR_PCLK_PCIE0_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                  <&xr_clk XR_CLK_PCIE1_FW>,
+                      <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                <19660800>,
+                      <417792000>,                                <417792000>,
+                      <208896000>,                                <417792000>,
+                      <417792000>,                                <0>,
+                      <417792000>,                                <208896000>,
+                      <100000000>,                                <208896000>,
+                      <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        sys-int-mask = <0x0 0x8000000 0xAF080000 0x88000>;
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        ranges = <0x01000000 0x0 0xf8100000 0 0xf8100000 0 0x00400000>, //4M IO
+                 <0x42000000 0x0 0xf9000000 0 0xf9000000 0 0x02000000>,  //32M pre-mem
+                 <0x02000000 0x0 0xfb000000 0 0xfb000000 0 0x02000000>;  //32M no-pre mem
+        //0x1c:stat_io_limit_io_base register
+        //0x19c:L1sbu_control1 register
+        //0x1a0:L1sbu_control2 register
+        //0x82c - 880:msi_ctrl_0 ~ 7 mask
+        xring,sr_reg_list = <0x1c 0x19c 0x1a0 0x82c
+                            0x838 0x844 0x850 0x85c
+                            0x868 0x874 0x880>;
+        //0x440 - 0x45c: acpu msi route 0 ~ route 7
+        //0x460 - 0x47c: m3 msi route 0 ~ route 7
+        //0x480 - 0x49c: audio msi route 0 ~ route 7
+        //0x4a0 - 0x4bc: sh msi route 0 ~ route7
+        xring,route_data_address = <0x440 0x4bc>;
+        status = "disabled";
+    };
+
+    pcie1: pcie@c8400000 {
+        compatible = "xring,dw-pcie1";
+        device_type = "pci";
+        bus-range = <0x00 0x00>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        reg = <0x00 0xc8400000 0x00 0x1000>,
+              <0x00 0xc0000000 0x00 0x20000>,
+              <0x00 0xc8810000 0x00 0x10000>,
+              <0x00 0xc8460000 0x00 0x20000>,
+              <0x00 0xc8f00000 0x00 0x4000>,
+              <0x00 0xc8820000 0x00 0x4000>;
+        reg-names = "dbi", "config", "pci_ctrl", "atu", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <1>;
+        linux,pci-domain = <1>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x1d>;
+        smmu_sid_size = <64>;
+        smmu_bypass = <0>;
+        tbu_bypass_name = "hss2_smmu_tbu1_bypass";
+        device-vendor-id = <0x30031d72>;
+        interrupts = <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr", "msi";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n", "hss2_phy0_aux_n";
+        crg_rst_info =   <0x20 12 0>,  <0x20 5 1>,       <0x20 4 1>,
+                         <0x30 11 1>,  <0x20 15 1>,      <0x20 2 0>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 3>; //<offset shift>
+        clock-names = "clk_pcie_fw",                              "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                        "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                        "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                   "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                 "pclk_pcie_tpc",
+                      "clk_pcie_pll",                             "clk_pcie_phy0_aux",
+                      "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE1_FW>,                  <&xr_clk XR_CLK_PCIE1_AUX>,
+                      <&xr_clk XR_ACLK_PCIE1_AXI_SLV>,            <&xr_clk XR_ACLK_PCIE1_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB0_APB>,            <&xr_clk XR_CLK_HSS2_NOC_PCIE1>,
+                      <&xr_clk XR_ACLK_PCIE1_AXI_ABRG_MST>,       <&xr_clk XR_PCLK_PCIE1_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE1_TBU>,           <&xr_clk XR_PCLK_PCIE1_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                  <&xr_clk XR_CLK_PCIE0_AUX>,
+                      <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                <19660800>,
+                      <417792000>,                                <417792000>,
+                      <208896000>,                                <417792000>,
+                      <417792000>,                                <0>,
+                      <417792000>,                                <208896000>,
+                      <100000000>,                                <19660800>,
+                      <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        sys-int-mask = <0x0 0x8000000 0xAF080000 0x88000>;
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        ranges = <0x01000000 0x0 0xc0100000 0 0xc0100000 0 0x00400000>, //4M IO
+                 <0x42000000 0x0 0xc1000000 0 0xc1000000 0 0x02000000>,  //32M pre-mem
+                 <0x02000000 0x0 0xc3000000 0 0xc3000000 0 0x02000000>;  //32M no-pre mem
+        //0x1c:stat_io_limit_io_base register
+        //0x19c:L1sbu_control1 register
+        //0x1a0:L1sbu_control2 register
+        //0x82c - 880:msi_ctrl_0 ~ 7 mask
+        xring,sr_reg_list = <0x1c 0x19c 0x1a0 0x82c
+                            0x838 0x844 0x850 0x85c
+                            0x868 0x874 0x880>;
+        //0x440 - 0x45c: acpu msi route 0 ~ route 7
+        //0x460 - 0x47c: m3 msi route 0 ~ route 7
+        //0x480 - 0x49c: audio msi route 0 ~ route 7
+        //0x4a0 - 0x4bc: sh msi route 0 ~ route7
+        xring,route_data_address = <0x440 0x4bc>;
+        status = "disabled";
+    };
+
+    pcie2: pcie@c9000000 {
+        compatible = "xring,dw-pcie2";
+        device_type = "pci";
+        bus-range = <0x00 0x00>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        reg = <0x00 0xc9000000 0x00 0x1000>,
+              <0x00 0xb8000000 0x00 0x20000>,
+              <0x00 0xc9800000 0x00 0x10000>,
+              <0x00 0xc9060000 0x00 0x20000>,
+              <0x00 0xc8f00000 0x00 0x4000>,
+              <0x00 0xc9820000 0x00 0x4000>;
+        reg-names = "dbi", "config", "pci_ctrl", "atu", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <2>;
+        linux,pci-domain = <2>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x1e>;
+        smmu_sid_size = <64>;
+        //smmu_bypass = <1>;
+        tbu_bypass_name = "hss2_smmu_tbu2_bypass";
+        device-vendor-id = <0x30031d72>;
+        interrupts = <GIC_SPI 59 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 58 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr", "msi";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n";
+        crg_rst_info =   <0x20 13 0>,  <0x20 8 1>,       <0x20 7 1>,
+                         <0x30 10 1>,  <0x20 16 1>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 6>; //<offset shift>
+        clock-names = "clk_pcie_fw",                              "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                        "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                        "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                   "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                 "pclk_pcie_tpc",
+                      "clk_pcie_pll",                             "clk_pcie_phy1_fw",
+                      "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE2_FW>,                  <&xr_clk XR_CLK_PCIE2_AUX>,
+                      <&xr_clk XR_ACLK_PCIE2_AXI_SLV>,            <&xr_clk XR_ACLK_PCIE2_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB1_APB>,            <&xr_clk XR_CLK_HSS2_NOC_PCIE2>,
+                      <&xr_clk XR_ACLK_PCIE2_AXI_ABRG_MST>,       <&xr_clk XR_PCLK_PCIE2_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE2_TBU>,           <&xr_clk XR_PCLK_PCIE2_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                  <&xr_clk XR_CLK_PCIE3_FW>,
+                      <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                <19660800>,
+                      <417792000>,                                <417792000>,
+                      <208896000>,                                <417792000>,
+                      <417792000>,                                <0>,
+                      <417792000>,                                <208896000>,
+                      <100000000>,                                <208896000>,
+                      <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        sys-int-mask = <0x0 0x8000000 0xAF080000 0x88000>;
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        ranges = <0x01000000 0x0 0xb8100000 0 0xb8100000 0 0x00400000>, //4M IO
+                 <0x42000000 0x0 0xb9000000 0 0xb9000000 0 0x02000000>,  //32M pre-mem
+                 <0x02000000 0x0 0xbb000000 0 0xbb000000 0 0x02000000>;  //32M no-pre mem
+        //0x1c:stat_io_limit_io_base register
+        //0x19c:L1sbu_control1 register
+        //0x1a0:L1sbu_control2 register
+        //0x82c - 880:msi_ctrl_0 ~ 7 mask
+        xring,sr_reg_list = <0x1c 0x19c 0x1a0 0x82c
+                            0x838 0x844 0x850 0x85c
+                            0x868 0x874 0x880>;
+        //0x440 - 0x45c: acpu msi route 0 ~ route 7
+        //0x460 - 0x47c: m3 msi route 0 ~ route 7
+        //0x480 - 0x49c: audio msi route 0 ~ route 7
+        //0x4a0 - 0x4bc: sh msi route 0 ~ route7
+        xring,route_data_address = <0x440 0x4bc>;
+        status = "disabled";
+    };
+
+    pcie3: pcie@c9400000 {
+        compatible = "xring,dw-pcie3";
+        device_type = "pci";
+        bus-range = <0x00 0x00>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        reg = <0x00 0xc9400000 0x00 0x1000>,
+              <0x00 0xb0000000 0x00 0x20000>,
+              <0x00 0xc9810000 0x00 0x10000>,
+              <0x00 0xc9460000 0x00 0x20000>,
+              <0x00 0xc8f00000 0x00 0x4000>;
+        reg-names = "dbi", "config", "pci_ctrl", "atu", "pci_crg";
+        max-link-speed = <4>;
+        num-lanes = <1>;
+        linux,pci-domain = <3>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x1f>;
+        smmu_sid_size = <64>;
+        smmu_bypass = <1>;
+        tbu_bypass_name = "hss2_smmu_tbu3_bypass";
+        device-vendor-id = <0x30031d72>;
+        interrupts = <GIC_SPI 80 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 79 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr", "msi";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n", "hss2_phy0_aux_n";
+        crg_rst_info =   <0x20 13 0>,  <0x20 11 1>,       <0x20 10 1>,
+                         <0x30 9 1>,  <0x20 17 1>,        <0x20 8 0>;//<offset shift need_clean>
+        hss2_powerup_n  = <0x20 9>; //<offset shift>
+        clock-names = "clk_pcie_fw",                              "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                        "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                        "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                   "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                 "pclk_pcie_tpc",
+                      "clk_pcie_pll",                             "clk_pcie_phy0_aux",
+                      "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE3_FW>,                  <&xr_clk XR_CLK_PCIE3_AUX>,
+                      <&xr_clk XR_ACLK_PCIE3_AXI_SLV>,            <&xr_clk XR_ACLK_PCIE3_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB1_APB>,            <&xr_clk XR_CLK_HSS2_NOC_PCIE3>,
+                      <&xr_clk XR_ACLK_PCIE3_AXI_ABRG_MST>,       <&xr_clk XR_PCLK_PCIE3_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE3_TBU>,           <&xr_clk XR_PCLK_PCIE3_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                  <&xr_clk XR_CLK_PCIE2_AUX>,
+                      <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                <19660800>,
+                      <417792000>,                                <417792000>,
+                      <208896000>,                                <417792000>,
+                      <417792000>,                                <0>,
+                      <417792000>,                                <208896000>,
+                      <100000000>,                                <19660800>,
+                      <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        sys-int-mask = <0x0 0x8000000 0xAF080000 0x88000>;
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        ranges = <0x01000000 0x0 0xb0100000 0 0xc0100000 0 0x00400000>, //4M IO
+                 <0x42000000 0x0 0xb1000000 0 0xc1000000 0 0x02000000>,  //32M pre-mem
+                 <0x02000000 0x0 0xb3000000 0 0xc3000000 0 0x02000000>;  //32M no-pre mem
+        //0x1c:stat_io_limit_io_base register
+        //0x19c:L1sbu_control1 register
+        //0x1a0:L1sbu_control2 register
+        //0x82c - 880:msi_ctrl_0 ~ 7 mask
+        xring,sr_reg_list = <0x1c 0x19c 0x1a0 0x82c
+                            0x838 0x844 0x850 0x85c
+                            0x868 0x874 0x880>;
+        //0x440 - 0x45c: acpu msi route 0 ~ route 7
+        //0x460 - 0x47c: m3 msi route 0 ~ route 7
+        //0x480 - 0x49c: audio msi route 0 ~ route 7
+        //0x4a0 - 0x4bc: sh msi route 0 ~ route7
+        xring,route_data_address = <0x440 0x4bc>;
+        status = "disabled";
+    };
+
+    pcie4: pcie@ca000000 {
+        compatible = "xring,dw-pcie4";
+        device_type = "pci";
+        bus-range = <0x00 0x00>;
+        #address-cells = <3>;
+        #size-cells = <2>;
+        reg = <0x00 0xca000000 0x00 0x1000>,
+              <0x00 0xa0000000 0x00 0x20000>,
+              <0x00 0xca400000 0x00 0x10000>,
+              <0x00 0xca060000 0x00 0x20000>,
+              <0x00 0xca910000 0x00 0x4000>,
+              <0x00 0xca410000 0x00 0x4000>;
+        reg-names = "dbi", "config", "pci_ctrl", "atu", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <2>;
+        linux,pci-domain = <4>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x20>;
+        smmu_sid_size = <64>;
+        smmu_bypass = <1>;  //bool
+        tbu_bypass_name = "hss2_smmu_tbu5_bypass";
+        device-vendor-id = <0x30031d72>;
+        interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 82 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr", "msi";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n";
+        crg_rst_info =   <0x20 9 0>,   <0x20 8 1>,       <0x20 7 1>,
+                         <0x20 2 1>,   <0x20 11 1>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 6>; //<offset shift>
+        clock-names = "clk_pcie_fw",                                  "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                            "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                            "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                       "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                     "pclk_pcie_tpc",
+                      "clk_pcie_pll",                                 "clk_pcie_phy1_fw",
+                      "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE4_FW>,                      <&xr_clk XR_CLK_PCIE4_AUX>,
+                      <&xr_clk XR_ACLK_PCIE4_AXI_SLV>,                <&xr_clk XR_ACLK_PCIE4_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB2_APB>,                <&xr_clk XR_CLK_HSS2_SUB_NOC_PCIE4>,
+                      <&xr_clk XR_ACLK_PCIE4_AXI_ABRG_MST>,           <&xr_clk XR_PCLK_PCIE4_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE4_TBU>,               <&xr_clk XR_PCLK_PCIE4_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                      <&xr_clk XR_CLK_PCIE5_FW>,
+                      <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                    <19660800>,
+                      <417792000>,                                    <417792000>,
+                      <208896000>,                                    <417792000>,
+                      <417792000>,                                    <0>,
+                      <417792000>,                                    <208896000>,
+                      <100000000>,                                    <208896000>,
+                      <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        sys-int-mask = <0x0 0x8000000 0xAF080000 0x88000>;
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        ranges = <0x01000000 0x0 0xa0100000 0 0xa0100000 0 0x00400000>, //4M IO
+                 <0x42000000 0x0 0xa1000000 0 0xa1000000 0 0x02000000>, //32M pre-mem
+                 <0x02000000 0x0 0xa3000000 0 0xa3000000 0 0x02000000>; //32M no-pre mem
+        //0x1c:stat_io_limit_io_base register
+        //0x19c:L1sbu_control1 register
+        //0x1a0:L1sbu_control2 register
+        //0x82c - 880:msi_ctrl_0 ~ 7 mask
+        xring,sr_reg_list = <0x1c 0x19c 0x1a0 0x82c
+                            0x838 0x844 0x850 0x85c
+                            0x868 0x874 0x880>;
+        //0x440 - 0x45c: acpu msi route 0 ~ route 7
+        //0x460 - 0x47c: m3 msi route 0 ~ route 7
+        //0x480 - 0x49c: audio msi route 0 ~ route 7
+        //0x4a0 - 0x4bc: sh msi route 0 ~ route7
+        xring,route_data_address = <0x440 0x4bc>;
+        status = "disabled";
+    };
+
+    pcie0_pcie_test: pcie0_test {
+        compatible = "xring,pcie-test-pcie0";
+        reg = <0x00 0xc8000000 0x00 0x1000>,
+              <0x00 0xc8040000 0x00 0x20000>,
+              <0x00 0xf8000000 0x00 0x8000000>,
+              <0x00 0xc8800000 0x00 0x10000>,
+              <0x00 0xc8060000 0x00 0x20000>,
+              <0x00 0xc80e0000 0x00 0x20000>,
+              <0x00 0xc8f00000 0x00 0x4000>,
+              <0x00 0xc8820000 0x00 0x4000>;
+        reg-names = "dbi", "dbi2", "slv", "pci_ctrl", "atu", "dma", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <2>;
+        linux,pci-domain = <0>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x1c>;
+        smmu_stage2;
+        smmu_bypass = <1>;  //bool
+        tbu_bypass_name = "hss2_smmu_tbu0_bypass";
+        remote_tbu_name = "hss2_smmu_tbu0";
+        remote_tbu_bypass_name = "hss2_smmu_tbu5_bypass";
+        device-vendor-id = <0xaaaa16c3>;
+        interrupts = <GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&hss2_subsys>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n";
+        crg_rst_info =   <0x20 12 0>,  <0x20 2 1>,       <0x20 1 1>,
+                         <0x30 12 1>,  <0x20 14 1>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 0>; //<offset shift>
+        clock-names = "clk_pcie_fw",                                  "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                            "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                            "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                       "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                     "pclk_pcie_tpc",
+                      "clk_pcie_pll",                                 "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE0_FW>,                  <&xr_clk XR_CLK_PCIE0_AUX>,
+                      <&xr_clk XR_ACLK_PCIE0_AXI_SLV>,            <&xr_clk XR_ACLK_PCIE0_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB0_APB>,            <&xr_clk XR_CLK_HSS2_NOC_PCIE0>,
+                      <&xr_clk XR_ACLK_PCIE0_AXI_ABRG_MST>,       <&xr_clk XR_PCLK_PCIE0_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE0_TBU>,           <&xr_clk XR_PCLK_PCIE0_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                   <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                    <19660800>,
+                      <417792000>,                                    <417792000>,
+                      <208896000>,                                    <417792000>,
+                      <417792000>,                                    <0>,
+                      <417792000>,                                    <208896000>,
+                      <100000000>,                                    <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        diffbuff_control = <1>;
+        phy_pma_control = <1>;
+        bar0 = <0xffff 0xc>;	//64bit pre-mem, 64k size
+        bar1 = <0xfffe 0x0>;
+        bar2 = <0xffff 0x1>;	//32bit io, 64k size
+        bar3 = <0xfff 0x0>;	//32bit mem, 4k size
+        status = "disabled";
+    };
+
+    pcie1_pcie_test: pcie1_test {
+        compatible = "xring,pcie-test-pcie1";
+        reg = <0x00 0xc8400000 0x00 0x1000>,
+              <0x00 0xc8440000 0x00 0x20000>,
+              <0x00 0xc0000000 0x00 0x8000000>,
+              <0x00 0xc8810000 0x00 0x10000>,
+              <0x00 0xc8460000 0x00 0x20000>,
+              <0x00 0xc84e0000 0x00 0x20000>,
+              <0x00 0xc8f00000 0x00 0x4000>,
+              <0x00 0xc8820000 0x00 0x4000>;
+        reg-names = "dbi", "dbi2", "slv", "pci_ctrl", "atu", "dma", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <1>;
+        linux,pci-domain = <1>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x1c>;
+        smmu_stage2;
+        smmu_bypass = <1>;  //bool
+        tbu_bypass_name = "hss2_smmu_tbu0_bypass";
+        remote_tbu_name = "hss2_smmu_tbu0";
+        remote_tbu_bypass_name = "hss2_smmu_tbu5_bypass";
+        device-vendor-id = <0xaaaa16c3>;
+        interrupts = <GIC_SPI 76 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n";
+        crg_rst_info =   <0x20 12 0>,  <0x20 5 1>,       <0x20 4 1>,
+                         <0x30 11 1>,  <0x20 15 1>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 3>; //<offset shift>
+        clock-names = "clk_pcie_fw",                                  "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                            "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                            "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                       "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                     "pclk_pcie_tpc",
+                      "clk_pcie_pll",                                 "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE1_FW>,                  <&xr_clk XR_CLK_PCIE1_AUX>,
+                      <&xr_clk XR_ACLK_PCIE1_AXI_SLV>,            <&xr_clk XR_ACLK_PCIE1_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB0_APB>,            <&xr_clk XR_CLK_HSS2_NOC_PCIE1>,
+                      <&xr_clk XR_ACLK_PCIE1_AXI_ABRG_MST>,       <&xr_clk XR_PCLK_PCIE1_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE1_TBU>,           <&xr_clk XR_PCLK_PCIE1_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                   <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                    <19660800>,
+                      <417792000>,                                    <417792000>,
+                      <208896000>,                                    <417792000>,
+                      <417792000>,                                    <417792000>,
+                      <417792000>,                                    <208896000>,
+                      <100000000>,                                    <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        diffbuff_control = <1>;
+        phy_pma_control = <1>;
+        bar0 = <0xffff 0xc>;	//64bit pre-mem, 64k size
+        bar1 = <0xfffe 0x0>;
+        bar2 = <0xffff 0x1>;	//32bit io, 64k size
+        bar3 = <0xfff 0x0>;	//32bit mem, 4k size
+        status = "disabled";
+    };
+
+    pcie4_pcie_test: pcie4_test {
+        compatible = "xring,pcie-test-pcie4";
+        reg = <0x00 0xca000000 0x00 0x1000>,
+              <0x00 0xca040000 0x00 0x20000>,
+              <0x00 0xa0000000 0x00 0x8000000>,
+              <0x00 0xca400000 0x00 0x10000>,
+              <0x00 0xca060000 0x00 0x20000>,
+              <0x00 0xca0e0000 0x00 0x20000>,
+              <0x00 0xca910000 0x00 0x4000>,
+              <0x00 0xca410000 0x00 0x4000>;
+        reg-names = "dbi", "dbi2", "slv", "pci_ctrl", "atu", "dma", "pci_crg", "pcie_phy";
+        max-link-speed = <4>;
+        num-lanes = <2>;
+        linux,pci-domain = <4>;
+        memory-region = <&default_cma>;
+        smmu_sid = <0x20>;
+        iommus = <&hss2_smmu 0x20 0x0 0x0>;
+        smmu_stage2;
+        smmu_bypass = <1>;  //bool
+        tbu_bypass_name = "hss2_smmu_tbu5_bypass";
+        remote_tbu_name = "hss2_smmu_tbu0";
+        remote_tbu_bypass_name = "hss2_smmu_tbu0_bypass";
+        device-vendor-id = <0xaaaa16c3>;
+        interrupts = <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "sys_intr";
+        reset-assert-ms = <50>;    //Delay after asserting reset to the PCIe device.
+        power-supply = <&pcie_eth>;
+        crg_rst_names =  "hss2_apb_n", "hss2_aux_n",     "hss2_muxd_aux_n",
+                         "hss2_tbu_n", "hss2_timeout_n";
+        crg_rst_info =   <0x20 9 0>,   <0x20 8 1>,       <0x20 7 1>,
+                         <0x20 2 1>,   <0x20 11 1>; //<offset shift need_clean>
+        hss2_powerup_n  = <0x20 6>; //<offset shift>
+        clock-names = "clk_pcie_fw",                                  "clk_pcie_aux",
+                      "aclk_pcie_axi_slv",                            "aclk_pcie_axi_mst",
+                      "pclk_pcie_sub_apb",                            "noc_pcie",
+                      "aclk_pcie_axi_abrg_mst",                       "pclk_pcie_perf_stat",
+                      "pcie_tbu",                                     "pclk_pcie_tpc",
+                      "clk_pcie_pll",                                 "clk_pcie_phy1_fw",
+                      "clk_pcie_eth_sub_sctrl";
+        clocks =      <&xr_clk XR_CLK_PCIE4_FW>,                      <&xr_clk XR_CLK_PCIE4_AUX>,
+                      <&xr_clk XR_ACLK_PCIE4_AXI_SLV>,                <&xr_clk XR_ACLK_PCIE4_AXI_MST>,
+                      <&xr_clk XR_PCLK_PCIE_SUB2_APB>,                <&xr_clk XR_CLK_HSS2_SUB_NOC_PCIE4>,
+                      <&xr_clk XR_ACLK_PCIE4_AXI_ABRG_MST>,           <&xr_clk XR_PCLK_PCIE4_PERF_STAT>,
+                      <&xr_clk XR_ACLK_HSS2_PCIE4_TBU>,               <&xr_clk XR_PCLK_PCIE4_TPC>,
+                      <&xr_clk XR_CLK_PCIE_PLL>,                      <&xr_clk XR_CLK_PCIE5_FW>,
+                      <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>;
+        clocks-freq = <208896000>,                                    <19660800>,
+                      <417792000>,                                    <417792000>,
+                      <208896000>,                                    <417792000>,
+                      <417792000>,                                    <0>,
+                      <417792000>,                                    <208896000>,
+                      <100000000>,                                    <208896000>,
+                      <0>;
+        axi_slv_clk_rate = <417000>;    //kHz
+        axi_slv_timeout = <55>;         //ms
+        apb_clk_rate = <208000>;        //kHz
+        apb_timeout = <50>;             //ms
+        phy_reg_accessable = <1>;
+        mem_sd_disable = <1>;
+        diffbuff_control = <1>;
+        phy_pma_control = <1>;
+        bar0 = <0xffff 0xc>;	//64bit pre-mem, 64k size
+	    bar1 = <0xfffe 0x0>;
+	    bar2 = <0xffff 0x1>;	//32bit io, 64k size
+	    bar3 = <0xfff 0x0>;	//32bit mem, 4k size
+        status = "disabled";
+    };
+};

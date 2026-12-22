@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * pm_comm specification for X-Ring Franklin
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+
+/ {
+	pm_comm: pm_comm {
+		compatible = "xring,pm_comm";
+		reg = <0x00 0xCF200000 0x00 0x4000>,
+		      <0x00 0x43651000 0x00 0x3000>;
+		reg-names = "lpis_actrl", "dfx_ddr";
+		vote-mngs = <&m3_arbiter_xctrlcpu VOTE_MNG_M3_XCTRLCPU_CH5
+			     &m3_arbiter_lpctrl VOTE_MNG_M3_LPCTRL_CH4>;
+		vote-mng-names = "xctrl_cpu_doze_shmem",
+				 "lpctrl_doze_shmem";
+	};
+};

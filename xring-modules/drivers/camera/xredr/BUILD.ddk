@@ -1,0 +1,27 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+ddk_headers(
+    name = "xrisp_edr_headers",
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
+    visibility = ["//visibility:public"],
+)
+
+xring_ddk_module(
+    name = "xrisp_edr",
+    srcs = [
+        "cam_event/xrisp_event.c",
+        "cam_mdr/xrisp_mdr.c",
+        "cam_submit/xrisp_submit.c",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        ":xrisp_edr_headers",
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/dfx:xr_dfx",
+    ],
+
+)

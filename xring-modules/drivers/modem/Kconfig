@@ -1,0 +1,75 @@
+config XRING_GPS
+	tristate "XRING gps driver"
+        default n
+	help
+		Whether to compile modem driver
+
+config XRING_GPS_T9X
+	tristate "XRING T9x gps driver"
+        default n
+	help
+		Whether to compile modem driver
+
+config XRING_MODEM_T800
+	tristate "XRING modem T800 driver"
+        default n
+	help
+		Whether to compile modem driver
+
+config XRING_MODEM_T9X
+	tristate "XRING modem T9X driver"
+        default n
+	help
+		Whether to compile modem driver
+
+menu "T9X"
+
+config MTK_DATA_CPU_LOADING_OPTIMIZE
+	tristate "DATA CPU LOADING OPTIMIZE"
+		default y
+	help
+		enalbe DL flow thread/task affinity optimization
+
+config MTK_HOST_DRV_WWAN_SUPPORT
+	tristate "HOST DRV WWAN SUPPORT"
+		default y
+	help
+		enalbe wwan driver to use wwan subsystem
+
+config MTK_WWAN_NETDEV_MAX
+    int "MTK WWAN max netdev"
+    depends on MTK_HOST_DRV_WWAN_SUPPORT
+    range 1 20
+    default 6
+    help
+      Maximum number of net devices created by MTK WWAN driver.
+
+config MTK_WWAN_PWRCTL_SUPPORT
+	tristate "WWAN PWRCTL SUPPORT"
+		default y
+	help
+		support wwan driver and pwrctl driver communication
+
+config MTK_MEMLOG_EVENT_SUPPORT
+	tristate "MTK MEMLOG EVENT SUPPORT"
+		default y
+	help
+		eaable wwan driver memory log in hex format
+
+endmenu # T9X
+
+menu "DEVLINK"
+
+config MTK_DEVLINK
+ bool "mtk devlink support"
+ default y
+ help
+   Used to control the whole devlink on the platform
+
+config MTK_DEVLINK_LOGDUMP_SUPPORT
+ bool "mtk devlink logdump support"
+ default y
+ help
+   Used to control devlink logdump feature on the platform
+endmenu # devlink
+

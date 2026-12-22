@@ -1,0 +1,41 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Display subsystem specification for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ */
+
+&soc_bus {
+	xring_dpu_wb: dpu_wb@D0C00000 {
+		status = "okay";
+		compatible = "xring,dpu-wb";
+	};
+
+	xring_veu_wb: veu_wb@D1000000 {
+		status = "disabled";
+		compatible = "xring,veu-wb";
+		timeout_threshold = <100>;
+
+		reg = <0x0 0xD1000000 0x0 0x10C000>;
+		reg-names = "veu_base";
+
+		interrupts = <GIC_SPI 240 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "veu_irq";
+
+		iommus = <&media1_smmu 0x15 0x0 0x0>;
+		smmu_stage2;
+
+		media1-supply  = <&media1_subsys>;
+		veu-supply = <&veu_top_subsys>;
+		regulator-names = "media1_subsys", "veu_top_subsys";
+
+		clocks = <&xr_clk XR_CLK_DPU_VEU>;
+		clock-names = "clk_dpu_veu";
+		clocks-info {
+			clk_dpu_veu {
+				/* ---- reset_rate -- 0.6v --- 0.65v --- 0.7v --- 0.8v --- */
+				rates = <104448000 208896000 417792000 557056000 835584000>;
+			};
+		};
+	};
+};

@@ -1,0 +1,24 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_pkvm_smmu",
+    out = "xring_pkvm_smmu.ko",
+    srcs = [
+        "xring-smmu-v3-kvm-pv.c",
+        "xring-smmu-map-kvm.c",
+        "xring-smmu-debugfs-kvm.c",
+        "xring-smmu-debugfs-kvm.h",
+    ],
+    copts = [
+        "-Iarch/arm64/kvm/",
+    ],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/pkvm_modules/pvsmmu/hyp:hyp",
+    ],
+)

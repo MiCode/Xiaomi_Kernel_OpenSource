@@ -1,0 +1,13 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_timestamp",
+    srcs = glob(["*.c"]),
+    kconfig = "Kconfig",
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

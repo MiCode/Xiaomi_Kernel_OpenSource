@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config XRING_USB_ADSP
+	tristate "XRing USB ADSP Driver Support"
+	help
+	  USB ADSP Driver for XRing Platform.
+	  This driver implements usb functions for usb audio offload.
+	  It also handles usb ipc messages between ACPU and ADSP.
+
+	  To compile this driver as a builtin driver, choose Y here.
+	  To compile this driver as a module, choose M here.
+
+choice
+	prompt "XR USB ADSP Version Selection"
+	default USB_ADSP_V1 if (XRING_USB_O1)
+	default USB_ADSP_V2 if (XRING_USB_O3)
+
+config USB_ADSP_V1
+	bool "USB ADSP V1"
+	help
+	  Select this when you want to use USB ADSP V1,
+	  thereby the feature will be regressed.
+
+config USB_ADSP_V2
+	bool "USB ADSP V2"
+	help
+	  Select this when you want to use USB ADSP V2,
+	  thereby the feature will be regressed.
+
+endchoice
+

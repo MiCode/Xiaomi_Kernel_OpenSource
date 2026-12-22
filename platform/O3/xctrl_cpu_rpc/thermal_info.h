@@ -1,0 +1,48 @@
+/*
+ * Copyright (C) 2024 XiaoMi, Inc.
+ */
+#ifndef __THERMAL_INFO_H__
+#define __THERMAL_INFO_H__
+
+enum {
+	THERMAL_LVL_LOW,
+	THERMAL_LVL1,
+	THERMAL_LVL2,
+	THERMAL_LVL3,
+	THERMAL_LVL_MAX
+};
+
+enum {
+	THERMAL_NOTIFY_AVS_LEVEL_1	= THERMAL_LVL1,
+	THERMAL_NOTIFY_AVS_LEVEL_2	= THERMAL_LVL2,
+	THERMAL_NOTIFY_AVS_LEVEL_3	= THERMAL_LVL3,
+	THERMAL_NOTIFY_AVS_LEVEL_MAX	= THERMAL_LVL_MAX,
+};
+
+enum THERMAL_CLUSTER_ID {
+	THERMAL_CPU_L,
+	THERMAL_CPU_M_LP,
+	THERMAL_CPU_M,
+	THERMAL_CPU_B,
+	THERMAL_DSU,
+	THERMAL_GPU,
+	THERMAL_NPU_CORE,
+	THERMAL_XPU_CLUSTER_MAX
+};
+
+enum {
+	THERMAL_MSG_DEFAULT = 0,
+	THERMAL_MSG_AVS
+};
+
+struct xpu_thermal_zone {
+	uint8_t divide_point[THERMAL_LVL_MAX - 1];
+	uint8_t zone_val[THERMAL_XPU_CLUSTER_MAX];
+};
+
+struct thermal_boot_info {
+	uint8_t thermal_state;
+	int16_t thermal_val[THERMAL_XPU_CLUSTER_MAX];
+};
+
+#endif

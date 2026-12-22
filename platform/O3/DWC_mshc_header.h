@@ -1,0 +1,1707 @@
+
+#define DWC_mshc_block_BaseAddress 0x0
+
+#define SDMASA_R (DWC_mshc_block_BaseAddress + 0x0)
+#define SDMASA_R_RegisterSize 32
+#define SDMASA_R_RegisterResetValue 0x0
+#define SDMASA_R_RegisterResetMask 0xffffffff
+
+#define SDMASA_R_BLOCKCNT_SDMASA_BitAddressOffset 0
+#define SDMASA_R_BLOCKCNT_SDMASA_RegisterSize 32
+
+#define BLOCKSIZE_R (DWC_mshc_block_BaseAddress + 0x4)
+#define BLOCKSIZE_R_RegisterSize 16
+#define BLOCKSIZE_R_RegisterResetValue 0x0
+#define BLOCKSIZE_R_RegisterResetMask 0x7fff
+
+#define BLOCKSIZE_R_XFER_BLOCK_SIZE_BitAddressOffset 0
+#define BLOCKSIZE_R_XFER_BLOCK_SIZE_RegisterSize 12
+
+#define BLOCKSIZE_R_SDMA_BUF_BDARY_BitAddressOffset 12
+#define BLOCKSIZE_R_SDMA_BUF_BDARY_RegisterSize 3
+
+#define BLOCKSIZE_R_RSVD_BLOCKSIZE15_BitAddressOffset 15
+#define BLOCKSIZE_R_RSVD_BLOCKSIZE15_RegisterSize 1
+
+#define BLOCKCOUNT_R (DWC_mshc_block_BaseAddress + 0x6)
+#define BLOCKCOUNT_R_RegisterSize 16
+#define BLOCKCOUNT_R_RegisterResetValue 0x0
+#define BLOCKCOUNT_R_RegisterResetMask 0xffff
+
+#define BLOCKCOUNT_R_BLOCK_CNT_BitAddressOffset 0
+#define BLOCKCOUNT_R_BLOCK_CNT_RegisterSize 16
+
+#define ARGUMENT_R (DWC_mshc_block_BaseAddress + 0x8)
+#define ARGUMENT_R_RegisterSize 32
+#define ARGUMENT_R_RegisterResetValue 0x0
+#define ARGUMENT_R_RegisterResetMask 0xffffffff
+
+#define ARGUMENT_R_ARGUMENT_BitAddressOffset 0
+#define ARGUMENT_R_ARGUMENT_RegisterSize 32
+
+#define XFER_MODE_R (DWC_mshc_block_BaseAddress + 0xc)
+#define XFER_MODE_R_RegisterSize 16
+#define XFER_MODE_R_RegisterResetValue 0x0
+#define XFER_MODE_R_RegisterResetMask 0xffff
+
+#define XFER_MODE_R_DMA_ENABLE_BitAddressOffset 0
+#define XFER_MODE_R_DMA_ENABLE_RegisterSize 1
+
+#define XFER_MODE_R_BLOCK_COUNT_ENABLE_BitAddressOffset 1
+#define XFER_MODE_R_BLOCK_COUNT_ENABLE_RegisterSize 1
+
+#define XFER_MODE_R_AUTO_CMD_ENABLE_BitAddressOffset 2
+#define XFER_MODE_R_AUTO_CMD_ENABLE_RegisterSize 2
+
+#define XFER_MODE_R_DATA_XFER_DIR_BitAddressOffset 4
+#define XFER_MODE_R_DATA_XFER_DIR_RegisterSize 1
+
+#define XFER_MODE_R_MULTI_BLK_SEL_BitAddressOffset 5
+#define XFER_MODE_R_MULTI_BLK_SEL_RegisterSize 1
+
+#define XFER_MODE_R_RESP_TYPE_BitAddressOffset 6
+#define XFER_MODE_R_RESP_TYPE_RegisterSize 1
+
+#define XFER_MODE_R_RESP_ERR_CHK_ENABLE_BitAddressOffset 7
+#define XFER_MODE_R_RESP_ERR_CHK_ENABLE_RegisterSize 1
+
+#define XFER_MODE_R_RESP_INT_DISABLE_BitAddressOffset 8
+#define XFER_MODE_R_RESP_INT_DISABLE_RegisterSize 1
+
+#define XFER_MODE_R_RSVD_BitAddressOffset 9
+#define XFER_MODE_R_RSVD_RegisterSize 7
+
+#define CMD_R (DWC_mshc_block_BaseAddress + 0xe)
+#define CMD_R_RegisterSize 16
+#define CMD_R_RegisterResetValue 0x0
+#define CMD_R_RegisterResetMask 0xffff
+
+#define CMD_R_RESP_TYPE_SELECT_BitAddressOffset 0
+#define CMD_R_RESP_TYPE_SELECT_RegisterSize 2
+
+#define CMD_R_SUB_CMD_FLAG_BitAddressOffset 2
+#define CMD_R_SUB_CMD_FLAG_RegisterSize 1
+
+#define CMD_R_CMD_CRC_CHK_ENABLE_BitAddressOffset 3
+#define CMD_R_CMD_CRC_CHK_ENABLE_RegisterSize 1
+
+#define CMD_R_CMD_IDX_CHK_ENABLE_BitAddressOffset 4
+#define CMD_R_CMD_IDX_CHK_ENABLE_RegisterSize 1
+
+#define CMD_R_DATA_PRESENT_SEL_BitAddressOffset 5
+#define CMD_R_DATA_PRESENT_SEL_RegisterSize 1
+
+#define CMD_R_CMD_TYPE_BitAddressOffset 6
+#define CMD_R_CMD_TYPE_RegisterSize 2
+
+#define CMD_R_CMD_INDEX_BitAddressOffset 8
+#define CMD_R_CMD_INDEX_RegisterSize 6
+
+#define CMD_R_RSVD_BitAddressOffset 14
+#define CMD_R_RSVD_RegisterSize 2
+
+#define RESP01_R (DWC_mshc_block_BaseAddress + 0x10)
+#define RESP01_R_RegisterSize 32
+#define RESP01_R_RegisterResetValue 0x0
+#define RESP01_R_RegisterResetMask 0xffffffff
+
+#define RESP01_R_RESP01_BitAddressOffset 0
+#define RESP01_R_RESP01_RegisterSize 32
+
+#define RESP23_R (DWC_mshc_block_BaseAddress + 0x14)
+#define RESP23_R_RegisterSize 32
+#define RESP23_R_RegisterResetValue 0x0
+#define RESP23_R_RegisterResetMask 0xffffffff
+
+#define RESP23_R_RESP23_BitAddressOffset 0
+#define RESP23_R_RESP23_RegisterSize 32
+
+#define RESP45_R (DWC_mshc_block_BaseAddress + 0x18)
+#define RESP45_R_RegisterSize 32
+#define RESP45_R_RegisterResetValue 0x0
+#define RESP45_R_RegisterResetMask 0xffffffff
+
+#define RESP45_R_RESP45_BitAddressOffset 0
+#define RESP45_R_RESP45_RegisterSize 32
+
+#define RESP67_R (DWC_mshc_block_BaseAddress + 0x1c)
+#define RESP67_R_RegisterSize 32
+#define RESP67_R_RegisterResetValue 0x0
+#define RESP67_R_RegisterResetMask 0xffffffff
+
+#define RESP67_R_RESP67_BitAddressOffset 0
+#define RESP67_R_RESP67_RegisterSize 32
+
+#define BUF_DATA_R (DWC_mshc_block_BaseAddress + 0x20)
+#define BUF_DATA_R_RegisterSize 32
+#define BUF_DATA_R_RegisterResetValue 0x0
+#define BUF_DATA_R_RegisterResetMask 0xffffffff
+
+#define BUF_DATA_R_BUF_DATA_BitAddressOffset 0
+#define BUF_DATA_R_BUF_DATA_RegisterSize 32
+
+#define PSTATE_REG (DWC_mshc_block_BaseAddress + 0x24)
+#define PSTATE_REG_RegisterSize 32
+#define PSTATE_REG_RegisterResetValue 0x0
+#define PSTATE_REG_RegisterResetMask 0xffffffff
+
+#define PSTATE_REG_CMD_INHIBIT_BitAddressOffset 0
+#define PSTATE_REG_CMD_INHIBIT_RegisterSize 1
+
+#define PSTATE_REG_CMD_INHIBIT_DAT_BitAddressOffset 1
+#define PSTATE_REG_CMD_INHIBIT_DAT_RegisterSize 1
+
+#define PSTATE_REG_DAT_LINE_ACTIVE_BitAddressOffset 2
+#define PSTATE_REG_DAT_LINE_ACTIVE_RegisterSize 1
+
+#define PSTATE_REG_RE_TUNE_REQ_BitAddressOffset 3
+#define PSTATE_REG_RE_TUNE_REQ_RegisterSize 1
+
+#define PSTATE_REG_DAT_7_4_BitAddressOffset 4
+#define PSTATE_REG_DAT_7_4_RegisterSize 4
+
+#define PSTATE_REG_WR_XFER_ACTIVE_BitAddressOffset 8
+#define PSTATE_REG_WR_XFER_ACTIVE_RegisterSize 1
+
+#define PSTATE_REG_RD_XFER_ACTIVE_BitAddressOffset 9
+#define PSTATE_REG_RD_XFER_ACTIVE_RegisterSize 1
+
+#define PSTATE_REG_BUF_WR_ENABLE_BitAddressOffset 10
+#define PSTATE_REG_BUF_WR_ENABLE_RegisterSize 1
+
+#define PSTATE_REG_BUF_RD_ENABLE_BitAddressOffset 11
+#define PSTATE_REG_BUF_RD_ENABLE_RegisterSize 1
+
+#define PSTATE_REG_RSVD_15_12_BitAddressOffset 12
+#define PSTATE_REG_RSVD_15_12_RegisterSize 4
+
+#define PSTATE_REG_CARD_INSERTED_BitAddressOffset 16
+#define PSTATE_REG_CARD_INSERTED_RegisterSize 1
+
+#define PSTATE_REG_CARD_STABLE_BitAddressOffset 17
+#define PSTATE_REG_CARD_STABLE_RegisterSize 1
+
+#define PSTATE_REG_CARD_DETECT_PIN_LEVEL_BitAddressOffset 18
+#define PSTATE_REG_CARD_DETECT_PIN_LEVEL_RegisterSize 1
+
+#define PSTATE_REG_WR_PROTECT_SW_LVL_BitAddressOffset 19
+#define PSTATE_REG_WR_PROTECT_SW_LVL_RegisterSize 1
+
+#define PSTATE_REG_DAT_3_0_BitAddressOffset 20
+#define PSTATE_REG_DAT_3_0_RegisterSize 4
+
+#define PSTATE_REG_CMD_LINE_LVL_BitAddressOffset 24
+#define PSTATE_REG_CMD_LINE_LVL_RegisterSize 1
+
+#define PSTATE_REG_HOST_REG_VOL_BitAddressOffset 25
+#define PSTATE_REG_HOST_REG_VOL_RegisterSize 1
+
+#define PSTATE_REG_RSVD_26_BitAddressOffset 26
+#define PSTATE_REG_RSVD_26_RegisterSize 1
+
+#define PSTATE_REG_CMD_ISSUE_ERR_BitAddressOffset 27
+#define PSTATE_REG_CMD_ISSUE_ERR_RegisterSize 1
+
+#define PSTATE_REG_SUB_CMD_STAT_BitAddressOffset 28
+#define PSTATE_REG_SUB_CMD_STAT_RegisterSize 1
+
+#define PSTATE_REG_IN_DORMANT_ST_BitAddressOffset 29
+#define PSTATE_REG_IN_DORMANT_ST_RegisterSize 1
+
+#define PSTATE_REG_LANE_SYNC_BitAddressOffset 30
+#define PSTATE_REG_LANE_SYNC_RegisterSize 1
+
+#define PSTATE_REG_UHS2_IF_DETECT_BitAddressOffset 31
+#define PSTATE_REG_UHS2_IF_DETECT_RegisterSize 1
+
+#define HOST_CTRL1_R (DWC_mshc_block_BaseAddress + 0x28)
+#define HOST_CTRL1_R_RegisterSize 8
+#define HOST_CTRL1_R_RegisterResetValue 0x0
+#define HOST_CTRL1_R_RegisterResetMask 0xff
+
+#define HOST_CTRL1_R_LED_CTRL_BitAddressOffset 0
+#define HOST_CTRL1_R_LED_CTRL_RegisterSize 1
+
+#define HOST_CTRL1_R_DAT_XFER_WIDTH_BitAddressOffset 1
+#define HOST_CTRL1_R_DAT_XFER_WIDTH_RegisterSize 1
+
+#define HOST_CTRL1_R_HIGH_SPEED_EN_BitAddressOffset 2
+#define HOST_CTRL1_R_HIGH_SPEED_EN_RegisterSize 1
+
+#define HOST_CTRL1_R_DMA_SEL_BitAddressOffset 3
+#define HOST_CTRL1_R_DMA_SEL_RegisterSize 2
+
+#define HOST_CTRL1_R_EXT_DAT_XFER_BitAddressOffset 5
+#define HOST_CTRL1_R_EXT_DAT_XFER_RegisterSize 1
+
+#define HOST_CTRL1_R_CARD_DETECT_TEST_LVL_BitAddressOffset 6
+#define HOST_CTRL1_R_CARD_DETECT_TEST_LVL_RegisterSize 1
+
+#define HOST_CTRL1_R_CARD_DETECT_SIG_SEL_BitAddressOffset 7
+#define HOST_CTRL1_R_CARD_DETECT_SIG_SEL_RegisterSize 1
+
+#define PWR_CTRL_R (DWC_mshc_block_BaseAddress + 0x29)
+#define PWR_CTRL_R_RegisterSize 8
+#define PWR_CTRL_R_RegisterResetValue 0x0
+#define PWR_CTRL_R_RegisterResetMask 0xff
+
+#define PWR_CTRL_R_SD_BUS_PWR_VDD1_BitAddressOffset 0
+#define PWR_CTRL_R_SD_BUS_PWR_VDD1_RegisterSize 1
+
+#define PWR_CTRL_R_SD_BUS_VOL_VDD1_BitAddressOffset 1
+#define PWR_CTRL_R_SD_BUS_VOL_VDD1_RegisterSize 3
+
+#define PWR_CTRL_R_SD_BUS_PWR_VDD2_BitAddressOffset 4
+#define PWR_CTRL_R_SD_BUS_PWR_VDD2_RegisterSize 1
+
+#define PWR_CTRL_R_SD_BUS_VOL_VDD2_BitAddressOffset 5
+#define PWR_CTRL_R_SD_BUS_VOL_VDD2_RegisterSize 3
+
+#define BGAP_CTRL_R (DWC_mshc_block_BaseAddress + 0x2a)
+#define BGAP_CTRL_R_RegisterSize 8
+#define BGAP_CTRL_R_RegisterResetValue 0x0
+#define BGAP_CTRL_R_RegisterResetMask 0xff
+
+#define BGAP_CTRL_R_STOP_BG_REQ_BitAddressOffset 0
+#define BGAP_CTRL_R_STOP_BG_REQ_RegisterSize 1
+
+#define BGAP_CTRL_R_CONTINUE_REQ_BitAddressOffset 1
+#define BGAP_CTRL_R_CONTINUE_REQ_RegisterSize 1
+
+#define BGAP_CTRL_R_RD_WAIT_CTRL_BitAddressOffset 2
+#define BGAP_CTRL_R_RD_WAIT_CTRL_RegisterSize 1
+
+#define BGAP_CTRL_R_INT_AT_BGAP_BitAddressOffset 3
+#define BGAP_CTRL_R_INT_AT_BGAP_RegisterSize 1
+
+#define BGAP_CTRL_R_RSVD_7_4_BitAddressOffset 4
+#define BGAP_CTRL_R_RSVD_7_4_RegisterSize 4
+
+#define WUP_CTRL_R (DWC_mshc_block_BaseAddress + 0x2b)
+#define WUP_CTRL_R_RegisterSize 8
+#define WUP_CTRL_R_RegisterResetValue 0x0
+#define WUP_CTRL_R_RegisterResetMask 0xff
+
+#define WUP_CTRL_R_CARD_INT_BitAddressOffset 0
+#define WUP_CTRL_R_CARD_INT_RegisterSize 1
+
+#define WUP_CTRL_R_CARD_INSERT_BitAddressOffset 1
+#define WUP_CTRL_R_CARD_INSERT_RegisterSize 1
+
+#define WUP_CTRL_R_CARD_REMOVAL_BitAddressOffset 2
+#define WUP_CTRL_R_CARD_REMOVAL_RegisterSize 1
+
+#define WUP_CTRL_R_RSVD_7_3_BitAddressOffset 3
+#define WUP_CTRL_R_RSVD_7_3_RegisterSize 5
+
+#define CLK_CTRL_R (DWC_mshc_block_BaseAddress + 0x2c)
+#define CLK_CTRL_R_RegisterSize 16
+#define CLK_CTRL_R_RegisterResetValue 0x0
+#define CLK_CTRL_R_RegisterResetMask 0xffff
+
+#define CLK_CTRL_R_INTERNAL_CLK_EN_BitAddressOffset 0
+#define CLK_CTRL_R_INTERNAL_CLK_EN_RegisterSize 1
+
+#define CLK_CTRL_R_INTERNAL_CLK_STABLE_BitAddressOffset 1
+#define CLK_CTRL_R_INTERNAL_CLK_STABLE_RegisterSize 1
+
+#define CLK_CTRL_R_SD_CLK_EN_BitAddressOffset 2
+#define CLK_CTRL_R_SD_CLK_EN_RegisterSize 1
+
+#define CLK_CTRL_R_PLL_ENABLE_BitAddressOffset 3
+#define CLK_CTRL_R_PLL_ENABLE_RegisterSize 1
+
+#define CLK_CTRL_R_RSVD_4_BitAddressOffset 4
+#define CLK_CTRL_R_RSVD_4_RegisterSize 1
+
+#define CLK_CTRL_R_CLK_GEN_SELECT_BitAddressOffset 5
+#define CLK_CTRL_R_CLK_GEN_SELECT_RegisterSize 1
+
+#define CLK_CTRL_R_UPPER_FREQ_SEL_BitAddressOffset 6
+#define CLK_CTRL_R_UPPER_FREQ_SEL_RegisterSize 2
+
+#define CLK_CTRL_R_FREQ_SEL_BitAddressOffset 8
+#define CLK_CTRL_R_FREQ_SEL_RegisterSize 8
+
+#define TOUT_CTRL_R (DWC_mshc_block_BaseAddress + 0x2e)
+#define TOUT_CTRL_R_RegisterSize 8
+#define TOUT_CTRL_R_RegisterResetValue 0x0
+#define TOUT_CTRL_R_RegisterResetMask 0xff
+
+#define TOUT_CTRL_R_TOUT_CNT_BitAddressOffset 0
+#define TOUT_CTRL_R_TOUT_CNT_RegisterSize 4
+
+#define TOUT_CTRL_R_RSVD_7_4_BitAddressOffset 4
+#define TOUT_CTRL_R_RSVD_7_4_RegisterSize 4
+
+#define SW_RST_R (DWC_mshc_block_BaseAddress + 0x2f)
+#define SW_RST_R_RegisterSize 8
+#define SW_RST_R_RegisterResetValue 0x0
+#define SW_RST_R_RegisterResetMask 0xff
+
+#define SW_RST_R_SW_RST_ALL_BitAddressOffset 0
+#define SW_RST_R_SW_RST_ALL_RegisterSize 1
+
+#define SW_RST_R_SW_RST_CMD_BitAddressOffset 1
+#define SW_RST_R_SW_RST_CMD_RegisterSize 1
+
+#define SW_RST_R_SW_RST_DAT_BitAddressOffset 2
+#define SW_RST_R_SW_RST_DAT_RegisterSize 1
+
+#define SW_RST_R_RSVD_7_3_BitAddressOffset 3
+#define SW_RST_R_RSVD_7_3_RegisterSize 5
+
+#define NORMAL_INT_STAT_R (DWC_mshc_block_BaseAddress + 0x30)
+#define NORMAL_INT_STAT_R_RegisterSize 16
+#define NORMAL_INT_STAT_R_RegisterResetValue 0x0
+#define NORMAL_INT_STAT_R_RegisterResetMask 0xffff
+
+#define NORMAL_INT_STAT_R_CMD_COMPLETE_BitAddressOffset 0
+#define NORMAL_INT_STAT_R_CMD_COMPLETE_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_XFER_COMPLETE_BitAddressOffset 1
+#define NORMAL_INT_STAT_R_XFER_COMPLETE_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_BGAP_EVENT_BitAddressOffset 2
+#define NORMAL_INT_STAT_R_BGAP_EVENT_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_DMA_INTERRUPT_BitAddressOffset 3
+#define NORMAL_INT_STAT_R_DMA_INTERRUPT_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_BUF_WR_READY_BitAddressOffset 4
+#define NORMAL_INT_STAT_R_BUF_WR_READY_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_BUF_RD_READY_BitAddressOffset 5
+#define NORMAL_INT_STAT_R_BUF_RD_READY_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_CARD_INSERTION_BitAddressOffset 6
+#define NORMAL_INT_STAT_R_CARD_INSERTION_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_CARD_REMOVAL_BitAddressOffset 7
+#define NORMAL_INT_STAT_R_CARD_REMOVAL_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_CARD_INTERRUPT_BitAddressOffset 8
+#define NORMAL_INT_STAT_R_CARD_INTERRUPT_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_INT_A_BitAddressOffset 9
+#define NORMAL_INT_STAT_R_INT_A_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_INT_B_BitAddressOffset 10
+#define NORMAL_INT_STAT_R_INT_B_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_INT_C_BitAddressOffset 11
+#define NORMAL_INT_STAT_R_INT_C_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_RE_TUNE_EVENT_BitAddressOffset 12
+#define NORMAL_INT_STAT_R_RE_TUNE_EVENT_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_FX_EVENT_BitAddressOffset 13
+#define NORMAL_INT_STAT_R_FX_EVENT_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_CQE_EVENT_BitAddressOffset 14
+#define NORMAL_INT_STAT_R_CQE_EVENT_RegisterSize 1
+
+#define NORMAL_INT_STAT_R_ERR_INTERRUPT_BitAddressOffset 15
+#define NORMAL_INT_STAT_R_ERR_INTERRUPT_RegisterSize 1
+
+#define ERROR_INT_STAT_R (DWC_mshc_block_BaseAddress + 0x32)
+#define ERROR_INT_STAT_R_RegisterSize 16
+#define ERROR_INT_STAT_R_RegisterResetValue 0x0
+#define ERROR_INT_STAT_R_RegisterResetMask 0xffff
+
+#define ERROR_INT_STAT_R_CMD_TOUT_ERR_BitAddressOffset 0
+#define ERROR_INT_STAT_R_CMD_TOUT_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_CMD_CRC_ERR_BitAddressOffset 1
+#define ERROR_INT_STAT_R_CMD_CRC_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_CMD_END_BIT_ERR_BitAddressOffset 2
+#define ERROR_INT_STAT_R_CMD_END_BIT_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_CMD_IDX_ERR_BitAddressOffset 3
+#define ERROR_INT_STAT_R_CMD_IDX_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_DATA_TOUT_ERR_BitAddressOffset 4
+#define ERROR_INT_STAT_R_DATA_TOUT_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_DATA_CRC_ERR_BitAddressOffset 5
+#define ERROR_INT_STAT_R_DATA_CRC_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_DATA_END_BIT_ERR_BitAddressOffset 6
+#define ERROR_INT_STAT_R_DATA_END_BIT_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_CUR_LMT_ERR_BitAddressOffset 7
+#define ERROR_INT_STAT_R_CUR_LMT_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_AUTO_CMD_ERR_BitAddressOffset 8
+#define ERROR_INT_STAT_R_AUTO_CMD_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_ADMA_ERR_BitAddressOffset 9
+#define ERROR_INT_STAT_R_ADMA_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_TUNING_ERR_BitAddressOffset 10
+#define ERROR_INT_STAT_R_TUNING_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_RESP_ERR_BitAddressOffset 11
+#define ERROR_INT_STAT_R_RESP_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_BOOT_ACK_ERR_BitAddressOffset 12
+#define ERROR_INT_STAT_R_BOOT_ACK_ERR_RegisterSize 1
+
+#define ERROR_INT_STAT_R_VENDOR_ERR1_BitAddressOffset 13
+#define ERROR_INT_STAT_R_VENDOR_ERR1_RegisterSize 1
+
+#define ERROR_INT_STAT_R_VENDOR_ERR2_BitAddressOffset 14
+#define ERROR_INT_STAT_R_VENDOR_ERR2_RegisterSize 1
+
+#define ERROR_INT_STAT_R_VENDOR_ERR3_BitAddressOffset 15
+#define ERROR_INT_STAT_R_VENDOR_ERR3_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R (DWC_mshc_block_BaseAddress + 0x34)
+#define NORMAL_INT_STAT_EN_R_RegisterSize 16
+#define NORMAL_INT_STAT_EN_R_RegisterResetValue 0x0
+#define NORMAL_INT_STAT_EN_R_RegisterResetMask 0xffff
+
+#define NORMAL_INT_STAT_EN_R_CMD_COMPLETE_STAT_EN_BitAddressOffset 0
+#define NORMAL_INT_STAT_EN_R_CMD_COMPLETE_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_XFER_COMPLETE_STAT_EN_BitAddressOffset 1
+#define NORMAL_INT_STAT_EN_R_XFER_COMPLETE_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_BGAP_EVENT_STAT_EN_BitAddressOffset 2
+#define NORMAL_INT_STAT_EN_R_BGAP_EVENT_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_DMA_INTERRUPT_STAT_EN_BitAddressOffset 3
+#define NORMAL_INT_STAT_EN_R_DMA_INTERRUPT_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_BUF_WR_READY_STAT_EN_BitAddressOffset 4
+#define NORMAL_INT_STAT_EN_R_BUF_WR_READY_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_BUF_RD_READY_STAT_EN_BitAddressOffset 5
+#define NORMAL_INT_STAT_EN_R_BUF_RD_READY_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_CARD_INSERTION_STAT_EN_BitAddressOffset 6
+#define NORMAL_INT_STAT_EN_R_CARD_INSERTION_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_CARD_REMOVAL_STAT_EN_BitAddressOffset 7
+#define NORMAL_INT_STAT_EN_R_CARD_REMOVAL_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_CARD_INTERRUPT_STAT_EN_BitAddressOffset 8
+#define NORMAL_INT_STAT_EN_R_CARD_INTERRUPT_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_INT_A_STAT_EN_BitAddressOffset 9
+#define NORMAL_INT_STAT_EN_R_INT_A_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_INT_B_STAT_EN_BitAddressOffset 10
+#define NORMAL_INT_STAT_EN_R_INT_B_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_INT_C_STAT_EN_BitAddressOffset 11
+#define NORMAL_INT_STAT_EN_R_INT_C_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_RE_TUNE_EVENT_STAT_EN_BitAddressOffset 12
+#define NORMAL_INT_STAT_EN_R_RE_TUNE_EVENT_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_FX_EVENT_STAT_EN_BitAddressOffset 13
+#define NORMAL_INT_STAT_EN_R_FX_EVENT_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_CQE_EVENT_STAT_EN_BitAddressOffset 14
+#define NORMAL_INT_STAT_EN_R_CQE_EVENT_STAT_EN_RegisterSize 1
+
+#define NORMAL_INT_STAT_EN_R_RSVD_15_BitAddressOffset 15
+#define NORMAL_INT_STAT_EN_R_RSVD_15_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R (DWC_mshc_block_BaseAddress + 0x36)
+#define ERROR_INT_STAT_EN_R_RegisterSize 16
+#define ERROR_INT_STAT_EN_R_RegisterResetValue 0x0
+#define ERROR_INT_STAT_EN_R_RegisterResetMask 0xffff
+
+#define ERROR_INT_STAT_EN_R_CMD_TOUT_ERR_STAT_EN_BitAddressOffset 0
+#define ERROR_INT_STAT_EN_R_CMD_TOUT_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_CMD_CRC_ERR_STAT_EN_BitAddressOffset 1
+#define ERROR_INT_STAT_EN_R_CMD_CRC_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_CMD_END_BIT_ERR_STAT_EN_BitAddressOffset 2
+#define ERROR_INT_STAT_EN_R_CMD_END_BIT_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_CMD_IDX_ERR_STAT_EN_BitAddressOffset 3
+#define ERROR_INT_STAT_EN_R_CMD_IDX_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_DATA_TOUT_ERR_STAT_EN_BitAddressOffset 4
+#define ERROR_INT_STAT_EN_R_DATA_TOUT_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_DATA_CRC_ERR_STAT_EN_BitAddressOffset 5
+#define ERROR_INT_STAT_EN_R_DATA_CRC_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_DATA_END_BIT_ERR_STAT_EN_BitAddressOffset 6
+#define ERROR_INT_STAT_EN_R_DATA_END_BIT_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_CUR_LMT_ERR_STAT_EN_BitAddressOffset 7
+#define ERROR_INT_STAT_EN_R_CUR_LMT_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_AUTO_CMD_ERR_STAT_EN_BitAddressOffset 8
+#define ERROR_INT_STAT_EN_R_AUTO_CMD_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_ADMA_ERR_STAT_EN_BitAddressOffset 9
+#define ERROR_INT_STAT_EN_R_ADMA_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_TUNING_ERR_STAT_EN_BitAddressOffset 10
+#define ERROR_INT_STAT_EN_R_TUNING_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_RESP_ERR_STAT_EN_BitAddressOffset 11
+#define ERROR_INT_STAT_EN_R_RESP_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_BOOT_ACK_ERR_STAT_EN_BitAddressOffset 12
+#define ERROR_INT_STAT_EN_R_BOOT_ACK_ERR_STAT_EN_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_VENDOR_ERR_STAT_EN1_BitAddressOffset 13
+#define ERROR_INT_STAT_EN_R_VENDOR_ERR_STAT_EN1_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_VENDOR_ERR_STAT_EN2_BitAddressOffset 14
+#define ERROR_INT_STAT_EN_R_VENDOR_ERR_STAT_EN2_RegisterSize 1
+
+#define ERROR_INT_STAT_EN_R_VENDOR_ERR_STAT_EN3_BitAddressOffset 15
+#define ERROR_INT_STAT_EN_R_VENDOR_ERR_STAT_EN3_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R (DWC_mshc_block_BaseAddress + 0x38)
+#define NORMAL_INT_SIGNAL_EN_R_RegisterSize 16
+#define NORMAL_INT_SIGNAL_EN_R_RegisterResetValue 0x0
+#define NORMAL_INT_SIGNAL_EN_R_RegisterResetMask 0xffff
+
+#define NORMAL_INT_SIGNAL_EN_R_CMD_COMPLETE_SIGNAL_EN_BitAddressOffset 0
+#define NORMAL_INT_SIGNAL_EN_R_CMD_COMPLETE_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_XFER_COMPLETE_SIGNAL_EN_BitAddressOffset 1
+#define NORMAL_INT_SIGNAL_EN_R_XFER_COMPLETE_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_BGAP_EVENT_SIGNAL_EN_BitAddressOffset 2
+#define NORMAL_INT_SIGNAL_EN_R_BGAP_EVENT_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_DMA_INTERRUPT_SIGNAL_EN_BitAddressOffset 3
+#define NORMAL_INT_SIGNAL_EN_R_DMA_INTERRUPT_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_BUF_WR_READY_SIGNAL_EN_BitAddressOffset 4
+#define NORMAL_INT_SIGNAL_EN_R_BUF_WR_READY_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_BUF_RD_READY_SIGNAL_EN_BitAddressOffset 5
+#define NORMAL_INT_SIGNAL_EN_R_BUF_RD_READY_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_CARD_INSERTION_SIGNAL_EN_BitAddressOffset 6
+#define NORMAL_INT_SIGNAL_EN_R_CARD_INSERTION_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_CARD_REMOVAL_SIGNAL_EN_BitAddressOffset 7
+#define NORMAL_INT_SIGNAL_EN_R_CARD_REMOVAL_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_CARD_INTERRUPT_SIGNAL_EN_BitAddressOffset 8
+#define NORMAL_INT_SIGNAL_EN_R_CARD_INTERRUPT_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_INT_A_SIGNAL_EN_BitAddressOffset 9
+#define NORMAL_INT_SIGNAL_EN_R_INT_A_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_INT_B_SIGNAL_EN_BitAddressOffset 10
+#define NORMAL_INT_SIGNAL_EN_R_INT_B_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_INT_C_SIGNAL_EN_BitAddressOffset 11
+#define NORMAL_INT_SIGNAL_EN_R_INT_C_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_RE_TUNE_EVENT_SIGNAL_EN_BitAddressOffset 12
+#define NORMAL_INT_SIGNAL_EN_R_RE_TUNE_EVENT_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_FX_EVENT_SIGNAL_EN_BitAddressOffset 13
+#define NORMAL_INT_SIGNAL_EN_R_FX_EVENT_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_CQE_EVENT_SIGNAL_EN_BitAddressOffset 14
+#define NORMAL_INT_SIGNAL_EN_R_CQE_EVENT_SIGNAL_EN_RegisterSize 1
+
+#define NORMAL_INT_SIGNAL_EN_R_RSVD_15_BitAddressOffset 15
+#define NORMAL_INT_SIGNAL_EN_R_RSVD_15_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R (DWC_mshc_block_BaseAddress + 0x3a)
+#define ERROR_INT_SIGNAL_EN_R_RegisterSize 16
+#define ERROR_INT_SIGNAL_EN_R_RegisterResetValue 0x0
+#define ERROR_INT_SIGNAL_EN_R_RegisterResetMask 0xffff
+
+#define ERROR_INT_SIGNAL_EN_R_CMD_TOUT_ERR_SIGNAL_EN_BitAddressOffset 0
+#define ERROR_INT_SIGNAL_EN_R_CMD_TOUT_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_CMD_CRC_ERR_SIGNAL_EN_BitAddressOffset 1
+#define ERROR_INT_SIGNAL_EN_R_CMD_CRC_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_CMD_END_BIT_ERR_SIGNAL_EN_BitAddressOffset 2
+#define ERROR_INT_SIGNAL_EN_R_CMD_END_BIT_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_CMD_IDX_ERR_SIGNAL_EN_BitAddressOffset 3
+#define ERROR_INT_SIGNAL_EN_R_CMD_IDX_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_DATA_TOUT_ERR_SIGNAL_EN_BitAddressOffset 4
+#define ERROR_INT_SIGNAL_EN_R_DATA_TOUT_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_DATA_CRC_ERR_SIGNAL_EN_BitAddressOffset 5
+#define ERROR_INT_SIGNAL_EN_R_DATA_CRC_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_DATA_END_BIT_ERR_SIGNAL_EN_BitAddressOffset 6
+#define ERROR_INT_SIGNAL_EN_R_DATA_END_BIT_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_CUR_LMT_ERR_SIGNAL_EN_BitAddressOffset 7
+#define ERROR_INT_SIGNAL_EN_R_CUR_LMT_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_AUTO_CMD_ERR_SIGNAL_EN_BitAddressOffset 8
+#define ERROR_INT_SIGNAL_EN_R_AUTO_CMD_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_ADMA_ERR_SIGNAL_EN_BitAddressOffset 9
+#define ERROR_INT_SIGNAL_EN_R_ADMA_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_TUNING_ERR_SIGNAL_EN_BitAddressOffset 10
+#define ERROR_INT_SIGNAL_EN_R_TUNING_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_RESP_ERR_SIGNAL_EN_BitAddressOffset 11
+#define ERROR_INT_SIGNAL_EN_R_RESP_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_BOOT_ACK_ERR_SIGNAL_EN_BitAddressOffset 12
+#define ERROR_INT_SIGNAL_EN_R_BOOT_ACK_ERR_SIGNAL_EN_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_VENDOR_ERR_SIGNAL_EN1_BitAddressOffset 13
+#define ERROR_INT_SIGNAL_EN_R_VENDOR_ERR_SIGNAL_EN1_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_VENDOR_ERR_SIGNAL_EN2_BitAddressOffset 14
+#define ERROR_INT_SIGNAL_EN_R_VENDOR_ERR_SIGNAL_EN2_RegisterSize 1
+
+#define ERROR_INT_SIGNAL_EN_R_VENDOR_ERR_SIGNAL_EN3_BitAddressOffset 15
+#define ERROR_INT_SIGNAL_EN_R_VENDOR_ERR_SIGNAL_EN3_RegisterSize 1
+
+#define AUTO_CMD_STAT_R (DWC_mshc_block_BaseAddress + 0x3c)
+#define AUTO_CMD_STAT_R_RegisterSize 16
+#define AUTO_CMD_STAT_R_RegisterResetValue 0x0
+#define AUTO_CMD_STAT_R_RegisterResetMask 0xffff
+
+#define AUTO_CMD_STAT_R_AUTO_CMD12_NOT_EXEC_BitAddressOffset 0
+#define AUTO_CMD_STAT_R_AUTO_CMD12_NOT_EXEC_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_AUTO_CMD_TOUT_ERR_BitAddressOffset 1
+#define AUTO_CMD_STAT_R_AUTO_CMD_TOUT_ERR_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_AUTO_CMD_CRC_ERR_BitAddressOffset 2
+#define AUTO_CMD_STAT_R_AUTO_CMD_CRC_ERR_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_AUTO_CMD_EBIT_ERR_BitAddressOffset 3
+#define AUTO_CMD_STAT_R_AUTO_CMD_EBIT_ERR_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_AUTO_CMD_IDX_ERR_BitAddressOffset 4
+#define AUTO_CMD_STAT_R_AUTO_CMD_IDX_ERR_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_AUTO_CMD_RESP_ERR_BitAddressOffset 5
+#define AUTO_CMD_STAT_R_AUTO_CMD_RESP_ERR_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_RSVD_6_BitAddressOffset 6
+#define AUTO_CMD_STAT_R_RSVD_6_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_CMD_NOT_ISSUED_AUTO_CMD12_BitAddressOffset 7
+#define AUTO_CMD_STAT_R_CMD_NOT_ISSUED_AUTO_CMD12_RegisterSize 1
+
+#define AUTO_CMD_STAT_R_RSVD_15_8_BitAddressOffset 8
+#define AUTO_CMD_STAT_R_RSVD_15_8_RegisterSize 8
+
+#define HOST_CTRL2_R (DWC_mshc_block_BaseAddress + 0x3e)
+#define HOST_CTRL2_R_RegisterSize 16
+#define HOST_CTRL2_R_RegisterResetValue 0x0
+#define HOST_CTRL2_R_RegisterResetMask 0xffff
+
+#define HOST_CTRL2_R_UHS_MODE_SEL_BitAddressOffset 0
+#define HOST_CTRL2_R_UHS_MODE_SEL_RegisterSize 3
+
+#define HOST_CTRL2_R_SIGNALING_EN_BitAddressOffset 3
+#define HOST_CTRL2_R_SIGNALING_EN_RegisterSize 1
+
+#define HOST_CTRL2_R_DRV_STRENGTH_SEL_BitAddressOffset 4
+#define HOST_CTRL2_R_DRV_STRENGTH_SEL_RegisterSize 2
+
+#define HOST_CTRL2_R_EXEC_TUNING_BitAddressOffset 6
+#define HOST_CTRL2_R_EXEC_TUNING_RegisterSize 1
+
+#define HOST_CTRL2_R_SAMPLE_CLK_SEL_BitAddressOffset 7
+#define HOST_CTRL2_R_SAMPLE_CLK_SEL_RegisterSize 1
+
+#define HOST_CTRL2_R_UHS2_IF_ENABLE_BitAddressOffset 8
+#define HOST_CTRL2_R_UHS2_IF_ENABLE_RegisterSize 1
+
+#define HOST_CTRL2_R_RSVD_9_BitAddressOffset 9
+#define HOST_CTRL2_R_RSVD_9_RegisterSize 1
+
+#define HOST_CTRL2_R_ADMA2_LEN_MODE_BitAddressOffset 10
+#define HOST_CTRL2_R_ADMA2_LEN_MODE_RegisterSize 1
+
+#define HOST_CTRL2_R_CMD23_ENABLE_BitAddressOffset 11
+#define HOST_CTRL2_R_CMD23_ENABLE_RegisterSize 1
+
+#define HOST_CTRL2_R_HOST_VER4_ENABLE_BitAddressOffset 12
+#define HOST_CTRL2_R_HOST_VER4_ENABLE_RegisterSize 1
+
+#define HOST_CTRL2_R_ADDRESSING_BitAddressOffset 13
+#define HOST_CTRL2_R_ADDRESSING_RegisterSize 1
+
+#define HOST_CTRL2_R_ASYNC_INT_ENABLE_BitAddressOffset 14
+#define HOST_CTRL2_R_ASYNC_INT_ENABLE_RegisterSize 1
+
+#define HOST_CTRL2_R_PRESET_VAL_ENABLE_BitAddressOffset 15
+#define HOST_CTRL2_R_PRESET_VAL_ENABLE_RegisterSize 1
+
+#define CAPABILITIES1_R (DWC_mshc_block_BaseAddress + 0x40)
+#define CAPABILITIES1_R_RegisterSize 32
+#define CAPABILITIES1_R_RegisterResetValue 0x3f6a3220
+#define CAPABILITIES1_R_RegisterResetMask 0xffffffff
+
+#define CAPABILITIES1_R_TOUT_CLK_FREQ_BitAddressOffset 0
+#define CAPABILITIES1_R_TOUT_CLK_FREQ_RegisterSize 6
+
+#define CAPABILITIES1_R_RSVD_6_BitAddressOffset 6
+#define CAPABILITIES1_R_RSVD_6_RegisterSize 1
+
+#define CAPABILITIES1_R_TOUT_CLK_UNIT_BitAddressOffset 7
+#define CAPABILITIES1_R_TOUT_CLK_UNIT_RegisterSize 1
+
+#define CAPABILITIES1_R_BASE_CLK_FREQ_BitAddressOffset 8
+#define CAPABILITIES1_R_BASE_CLK_FREQ_RegisterSize 8
+
+#define CAPABILITIES1_R_MAX_BLK_LEN_BitAddressOffset 16
+#define CAPABILITIES1_R_MAX_BLK_LEN_RegisterSize 2
+
+#define CAPABILITIES1_R_Embedded_8_BIT_BitAddressOffset 18
+#define CAPABILITIES1_R_Embedded_8_BIT_RegisterSize 1
+
+#define CAPABILITIES1_R_ADMA2_SUPPORT_BitAddressOffset 19
+#define CAPABILITIES1_R_ADMA2_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES1_R_RSVD_20_BitAddressOffset 20
+#define CAPABILITIES1_R_RSVD_20_RegisterSize 1
+
+#define CAPABILITIES1_R_HIGH_SPEED_SUPPORT_BitAddressOffset 21
+#define CAPABILITIES1_R_HIGH_SPEED_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES1_R_SDMA_SUPPORT_BitAddressOffset 22
+#define CAPABILITIES1_R_SDMA_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES1_R_SUS_RES_SUPPORT_BitAddressOffset 23
+#define CAPABILITIES1_R_SUS_RES_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES1_R_VOLT_33_BitAddressOffset 24
+#define CAPABILITIES1_R_VOLT_33_RegisterSize 1
+
+#define CAPABILITIES1_R_VOLT_30_BitAddressOffset 25
+#define CAPABILITIES1_R_VOLT_30_RegisterSize 1
+
+#define CAPABILITIES1_R_VOLT_18_BitAddressOffset 26
+#define CAPABILITIES1_R_VOLT_18_RegisterSize 1
+
+#define CAPABILITIES1_R_SYS_ADDR_64_V4_BitAddressOffset 27
+#define CAPABILITIES1_R_SYS_ADDR_64_V4_RegisterSize 1
+
+#define CAPABILITIES1_R_SYS_ADDR_64_V3_BitAddressOffset 28
+#define CAPABILITIES1_R_SYS_ADDR_64_V3_RegisterSize 1
+
+#define CAPABILITIES1_R_ASYNC_INT_SUPPORT_BitAddressOffset 29
+#define CAPABILITIES1_R_ASYNC_INT_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES1_R_SLOT_TYPE_R_BitAddressOffset 30
+#define CAPABILITIES1_R_SLOT_TYPE_R_RegisterSize 2
+
+#define CAPABILITIES2_R (DWC_mshc_block_BaseAddress + 0x44)
+#define CAPABILITIES2_R_RegisterSize 32
+#define CAPABILITIES2_R_RegisterResetValue 0x18071
+#define CAPABILITIES2_R_RegisterResetMask 0xffffffff
+
+#define CAPABILITIES2_R_SDR50_SUPPORT_BitAddressOffset 0
+#define CAPABILITIES2_R_SDR50_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES2_R_SDR104_SUPPORT_BitAddressOffset 1
+#define CAPABILITIES2_R_SDR104_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES2_R_DDR50_SUPPORT_BitAddressOffset 2
+#define CAPABILITIES2_R_DDR50_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES2_R_UHS2_SUPPORT_BitAddressOffset 3
+#define CAPABILITIES2_R_UHS2_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES2_R_DRV_TYPEA_BitAddressOffset 4
+#define CAPABILITIES2_R_DRV_TYPEA_RegisterSize 1
+
+#define CAPABILITIES2_R_DRV_TYPEC_BitAddressOffset 5
+#define CAPABILITIES2_R_DRV_TYPEC_RegisterSize 1
+
+#define CAPABILITIES2_R_DRV_TYPED_BitAddressOffset 6
+#define CAPABILITIES2_R_DRV_TYPED_RegisterSize 1
+
+#define CAPABILITIES2_R_RSVD_39_BitAddressOffset 7
+#define CAPABILITIES2_R_RSVD_39_RegisterSize 1
+
+#define CAPABILITIES2_R_RETUNE_CNT_BitAddressOffset 8
+#define CAPABILITIES2_R_RETUNE_CNT_RegisterSize 4
+
+#define CAPABILITIES2_R_RSVD_44_BitAddressOffset 12
+#define CAPABILITIES2_R_RSVD_44_RegisterSize 1
+
+#define CAPABILITIES2_R_USE_TUNING_SDR50_BitAddressOffset 13
+#define CAPABILITIES2_R_USE_TUNING_SDR50_RegisterSize 1
+
+#define CAPABILITIES2_R_RE_TUNING_MODES_BitAddressOffset 14
+#define CAPABILITIES2_R_RE_TUNING_MODES_RegisterSize 2
+
+#define CAPABILITIES2_R_CLK_MUL_BitAddressOffset 16
+#define CAPABILITIES2_R_CLK_MUL_RegisterSize 8
+
+#define CAPABILITIES2_R_RSVD_56_58_BitAddressOffset 24
+#define CAPABILITIES2_R_RSVD_56_58_RegisterSize 3
+
+#define CAPABILITIES2_R_ADMA3_SUPPORT_BitAddressOffset 27
+#define CAPABILITIES2_R_ADMA3_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES2_R_VDD2_18V_SUPPORT_BitAddressOffset 28
+#define CAPABILITIES2_R_VDD2_18V_SUPPORT_RegisterSize 1
+
+#define CAPABILITIES2_R_RSVD_61_BitAddressOffset 29
+#define CAPABILITIES2_R_RSVD_61_RegisterSize 1
+
+#define CAPABILITIES2_R_RSVD_62_63_BitAddressOffset 30
+#define CAPABILITIES2_R_RSVD_62_63_RegisterSize 2
+
+#define CURR_CAPABILITIES1_R (DWC_mshc_block_BaseAddress + 0x48)
+#define CURR_CAPABILITIES1_R_RegisterSize 32
+#define CURR_CAPABILITIES1_R_RegisterResetValue 0x0
+#define CURR_CAPABILITIES1_R_RegisterResetMask 0xffffffff
+
+#define CURR_CAPABILITIES1_R_MAX_CUR_33V_BitAddressOffset 0
+#define CURR_CAPABILITIES1_R_MAX_CUR_33V_RegisterSize 8
+
+#define CURR_CAPABILITIES1_R_MAX_CUR_30V_BitAddressOffset 8
+#define CURR_CAPABILITIES1_R_MAX_CUR_30V_RegisterSize 8
+
+#define CURR_CAPABILITIES1_R_MAX_CUR_18V_BitAddressOffset 16
+#define CURR_CAPABILITIES1_R_MAX_CUR_18V_RegisterSize 8
+
+#define CURR_CAPABILITIES1_R_RSVD_31_24_BitAddressOffset 24
+#define CURR_CAPABILITIES1_R_RSVD_31_24_RegisterSize 8
+
+#define CURR_CAPABILITIES2_R (DWC_mshc_block_BaseAddress + 0x4c)
+#define CURR_CAPABILITIES2_R_RegisterSize 32
+#define CURR_CAPABILITIES2_R_RegisterResetValue 0x0
+#define CURR_CAPABILITIES2_R_RegisterResetMask 0xffffffff
+
+#define CURR_CAPABILITIES2_R_MAX_CUR_VDD2_18V_BitAddressOffset 0
+#define CURR_CAPABILITIES2_R_MAX_CUR_VDD2_18V_RegisterSize 8
+
+#define CURR_CAPABILITIES2_R_RSVD_63_40_BitAddressOffset 8
+#define CURR_CAPABILITIES2_R_RSVD_63_40_RegisterSize 24
+
+#define FORCE_AUTO_CMD_STAT_R (DWC_mshc_block_BaseAddress + 0x50)
+#define FORCE_AUTO_CMD_STAT_R_RegisterSize 16
+#define FORCE_AUTO_CMD_STAT_R_RegisterResetValue 0x0
+#define FORCE_AUTO_CMD_STAT_R_RegisterResetMask 0xffff
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD12_NOT_EXEC_BitAddressOffset 0
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD12_NOT_EXEC_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_TOUT_ERR_BitAddressOffset 1
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_TOUT_ERR_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_CRC_ERR_BitAddressOffset 2
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_CRC_ERR_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_EBIT_ERR_BitAddressOffset 3
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_EBIT_ERR_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_IDX_ERR_BitAddressOffset 4
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_IDX_ERR_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_RESP_ERR_BitAddressOffset 5
+#define FORCE_AUTO_CMD_STAT_R_FORCE_AUTO_CMD_RESP_ERR_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_RSVD_6_BitAddressOffset 6
+#define FORCE_AUTO_CMD_STAT_R_RSVD_6_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_FORCE_CMD_NOT_ISSUED_AUTO_CMD12_BitAddressOffset 7
+#define FORCE_AUTO_CMD_STAT_R_FORCE_CMD_NOT_ISSUED_AUTO_CMD12_RegisterSize 1
+
+#define FORCE_AUTO_CMD_STAT_R_RSVD_15_8_BitAddressOffset 8
+#define FORCE_AUTO_CMD_STAT_R_RSVD_15_8_RegisterSize 8
+
+#define FORCE_ERROR_INT_STAT_R (DWC_mshc_block_BaseAddress + 0x52)
+#define FORCE_ERROR_INT_STAT_R_RegisterSize 16
+#define FORCE_ERROR_INT_STAT_R_RegisterResetValue 0x0
+#define FORCE_ERROR_INT_STAT_R_RegisterResetMask 0xffff
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_TOUT_ERR_BitAddressOffset 0
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_TOUT_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_CRC_ERR_BitAddressOffset 1
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_CRC_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_END_BIT_ERR_BitAddressOffset 2
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_END_BIT_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_IDX_ERR_BitAddressOffset 3
+#define FORCE_ERROR_INT_STAT_R_FORCE_CMD_IDX_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_DATA_TOUT_ERR_BitAddressOffset 4
+#define FORCE_ERROR_INT_STAT_R_FORCE_DATA_TOUT_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_DATA_CRC_ERR_BitAddressOffset 5
+#define FORCE_ERROR_INT_STAT_R_FORCE_DATA_CRC_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_DATA_END_BIT_ERR_BitAddressOffset 6
+#define FORCE_ERROR_INT_STAT_R_FORCE_DATA_END_BIT_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_CUR_LMT_ERR_BitAddressOffset 7
+#define FORCE_ERROR_INT_STAT_R_FORCE_CUR_LMT_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_AUTO_CMD_ERR_BitAddressOffset 8
+#define FORCE_ERROR_INT_STAT_R_FORCE_AUTO_CMD_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_ADMA_ERR_BitAddressOffset 9
+#define FORCE_ERROR_INT_STAT_R_FORCE_ADMA_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_TUNING_ERR_BitAddressOffset 10
+#define FORCE_ERROR_INT_STAT_R_FORCE_TUNING_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_RESP_ERR_BitAddressOffset 11
+#define FORCE_ERROR_INT_STAT_R_FORCE_RESP_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_BOOT_ACK_ERR_BitAddressOffset 12
+#define FORCE_ERROR_INT_STAT_R_FORCE_BOOT_ACK_ERR_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_VENDOR_ERR1_BitAddressOffset 13
+#define FORCE_ERROR_INT_STAT_R_FORCE_VENDOR_ERR1_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_VENDOR_ERR2_BitAddressOffset 14
+#define FORCE_ERROR_INT_STAT_R_FORCE_VENDOR_ERR2_RegisterSize 1
+
+#define FORCE_ERROR_INT_STAT_R_FORCE_VENDOR_ERR3_BitAddressOffset 15
+#define FORCE_ERROR_INT_STAT_R_FORCE_VENDOR_ERR3_RegisterSize 1
+
+#define ADMA_ERR_STAT_R (DWC_mshc_block_BaseAddress + 0x54)
+#define ADMA_ERR_STAT_R_RegisterSize 8
+#define ADMA_ERR_STAT_R_RegisterResetValue 0x0
+#define ADMA_ERR_STAT_R_RegisterResetMask 0xff
+
+#define ADMA_ERR_STAT_R_ADMA_ERR_STATES_BitAddressOffset 0
+#define ADMA_ERR_STAT_R_ADMA_ERR_STATES_RegisterSize 2
+
+#define ADMA_ERR_STAT_R_ADMA_LEN_ERR_BitAddressOffset 2
+#define ADMA_ERR_STAT_R_ADMA_LEN_ERR_RegisterSize 1
+
+#define ADMA_ERR_STAT_R_RSVD_7_3_BitAddressOffset 3
+#define ADMA_ERR_STAT_R_RSVD_7_3_RegisterSize 5
+
+#define ADMA_SA_LOW_R (DWC_mshc_block_BaseAddress + 0x58)
+#define ADMA_SA_LOW_R_RegisterSize 32
+#define ADMA_SA_LOW_R_RegisterResetValue 0x0
+#define ADMA_SA_LOW_R_RegisterResetMask 0xffffffff
+
+#define ADMA_SA_LOW_R_ADMA_SA_LOW_BitAddressOffset 0
+#define ADMA_SA_LOW_R_ADMA_SA_LOW_RegisterSize 32
+
+#define ADMA_SA_HIGH_R (DWC_mshc_block_BaseAddress + 0x5c)
+#define ADMA_SA_HIGH_R_RegisterSize 32
+#define ADMA_SA_HIGH_R_RegisterResetValue 0x0
+#define ADMA_SA_HIGH_R_RegisterResetMask 0xffffffff
+
+#define ADMA_SA_HIGH_R_ADMA_SA_HIGH_BitAddressOffset 0
+#define ADMA_SA_HIGH_R_ADMA_SA_HIGH_RegisterSize 32
+
+#define PRESET_INIT_R (DWC_mshc_block_BaseAddress + 0x60)
+#define PRESET_INIT_R_RegisterSize 16
+#define PRESET_INIT_R_RegisterResetValue 0x4ff
+#define PRESET_INIT_R_RegisterResetMask 0xffff
+
+#define PRESET_INIT_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_INIT_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_INIT_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_INIT_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_INIT_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_INIT_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_INIT_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_INIT_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_DS_R (DWC_mshc_block_BaseAddress + 0x62)
+#define PRESET_DS_R_RegisterSize 16
+#define PRESET_DS_R_RegisterResetValue 0x403
+#define PRESET_DS_R_RegisterResetMask 0xffff
+
+#define PRESET_DS_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_DS_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_DS_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_DS_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_DS_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_DS_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_DS_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_DS_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_HS_R (DWC_mshc_block_BaseAddress + 0x64)
+#define PRESET_HS_R_RegisterSize 16
+#define PRESET_HS_R_RegisterResetValue 0x401
+#define PRESET_HS_R_RegisterResetMask 0xffff
+
+#define PRESET_HS_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_HS_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_HS_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_HS_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_HS_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_HS_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_HS_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_HS_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_SDR12_R (DWC_mshc_block_BaseAddress + 0x66)
+#define PRESET_SDR12_R_RegisterSize 16
+#define PRESET_SDR12_R_RegisterResetValue 0x403
+#define PRESET_SDR12_R_RegisterResetMask 0xffff
+
+#define PRESET_SDR12_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_SDR12_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_SDR12_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_SDR12_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_SDR12_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_SDR12_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_SDR12_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_SDR12_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_SDR25_R (DWC_mshc_block_BaseAddress + 0x68)
+#define PRESET_SDR25_R_RegisterSize 16
+#define PRESET_SDR25_R_RegisterResetValue 0x401
+#define PRESET_SDR25_R_RegisterResetMask 0xffff
+
+#define PRESET_SDR25_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_SDR25_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_SDR25_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_SDR25_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_SDR25_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_SDR25_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_SDR25_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_SDR25_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_SDR50_R (DWC_mshc_block_BaseAddress + 0x6a)
+#define PRESET_SDR50_R_RegisterSize 16
+#define PRESET_SDR50_R_RegisterResetValue 0x400
+#define PRESET_SDR50_R_RegisterResetMask 0xffff
+
+#define PRESET_SDR50_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_SDR50_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_SDR50_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_SDR50_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_SDR50_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_SDR50_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_SDR50_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_SDR50_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_SDR104_R (DWC_mshc_block_BaseAddress + 0x6c)
+#define PRESET_SDR104_R_RegisterSize 16
+#define PRESET_SDR104_R_RegisterResetValue 0x0
+#define PRESET_SDR104_R_RegisterResetMask 0xffff
+
+#define PRESET_SDR104_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_SDR104_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_SDR104_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_SDR104_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_SDR104_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_SDR104_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_SDR104_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_SDR104_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_DDR50_R (DWC_mshc_block_BaseAddress + 0x6e)
+#define PRESET_DDR50_R_RegisterSize 16
+#define PRESET_DDR50_R_RegisterResetValue 0x0
+#define PRESET_DDR50_R_RegisterResetMask 0xffff
+
+#define PRESET_DDR50_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_DDR50_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_DDR50_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_DDR50_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_DDR50_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_DDR50_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_DDR50_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_DDR50_R_DRV_SEL_VAL_RegisterSize 2
+
+#define PRESET_UHS2_R (DWC_mshc_block_BaseAddress + 0x74)
+#define PRESET_UHS2_R_RegisterSize 16
+#define PRESET_UHS2_R_RegisterResetValue 0x0
+#define PRESET_UHS2_R_RegisterResetMask 0xffff
+
+#define PRESET_UHS2_R_FREQ_SEL_VAL_BitAddressOffset 0
+#define PRESET_UHS2_R_FREQ_SEL_VAL_RegisterSize 10
+
+#define PRESET_UHS2_R_CLK_GEN_SEL_VAL_BitAddressOffset 10
+#define PRESET_UHS2_R_CLK_GEN_SEL_VAL_RegisterSize 1
+
+#define PRESET_UHS2_R_RSVD_13_11_BitAddressOffset 11
+#define PRESET_UHS2_R_RSVD_13_11_RegisterSize 3
+
+#define PRESET_UHS2_R_DRV_SEL_VAL_BitAddressOffset 14
+#define PRESET_UHS2_R_DRV_SEL_VAL_RegisterSize 2
+
+#define P_EMBEDDED_CNTRL (DWC_mshc_block_BaseAddress + 0xe6)
+#define P_EMBEDDED_CNTRL_RegisterSize 16
+#define P_EMBEDDED_CNTRL_RegisterResetValue 0xf6c
+#define P_EMBEDDED_CNTRL_RegisterResetMask 0xffff
+
+#define P_EMBEDDED_CNTRL_REG_OFFSET_ADDR_BitAddressOffset 0
+#define P_EMBEDDED_CNTRL_REG_OFFSET_ADDR_RegisterSize 12
+
+#define P_EMBEDDED_CNTRL_RESERVED_15_12_BitAddressOffset 12
+#define P_EMBEDDED_CNTRL_RESERVED_15_12_RegisterSize 4
+
+#define P_VENDOR_SPECIFIC_AREA (DWC_mshc_block_BaseAddress + 0xe8)
+#define P_VENDOR_SPECIFIC_AREA_RegisterSize 16
+#define P_VENDOR_SPECIFIC_AREA_RegisterResetValue 0x500
+#define P_VENDOR_SPECIFIC_AREA_RegisterResetMask 0xffff
+
+#define P_VENDOR_SPECIFIC_AREA_REG_OFFSET_ADDR_BitAddressOffset 0
+#define P_VENDOR_SPECIFIC_AREA_REG_OFFSET_ADDR_RegisterSize 12
+
+#define P_VENDOR_SPECIFIC_AREA_RESERVED_15_12_BitAddressOffset 12
+#define P_VENDOR_SPECIFIC_AREA_RESERVED_15_12_RegisterSize 4
+
+#define P_VENDOR2_SPECIFIC_AREA (DWC_mshc_block_BaseAddress + 0xea)
+#define P_VENDOR2_SPECIFIC_AREA_RegisterSize 16
+#define P_VENDOR2_SPECIFIC_AREA_RegisterResetValue 0x180
+#define P_VENDOR2_SPECIFIC_AREA_RegisterResetMask 0xffff
+
+#define P_VENDOR2_SPECIFIC_AREA_REG_OFFSET_ADDR_BitAddressOffset 0
+#define P_VENDOR2_SPECIFIC_AREA_REG_OFFSET_ADDR_RegisterSize 16
+
+#define SLOT_INTR_STATUS_R (DWC_mshc_block_BaseAddress + 0xfc)
+#define SLOT_INTR_STATUS_R_RegisterSize 16
+#define SLOT_INTR_STATUS_R_RegisterResetValue 0x0
+#define SLOT_INTR_STATUS_R_RegisterResetMask 0xffff
+
+#define SLOT_INTR_STATUS_R_INTR_SLOT_BitAddressOffset 0
+#define SLOT_INTR_STATUS_R_INTR_SLOT_RegisterSize 8
+
+#define SLOT_INTR_STATUS_R_RESERVED_15_8_BitAddressOffset 8
+#define SLOT_INTR_STATUS_R_RESERVED_15_8_RegisterSize 8
+
+#define HOST_CNTRL_VERS_R (DWC_mshc_block_BaseAddress + 0xfe)
+#define HOST_CNTRL_VERS_R_RegisterSize 16
+#define HOST_CNTRL_VERS_R_RegisterResetValue 0x5
+#define HOST_CNTRL_VERS_R_RegisterResetMask 0xffff
+
+#define HOST_CNTRL_VERS_R_SPEC_VERSION_NUM_BitAddressOffset 0
+#define HOST_CNTRL_VERS_R_SPEC_VERSION_NUM_RegisterSize 8
+
+#define HOST_CNTRL_VERS_R_VENDOR_VERSION_NUM_BitAddressOffset 8
+#define HOST_CNTRL_VERS_R_VENDOR_VERSION_NUM_RegisterSize 8
+
+#define DWC_mshc_embedded_control_block_BaseAddress 0xf6c
+
+#define EMBEDDED_CTRL_R (DWC_mshc_embedded_control_block_BaseAddress + 0x0)
+#define EMBEDDED_CTRL_R_RegisterSize 32
+#define EMBEDDED_CTRL_R_RegisterResetValue 0x0
+#define EMBEDDED_CTRL_R_RegisterResetMask 0xffffffff
+
+#define EMBEDDED_CTRL_R_NUM_CLK_PIN_BitAddressOffset 0
+#define EMBEDDED_CTRL_R_NUM_CLK_PIN_RegisterSize 3
+
+#define EMBEDDED_CTRL_R_RSVD_3_BitAddressOffset 3
+#define EMBEDDED_CTRL_R_RSVD_3_RegisterSize 1
+
+#define EMBEDDED_CTRL_R_NUM_INT_PIN_BitAddressOffset 4
+#define EMBEDDED_CTRL_R_NUM_INT_PIN_RegisterSize 2
+
+#define EMBEDDED_CTRL_R_RSVD_7_6_BitAddressOffset 6
+#define EMBEDDED_CTRL_R_RSVD_7_6_RegisterSize 2
+
+#define EMBEDDED_CTRL_R_BUS_WIDTH_PRESET_BitAddressOffset 8
+#define EMBEDDED_CTRL_R_BUS_WIDTH_PRESET_RegisterSize 7
+
+#define EMBEDDED_CTRL_R_RSVD_15_BitAddressOffset 15
+#define EMBEDDED_CTRL_R_RSVD_15_RegisterSize 1
+
+#define EMBEDDED_CTRL_R_CLK_PIN_SEL_BitAddressOffset 16
+#define EMBEDDED_CTRL_R_CLK_PIN_SEL_RegisterSize 3
+
+#define EMBEDDED_CTRL_R_RSVD_19_BitAddressOffset 19
+#define EMBEDDED_CTRL_R_RSVD_19_RegisterSize 1
+
+#define EMBEDDED_CTRL_R_INT_PIN_SEL_BitAddressOffset 20
+#define EMBEDDED_CTRL_R_INT_PIN_SEL_RegisterSize 3
+
+#define EMBEDDED_CTRL_R_RSVD_23_BitAddressOffset 23
+#define EMBEDDED_CTRL_R_RSVD_23_RegisterSize 1
+
+#define EMBEDDED_CTRL_R_BACK_END_PWR_CTRL_BitAddressOffset 24
+#define EMBEDDED_CTRL_R_BACK_END_PWR_CTRL_RegisterSize 7
+
+#define EMBEDDED_CTRL_R_RSVD_31_BitAddressOffset 31
+#define EMBEDDED_CTRL_R_RSVD_31_RegisterSize 1
+
+#define DWC_mshc_vendor1_block_BaseAddress 0x500
+
+#define MSHC_VER_ID_R (DWC_mshc_vendor1_block_BaseAddress + 0x0)
+#define MSHC_VER_ID_R_RegisterSize 32
+#define MSHC_VER_ID_R_RegisterResetValue 0x30323030
+#define MSHC_VER_ID_R_RegisterResetMask 0xffffffff
+
+#define MSHC_VER_ID_R_MSHC_VER_ID_BitAddressOffset 0
+#define MSHC_VER_ID_R_MSHC_VER_ID_RegisterSize 32
+
+#define MSHC_VER_TYPE_R (DWC_mshc_vendor1_block_BaseAddress + 0x4)
+#define MSHC_VER_TYPE_R_RegisterSize 32
+#define MSHC_VER_TYPE_R_RegisterResetValue 0x6c753036
+#define MSHC_VER_TYPE_R_RegisterResetMask 0xffffffff
+
+#define MSHC_VER_TYPE_R_MSHC_VER_TYPE_BitAddressOffset 0
+#define MSHC_VER_TYPE_R_MSHC_VER_TYPE_RegisterSize 32
+
+#define MSHC_CTRL_R (DWC_mshc_vendor1_block_BaseAddress + 0x8)
+#define MSHC_CTRL_R_RegisterSize 8
+#define MSHC_CTRL_R_RegisterResetValue 0x1
+#define MSHC_CTRL_R_RegisterResetMask 0xff
+
+#define MSHC_CTRL_R_CMD_CONFLICT_CHECK_BitAddressOffset 0
+#define MSHC_CTRL_R_CMD_CONFLICT_CHECK_RegisterSize 1
+
+#define MSHC_CTRL_R_RSVD1_BitAddressOffset 2
+#define MSHC_CTRL_R_RSVD1_RegisterSize 2
+
+#define MSHC_CTRL_R_SW_CG_DIS_BitAddressOffset 4
+#define MSHC_CTRL_R_SW_CG_DIS_RegisterSize 1
+
+#define MSHC_CTRL_R_PEDGE_DRV_EN_BitAddressOffset 6
+#define MSHC_CTRL_R_PEDGE_DRV_EN_RegisterSize 1
+
+#define MSHC_CTRL_R_NEDGE_SMPL_EN_BitAddressOffset 7
+#define MSHC_CTRL_R_NEDGE_SMPL_EN_RegisterSize 1
+
+#define MBIU_CTRL_R (DWC_mshc_vendor1_block_BaseAddress + 0x10)
+#define MBIU_CTRL_R_RegisterSize 8
+#define MBIU_CTRL_R_RegisterResetValue 0xf
+#define MBIU_CTRL_R_RegisterResetMask 0xff
+
+#define MBIU_CTRL_R_UNDEFL_INCR_EN_BitAddressOffset 0
+#define MBIU_CTRL_R_UNDEFL_INCR_EN_RegisterSize 1
+
+#define MBIU_CTRL_R_BURST_INCR4_EN_BitAddressOffset 1
+#define MBIU_CTRL_R_BURST_INCR4_EN_RegisterSize 1
+
+#define MBIU_CTRL_R_BURST_INCR8_EN_BitAddressOffset 2
+#define MBIU_CTRL_R_BURST_INCR8_EN_RegisterSize 1
+
+#define MBIU_CTRL_R_BURST_INCR16_EN_BitAddressOffset 3
+#define MBIU_CTRL_R_BURST_INCR16_EN_RegisterSize 1
+
+#define MBIU_CTRL_R_RSVD_BitAddressOffset 4
+#define MBIU_CTRL_R_RSVD_RegisterSize 4
+
+#define EMMC_CTRL_R (DWC_mshc_vendor1_block_BaseAddress + 0x2c)
+#define EMMC_CTRL_R_RegisterSize 16
+#define EMMC_CTRL_R_RegisterResetValue 0x0
+#define EMMC_CTRL_R_RegisterResetMask 0xffff
+
+#define EMMC_CTRL_R_CQE_ALGO_SEL_BitAddressOffset 9
+#define EMMC_CTRL_R_CQE_ALGO_SEL_RegisterSize 1
+
+#define EMMC_CTRL_R_CQE_PREFETCH_DISABLE_BitAddressOffset 10
+#define EMMC_CTRL_R_CQE_PREFETCH_DISABLE_RegisterSize 1
+
+#define EMMC_CTRL_R_RSVD_BitAddressOffset 11
+#define EMMC_CTRL_R_RSVD_RegisterSize 5
+
+#define AT_CTRL_R (DWC_mshc_vendor1_block_BaseAddress + 0x40)
+#define AT_CTRL_R_RegisterSize 32
+#define AT_CTRL_R_RegisterResetValue 0x1000004
+#define AT_CTRL_R_RegisterResetMask 0xffffffff
+
+#define AT_CTRL_R_SWIN_TH_EN_BitAddressOffset 2
+#define AT_CTRL_R_SWIN_TH_EN_RegisterSize 1
+
+#define AT_CTRL_R_RPT_TUNE_ERR_BitAddressOffset 3
+#define AT_CTRL_R_RPT_TUNE_ERR_RegisterSize 1
+
+#define AT_CTRL_R_SW_TUNE_EN_BitAddressOffset 4
+#define AT_CTRL_R_SW_TUNE_EN_RegisterSize 1
+
+#define AT_CTRL_R_RSDV2_BitAddressOffset 5
+#define AT_CTRL_R_RSDV2_RegisterSize 3
+
+#define AT_CTRL_R_RSDV3_BitAddressOffset 12
+#define AT_CTRL_R_RSDV3_RegisterSize 4
+
+#define AT_CTRL_R_TUNE_CLK_STOP_EN_BitAddressOffset 16
+#define AT_CTRL_R_TUNE_CLK_STOP_EN_RegisterSize 1
+
+#define AT_CTRL_R_PRE_CHANGE_DLY_BitAddressOffset 17
+#define AT_CTRL_R_PRE_CHANGE_DLY_RegisterSize 2
+
+#define AT_CTRL_R_POST_CHANGE_DLY_BitAddressOffset 19
+#define AT_CTRL_R_POST_CHANGE_DLY_RegisterSize 2
+
+#define AT_CTRL_R_SWIN_TH_VAL_BitAddressOffset 24
+#define AT_CTRL_R_SWIN_TH_VAL_RegisterSize 3
+
+#define AT_STAT_R (DWC_mshc_vendor1_block_BaseAddress + 0x44)
+#define AT_STAT_R_RegisterSize 32
+#define AT_STAT_R_RegisterResetValue 0x80000006
+#define AT_STAT_R_RegisterResetMask 0xffffffff
+
+#define AT_STAT_R_CENTER_PH_CODE_BitAddressOffset 0
+#define AT_STAT_R_CENTER_PH_CODE_RegisterSize 8
+
+#define AT_STAT_R_R_EDGE_PH_CODE_BitAddressOffset 8
+#define AT_STAT_R_R_EDGE_PH_CODE_RegisterSize 8
+
+#define AT_STAT_R_L_EDGE_PH_CODE_BitAddressOffset 16
+#define AT_STAT_R_L_EDGE_PH_CODE_RegisterSize 8
+
+#define AT_STAT_R_RSDV1_BitAddressOffset 24
+#define AT_STAT_R_RSDV1_RegisterSize 7
+
+#define AT_STAT_R_DL2_BUSY_BitAddressOffset 31
+#define AT_STAT_R_DL2_BUSY_RegisterSize 1
+
+#define DWC_mshc_vendor2_block_BaseAddress 0x180
+
+#define CQVER (DWC_mshc_vendor2_block_BaseAddress + 0x0)
+#define CQVER_RegisterSize 32
+#define CQVER_RegisterResetValue 0x510
+#define CQVER_RegisterResetMask 0xffff
+
+#define CQVER_EMMC_VER_SUFFIX_BitAddressOffset 0
+#define CQVER_EMMC_VER_SUFFIX_RegisterSize 4
+
+#define CQVER_EMMC_VER_MINOR_BitAddressOffset 4
+#define CQVER_EMMC_VER_MINOR_RegisterSize 4
+
+#define CQVER_EMMC_VER_MAJOR_BitAddressOffset 8
+#define CQVER_EMMC_VER_MAJOR_RegisterSize 4
+
+#define CQVER_EMMMC_VER_RSVD_BitAddressOffset 12
+#define CQVER_EMMMC_VER_RSVD_RegisterSize 20
+
+#define CQCAP (DWC_mshc_vendor2_block_BaseAddress + 0x4)
+#define CQCAP_RegisterSize 32
+#define CQCAP_RegisterResetValue 0x20
+#define CQCAP_RegisterResetMask 0xffffffff
+
+#define CQCAP_ITCFVAL_BitAddressOffset 0
+#define CQCAP_ITCFVAL_RegisterSize 10
+
+#define CQCAP_CQCCAP_RSVD1_BitAddressOffset 10
+#define CQCAP_CQCCAP_RSVD1_RegisterSize 2
+
+#define CQCAP_ITCFMUL_BitAddressOffset 12
+#define CQCAP_ITCFMUL_RegisterSize 4
+
+#define CQCAP_CQCCAP_RSVD2_BitAddressOffset 16
+#define CQCAP_CQCCAP_RSVD2_RegisterSize 12
+
+#define CQCAP_CRYPTO_SUPPORT_BitAddressOffset 28
+#define CQCAP_CRYPTO_SUPPORT_RegisterSize 1
+
+#define CQCAP_CQCCAP_RSVD3_BitAddressOffset 29
+#define CQCAP_CQCCAP_RSVD3_RegisterSize 3
+
+#define CQCFG (DWC_mshc_vendor2_block_BaseAddress + 0x8)
+#define CQCFG_RegisterSize 32
+#define CQCFG_RegisterResetValue 0x0
+#define CQCFG_RegisterResetMask 0xffffffff
+
+#define CQCFG_CQ_EN_BitAddressOffset 0
+#define CQCFG_CQ_EN_RegisterSize 1
+
+#define CQCFG_CQCCFG_RSVD1_BitAddressOffset 2
+#define CQCFG_CQCCFG_RSVD1_RegisterSize 6
+
+#define CQCFG_TASK_DESC_SIZE_BitAddressOffset 8
+#define CQCFG_TASK_DESC_SIZE_RegisterSize 1
+
+#define CQCFG_CQCCFG_RSVD2_BitAddressOffset 9
+#define CQCFG_CQCCFG_RSVD2_RegisterSize 3
+
+#define CQCFG_DCMD_EN_BitAddressOffset 12
+#define CQCFG_DCMD_EN_RegisterSize 1
+
+#define CQCFG_CQCCFG_RSVD3_BitAddressOffset 13
+#define CQCFG_CQCCFG_RSVD3_RegisterSize 19
+
+#define CQCTL (DWC_mshc_vendor2_block_BaseAddress + 0xc)
+#define CQCTL_RegisterSize 32
+#define CQCTL_RegisterResetValue 0x0
+#define CQCTL_RegisterResetMask 0xffffffff
+
+#define CQCTL_HALT_BitAddressOffset 0
+#define CQCTL_HALT_RegisterSize 1
+
+#define CQCTL_CQCTL_RSVD1_BitAddressOffset 1
+#define CQCTL_CQCTL_RSVD1_RegisterSize 7
+
+#define CQCTL_CLR_ALL_TASKS_BitAddressOffset 8
+#define CQCTL_CLR_ALL_TASKS_RegisterSize 1
+
+#define CQCTL_CQCTL_RSVD2_BitAddressOffset 9
+#define CQCTL_CQCTL_RSVD2_RegisterSize 23
+
+#define CQIS (DWC_mshc_vendor2_block_BaseAddress + 0x10)
+#define CQIS_RegisterSize 32
+#define CQIS_RegisterResetValue 0x0
+#define CQIS_RegisterResetMask 0xffffffff
+
+#define CQIS_HAC_BitAddressOffset 0
+#define CQIS_HAC_RegisterSize 1
+
+#define CQIS_TCC_BitAddressOffset 1
+#define CQIS_TCC_RegisterSize 1
+
+#define CQIS_RED_BitAddressOffset 2
+#define CQIS_RED_RegisterSize 1
+
+#define CQIS_TCL_BitAddressOffset 3
+#define CQIS_TCL_RegisterSize 1
+
+#define CQIS_CQIS_RSVD1_BitAddressOffset 6
+#define CQIS_CQIS_RSVD1_RegisterSize 26
+
+#define CQISE (DWC_mshc_vendor2_block_BaseAddress + 0x14)
+#define CQISE_RegisterSize 32
+#define CQISE_RegisterResetValue 0x0
+#define CQISE_RegisterResetMask 0xffffffff
+
+#define CQISE_HAC_STE_BitAddressOffset 0
+#define CQISE_HAC_STE_RegisterSize 1
+
+#define CQISE_TCC_STE_BitAddressOffset 1
+#define CQISE_TCC_STE_RegisterSize 1
+
+#define CQISE_RED_STE_BitAddressOffset 2
+#define CQISE_RED_STE_RegisterSize 1
+
+#define CQISE_TCL_STE_BitAddressOffset 3
+#define CQISE_TCL_STE_RegisterSize 1
+
+#define CQISE_CQISTE_RSVD1_BitAddressOffset 6
+#define CQISE_CQISTE_RSVD1_RegisterSize 26
+
+#define CQISGE (DWC_mshc_vendor2_block_BaseAddress + 0x18)
+#define CQISGE_RegisterSize 32
+#define CQISGE_RegisterResetValue 0x0
+#define CQISGE_RegisterResetMask 0xffffffff
+
+#define CQISGE_HAC_SGE_BitAddressOffset 0
+#define CQISGE_HAC_SGE_RegisterSize 1
+
+#define CQISGE_TCC_SGE_BitAddressOffset 1
+#define CQISGE_TCC_SGE_RegisterSize 1
+
+#define CQISGE_RED_SGE_BitAddressOffset 2
+#define CQISGE_RED_SGE_RegisterSize 1
+
+#define CQISGE_TCL_SGE_BitAddressOffset 3
+#define CQISGE_TCL_SGE_RegisterSize 1
+
+#define CQISGE_CQISGE_RSVD1_BitAddressOffset 6
+#define CQISGE_CQISGE_RSVD1_RegisterSize 26
+
+#define CQIC (DWC_mshc_vendor2_block_BaseAddress + 0x1c)
+#define CQIC_RegisterSize 32
+#define CQIC_RegisterResetValue 0x0
+#define CQIC_RegisterResetMask 0xffffffff
+
+#define CQIC_TOUT_VAL_BitAddressOffset 0
+#define CQIC_TOUT_VAL_RegisterSize 7
+
+#define CQIC_TOUT_VAL_WEN_BitAddressOffset 7
+#define CQIC_TOUT_VAL_WEN_RegisterSize 1
+
+#define CQIC_INTC_TH_BitAddressOffset 8
+#define CQIC_INTC_TH_RegisterSize 5
+
+#define CQIC_CQIC_RSVD1_BitAddressOffset 13
+#define CQIC_CQIC_RSVD1_RegisterSize 2
+
+#define CQIC_INTC_TH_WEN_BitAddressOffset 15
+#define CQIC_INTC_TH_WEN_RegisterSize 1
+
+#define CQIC_INTC_RST_BitAddressOffset 16
+#define CQIC_INTC_RST_RegisterSize 1
+
+#define CQIC_CQIC_RSVD2_BitAddressOffset 17
+#define CQIC_CQIC_RSVD2_RegisterSize 3
+
+#define CQIC_INTC_STAT_BitAddressOffset 20
+#define CQIC_INTC_STAT_RegisterSize 1
+
+#define CQIC_CQIC_RSVD3_BitAddressOffset 21
+#define CQIC_CQIC_RSVD3_RegisterSize 10
+
+#define CQIC_INTC_EN_BitAddressOffset 31
+#define CQIC_INTC_EN_RegisterSize 1
+
+#define CQTDLBA (DWC_mshc_vendor2_block_BaseAddress + 0x20)
+#define CQTDLBA_RegisterSize 32
+#define CQTDLBA_RegisterResetValue 0x0
+#define CQTDLBA_RegisterResetMask 0xffffffff
+
+#define CQTDLBA_TDLBA_BitAddressOffset 0
+#define CQTDLBA_TDLBA_RegisterSize 32
+
+#define CQTDLBAU (DWC_mshc_vendor2_block_BaseAddress + 0x24)
+#define CQTDLBAU_RegisterSize 32
+#define CQTDLBAU_RegisterResetValue 0x0
+#define CQTDLBAU_RegisterResetMask 0xffffffff
+
+#define CQTDLBAU_TDLBAU_BitAddressOffset 0
+#define CQTDLBAU_TDLBAU_RegisterSize 32
+
+#define CQTDBR (DWC_mshc_vendor2_block_BaseAddress + 0x28)
+#define CQTDBR_RegisterSize 32
+#define CQTDBR_RegisterResetValue 0x0
+#define CQTDBR_RegisterResetMask 0xffffffff
+
+#define CQTDBR_DBR_BitAddressOffset 0
+#define CQTDBR_DBR_RegisterSize 32
+
+#define CQTCN (DWC_mshc_vendor2_block_BaseAddress + 0x2c)
+#define CQTCN_RegisterSize 32
+#define CQTCN_RegisterResetValue 0x0
+#define CQTCN_RegisterResetMask 0xffffffff
+
+#define CQTCN_TCN_BitAddressOffset 0
+#define CQTCN_TCN_RegisterSize 32
+
+#define CQDQS (DWC_mshc_vendor2_block_BaseAddress + 0x30)
+#define CQDQS_RegisterSize 32
+#define CQDQS_RegisterResetValue 0x0
+#define CQDQS_RegisterResetMask 0xffffffff
+
+#define CQDQS_DQS_BitAddressOffset 0
+#define CQDQS_DQS_RegisterSize 32
+
+#define CQDPT (DWC_mshc_vendor2_block_BaseAddress + 0x34)
+#define CQDPT_RegisterSize 32
+#define CQDPT_RegisterResetValue 0x0
+#define CQDPT_RegisterResetMask 0xffffffff
+
+#define CQDPT_DPT_BitAddressOffset 0
+#define CQDPT_DPT_RegisterSize 32
+
+#define CQTCLR (DWC_mshc_vendor2_block_BaseAddress + 0x38)
+#define CQTCLR_RegisterSize 32
+#define CQTCLR_RegisterResetValue 0x0
+#define CQTCLR_RegisterResetMask 0xffffffff
+
+#define CQTCLR_TCLR_BitAddressOffset 0
+#define CQTCLR_TCLR_RegisterSize 32
+
+#define CQSSC1 (DWC_mshc_vendor2_block_BaseAddress + 0x40)
+#define CQSSC1_RegisterSize 32
+#define CQSSC1_RegisterResetValue 0x11000
+#define CQSSC1_RegisterResetMask 0xffffffff
+
+#define CQSSC1_SQSCMD_IDLE_TMR_BitAddressOffset 0
+#define CQSSC1_SQSCMD_IDLE_TMR_RegisterSize 16
+
+#define CQSSC1_SQSCMD_BLK_CNT_BitAddressOffset 16
+#define CQSSC1_SQSCMD_BLK_CNT_RegisterSize 4
+
+#define CQSSC1_RSVD_20_31_BitAddressOffset 20
+#define CQSSC1_RSVD_20_31_RegisterSize 12
+
+#define CQSSC2 (DWC_mshc_vendor2_block_BaseAddress + 0x44)
+#define CQSSC2_RegisterSize 32
+#define CQSSC2_RegisterResetValue 0x0
+#define CQSSC2_RegisterResetMask 0xffffffff
+
+#define CQSSC2_SQSCMD_RCA_BitAddressOffset 0
+#define CQSSC2_SQSCMD_RCA_RegisterSize 16
+
+#define CQSSC2_RSVD_16_31_BitAddressOffset 16
+#define CQSSC2_RSVD_16_31_RegisterSize 16
+
+#define CQCRDCT (DWC_mshc_vendor2_block_BaseAddress + 0x48)
+#define CQCRDCT_RegisterSize 32
+#define CQCRDCT_RegisterResetValue 0x0
+#define CQCRDCT_RegisterResetMask 0xffffffff
+
+#define CQCRDCT_DCMD_RESP_BitAddressOffset 0
+#define CQCRDCT_DCMD_RESP_RegisterSize 32
+
+#define CQRMEM (DWC_mshc_vendor2_block_BaseAddress + 0x50)
+#define CQRMEM_RegisterSize 32
+#define CQRMEM_RegisterResetValue 0xfdf9a080
+#define CQRMEM_RegisterResetMask 0xffffffff
+
+#define CQRMEM_RESP_ERR_MASK_BitAddressOffset 0
+#define CQRMEM_RESP_ERR_MASK_RegisterSize 32
+
+#define CQTERRI (DWC_mshc_vendor2_block_BaseAddress + 0x54)
+#define CQTERRI_RegisterSize 32
+#define CQTERRI_RegisterResetValue 0x0
+#define CQTERRI_RegisterResetMask 0xffffffff
+
+#define CQTERRI_RESP_ERR_CMD_INDX_BitAddressOffset 0
+#define CQTERRI_RESP_ERR_CMD_INDX_RegisterSize 6
+
+#define CQTERRI_RSVD_6_7_BitAddressOffset 6
+#define CQTERRI_RSVD_6_7_RegisterSize 2
+
+#define CQTERRI_RESP_ERR_TASKID_BitAddressOffset 8
+#define CQTERRI_RESP_ERR_TASKID_RegisterSize 5
+
+#define CQTERRI_RSVD_13_14_BitAddressOffset 13
+#define CQTERRI_RSVD_13_14_RegisterSize 2
+
+#define CQTERRI_RESP_ERR_FIELDS_VALID_BitAddressOffset 15
+#define CQTERRI_RESP_ERR_FIELDS_VALID_RegisterSize 1
+
+#define CQTERRI_TRANS_ERR_CMD_INDX_BitAddressOffset 16
+#define CQTERRI_TRANS_ERR_CMD_INDX_RegisterSize 6
+
+#define CQTERRI_RSVD_23_22_BitAddressOffset 22
+#define CQTERRI_RSVD_23_22_RegisterSize 2
+
+#define CQTERRI_TRANS_ERR_TASKID_BitAddressOffset 24
+#define CQTERRI_TRANS_ERR_TASKID_RegisterSize 5
+
+#define CQTERRI_RSVD_30_29_BitAddressOffset 29
+#define CQTERRI_RSVD_30_29_RegisterSize 2
+
+#define CQTERRI_TRANS_ERR_FIELDS_VALID_BitAddressOffset 31
+#define CQTERRI_TRANS_ERR_FIELDS_VALID_RegisterSize 1
+
+#define CQCRI (DWC_mshc_vendor2_block_BaseAddress + 0x58)
+#define CQCRI_RegisterSize 32
+#define CQCRI_RegisterResetValue 0x0
+#define CQCRI_RegisterResetMask 0xffffffff
+
+#define CQCRI_CMD_RESP_INDX_BitAddressOffset 0
+#define CQCRI_CMD_RESP_INDX_RegisterSize 6
+
+#define CQCRI_RSVD_31_6_BitAddressOffset 6
+#define CQCRI_RSVD_31_6_RegisterSize 26
+
+#define CQCRA (DWC_mshc_vendor2_block_BaseAddress + 0x5c)
+#define CQCRA_RegisterSize 32
+#define CQCRA_RegisterResetValue 0x0
+#define CQCRA_RegisterResetMask 0xffffffff
+
+#define CQCRA_CMD_RESP_ARG_BitAddressOffset 0
+#define CQCRA_CMD_RESP_ARG_RegisterSize 32

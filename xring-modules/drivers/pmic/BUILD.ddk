@@ -1,0 +1,85 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+###############################################################################
+# xr-pmic-spmi.ko
+###############################################################################
+xring_ddk_module(
+    name = "xr-pmic-spmi",
+    srcs = [
+        "xr_pmic_spmi.c",
+    ] + glob(["*.h"]),
+
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+    ],
+    kconfig = "Kconfig",
+)
+
+
+###############################################################################
+# xr_pmic.ko
+###############################################################################
+xring_ddk_module(
+    name = "xr_pmic",
+    out = "xr_pmic.ko",
+    srcs = [
+        "xr_pmic_main.c",
+        "pmic_gpio.c",
+        "pmic_rtc.c"
+    ] + glob(["*.h", "xring_o3/*.h"]),
+
+    conditional_srcs = {
+        "CONFIG_XRING_PMIC_RGB_LED": {
+            True: ["pmic_rgb_led.c"],
+        },
+
+        "CONFIG_XRING_PMIC_O3_ADC": {
+            True: ["xring_o3/pmic_adc.c"],
+        },
+        "CONFIG_XRING_PMIC_O3_MNTN": {
+            True: ["xring_o3/pmic_mntn.c"],
+        },
+        "CONFIG_XRING_PMIC_O3_KEY": {
+            True: ["xring_o3/pmic_key.c", "pmic_key_event.c"],
+        },
+    },
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/dmd:dmd",
+    ],
+    kconfig = "Kconfig",
+)
+
+
+###############################################################################
+# xr_pmic_coul_defense.ko
+###############################################################################
+xring_ddk_module(
+    name = "xr_pmic_coul_defense",
+    srcs = [
+        "pmic_coul_defense.c",
+    ],
+
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/xr_coul:xr_coul",
+    ],
+    kconfig = "Kconfig",
+)

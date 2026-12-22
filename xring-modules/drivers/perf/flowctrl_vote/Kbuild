@@ -1,0 +1,11 @@
+obj-$(CONFIG_XRING_SYS_FLOWCTRL_VOTE) += flowctrl_vote.o
+
+flowctrl_vote-objs := flowctrl_vote_core.o
+
+flowctrl_vote-$(CONFIG_XRING_SYS_FLOWCTRL_VOTE_O1) += xring_o1/flowctrl_vote.o
+
+flowctrl_vote-$(CONFIG_XRING_SYS_FLOWCTRL_VOTE_O3) += xring_o3/flowctrl_vote.o
+
+ifeq ($(CONFIG_XRING_SYS_FLOWCTRL_VOTE_O3), m)
+	ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/ddr/include/xring_o3
+endif

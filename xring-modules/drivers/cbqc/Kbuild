@@ -1,0 +1,4 @@
+# XRing CBQC
+obj-$(CONFIG_XRING_CBQC) := xr_cbqc.o
+
+xr_cbqc-objs := cbqc.o

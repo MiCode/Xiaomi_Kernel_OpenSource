@@ -1,0 +1,58 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_ufs",
+    out = "xr_ufs.ko",
+    srcs = glob([
+        "xring-ufs/**/*.h",
+    ]) + [
+        "xring-ufs/ufs-xring.c",
+        "xring-ufs/ufs-xring-sysfs.c",
+    ],
+
+    conditional_srcs = {
+        "CONFIG_XRING_UFS_O3": {
+            True: [
+                "xring-ufs/platform/xring_o3/ufs-xring-platform.c",
+                "xring-ufs/platform/xring_o3/ufs-xring-mphy.c",
+            ],
+        },
+        "CONFIG_XRING_UFS_DEBUG": {
+            True: [
+                "xring-ufs/ufs-xring-debug.c",
+            ],
+        },
+        "CONFIG_XRING_UFS_CRYPTO": {
+            True: [
+                "xring-ufs/ufs-xring-crypto.c",
+            ],
+        },
+        "CONFIG_XRING_UFS_RPMB": {
+            True: [
+                "xring-ufs/ufs-xring-rpmb.c",
+            ],
+        },
+    },
+    kconfig = "xring-ufs/Kconfig",
+    hdrs = glob([
+        "xring-ufs/**/*.h",
+    ]),
+    includes = [
+        "xring-ufs",
+    ] + select ({
+        "//xring/kleaf:platform_o3": [
+            "xring-ufs/platform/xring_o3",
+        ],
+    }),
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/fbe:fbe",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/rpmb:xr_rpmb",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/clk:peri-dvfs",
+    ]
+)

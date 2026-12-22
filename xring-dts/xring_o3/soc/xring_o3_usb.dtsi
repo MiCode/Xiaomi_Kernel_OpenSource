@@ -1,0 +1,81 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright (C) 2022-2023 XiaoMi, Inc.
+ */
+
+#include <dt-bindings/xring/xr-usb-hsphy.h>
+#include <dt-bindings/xring/xr-usb-combophy.h>
+#include <dt-bindings/xring/xr-usb-reset.h>
+#include <dt-bindings/xring/platform-specific/fcm_acpu_address_map.h>
+
+&soc_bus {
+    usb_reset: reset-controller {
+        reg = <0x00 ACPU_HSS1_CRG 0x00 ACPU_HSS1_CRG_SIZE>,
+              <0x00 ACPU_USB_SCTRL 0x00 ACPU_USB_SCTRL_SIZE>;
+        compatible = "xring,o3,usb-reset";
+        #reset-cells = <1>;
+    };
+
+    usb_hsphy: xr_usb_hsphy@CC2BC000 {
+        compatible = "xring,o3,usb-hsphy";
+        reg = <0x00 ACPU_EUSB_APB 0x00 ACPU_EUSB_APB_SIZE>,
+              <0x00 ACPU_USB31_CTRL 0x00 ACPU_USB31_CTRL_SIZE>,
+              <0x00 ACPU_USB_SCTRL 0x00 ACPU_USB_SCTRL_SIZE>;
+        reg-names = "eusb_phy", "usbcore", "usbctrl";
+        #phy-cells = <XR_USB_HSPHY_CELL_SIZE>;
+        core-dis-clkgating-quirk;
+        core-dis-lpm-quirk;
+    };
+
+    usb_combophy: xr_usb_combophy@CC240000 {
+        compatible = "xring,o3,usb-combophy";
+        reg = <0x00 ACPU_CR_APB 0x00 ACPU_CR_APB_SIZE>,
+              <0x00 ACPU_TCA_APB 0x00 ACPU_TCA_APB_SIZE>,
+              <0x00 ACPU_USB_SCTRL 0x00 ACPU_USB_SCTRL_SIZE>;
+        reg-names = "combo_phy", "tca", "usbctrl";
+        #phy-cells = <XR_USB_COMBOPHY_CELL_SIZE>;
+    };
+
+    usb_adsp: xr_usb_adsp {
+        status = "disabled";
+        compatible = "xring,usb-adsp";
+        support-suspend;
+        xr-usb = <&usb>;
+    };
+
+    usb: xr_usb@CC2B0000 {
+        status = "okay";
+        compatible = "xring,o3,usb";
+        #address-cells = <0x02>;
+        #size-cells = <0x02>;
+        #reset-cells = <1>;
+        ranges;
+
+        reg = <0x00 ACPU_USB31_CTRL 0x00 ACPU_USB31_CTRL_SIZE>,
+              <0x00 ACPU_USB_SCTRL 0x00 ACPU_USB_SCTRL_SIZE>,
+              <0x00 ACPU_LPIS_ACTRL 0x00 ACPU_LPIS_ACTRL_SIZE>,
+              <0x00 ACPU_HSS1_CRG 0x00 ACPU_HSS1_CRG_SIZE>,
+              <0x00 ACPU_LMS_SYS_CTRL 0x00 ACPU_LMS_SYS_CTRL_SIZE>;
+        reg-names = "usbcore", "usbsctrl", "hss1actrl", "hss1crg", "lmssctrl";
+
+        dwc3: dwc3@CC500000 {
+            status = "okay";
+            compatible = "xring,snps,dwc3";
+            reg = <0x00 ACPU_USB31_CTRL 0x00 ACPU_USB31_CTRL_SIZE>;
+            interrupts = <GIC_SPI 47 IRQ_TYPE_LEVEL_HIGH>;
+            memory-region = <&adsp_share_cma2>;
+            num-hc-interrupters = <0x2>;
+            dr_mode = "otg";
+            maximum-speed = "super-speed-plus";
+            phy_type = "utmi";
+            snps,dis_enblslpm_quirk;
+            snps,usb2-gadget-lpm-disable;
+            extcon = <&usb>;
+            resets = <&usb DWC3_IDX_USB_SMMU>;
+            reset-names = "usb_smmu";
+            iommus = <&peri_smmu 0x1b 0x0 0x0>;
+            smmu_stage2;
+            smmu_default_iommu;
+        };
+    };
+};

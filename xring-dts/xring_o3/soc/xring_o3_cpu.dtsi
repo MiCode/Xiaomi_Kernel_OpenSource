@@ -1,0 +1,1125 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2022 XiaoMi
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+
+/ {
+    cpus: cpus {
+        #size-cells = <0>;
+        #address-cells = <2>;
+
+        cpu-map {
+            cluster0 {
+                core0 {
+                    cpu = <&CPU0>;
+                };
+                core1 {
+                    cpu = <&CPU1>;
+                };
+                core2 {
+                    cpu = <&CPU2>;
+                };
+                core3 {
+                    cpu = <&CPU3>;
+                };
+            };
+
+            cluster1 {
+                core0 {
+                    cpu = <&CPU4>;
+                };
+                core1 {
+                    cpu = <&CPU5>;
+                };
+                core2 {
+                    cpu = <&CPU6>;
+                };
+                core3 {
+                    cpu = <&CPU7>;
+                };
+            };
+
+            cluster2 {
+                core0 {
+                    cpu = <&CPU8>;
+                };
+                core1 {
+                    cpu = <&CPU9>;
+                };
+            };
+        };
+
+        agent-irq {
+            wakeup = <30>;
+            broadcast = <331>;
+        };
+
+        idle-states {
+            entry-method = "psci";
+
+            CPU_RET_0: cpu-retention-0 {
+                compatible = "arm,idle-state";
+                arm,psci-suspend-param = <0x0000000>;
+                entry-latency-us = <500>;
+                exit-latency-us = <300>;
+                min-residency-us = <2000>;
+            };
+
+            CPU_SLEEP_L: cpu-sleep-l {
+                compatible = "arm,idle-state";
+                arm,psci-suspend-param = <0x0010000>;
+                local-timer-stop;
+                entry-latency-us = <110>;
+                exit-latency-us = <240>;
+                min-residency-us = <1130>;
+            };
+
+            CPU_SLEEP_M: cpu-sleep-m {
+                compatible = "arm,idle-state";
+                arm,psci-suspend-param = <0x0010000>;
+                local-timer-stop;
+                entry-latency-us = <80>;
+                exit-latency-us = <220>;
+                min-residency-us = <680>;
+            };
+
+            CPU_SLEEP_B: cpu-sleep-b {
+                compatible = "arm,idle-state";
+                arm,psci-suspend-param = <0x0010000>;
+                local-timer-stop;
+                entry-latency-us = <50>;
+                exit-latency-us = <150>;
+                min-residency-us = <490>;
+            };
+        };
+
+        domain-idle-states {
+            CLUSTER_SLEEP_L: cluster-sleep-l {
+                compatible = "domain-idle-state";
+                arm,psci-suspend-param = <0x1010000>;
+                local-timer-stop;
+                entry-latency-us = <320>;
+                exit-latency-us = <1220>;
+                min-residency-us = <9440>;
+            };
+
+            CLUSTER_SLEEP_M: cluster-sleep-M {
+                compatible = "domain-idle-state";
+                arm,psci-suspend-param = <0x1010000>;
+                local-timer-stop;
+                entry-latency-us = <300>;
+                exit-latency-us = <1500>;
+                min-residency-us = <4495>;
+            };
+
+            CLUSTER_SLEEP_B: cluster-sleep-B {
+                compatible = "domain-idle-state";
+                arm,psci-suspend-param = <0x1010000>;
+                local-timer-stop;
+                entry-latency-us = <280>;
+                exit-latency-us = <1350>;
+                min-residency-us = <1680>;
+            };
+
+            SYSTEM_SLEEP: system-sleep {
+                compatible = "domain-idle-state";
+                arm,psci-suspend-param = <0x2010000>;
+                local-timer-stop;
+                entry-latency-us = <20000>;
+                exit-latency-us = <20000>;
+                min-residency-us = <2147483647>;
+            };
+        };
+
+        CPU0: cpu@0 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x00>;
+            xring,amu = <0xDD090000 0xDC309000>;
+            interrupts = <GIC_SPI 542 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD0>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&l_opp_table>;
+            capacity-dmips-mhz = <362>;
+            dynamic-power-coefficient = <100>;
+            xring,model = "gelas";
+            xring,dse = <2>;
+            status = "okay";
+        };
+
+        CPU1: cpu@100 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x100>;
+            xring,amu = <0xDD190000 0xDC309100>;
+            interrupts = <GIC_SPI 543 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD1>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&l_opp_table>;
+            capacity-dmips-mhz = <362>;
+            dynamic-power-coefficient = <100>;
+            xring,model = "gelas";
+            xring,dse = <2>;
+            status = "okay";
+        };
+
+        CPU2: cpu@200 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x200>;
+            xring,amu = <0xDD290000 0xDC309200>;
+            interrupts = <GIC_SPI 544 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD2>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&l_opp_table>;
+            capacity-dmips-mhz = <362>;
+            dynamic-power-coefficient = <100>;
+            xring,model = "gelas";
+            xring,dse = <2>;
+            status = "okay";
+        };
+
+        CPU3: cpu@300 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x300>;
+            xring,amu = <0xDD390000 0xDC309300>;
+            interrupts = <GIC_SPI 545 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD3>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&l_opp_table>;
+            capacity-dmips-mhz = <362>;
+            dynamic-power-coefficient = <100>;
+            xring,model = "gelas";
+            xring,dse = <2>;
+            status = "okay";
+        };
+
+        CPU4: cpu@400 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x400>;
+            xring,amu = <0xDD490000 0xDC309400>;
+            interrupts = <GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD4>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&m_opp_table>;
+            capacity-dmips-mhz = <532>;
+            dynamic-power-coefficient = <256>;
+            xring,model = "alto";
+            xring,dse = <1>;
+            status = "okay";
+        };
+
+        CPU5: cpu@500 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x500>;
+            xring,amu = <0xDD590000 0xDC309500>;
+            interrupts = <GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD5>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&m_opp_table>;
+            capacity-dmips-mhz = <532>;
+            dynamic-power-coefficient = <256>;
+            xring,model = "alto";
+            xring,dse = <1>;
+            status = "okay";
+        };
+
+        CPU6: cpu@600 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x600>;
+            xring,amu = <0xDD690000 0xDC309600>;
+            interrupts = <GIC_SPI 548 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD6>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&m_opp_table>;
+            capacity-dmips-mhz = <532>;
+            dynamic-power-coefficient = <256>;
+            xring,model = "alto";
+            xring,dse = <1>;
+            status = "okay";
+        };
+
+        CPU7: cpu@700 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x700>;
+            xring,amu = <0xDD790000 0xDC309700>;
+            interrupts = <GIC_SPI 549 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD7>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&m_opp_table>;
+            capacity-dmips-mhz = <532>;
+            dynamic-power-coefficient = <256>;
+            xring,model = "alto";
+            xring,dse = <1>;
+            status = "okay";
+        };
+
+        CPU8: cpu@800 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x800>;
+            xring,amu = <0xDD890000 0xDC309800>;
+            interrupts = <GIC_SPI 550 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD8>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&b_opp_table>;
+            capacity-dmips-mhz = <558>;
+            dynamic-power-coefficient = <396>;
+            xring,model = "travis";
+            xring,dse = <1>;
+            status = "okay";
+        };
+
+        CPU9: cpu@900 {
+            device_type = "cpu";
+            compatible = "arm,armv8";
+            reg = <0x00 0x900>;
+            xring,amu = <0xDD990000 0xDC309900>;
+            interrupts = <GIC_SPI 551 IRQ_TYPE_LEVEL_HIGH>;
+            enable-method = "psci";
+            power-domains = <&CPU_PD9>;
+            power-domain-names = "psci";
+            operating-points-v2 = <&b_opp_table>;
+            capacity-dmips-mhz = <558>;
+            dynamic-power-coefficient = <396>;
+            xring,model = "travis";
+            xring,dse = <1>;
+            status = "okay";
+        };
+    };
+
+    psci {
+        compatible = "arm,psci-1.0";
+        method = "smc";
+
+        CPU_PD0: power-domain-cpu0 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_L>;
+            power-domains = <&CLUSTER_PD0>;
+        };
+
+        CPU_PD1: power-domain-cpu1 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_L>;
+            power-domains = <&CLUSTER_PD0>;
+        };
+
+        CPU_PD2: power-domain-cpu2 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_L>;
+            power-domains = <&CLUSTER_PD0>;
+        };
+
+        CPU_PD3: power-domain-cpu3 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_L>;
+            power-domains = <&CLUSTER_PD0>;
+        };
+
+        CPU_PD4: power-domain-cpu4 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_M>;
+            power-domains = <&CLUSTER_PD1>;
+        };
+
+        CPU_PD5: power-domain-cpu5 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_M>;
+            power-domains = <&CLUSTER_PD1>;
+        };
+
+        CPU_PD6: power-domain-cpu6 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_M>;
+            power-domains = <&CLUSTER_PD1>;
+        };
+
+        CPU_PD7: power-domain-cpu7 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_M>;
+            power-domains = <&CLUSTER_PD1>;
+        };
+
+        CPU_PD8: power-domain-cpu8 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_B>;
+            power-domains = <&CLUSTER_PD2>;
+        };
+
+        CPU_PD9: power-domain-cpu9 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CPU_SLEEP_B>;
+            power-domains = <&CLUSTER_PD2>;
+        };
+
+        CLUSTER_PD0: power-domain-cluster0 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CLUSTER_SLEEP_L>;
+            power-domains = <&SYSTEM_PD>;
+        };
+
+        CLUSTER_PD1: power-domain-cluster1 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CLUSTER_SLEEP_M>;
+            power-domains = <&SYSTEM_PD>;
+        };
+
+        CLUSTER_PD2: power-domain-cluster2 {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&CLUSTER_SLEEP_B>;
+            power-domains = <&SYSTEM_PD>;
+        };
+
+        SYSTEM_PD: power-domain-system {
+            #power-domain-cells = <0>;
+            domain-idle-states = <&SYSTEM_SLEEP>;
+        };
+    };
+
+    domain_idle_gov: domain-idle-gov {
+        compatible = "xring,domain-idle-gov";
+
+        cpul-domain {
+            power-domains = <&CLUSTER_PD0>;
+            xring,type = "cluster";
+            xring,predict-enabled;
+        };
+
+        cpum-domain {
+            power-domains = <&CLUSTER_PD1>;
+            xring,type = "cluster";
+            xring,predict-enabled;
+        };
+
+        cpub-domain {
+            power-domains = <&CLUSTER_PD2>;
+            xring,type = "cluster";
+            xring,predict-enabled;
+        };
+
+        sys-domain {
+            power-domains = <&SYSTEM_PD>;
+            xring,type = "system";
+            /* xring,predict-enabled omitted → predict off */
+        };
+    };
+
+    l_opp_table: opp_table@0 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        leakage-mw = <1000 1000 1000 1000>;
+
+        opp-0 {
+            opp-hz = /bits/ 64 <417792000>;
+            opp-microvolt = <500000>;
+            opp-microwatt = <44000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <40000 40500 41000 41050 42000 42050 43000 43500>;
+        };
+
+        opp-1 {
+            opp-hz = /bits/ 64 <557056000>;
+            opp-microvolt = <500000>;
+            opp-microwatt = <54000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <50000 50500 51000 51500 52000 52500 53000 53500>;
+        };
+
+        opp-2 {
+            opp-hz = /bits/ 64 <672000000>;
+            opp-microvolt = <500000>;
+            opp-microwatt = <64000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <60000 60500 61000 61500 62000 62500 63000 63500>;
+        };
+
+        opp-3 {
+            opp-hz = /bits/ 64 <787200000>;
+            opp-microvolt = <550000>;
+            opp-microwatt = <74000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <70000 70500 71000 71500 72000 72500 73000 73500>;
+        };
+
+        opp-4 {
+            opp-hz = /bits/ 64 <912000000>;
+            opp-microvolt = <550000>;
+            opp-microwatt = <94000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <90000 90500 91000 91500 92000 92500 93000 93500>;
+        };
+
+        opp-5 {
+            opp-hz = /bits/ 64 <1065600000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <110000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <110000 110500 111000 111500 112000 112500 113000 113500>;
+        };
+
+        opp-6 {
+            opp-hz = /bits/ 64 <1209600000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <130000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <130500 131000 131500 132000 132500 133000 133500 134000>;
+        };
+
+        opp-7 {
+            opp-hz = /bits/ 64 <1353600000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <140000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <140000 140500 141000 141500 142000 142500 143000 143500>;
+        };
+
+        opp-8 {
+            opp-hz = /bits/ 64 <1497600000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <170000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <170000 170500 171000 171500 172000 172500 173000 173500>;
+        };
+
+        opp-9 {
+            opp-hz = /bits/ 64 <1641600000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <207000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <207000 207500 208000 208500 209000 209500 210000 210500>;
+        };
+
+        opp-10 {
+            opp-hz = /bits/ 64 <1785600000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <230000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <230000 230500 231000 231500 232000 232500 233000 233500>;
+        };
+
+        opp-11 {
+            opp-hz = /bits/ 64 <1939200000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <270000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <270000 270500 271000 271500 272000 272500 273000 273500>;
+        };
+
+        opp-12 {
+            opp-hz = /bits/ 64 <2092800000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <310000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <310000 310500 320000 320500 321000 321500 322000 322500>;
+        };
+
+        opp-13 {
+            opp-hz = /bits/ 64 <2246400000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <365000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <365000 365500 366000 366500 367000 367500 368000 368500>;
+        };
+
+        opp-14 {
+            opp-hz = /bits/ 64 <2390400000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <409000>;
+            opp-supported-hw = <0x2000F>;
+            dyn-pwr-mw = <409000 409500 410000 410500 411000 411500 412000 412500>;
+        };
+
+        opp-15 {
+            opp-hz = /bits/ 64 <2544000000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <522000>;
+            opp-supported-hw = <0x2000F>;
+            dyn-pwr-mw = <522000 522500 523000 523500 524000 524500 525000 525500>;
+        };
+
+        opp-16 {
+            opp-hz = /bits/ 64 <2745600000>;
+            opp-microvolt = <950000>;
+            opp-microwatt = <630000>;
+            opp-supported-hw = <0x2000F>;
+            dyn-pwr-mw = <630000 630500 631000 631500 632000 632500 633000 633500>;
+        };
+
+        opp-17 {
+            opp-hz = /bits/ 64 <2899200000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <709000>;
+            opp-supported-hw = <0x2000F>;
+            dyn-pwr-mw = <709000 709500 710000 710500 711000 711500 712000 712500>;
+        };
+
+        opp-18 {
+            opp-hz = /bits/ 64 <3024000000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <809000>;
+            opp-supported-hw = <0x60007>;
+            dyn-pwr-mw = <809000 809500 810000 810500 811000 811500 812000 812500>;
+        };
+
+        opp-19 {
+            opp-hz = /bits/ 64 <3148800000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <991000>;
+            opp-supported-hw = <0x60007>;
+            dyn-pwr-mw = <991000 991500 992000 992500 993000 993500 994000 994500>;
+        };
+    };
+
+    m_opp_table: opp_table@1 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        leakage-mw = <2000 2000 2000 2000>;
+
+        opp-0 {
+            opp-hz = /bits/ 64 <556800000>;
+            opp-microvolt = <550000>;
+            opp-microwatt = <101000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <101000 101500 102000 102500 103000 103500 104000 104500>;
+        };
+
+        opp-1 {
+            opp-hz = /bits/ 64 <691200000>;
+            opp-microvolt = <550000>;
+            opp-microwatt = <152000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <152000 152500 153000 153500 154000 154500 155000 155500>;
+        };
+
+        opp-2 {
+            opp-hz = /bits/ 64 <835200000>;
+            opp-microvolt = <600000>;
+            opp-microwatt = <170000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <170000 170500 171000 171500 172000 172500 173000 173500>;
+        };
+
+        opp-3 {
+            opp-hz = /bits/ 64 <988800000>;
+            opp-microvolt = <600000>;
+            opp-microwatt = <190000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <190000 190500 191000 191500 192000 192500 193000 193500>;
+        };
+
+        opp-4 {
+            opp-hz = /bits/ 64 <1142400000>;
+            opp-microvolt = <600000>;
+            opp-microwatt = <210000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <210000 210500 211000 211500 212000 212500 213000 213500>;
+        };
+
+        opp-5 {
+            opp-hz = /bits/ 64 <1296000000>;
+            opp-microvolt = <600000>;
+            opp-microwatt = <299000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <299000 299500 300000 300500 301000 301500 302000 302500>;
+        };
+
+        opp-6 {
+            opp-hz = /bits/ 64 <1468800000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <315000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <315000 315500 316000 316500 317000 317500 318000 318500>;
+        };
+
+        opp-7 {
+            opp-hz = /bits/ 64 <1651200000>;
+            opp-microvolt = <650000>;
+            opp-microwatt = <345000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <345000 345500 346000 346500 347000 347500 348000 348500>;
+        };
+
+        opp-8 {
+            opp-hz = /bits/ 64 <1804800000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <443000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <443000 443500 444000 444500 445000 445500 446000 446500>;
+        };
+
+        opp-9 {
+            opp-hz = /bits/ 64 <1968000000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <555000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <555000 555500 556000 556500 557000 557500 558000 558500>;
+        };
+
+        opp-10 {
+            opp-hz = /bits/ 64 <2131200000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <678000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <678000 678500 679000 679500 680000 680500 681000 681500>;
+        };
+
+        opp-11 {
+            opp-hz = /bits/ 64 <2294400000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <793000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <793000 793500 794000 794500 795000 795500 796000 796500>;
+        };
+
+        opp-12 {
+            opp-hz = /bits/ 64 <2419200000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <902000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <902000 902500 903000 903500 904000 904500 905000 905500>;
+        };
+
+        opp-13 {
+            opp-hz = /bits/ 64 <2544000000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <1025000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <1025000 1025500 1026000 1026500 1027000 1027500 1028000 1028500>;
+        };
+
+        opp-14 {
+            opp-hz = /bits/ 64 <2668800000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <1140000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <1140000 1140500 1141000 1141500 1142000 1142500 1143000 1143500>;
+        };
+
+        opp-15 {
+            opp-hz = /bits/ 64 <2803200000>;
+            opp-microvolt = <950000>;
+            opp-microwatt = <1234000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <1234000 1234500 1235000 1235500 1236000 1236500 1237000 1237500>;
+        };
+
+        opp-16 {
+            opp-hz = /bits/ 64 <2947200000>;
+            opp-microvolt = <950000>;
+            opp-microwatt = <1511000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <1511000 1511500 1512000 1512500 1513000 1513500 1514000 1514500>;
+        };
+
+        opp-17 {
+            opp-hz = /bits/ 64 <3148800000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <1973000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <1973000 1973500 1974000 1974500 1975000 1975500 1976000 1976500>;
+        };
+
+        opp-18 {
+            opp-hz = /bits/ 64 <3283200000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <2100000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <2100000 2100500 2101000 2101500 2102000 2102500 2103000 2103500>;
+        };
+
+        opp-19 {
+            opp-hz = /bits/ 64 <3427200000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <2325000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <2325000 2325500 2326000 2326500 2327000 2327500 2328000 2328500>;
+        };
+
+        opp-20 {
+            opp-hz = /bits/ 64 <3532800000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <2476000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <2476000 2476500 2477000 2477500 2478000 2478500 2479000 2479500>;
+        };
+
+        opp-21 {
+            opp-hz = /bits/ 64 <3686400000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <2732000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <2732000 2732500 2733000 2733500 2734000 2734500 2735000 2735500>;
+        };
+    };
+
+    b_opp_table: opp_table@2 {
+        compatible = "operating-points-v2";
+        opp-shared;
+        leakage-mw = <3000 3000>;
+
+        opp-0 {
+            opp-hz = /bits/ 64 <1113600000>;
+            opp-microvolt = <700000>;
+            opp-microwatt = <756000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <756000 756500 757000 757500 758000 758500 759000 759500>;
+        };
+
+        opp-1 {
+            opp-hz = /bits/ 64 <1497600000>;
+            opp-microvolt = <700000>;
+            opp-microwatt = <871000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <871000 871500 872000 872500 873000 873500 874000 874500>;
+        };
+
+        opp-2 {
+            opp-hz = /bits/ 64 <2044800000>;
+            opp-microvolt = <700000>;
+            opp-microwatt = <1149000>;
+            opp-supported-hw = <0x4000F>;
+            dyn-pwr-mw = <1149000 1149500 1150000 1150500 1151000 1151500 1152000 1152500>;
+        };
+
+        opp-3 {
+            opp-hz = /bits/ 64 <2198400000>;
+            opp-microvolt = <700000>;
+            opp-microwatt = <1318000>;
+            opp-supported-hw = <0xF>;
+            dyn-pwr-mw = <1318000 1318500 1319000 1319500 1320000 1320500 1321000 1321500>;
+        };
+
+        opp-4 {
+            opp-hz = /bits/ 64 <2371200000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <1510000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <1510000 1510500 1511000 1511500 1512000 1512500 1513000 1513500>;
+        };
+
+        opp-5 {
+            opp-hz = /bits/ 64 <2553600000>;
+            opp-microvolt = <750000>;
+            opp-microwatt = <1624000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <1624000 1624500 1625000 1625500 1626000 1626500 1627000 1627500>;
+        };
+
+        opp-6 {
+            opp-hz = /bits/ 64 <2707200000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <1823000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <1823000 1823500 1824000 1824500 1825000 1825500 1826000 1826500>;
+        };
+
+        opp-7 {
+            opp-hz = /bits/ 64 <2860800000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <1995000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <1995000 1995500 1996000 1996500 1997000 1997500 1998000 1998500>;
+        };
+
+        opp-8 {
+            opp-hz = /bits/ 64 <3024000000>;
+            opp-microvolt = <850000>;
+            opp-microwatt = <2284000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <2284000 2284500 2285000 2285500 2286000 2286500 2287000 2287500>;
+        };
+
+        opp-9 {
+            opp-hz = /bits/ 64 <3148800000>;
+            opp-microvolt = <950000>;
+            opp-microwatt = <2543000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <2543000 2543500 2544000 2544500 2545000 2545500 2546000 2546500>;
+        };
+
+        opp-10 {
+            opp-hz = /bits/ 64 <3273600000>;
+            opp-microvolt = <950000>;
+            opp-microwatt = <2820000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <2820000 2820500 2821000 2821500 2822000 2822500 2823000 2823500>;
+        };
+
+        opp-11 {
+            opp-hz = /bits/ 64 <3398400000>;
+            opp-microvolt = <950000>;
+            opp-microwatt = <3123000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <3123000 3123500 3124000 3124500 3125000 3125500 3126000 3126500>;
+        };
+
+        opp-12 {
+            opp-hz = /bits/ 64 <3523200000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <3456000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <3456000 3456500 3457000 3457500 3458000 3458500 3459000 3459500>;
+        };
+
+        opp-13 {
+            opp-hz = /bits/ 64 <3648000000>;
+            opp-microvolt = <1050000>;
+            opp-microwatt = <3934000>;
+            opp-supported-hw = <0xf>;
+            dyn-pwr-mw = <3934000 3934500 3935000 3935500 3936000 3936500 3937000 3937500>;
+        };
+
+        opp-14 {
+            opp-hz = /bits/ 64 <3772800000>;
+            opp-microvolt = <1200000>;
+            opp-microwatt = <4476000>;
+            opp-supported-hw = <0x4000f>;
+            dyn-pwr-mw = <4476000 4476500 4477000 4477500 4478000 4478500 4479000 4479500>;
+        };
+
+        opp-15 {
+            opp-hz = /bits/ 64 <3878400000>;
+            opp-microvolt = <1200000>;
+            opp-microwatt = <5200000>;
+            opp-supported-hw = <0x4000f>;
+            dyn-pwr-mw = <5200000 5200500 5201000 5201500 5202000 5202500 5203000 5203500>;
+        };
+
+        opp-16 {
+            opp-hz = /bits/ 64 <3955200000>;
+            opp-microvolt = <1200000>;
+            opp-microwatt = <6408000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <6408000 6408500 6409000 6409500 6410000 6410500 6411000 6411500>;
+        };
+
+        opp-17 {
+            opp-hz = /bits/ 64 <4051200000>;
+            opp-microvolt = <1200000>;
+            opp-microwatt = <6508000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <6508000 6508500 6509000 6509500 6510000 6510500 6511000 6511500>;
+        };
+
+        opp-18 {
+            opp-hz = /bits/ 64 <4195200000>;
+            opp-microvolt = <1200000>;
+            opp-microwatt = <6588000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <6588000 6588500 6589000 6589500 6590000 6590500 6591000 6591500>;
+        };
+
+        opp-19 {
+            opp-hz = /bits/ 64 <4358400000>;
+            opp-microvolt = <1200000>;
+            opp-microwatt = <6689000>;
+            opp-supported-hw = <0x40007>;
+            dyn-pwr-mw = <6689000 6689500 6690000 6690500 6691000 6691500 6692000 6692500>;
+        };
+    };
+
+    l3_lp_ctrl {
+        compatible = "xring,l3_lp_ctrl";
+    };
+
+    lp_mnt {
+        compatible = "xring,lp_mnt";
+        reg = <0x0 0xDC23F000 0x0 0x1000>;
+    };
+
+    touch_boost: touch_boost {
+        compatible = "xring,touch_boost";
+        irq_num_max = <5>;
+
+        boost-gpio = <&dw_gpio0 26 0>;
+
+        /* The 1st arg: 0 means spi, 1 means gpio.
+         * The 4th arg: 0 means boost the current cpu, others mean boost freq by cpumask.
+         * Format:
+         * <0 spi_hwirq lim_ns cpumask
+         *  1 gpio_index lim_ns cpumask
+         *  ...>
+         */
+        irq_config = <1 0 100000000 0x11>;
+    };
+
+    cpucfg {
+        compatible = "xring,cpucfg";
+    };
+
+    cbqc {
+        compatible = "xring,cbqc";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 372 IRQ_TYPE_LEVEL_HIGH>;
+    };
+
+    fastwakeup {
+        compatible = "xring,fastwakeup";
+    };
+
+    cme0: cme@0 {
+        compatible = "xring,cme";
+        phy-id = <0>;
+        status = "ok";
+    };
+
+    cme1: cme@100 {
+        compatible = "xring,cme";
+        phy-id = <1>;
+        status = "ok";
+    };
+
+    gic_routing: gic_routing {
+        compatible = "xring,gic-intr-routing";
+        xring,gic-class0-cpus = <0xf>;
+    };
+
+    nn_params {
+        /* sample window unit: ns */
+        sample_window = <1000000>;
+        bias_offset = <0x168>;
+        in_layer_size = /bits/ 8 <5>;
+        out_layer_size = /bits/ 8 <8>;
+        hidden_layer_num = /bits/ 8 <2>;
+        hidden_layer_size = /bits/ 8 <32 32>;
+        in_zp = /bits/ 8 <0x80 0x80 0x80>;
+        out_zp = /bits/ 8 <0x80 0x80 0x16>;
+        qa_mult = /bits/ 8 <0x42 0x57 0x40>;
+        qa_shift = /bits/ 8 <0x0D 0x0F 0x10>;
+
+        pmu_event = /bits/ 16 <
+        0x001B 0x0075 0x0071
+        0x0074 0x0073 0x0070>;
+        pmu_map = /bits/ 8 <
+        0x14 0x0A 0x0B 0x0C
+        0x0D 0x0E 0x0F 0x10
+        0x11 0x12 0x13 0x05
+        0x06 0x07 0x08 0x09>;
+    };
+
+    idle_workaround {
+        /*
+         * Register: ACPU_LPIS_ACTRL + SC_RSV_NS_BASE_16
+         * Bit: 1=idle_wa_flag, 2=slave_state
+         */
+        reg = <0xCF201FE0 0x1 0x2>;
+        /* CPU: master slave */
+        cpus = <&CPU8>, <&CPU9>;
+        status = "disabled";
+    };
+
+    pmu: pmu {
+        compatible = "xring,armv8-pmuv3";
+        interrupts = <GIC_PPI 7 (GIC_CPU_MASK_SIMPLE(10) | IRQ_TYPE_LEVEL_LOW)>;
+        perf = <0x7F>;
+        deoc = <0x7FE00000>;
+    };
+
+    dsu_pmu: dsu_pmu {
+        compatible = "arm,dsu-pmu";
+        interrupts = <GIC_SPI 526 IRQ_TYPE_LEVEL_HIGH>;
+        cpus = <&CPU0>, <&CPU1>, <&CPU2>, <&CPU3>, <&CPU4>, <&CPU5>, <&CPU6>, <&CPU7>, <&CPU8>, <&CPU9>;
+    };
+
+    dse: dse {
+        compatible = "xring,dse";
+        clusters = <0x0>;
+        cmes = <0x0 0x1>;
+    };
+
+    avs: avs {
+        compatible = "xring,avs";
+        nv-id = <43>;
+        nv-period = <21600>;
+    };
+
+    freq-level {
+        status = <2>;
+    };
+
+    xr_cpufreq {
+        compatible = "xring,xr-cpufreq";
+        /*kernel start cpufreq_limit and unlimit in xres gov start*/
+        init_limit_cfg = <0x300 1113600 0xf0 2131200>;
+        /*low battery soc cpufreq max limit*/
+        boot-limit-cfg = <0x300 1113600 0xf0 2131200>;
+        boot-limit = <0>;
+        /*set sched_util val when sr*/
+        sched-util-min = <550>;
+        sched-util-max = <690>;
+        /*SR wake_up cpufreq limit*/
+        suspend-limit-cfg = <0xf0 2419200  0xf 1209600>;
+        vote-mng-status = <1>;
+        vote-mng-names = "freq_mng0", "freq_mng1", "freq_mng2";
+        vote-mngs = <&m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH0
+                     &m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH1
+                     &m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH2>;
+    };
+
+    spe_pmu: spe_pmu {
+        compatible = "arm,statistical-profiling-extension-v1";
+        interrupts = <GIC_PPI 5 IRQ_TYPE_LEVEL_HIGH>;
+    };
+
+    ete0 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU0>;
+    };
+    ete1 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU1>;
+    };
+    ete2 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU2>;
+    };
+    ete3 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU3>;
+    };
+    ete4 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU4>;
+    };
+    ete5 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU5>;
+    };
+    ete6 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU6>;
+    };
+    ete7 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU7>;
+    };
+    ete8 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU8>;
+    };
+    ete9 {
+        compatible = "arm,coresight-etm4x-sysreg";
+        cpu = <&CPU9>;
+    };
+
+    trbe {
+        compatible = "arm,trace-buffer-extension";
+        interrupts = <GIC_PPI 2 IRQ_TYPE_LEVEL_LOW>;
+    };
+};

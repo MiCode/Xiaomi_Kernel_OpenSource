@@ -1,0 +1,15 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_uart",
+    srcs = glob(["*.c", "*.h"]),
+    kconfig = "Kconfig",
+    defconfig = "defconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/doze:xr_doze",
+    ],
+)

@@ -1,0 +1,135 @@
+#load("//build/bazel_mgk_rules:mgk_ddk_ko.bzl", "define_mgk_ddk_ko")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+#load("@kleaf//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+#load("@mgk_info//:kernel_version.bzl","kernel_version",)
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+connv3_xring_include_dirs=[
+    "conn_drv/connv3/platform/mt6653/include",
+    "conn_drv/connv3/platform/mt6639/include",
+    "conn_drv/connv3/platform/mt6376/include",
+]
+
+filegroup(
+    name = "srcs_xring_conninfra",
+    srcs = glob(
+        [
+            "conn_drv/connv3/platform/mt6653/*.c",
+            "conn_drv/connv3/platform/mt6639/*.c",
+        ],
+    )
+)
+
+local_defines_xring = [
+    "CONNINFRA_DBG_SUPPORT=0",
+    "CFG_MTK_CONNSYS_DEDICATED_LOG_PATH",
+    "CONNV3_PWR_OFF_MODE_PMIC_OFF=1",
+    "CFG_XRING_SENSORHUB",
+    "CFG_XRING_PLAT",
+]
+
+ddk_headers(
+    name = "conninfra_hders",
+    hdrs = glob(["**/*.h"])
+)
+
+xring_ddk_module(
+    name = "conninfra",
+    #kconfig = "Kconfig", # Kconfig，如果有则写在此处。对于 ddk.defconfig/ddk.defconfig.eng 和 当前目录下的 defconfig 中的配置，在 Kconfig 一定要有对应描述项
+    srcs = [
+        "base/ring.c",
+        "base/osal.c",
+        "base/osal_dbg.c",
+        "base/msg_thread.c",
+        "conf/conninfra_conf.c",
+        "adaptor/conninfra_dev.c",
+        "adaptor/conn_kern_adaptor.c",
+        "adaptor/connsyslog/fw_log_mcu.c",
+        "adaptor/connsyslog/connsyslog_to_user.c",
+        "adaptor/coredump/conndump_netlink.c",
+        "conn_drv/connv2/core/conninfra_core.c",
+        "conn_drv/connv2/src/conninfra.c",
+        "conn_drv/connv2/src/connv2_drv.c",
+        "conn_drv/connv2/platform/consys_hw.c",
+        "conn_drv/connv2/platform/consys_hw_plat_data.c",
+        "conn_drv/connv2/platform/clock_mng.c",
+        "conn_drv/connv2/platform/pmic_mng.c",
+        "conn_drv/connv2/platform/emi_mng.c",
+        "conn_drv/connv2/platform/consys_reg_mng.c",
+        "conn_drv/connv2/debug_utility/conninfra_dbg.c",
+        "conn_drv/connv2/debug_utility/connsyslog/ring_emi.c",
+        "conn_drv/connv2/debug_utility/connsyslog/connsyslog.c",
+        "conn_drv/connv2/debug_utility/coredump/connsys_coredump.c",
+        "conn_drv/connv2/debug_utility/coredump/coredump_mng.c",
+        "conn_drv/connv2/debug_utility/metlog/metlog.c",
+        "conn_drv/connv2/drv_init/bluetooth_drv_init.c",
+        "conn_drv/connv2/drv_init/conn_drv_init.c",
+        "conn_drv/connv2/drv_init/fm_drv_init.c",
+        "conn_drv/connv2/drv_init/gps_drv_init.c",
+        "conn_drv/connv2/drv_init/wlan_drv_init.c",
+        "conn_drv/connv3/src/connv3.c",
+        "conn_drv/connv3/src/connv3_drv.c",
+        "conn_drv/connv3/core/connv3_core.c",
+        "conn_drv/connv3/platform/connv3_hw.c",
+        "conn_drv/connv3/platform/connv3_hw_plat_data.c",
+        "conn_drv/connv3/platform/connv3_pmic_mng.c",
+        "conn_drv/connv3/platform/connv3_pinctrl_mng.c",
+        "conn_drv/connv3/platform/connv3_hw_dbg.c",
+        "conn_drv/connv3/platform/mt6653/mt6653_dbg.c",
+        "conn_drv/connv3/debug_utility/connsyslog/connv3_mcu_log.c",
+        "conn_drv/connv3/debug_utility/coredump/connv3_coredump.c",
+        "conn_drv/connv3/debug_utility/coredump/connv3_dump_mng.c",
+    ] + [":srcs_xring_conninfra"],
+
+    conditional_srcs = {
+    },
+    includes = [
+        "include",
+        "base/include",
+        "conf/include",
+        "adaptor/connsyslog",
+        "adaptor/coredump",
+        "adaptor/include",
+        "conn_drv/connv2/src",
+        "conn_drv/connv2/core/include",
+        "conn_drv/connv2/drv_init/include",
+        "conn_drv/connv2/platform/include",
+        "conn_drv/connv2/debug_utility",
+        "conn_drv/connv2/debug_utility/include",
+        "conn_drv/connv2/debug_utility/connsyslog",
+        "conn_drv/connv2/debug_utility/coredump",
+        "conn_drv/connv2/debug_utility/metlog",
+        "test/connv2/include",
+        "conn_drv/connv3/src",
+        "conn_drv/connv3/core/include",
+        "conn_drv/connv3/platform/include",
+        "conn_drv/connv3/debug_utility",
+        "conn_drv/connv3/debug_utility/include",
+        "conn_drv/connv3/debug_utility/connsyslog",
+        "conn_drv/connv3/debug_utility/coredump",
+        "test/connv3/include",
+    ] + connv3_xring_include_dirs,
+    hdrs = glob(["**/*.h"]),
+    copts = [
+        "-Werror",
+	"-Wno-missing-prototypes",
+        "-Wno-error=format",
+        "-Wno-error=format-extra-args",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        # actually could be removed as shub_conn_notify_state api build with __attribute__((weak))
+        "//xring-modules/drivers/sensorhub/connectivity:shub_conn_ipc_if",
+    ],
+    local_defines = [
+        #"CFG_CONNINFRA_UT_SUPPORT", // Uncomment this line to build test code
+    ] + local_defines_xring,
+)

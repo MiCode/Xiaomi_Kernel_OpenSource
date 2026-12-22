@@ -1,0 +1,441 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Display subsystem specification for X-Ring
+ *
+ * (C) Copyright 2024 - 2024 X-Ring, Inc.
+ */
+#include <dt-bindings/xring/platform-specific/display/display_usage_mutex.h>
+#include "xring_o3_display_writeback.dtsi"
+
+&soc_bus {
+	xring_dpu: dpu@D0000000 {
+		status = "disabled";
+		compatible = "xring,dpu-kms";
+		components = <&xring_dpu_cmdlist>, <&xring_wb_0>, <&xring_wb_1>, <&xring_dsi_display>, <&xring_dp_display>;
+		platform_id = "dpu_platform_o3";
+		asic-flag = <1>;
+
+		interrupts = <GIC_SPI 236 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 225 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 226 IRQ_TYPE_LEVEL_HIGH>,
+			<GIC_SPI 443 IRQ_TYPE_LEVEL_HIGH>;
+
+		interrupt-names = "online0_irq", "comb1_irq", "online2_irq", "comb3_irq", "online4_irq", "online5_irq", "dvfsok_timeout";
+
+		dpu0-supply = <&dpu0>;
+		dpu1-supply = <&dpu1>;
+		dpu2-supply = <&dpu2>;
+		dpu3-supply = <&dpu3>;
+		media1-supply  = <&media1_subsys>;
+
+		reg = <0x0 0xD0000000 0x0 0x2000000>;
+		reg-names = "dpu_base";
+
+		dpu-top-offset = <0x0>;
+		dpu-top-len = <0x400>;
+
+		ctl-top-offset = <0x4000>;
+		ctl-top-len = <0x400>;
+
+		scene-ctl-offset = <0x4400 0x4800 0x4c00 0x5000 0x5400 0x5800>;
+		scene-ctl-len = <0x400 0x400 0x400 0x400 0x400 0x400>;
+
+		mem-pool-size = <0x2800000>; /* DPU 40M */
+
+		intr-offset = <0xc000>;
+		intr-len = <0x400>;
+
+		dpu-dfx-offset = <0x14000>;
+		dpu-dfx-len = <0x400>;
+
+		rch-top-offset = <0x400000 0x400000 0x400000 0x400000 0x400000 0x400000 0x600000 0x600000 0x600000 0x600000>;
+		rch-top-len = <0x400 0x400 0x400 0x400 0x400 0x400 0x400 0x400 0x400 0x400>;
+
+		rch-offset = <0x404000 0x444000 0x484000 0x4c4000 0x504000 0x544000
+			0x604000 0x644000 0x684000 0x6c4000>;
+		rch-len = <0x400 0x400 0x400 0x400 0x400 0x400 0x400 0x400 0x400 0x400>;
+		rch-type = "rch_g", "rch_v_full", "rch_g", "rch_v_lite", "rch_g", "rch_g",
+			"rch_g", "rch_v_lite", "rch_v_lite", "rch_g";
+
+		prepipe-top-offset = <0x420000 0x460000 0x4a0000 0x4e0000 0x520000 0x560000 0x620000
+			0x660000 0x6a0000 0x6e0000>;
+		prepipe-top-len = <0x400 0x400 0x400 0x400 0x400 0x400
+			0x400 0x400 0x400 0x400>;
+		prepipe-top-type = "prepipe_top_lite", "prepipe_top_full", "prepipe_top_lite",
+			"prepipe_top_full", "prepipe_top_lite", "prepipe_top_lite", "prepipe_top_lite",
+			"prepipe_top_full", "prepipe_top_full", "prepipe_top_lite";
+		prepipe-top-bound-rch = <0 1 2 3 4 5 6 7 8 9>;
+
+		pre-scaler2d-offset = <0x464000 0x664000 0x6a4000>;
+		pre-scaler2d-len = <0x1000 0x1000 0x1000>;
+		pre-scaler2d-bound-rch = <1 7 8>;
+
+		pre-de-offset = <0x463000 0x663000>;
+		pre-de-len = <0x1000 0x1000>;
+		pre-de-bound-rch = <1 7>;
+
+		pre-tm-offset = <0x426000 0x466000 0x4a6000 0x4e6000 0x526000 0x566000
+			0x626000 0x666000 0x6a6000 0x6e6000>;
+		pre-tm-len = <0x800 0x800 0x800 0x800 0x800 0x800 0x800 0x800 0x800 0x800>;
+		pre-tm-type = "tm_lite", "tm_lite", "tm_lite", "tm_lite", "tm_lite", "tm_lite",
+			"tm_lite", "tm", "tm_lite", "tm_lite";
+		pre-tm-bound-rch = <0 1 2 3 4 5 6 7 8 9>;
+
+		pre-lut3d-offset = <0x470000 0x670000>;
+		pre-lut3d-len = <0x7aec 0x7aec>;
+		pre-lut3d-bound-rch = <1 7>;
+
+		pre-hist-offset = <0x478000 0x678000>;
+		pre-hist-len = <0x400 0x400>;
+		pre-hist-bound-rch = <1 7>;
+
+		pre-cmlite-offset = <0x46c000 0x66c000>;
+		pre-cmlite-len = <0x1000 0x1000>;
+		pre-cmlite-bound-rch = <1 7>;
+
+		pre-ltm-offset = <0x668000>;
+		pre-ltm-len = <0x2600>;
+		pre-ltm-bound-rch = <7>;
+
+		pre-scaler1d-offset = <0x461000 0x4e1000 0x661000 0x6a1000>;
+		pre-scaler1d-len = <0x1000 0x1000 0x1000 0x1000>;
+		pre-scaler1d-bound-rch = <1 3 7 8>;
+
+		pre-hwblur-offset = <0x4e2000>;
+		pre-hwblur-len = <0x1000>;
+		pre-hwblur-bound-rch = <3>;
+
+		mixer-offset = <0x800000 0x840000 0xa40000 0xa80000 0xac0000 0xb00000>;
+		mixer-len = <0x800 0x800 0x800 0x800 0x800 0x800>;
+		mixer-type = "primary", "secondary", "third", "fourth", "fifth", "sixth";
+
+		outctrl-pre-comps-offset = <0x804000 0xa04000 0xa44000 0xa84000 0xac4000 0xb04000>;
+		outctrl-pre-comps-len = <0x200 0x200 0x200 0x200 0x200 0x200>;
+		outctrl-pre-comps-type = <0 1 2 3 4 5>;
+
+		outctrl-pre-comps-special-offset = <0x804200 0xa04200>;
+		outctrl-pre-comps-special-len = <0x200 0x200>;
+
+		post-pipe-top-offset = <0x820000 0xa20000 0xa60000 0xaa0000 0xae0000 0xb20000>;
+		post-pipe-top-len = <0x400 0x400 0x400 0x400 0x400 0x400>;
+		post-pipe-top-bound-mixer = <0 1 2 3 4 5>;
+
+		post-gce-offset = <0x820800 0xa20800 0xa60800 0xaa0800 0xae0800 0xb20800>;
+		post-gce-len = <0x800 0x800 0x800 0x800 0x800 0x800>;
+		post-gce-bound-mixer = <0 1 2 3 4 5>;
+
+		post-lm-offset = <0x821000>;
+		post-lm-len = <0x800>;
+		post-lm-bound-mixer = <0>;
+
+		post-cm-offset = <0x822000 0xa22000>;
+		post-cm-len = <0x1000 0x1000>;
+		post-cm-bound-mixer = <0 1>;
+
+		post-scaler2d-offset = <0x824000>;
+		post-scaler2d-len = <0x2000>;
+		post-scaler2d-bound-mixer = <0>;
+
+		post-de-offset = <0x826000>;
+		post-de-len = <0x800>;
+		post-de-bound-mixer = <0>;
+
+		post-lut-3d-offset = <0x828000 0xa28000>;
+		post-lut-3d-len = <0x7aec 0x7aec>;
+		post-lut-bound-mixer = <0 1>;
+
+		/* rc data stream, rc config is in postpipe */
+		post-rc-offset = <0x830000 0xa30000>;
+		post-rc-len = <0x8000 0x8000>;
+		post-rc-bound-mixer = <0 1>;
+
+		post-color-matrix-offset = <0x838000 0xa38000>;
+		post-color-matrix-len = <0x1000 0x1000>;
+		post-color-matrix-bound-mixer = <0 1>;
+
+		post-lpus-offset = <0x839000 0xa39000>;
+		post-lpus-len = <0x1000 0x1000>;
+		post-lpus-bound-mixer = <0 1>;
+
+		post-spr-offset = <0x83a000>;
+		post-spr-len = <0x400>;
+		post-spr-bound-mixer = <0>;
+
+		post-deburnin-offset = <0x83a800>;
+		post-deburnin-len = <0x200>;
+		post-deburnin-bound-mixer = <0>;
+
+		post-deburnin-dcmp-offset = <0x83aa00>;
+		post-deburnin-dcmp-len = <0x200>;
+		post-deburnin-dcmp-bound-mixer = <0>;
+
+		post-demura-offset = <0x83ac00>;
+		post-demura-len = <0x200>;
+		post-demura-bound-mixer = <0>;
+
+		post-demura-dcmp-offset = <0x83ae00>;
+		post-demura-dcmp-len = <0x200>;
+		post-demura-dcmp-bound-mixer = <0>;
+
+		post-histogram-offset = <0x83b400>;
+		post-histogram-len = <0x400>;
+		post-histogram-bound-mixer = <0>;
+
+		post-gamma-offset = <0xa78000 0xab8000 0xaf8000 0xb38000>;
+		post-gamma-len = <0x6ac 0x6ac 0x6ac 0x6ac>;
+		post-gamma-bound-mixer = <2 3 4 5>;
+
+		dsc-offset = <0x804400 0x804480 0xA04400>;
+		dsc-len = <0x80 0x80 0x100>;
+
+		wb-top-offset = <0xc00000>;
+		wb-top-len = <0x400>;
+
+		wb-core-offset = <0xc04000 0xc14000>;
+		wb-core-len = <0x400 0x400>;
+		wb-core-offline-id = <1 3>;
+
+		wb-pipe-offset = <0xc08000 0xc18000>;
+		wb-pipe-len = <0x400 0x400>;
+		wb-pipe-offline-id = <1 3>;
+
+		wb-scaler-offset = <0xc09000 0xc19000>;
+		wb-scaler-len = <0x400 0x400>;
+
+		dsc-wdma-offset = <0xc24000>;
+		dsc-wdma-len = <0x400>;
+
+		dsc-rdma-top-offset = <0x80000>;
+		dsc-rdma-top-len = <0x400>;
+
+		dsc-rdma-offset = <0x84000 0x84400>;
+		dsc-rdma-len = <0x400 0x400>;
+
+		glb-offset = <0x58000>;
+		glb-len = <0x2000>;
+
+		lpctrl-offset = <0x10000>;
+		lpctrl-len = <0x400>;
+
+		iommus = <&dpu_smmu 0x4 0x0 0x0>;
+		smmu_stage2;
+		smmu_default_iommu;
+
+		fastboot-display-continuous = <0x0>;
+	};
+
+	xring_dpu_sh_aod: dpu_sh_aod {
+		status = "okay";
+		compatible = "xring,dpu-sh-aod";
+
+		hw-spinlock = <AP_DISPLAY_LPIS_SPIN_LOCK_ID_3_6>;
+		hw-sc-register = <AP_DISPLAY_POWER_STATUS_REG_ADDR>;
+		hw-sc-register-mask = <DISPLAY_POWER_STATUS_MASK>;
+	};
+
+	xring_dpu_cmdlist: cmdlist {
+		compatible = "xring,dpu-cmdlist";
+
+		dpu-reg-base = <0x0 0xD0000000>;
+		dpu-reg-len = <0x2000000>;
+		dpu-cmdlist-offset = <0x8000>;
+		dpu-cmdlist-channel-count = <16>;
+		dpu-ctl-top-offset = <0x4000>;
+
+		veu-reg-base = <0x0 0xD1000000>;
+		veu-reg-len = <0x10c000>;
+		veu-cmdlist-offset = <0x8000>;
+		veu-cmdlist-channel-count = <1>;
+		veu-ctl-top-offset = <0x4000>;
+	};
+
+	xring_wb_0: writeback {
+		compatible = "xring,wb";
+		cell-index = <0>;
+	};
+
+	xring_wb_1: writeback1 {
+		compatible = "xring,wb";
+		cell-index = <1>;
+	};
+
+	xring_dsi_phy_0: dsi_phy@D4100000 {
+		compatible = "xring,dsi-phy";
+		cell-index = <0>;
+
+		reg = <0x0 0xD4100000 0x0 0x40000>;
+		reg-names = "phy_base";
+		hw-platform = "snps_asic";
+		vesrion = "v1.2";
+		ppi-width = <16>;
+	};
+
+	xring_dsi_ctrl_0: dsi_ctrl@D4144000 {
+		compatible = "xring,dsi-ctrl";
+		cell-index = <0>;
+
+		reg = <0x0 0xD4144000 0x0 0x800>,
+			<0x0 0xD4000000 0x0 0x4000>,
+			<0x0 0xD4140000 0x0 0x1000>,
+			<0x0 0x00144000 0x0 0x800>,
+			<0x0 0x00140000 0x0 0x1000>,
+			<0x0 0x00100000 0x0 0x40000>;
+		reg-names = "ctrl_base", "sctrl_top_base", "sctrl_base",
+				"dctrl_base", "dsctrl_base", "dpu_phy_base";
+		vesrion = "v2.1";
+	};
+
+	xring_dsi_phy_1: dsi_phy@D4200000 {
+		compatible = "xring,dsi-phy";
+		cell-index = <1>;
+
+		reg = <0x0 0xD4200000 0x0 0x40000>;
+		reg-names = "phy_base";
+		hw-platform = "snps_asic";
+		vesrion = "v1.2";
+		ppi-width = <16>;
+	};
+
+	xring_dsi_ctrl_1: dsi_ctrl@D4244000 {
+		compatible = "xring,dsi-ctrl";
+		cell-index = <1>;
+
+		reg = <0x0 0xD4244000 0x0 0x800>,
+			<0x0 0xD4000000 0x0 0x4000>,
+			<0x0 0xD4240000 0x0 0x1000>,
+			<0x0 0x001C4000 0x0 0x800>,
+			<0x0 0x001C0000 0x0 0x1000>,
+			<0x0 0x00180000 0x0 0x40000>;
+		reg-names = "ctrl_base", "sctrl_top_base", "sctrl_base",
+				"dctrl_base", "dsctrl_base", "dpu_phy_base";
+		vesrion = "v2.1";
+	};
+
+	xring_dsi_tmg_0: dsi_tmg@D0089000 {
+		cell-index = <0>;
+
+		reg = <0x0 0x00089000 0x0 0x400>;
+		reg-names = "tmg_base_0";
+	};
+
+	xring_dsi_tmg_1: dsi_tmg@D0089800 {
+		cell-index = <1>;
+
+		reg = <0x0 0x00089800 0x0 0x400>;
+		reg-names = "tmg_base_1";
+	};
+
+	xring_obuf: obuf@D0088000 {
+		reg = <0x0 0xD0088000 0x0 0x400>;
+		reg-names = "obuf";
+		offset = <0x88000>;
+		// default mem layout, redefine in overlay dtsi
+		obuf_mem_layout {
+			obuf@0 {
+				index = <0>;
+				mem_size = <4>;
+				mem_ids = <0 1 2 3>;
+			};
+
+			obuf@1 {
+				index = <1>;
+				mem_size = <3>;
+				mem_ids = <4 5 6>;
+			};
+
+			obuf@2 {
+				index = <2>;
+				mem_size = <2>;
+				mem_ids = <7 8>;
+			};
+		};
+	};
+
+	xring_dsi_display: dsi_display0 {
+		compatible = "xring,dsi-display";
+
+		clocks = <&xr_clk XR_CLK_DSI_PLL0>, <&xr_clk XR_CLK_DSI_PLL1>,
+				<&xr_clk XR_CLK_DSI_SYS_INI>;
+		clock-names =  "clk_dsi_pll0", "clk_dsi_pll1", "clk_dsi_sys";
+
+		sel_lcd_name = "dsi_panel_o2s_42_02_0a_dsc_cmd";
+		fake_lcd_name = "fake_dsi_panel";
+
+		lockdown_info = <0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF>;
+		panel_wp_info = "00000000";
+		panel_cell_id = "00000000";
+
+		dsi-tmgs = <&xring_dsi_tmg_0 &xring_dsi_tmg_1>;
+		dsi-ctrls = <&xring_dsi_ctrl_0 &xring_dsi_ctrl_1>;
+		dsi-phys = <&xring_dsi_phy_0 &xring_dsi_phy_1>;
+		dsi-obuf = <&xring_obuf &xring_obuf>;
+
+		type = "primary";
+	};
+
+	xring_dsi_display1: dsi_display1 {
+		status = "disabled";
+		compatible = "xring,dsi-display";
+
+		clocks = <&xr_clk XR_CLK_DSI_PLL0>, <&xr_clk XR_CLK_DSI_PLL1>,
+				<&xr_clk XR_CLK_DSI_SYS_INI>;
+		clock-names =  "clk_dsi_pll0", "clk_dsi_pll1", "clk_dsi_sys";
+
+		// sel_lcd_name will update in uefi
+		sel_lcd_name = "dsi_panel_o2s_42_02_0a_dsc_cmd";
+		fake_lcd_name = "fake_dsi_panel_sec";
+
+		lockdown_info = <0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF 0xFF>;
+		panel_wp_info = "00000000";
+		panel_cell_id = "00000000";
+
+		dsi-tmgs = <&xring_dsi_tmg_0 &xring_dsi_tmg_1>;
+		dsi-ctrls = <&xring_dsi_ctrl_0 &xring_dsi_ctrl_1>;
+		dsi-phys = <&xring_dsi_phy_0 &xring_dsi_phy_1>;
+		dsi-obuf = <&xring_obuf &xring_obuf>;
+
+		type = "secondary";
+	};
+
+	xring_dp_display: displayport@CC100000 {
+		compatible = "xring,dp-display";
+		cell-index = <0>;
+		tmg-cap-len = <4>;
+		obuf-exist = <1>;
+		mst-capable = <0>;
+		max-stream-count = <1>;
+		hdcp-support = <0>;
+		stream-dsc-support = <1>;
+		media1-supply  = <&media1_subsys>;
+
+		interrupts = <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "dptx_irq";
+		reg = <0x0 0xCC100000 0x0 0x40000>,
+			<0x0 0xCC140000 0x0 0x10000>,
+			<0x0 0xD008A000 0x0 0x800>,
+			<0x0 0xD008A800 0x0 0x800>,
+			<0x0 0xD008B000 0x0 0x800>,
+			<0x0 0xD008B800 0x0 0x800>,
+			<0x0 0xCC150000 0x0 0x8000>,
+			<0x0 0xCC004000 0x0 0x4000>,
+			<0x0 0xD0088000 0x0 0x400>;
+		reg-names = "ctrl",
+			"sctrl",
+			"tmg_dp0",
+			"tmg_dp1",
+			"tmg_dp2",
+			"tmg_dp3",
+			"msgbus",
+			"hss1_crg",
+			"obuf";
+
+		xr-usb = <&usb>;
+
+		clocks = <&xr_clk XR_CLK_DP_PLL0>, <&xr_clk XR_CLK_DP_PLL1>,
+				<&xr_clk XR_CLK_DP_PLL2>, <&xr_clk XR_CLK_DP_PLL3>;
+		clock-names = "clk_dp_pll0", "clk_dp_pll1", "clk_dp_pll2", "clk_dp_pll3";
+	};
+};

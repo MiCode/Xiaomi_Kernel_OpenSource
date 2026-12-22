@@ -1,0 +1,55 @@
+menu "XRING DMA-BUF Heaps Config"
+
+config XRING_NEED_CHANGE_MAPPING
+        bool "XRING Need Change Mapping"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to change memory property from normal memory to
+          device memory, this will avoid speculate access in using protected
+
+config XRING_HEAP_DEBUG
+        bool "XRING HEAP DEBUG"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to enable xring heap debug,
+          this will print all xring heaps.
+          And print xring heaps information include
+          name, base and size in /sys/devices/platform/xring_multi_heaps.
+
+config XRING_SECURE_HEAP
+        bool "XRING SECURE HEAP"
+        depends on XRING_MITEE_SUPPORT
+        default n
+        help
+          Choose this option to enable secure heap.
+          rigth now, we support xring_cpa for DRM, xring_isp_faceid
+          for faceid sence, xring_npu_dym for npu user case,
+          xring_tui_font and xring_tui_display for trust ui sence.
+
+config XRING_HEAP_ALLOC_MAX_TIMEOUT
+        bool "XRING HEAP ALLOC MAX TIMEOUT"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to indicate this is a slow machine.
+          This will set max timeout of heap allocation.
+          If not set this option, xring meminfo module will print info
+          when heap spends too much time on allocation.
+
+config XRING_HEAP_NOC_DFX
+        bool "XRING HEAP NOC DFX"
+        depends on XRING_DMABUF_HEAPS
+        default n
+        help
+          Selecting this option indicates that this is a machine with NOC anomalies.
+          Here, each dynamic protection/security memory will be labeled on the kernel
+          side to check who remaps the protection or security memory on the kernel side.
+          This option is only enabled in the eng version and is not set in the user version.
+
+config XRING_NEED_FFA_MEM_LEND
+        bool "XRING HEAP NEED CALL FFA MEM LEND"
+        depends on XRING_DMABUF_HEAPS
+        help
+          Choose this option to lend heap memory to tee, it will send ffa memory handle to tee.
+          or use teec cmd to send sglist to tee in old version.
+
+endmenu

@@ -1,0 +1,44 @@
+# Copyright (C) 2022 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+load("//build/kernel/kleaf:kernel.bzl", "kernel_build")
+load("//build/kernel/kleaf/tests/utils:pass_analysis_test.bzl", "pass_analysis_test")
+load(":kernel_config_option_test.bzl", "kernel_config_option_test_suite")
+load(":kernel_defconfig_fragments_test.bzl", "kernel_defconfig_fragments_test")
+
+# Quick test on artifacts.
+
+kernel_config_option_test_suite(name = "kernel_config_option_test_suite")
+
+kernel_defconfig_fragments_test(name = "kernel_defconfig_fragments_test")
+
+# b/505894708: Test that check_defconfig=minimized works when defconfig is inherited.
+kernel_build(
+    name = "minimized_works_with_inherited_defconfig_kernel",
+    outs = ["fake"],
+    base_kernel = "//common:kernel_aarch64",
+    check_defconfig = "minimized",
+    make_goals = ["fake"],
+    tags = ["manual"],
+)
+
+pass_analysis_test(
+    name = "minimized_works_with_inherited_defconfig",
+    target_under_test = ":minimized_works_with_inherited_defconfig_kernel",
+)
+
+test_suite(
+    name = "kernel_config_test",
+    tests = None,  # All tests in this package
+)

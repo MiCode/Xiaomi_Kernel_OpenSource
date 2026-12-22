@@ -1,0 +1,65 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_cpufreq",
+    out = "xr_cpufreq.ko",
+    srcs = ["xr_cpufreq-hw.c",
+            "xr_cpufreq_qos.c",
+            "eadvfs.c",
+            "eadvfs.h",
+            "xr_cpufreq.h",
+            "xr_trace.h"],
+    copts = [],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+    ],
+    kconfig = "Kconfig",
+    #defconfig = "defconfig",
+)
+
+xring_ddk_module(
+    name = "cpufreq_xres",
+    out = "cpufreq_xres.ko",
+    srcs = ["cpufreq_xres.c",
+            "cpufreq_xres.h",
+            "xres_trace.h",
+            "xr_cpufreq.h",],
+    copts = [],
+    conditional_srcs = {
+       "CONFIG_OS_CPU_SCHED_VIP": {
+            True: [
+                "//xring-modules/drivers/cpu_sched/xiaomi_sched:common/vip_sched/vip_sched.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/cpu_sched/walt:sched-walt",
+        "//xring-modules/drivers/cpufreq:xr_cpufreq",
+    ],
+    kconfig = "Kconfig",
+    #defconfig = "defconfig",
+)
+
+xring_ddk_module(
+    name = "cpu_stats",
+    out = "cpu_stats.ko",
+    srcs = ["cpu_stats.c"],
+    copts = [],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/atf_shmem:atf_shmem",
+    ],
+    kconfig = "Kconfig",
+    #defconfig = "defconfig",
+)

@@ -1,0 +1,1438 @@
+
+#define DWC_mipi_i3c_block_BaseAddress 0x0
+
+#define DEVICE_CTRL (DWC_mipi_i3c_block_BaseAddress + 0x0)
+#define DEVICE_CTRL_RegisterSize 32
+#define DEVICE_CTRL_RegisterResetValue 0x1
+#define DEVICE_CTRL_RegisterResetMask 0xffffffff
+
+#define DEVICE_CTRL_IBA_INCLUDE_BitAddressOffset 0
+#define DEVICE_CTRL_IBA_INCLUDE_RegisterSize 1
+
+#define DEVICE_CTRL_RSVD_DEVICE_CTRL_6_1_BitAddressOffset 1
+#define DEVICE_CTRL_RSVD_DEVICE_CTRL_6_1_RegisterSize 6
+
+#define DEVICE_CTRL_I2C_SLAVE_PRESENT_BitAddressOffset 7
+#define DEVICE_CTRL_I2C_SLAVE_PRESENT_RegisterSize 1
+
+#define DEVICE_CTRL_HOT_JOIN_CTRL_BitAddressOffset 8
+#define DEVICE_CTRL_HOT_JOIN_CTRL_RegisterSize 1
+
+#define DEVICE_CTRL_RSVD_DEVICE_CTRL_23_9_BitAddressOffset 9
+#define DEVICE_CTRL_RSVD_DEVICE_CTRL_23_9_RegisterSize 15
+
+#define DEVICE_CTRL_RSVD_DEVICE_ADDR_26_26_BitAddressOffset 26
+#define DEVICE_CTRL_RSVD_DEVICE_ADDR_26_26_RegisterSize 1
+
+#define DEVICE_CTRL_DMA_ENABLE_BitAddressOffset 28
+#define DEVICE_CTRL_DMA_ENABLE_RegisterSize 1
+
+#define DEVICE_CTRL_ABORT_BitAddressOffset 29
+#define DEVICE_CTRL_ABORT_RegisterSize 1
+
+#define DEVICE_CTRL_RESUME_BitAddressOffset 30
+#define DEVICE_CTRL_RESUME_RegisterSize 1
+
+#define DEVICE_CTRL_ENABLE_BitAddressOffset 31
+#define DEVICE_CTRL_ENABLE_RegisterSize 1
+
+#define DEVICE_ADDR (DWC_mipi_i3c_block_BaseAddress + 0x4)
+#define DEVICE_ADDR_RegisterSize 32
+#define DEVICE_ADDR_RegisterResetValue 0x80000000
+#define DEVICE_ADDR_RegisterResetMask 0xffffffff
+
+#define DEVICE_ADDR_RSVD_DEVICE_ADDR_7_BitAddressOffset 7
+#define DEVICE_ADDR_RSVD_DEVICE_ADDR_7_RegisterSize 1
+
+#define DEVICE_ADDR_RSVD_DEVICE_ADDR_8_14_BitAddressOffset 8
+#define DEVICE_ADDR_RSVD_DEVICE_ADDR_8_14_RegisterSize 7
+
+#define DEVICE_ADDR_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEVICE_ADDR_DYNAMIC_ADDR_RegisterSize 7
+
+#define DEVICE_ADDR_RSVD_DEVICE_ADDR_30_23_BitAddressOffset 23
+#define DEVICE_ADDR_RSVD_DEVICE_ADDR_30_23_RegisterSize 8
+
+#define DEVICE_ADDR_DYNAMIC_ADDR_VALID_BitAddressOffset 31
+#define DEVICE_ADDR_DYNAMIC_ADDR_VALID_RegisterSize 1
+
+#define HW_CAPABILITY (DWC_mipi_i3c_block_BaseAddress + 0x8)
+#define HW_CAPABILITY_RegisterSize 32
+#define HW_CAPABILITY_RegisterResetValue 0x34101
+#define HW_CAPABILITY_RegisterResetMask 0xffffffff
+
+#define HW_CAPABILITY_DEVICE_ROLE_CONFIG_BitAddressOffset 0
+#define HW_CAPABILITY_DEVICE_ROLE_CONFIG_RegisterSize 3
+
+#define HW_CAPABILITY_HDR_DDR_EN_BitAddressOffset 3
+#define HW_CAPABILITY_HDR_DDR_EN_RegisterSize 1
+
+#define HW_CAPABILITY_HDR_TS_EN_BitAddressOffset 4
+#define HW_CAPABILITY_HDR_TS_EN_RegisterSize 1
+
+#define HW_CAPABILITY_CLOCK_PERIOD_BitAddressOffset 5
+#define HW_CAPABILITY_CLOCK_PERIOD_RegisterSize 6
+
+#define HW_CAPABILITY_HDR_TX_CLOCK_PERIOD_BitAddressOffset 11
+#define HW_CAPABILITY_HDR_TX_CLOCK_PERIOD_RegisterSize 6
+
+#define HW_CAPABILITY_DMA_EN_BitAddressOffset 17
+#define HW_CAPABILITY_DMA_EN_RegisterSize 1
+
+#define HW_CAPABILITY_SLV_HJ_CAP_BitAddressOffset 18
+#define HW_CAPABILITY_SLV_HJ_CAP_RegisterSize 1
+
+#define HW_CAPABILITY_SLV_IBI_CAP_BitAddressOffset 19
+#define HW_CAPABILITY_SLV_IBI_CAP_RegisterSize 1
+
+#define HW_CAPABILITY_TGT_GRP_ADDR_CAP_BitAddressOffset 20
+#define HW_CAPABILITY_TGT_GRP_ADDR_CAP_RegisterSize 1
+
+#define HW_CAPABILITY_TGT_VIRTUAL_TGT_CAP_BitAddressOffset 21
+#define HW_CAPABILITY_TGT_VIRTUAL_TGT_CAP_RegisterSize 1
+
+#define HW_CAPABILITY_RSVD_HW_CAPABILITY_22_22_BitAddressOffset 22
+#define HW_CAPABILITY_RSVD_HW_CAPABILITY_22_22_RegisterSize 1
+
+#define HW_CAPABILITY_HDR_BT_EN_BitAddressOffset 23
+#define HW_CAPABILITY_HDR_BT_EN_RegisterSize 1
+
+#define HW_CAPABILITY_RSVD_HW_CAPABILITY_31_24_BitAddressOffset 24
+#define HW_CAPABILITY_RSVD_HW_CAPABILITY_31_24_RegisterSize 8
+
+#define COMMAND_QUEUE_PORT (DWC_mipi_i3c_block_BaseAddress + 0xc)
+#define COMMAND_QUEUE_PORT_RegisterSize 32
+#define COMMAND_QUEUE_PORT_RegisterResetValue 0x0
+#define COMMAND_QUEUE_PORT_RegisterResetMask 0xffffffff
+
+#define COMMAND_QUEUE_PORT_COMMAND_BitAddressOffset 0
+#define COMMAND_QUEUE_PORT_COMMAND_RegisterSize 32
+
+#define RESPONSE_QUEUE_PORT (DWC_mipi_i3c_block_BaseAddress + 0x10)
+#define RESPONSE_QUEUE_PORT_RegisterSize 32
+#define RESPONSE_QUEUE_PORT_RegisterResetValue 0x0
+#define RESPONSE_QUEUE_PORT_RegisterResetMask 0xffffffff
+
+#define RESPONSE_QUEUE_PORT_RESPONSE_BitAddressOffset 0
+#define RESPONSE_QUEUE_PORT_RESPONSE_RegisterSize 32
+
+#define XFER_DATA_PORT (DWC_mipi_i3c_block_BaseAddress + 0x14)
+#define XFER_DATA_PORT_RegisterSize 32
+#define XFER_DATA_PORT_RegisterResetValue 0x0
+#define XFER_DATA_PORT_RegisterResetMask 0xffffffff
+
+#define XFER_DATA_PORT_XFER_DATA_PORT_BitAddressOffset 0
+#define XFER_DATA_PORT_XFER_DATA_PORT_RegisterSize 32
+
+#define IBI_QUEUE_PORT (DWC_mipi_i3c_block_BaseAddress + 0x18)
+#define IBI_QUEUE_PORT_RegisterSize 32
+#define IBI_QUEUE_PORT_RegisterResetValue 0x0
+#define IBI_QUEUE_PORT_RegisterResetMask 0xffffffff
+
+#define IBI_QUEUE_PORT_IBI_STATUS_DATA_BitAddressOffset 0
+#define IBI_QUEUE_PORT_IBI_STATUS_DATA_RegisterSize 32
+
+#define QUEUE_THLD_CTRL (DWC_mipi_i3c_block_BaseAddress + 0x1c)
+#define QUEUE_THLD_CTRL_RegisterSize 32
+#define QUEUE_THLD_CTRL_RegisterResetValue 0x1000101
+#define QUEUE_THLD_CTRL_RegisterResetMask 0xffffffff
+
+#define QUEUE_THLD_CTRL_CMD_EMPTY_BUF_THLD_BitAddressOffset 0
+#define QUEUE_THLD_CTRL_CMD_EMPTY_BUF_THLD_RegisterSize 8
+
+#define QUEUE_THLD_CTRL_RESP_BUF_THLD_BitAddressOffset 8
+#define QUEUE_THLD_CTRL_RESP_BUF_THLD_RegisterSize 8
+
+#define QUEUE_THLD_CTRL_IBI_DATA_THLD_BitAddressOffset 16
+#define QUEUE_THLD_CTRL_IBI_DATA_THLD_RegisterSize 8
+
+#define QUEUE_THLD_CTRL_IBI_STATUS_THLD_BitAddressOffset 24
+#define QUEUE_THLD_CTRL_IBI_STATUS_THLD_RegisterSize 8
+
+#define DATA_BUFFER_THLD_CTRL (DWC_mipi_i3c_block_BaseAddress + 0x20)
+#define DATA_BUFFER_THLD_CTRL_RegisterSize 32
+#define DATA_BUFFER_THLD_CTRL_RegisterResetValue 0x1010101
+#define DATA_BUFFER_THLD_CTRL_RegisterResetMask 0xffffffff
+
+#define DATA_BUFFER_THLD_CTRL_TX_EMPTY_BUF_THLD_BitAddressOffset 0
+#define DATA_BUFFER_THLD_CTRL_TX_EMPTY_BUF_THLD_RegisterSize 3
+
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_7_3_BitAddressOffset 3
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_7_3_RegisterSize 5
+
+#define DATA_BUFFER_THLD_CTRL_RX_BUF_THLD_BitAddressOffset 8
+#define DATA_BUFFER_THLD_CTRL_RX_BUF_THLD_RegisterSize 3
+
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_15_11_BitAddressOffset 11
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_15_11_RegisterSize 5
+
+#define DATA_BUFFER_THLD_CTRL_TX_START_THLD_BitAddressOffset 16
+#define DATA_BUFFER_THLD_CTRL_TX_START_THLD_RegisterSize 3
+
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_23_19_BitAddressOffset 19
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_23_19_RegisterSize 5
+
+#define DATA_BUFFER_THLD_CTRL_RX_START_THLD_BitAddressOffset 24
+#define DATA_BUFFER_THLD_CTRL_RX_START_THLD_RegisterSize 3
+
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_31_27_BitAddressOffset 27
+#define DATA_BUFFER_THLD_CTRL_RSVD_DATA_BUFFER_THLD_CTRL_31_27_RegisterSize 5
+
+#define IBI_QUEUE_CTRL (DWC_mipi_i3c_block_BaseAddress + 0x24)
+#define IBI_QUEUE_CTRL_RegisterSize 32
+#define IBI_QUEUE_CTRL_RegisterResetValue 0x0
+#define IBI_QUEUE_CTRL_RegisterResetMask 0xffffffff
+
+#define IBI_QUEUE_CTRL_NOTIFY_HJ_REJECTED_BitAddressOffset 0
+#define IBI_QUEUE_CTRL_NOTIFY_HJ_REJECTED_RegisterSize 1
+
+#define IBI_QUEUE_CTRL_RSVD_IBI_QUEUE_CTRL_2_2_BitAddressOffset 2
+#define IBI_QUEUE_CTRL_RSVD_IBI_QUEUE_CTRL_2_2_RegisterSize 1
+
+#define IBI_QUEUE_CTRL_NOTIFY_SIR_REJECTED_BitAddressOffset 3
+#define IBI_QUEUE_CTRL_NOTIFY_SIR_REJECTED_RegisterSize 1
+
+#define IBI_QUEUE_CTRL_RSVD_IBI_QUEUE_CTRL_31_4_BitAddressOffset 4
+#define IBI_QUEUE_CTRL_RSVD_IBI_QUEUE_CTRL_31_4_RegisterSize 28
+
+#define RESET_CTRL (DWC_mipi_i3c_block_BaseAddress + 0x34)
+#define RESET_CTRL_RegisterSize 32
+#define RESET_CTRL_RegisterResetValue 0x0
+#define RESET_CTRL_RegisterResetMask 0xffffffff
+
+#define RESET_CTRL_SOFT_RST_BitAddressOffset 0
+#define RESET_CTRL_SOFT_RST_RegisterSize 1
+
+#define RESET_CTRL_CMD_QUEUE_RST_BitAddressOffset 1
+#define RESET_CTRL_CMD_QUEUE_RST_RegisterSize 1
+
+#define RESET_CTRL_RESP_QUEUE_RST_BitAddressOffset 2
+#define RESET_CTRL_RESP_QUEUE_RST_RegisterSize 1
+
+#define RESET_CTRL_TX_FIFO_RST_BitAddressOffset 3
+#define RESET_CTRL_TX_FIFO_RST_RegisterSize 1
+
+#define RESET_CTRL_RX_FIFO_RST_BitAddressOffset 4
+#define RESET_CTRL_RX_FIFO_RST_RegisterSize 1
+
+#define RESET_CTRL_IBI_QUEUE_RST_BitAddressOffset 5
+#define RESET_CTRL_IBI_QUEUE_RST_RegisterSize 1
+
+#define RESET_CTRL_RSVD_RESET_CTRL_27_6_BitAddressOffset 6
+#define RESET_CTRL_RSVD_RESET_CTRL_27_6_RegisterSize 22
+
+#define RESET_CTRL_RSVD_RESET_CTRL_28_28_BitAddressOffset 28
+#define RESET_CTRL_RSVD_RESET_CTRL_28_28_RegisterSize 1
+
+#define INTR_STATUS (DWC_mipi_i3c_block_BaseAddress + 0x3c)
+#define INTR_STATUS_RegisterSize 32
+#define INTR_STATUS_RegisterResetValue 0x0
+#define INTR_STATUS_RegisterResetMask 0xffffffff
+
+#define INTR_STATUS_TX_THLD_STS_BitAddressOffset 0
+#define INTR_STATUS_TX_THLD_STS_RegisterSize 1
+
+#define INTR_STATUS_RX_THLD_STS_BitAddressOffset 1
+#define INTR_STATUS_RX_THLD_STS_RegisterSize 1
+
+#define INTR_STATUS_IBI_THLD_STS_BitAddressOffset 2
+#define INTR_STATUS_IBI_THLD_STS_RegisterSize 1
+
+#define INTR_STATUS_CMD_QUEUE_READY_STS_BitAddressOffset 3
+#define INTR_STATUS_CMD_QUEUE_READY_STS_RegisterSize 1
+
+#define INTR_STATUS_RESP_READY_STS_BitAddressOffset 4
+#define INTR_STATUS_RESP_READY_STS_RegisterSize 1
+
+#define INTR_STATUS_TRANSFER_ABORT_STS_BitAddressOffset 5
+#define INTR_STATUS_TRANSFER_ABORT_STS_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_7_7_BitAddressOffset 7
+#define INTR_STATUS_RSVD_INTR_STATUS_7_7_RegisterSize 1
+
+#define INTR_STATUS_TRANSFER_ERR_STS_BitAddressOffset 9
+#define INTR_STATUS_TRANSFER_ERR_STS_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_14_14_BitAddressOffset 14
+#define INTR_STATUS_RSVD_INTR_STATUS_14_14_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_16_16_BitAddressOffset 16
+#define INTR_STATUS_RSVD_INTR_STATUS_16_16_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_17_17_BitAddressOffset 17
+#define INTR_STATUS_RSVD_INTR_STATUS_17_17_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_18_18_BitAddressOffset 18
+#define INTR_STATUS_RSVD_INTR_STATUS_18_18_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_19_19_BitAddressOffset 19
+#define INTR_STATUS_RSVD_INTR_STATUS_19_19_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_20_20_BitAddressOffset 20
+#define INTR_STATUS_RSVD_INTR_STATUS_20_20_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_21_21_BitAddressOffset 21
+#define INTR_STATUS_RSVD_INTR_STATUS_21_21_RegisterSize 1
+
+#define INTR_STATUS_RSVD_INTR_STATUS_31_22_BitAddressOffset 22
+#define INTR_STATUS_RSVD_INTR_STATUS_31_22_RegisterSize 10
+
+#define INTR_STATUS_EN (DWC_mipi_i3c_block_BaseAddress + 0x40)
+#define INTR_STATUS_EN_RegisterSize 32
+#define INTR_STATUS_EN_RegisterResetValue 0x0
+#define INTR_STATUS_EN_RegisterResetMask 0xffffffff
+
+#define INTR_STATUS_EN_TX_THLD_STS_EN_BitAddressOffset 0
+#define INTR_STATUS_EN_TX_THLD_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_RX_THLD_STS_EN_BitAddressOffset 1
+#define INTR_STATUS_EN_RX_THLD_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_IBI_THLD_STS_EN_BitAddressOffset 2
+#define INTR_STATUS_EN_IBI_THLD_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_CMD_QUEUE_READY_STS_EN_BitAddressOffset 3
+#define INTR_STATUS_EN_CMD_QUEUE_READY_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_RESP_READY_STS_EN_BitAddressOffset 4
+#define INTR_STATUS_EN_RESP_READY_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_TRANSFER_ABORT_STS_EN_BitAddressOffset 5
+#define INTR_STATUS_EN_TRANSFER_ABORT_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_7_7_BitAddressOffset 7
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_7_7_RegisterSize 1
+
+#define INTR_STATUS_EN_TRANSFER_ERR_STS_EN_BitAddressOffset 9
+#define INTR_STATUS_EN_TRANSFER_ERR_STS_EN_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_14_14_BitAddressOffset 14
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_14_14_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_18_18_BitAddressOffset 18
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_18_18_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_19_19_BitAddressOffset 19
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_19_19_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_20_20_BitAddressOffset 20
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_20_20_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_21_21_BitAddressOffset 21
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_21_21_RegisterSize 1
+
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_31_22_BitAddressOffset 22
+#define INTR_STATUS_EN_RSVD_INTR_STATUS_EN_31_22_RegisterSize 10
+
+#define INTR_SIGNAL_EN (DWC_mipi_i3c_block_BaseAddress + 0x44)
+#define INTR_SIGNAL_EN_RegisterSize 32
+#define INTR_SIGNAL_EN_RegisterResetValue 0x0
+#define INTR_SIGNAL_EN_RegisterResetMask 0xffffffff
+
+#define INTR_SIGNAL_EN_TX_THLD_SIGNAL_EN_BitAddressOffset 0
+#define INTR_SIGNAL_EN_TX_THLD_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RX_THLD_SIGNAL_EN_BitAddressOffset 1
+#define INTR_SIGNAL_EN_RX_THLD_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_IBI_THLD_SIGNAL_EN_BitAddressOffset 2
+#define INTR_SIGNAL_EN_IBI_THLD_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_CMD_QUEUE_READY_SIGNAL_EN_BitAddressOffset 3
+#define INTR_SIGNAL_EN_CMD_QUEUE_READY_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RESP_READY_SIGNAL_EN_BitAddressOffset 4
+#define INTR_SIGNAL_EN_RESP_READY_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_TRANSFER_ABORT_SIGNAL_EN_BitAddressOffset 5
+#define INTR_SIGNAL_EN_TRANSFER_ABORT_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_7_7_BitAddressOffset 7
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_7_7_RegisterSize 1
+
+#define INTR_SIGNAL_EN_TRANSFER_ERR_SIGNAL_EN_BitAddressOffset 9
+#define INTR_SIGNAL_EN_TRANSFER_ERR_SIGNAL_EN_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_14_14_BitAddressOffset 14
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_14_14_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_18_18_BitAddressOffset 18
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_18_18_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_19_19_BitAddressOffset 19
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_19_19_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_20_20_BitAddressOffset 20
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_20_20_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_21_21_BitAddressOffset 21
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_21_21_RegisterSize 1
+
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_31_22_BitAddressOffset 22
+#define INTR_SIGNAL_EN_RSVD_INTR_SIGNAL_EN_31_22_RegisterSize 10
+
+#define INTR_FORCE (DWC_mipi_i3c_block_BaseAddress + 0x48)
+#define INTR_FORCE_RegisterSize 32
+#define INTR_FORCE_RegisterResetValue 0x0
+#define INTR_FORCE_RegisterResetMask 0xffffffff
+
+#define INTR_FORCE_TX_THLD_FORCE_EN_BitAddressOffset 0
+#define INTR_FORCE_TX_THLD_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_RX_THLD_FORCE_EN_BitAddressOffset 1
+#define INTR_FORCE_RX_THLD_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_IBI_THLD_FORCE_EN_BitAddressOffset 2
+#define INTR_FORCE_IBI_THLD_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_CMD_QUEUE_READY_FORCE_EN_BitAddressOffset 3
+#define INTR_FORCE_CMD_QUEUE_READY_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_RESP_READY_FORCE_EN_BitAddressOffset 4
+#define INTR_FORCE_RESP_READY_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_TRANSFER_ABORT_FORCE_EN_BitAddressOffset 5
+#define INTR_FORCE_TRANSFER_ABORT_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_7_7_BitAddressOffset 7
+#define INTR_FORCE_RSVD_INTR_FORCE_7_7_RegisterSize 1
+
+#define INTR_FORCE_TRANSFER_ERR_FORCE_EN_BitAddressOffset 9
+#define INTR_FORCE_TRANSFER_ERR_FORCE_EN_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_14_14_BitAddressOffset 14
+#define INTR_FORCE_RSVD_INTR_FORCE_14_14_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_18_18_BitAddressOffset 18
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_18_18_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_19_19_BitAddressOffset 19
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_19_19_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_20_20_BitAddressOffset 20
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_20_20_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_21_21_BitAddressOffset 21
+#define INTR_FORCE_RSVD_INTR_FORCE_EN_21_21_RegisterSize 1
+
+#define INTR_FORCE_RSVD_INTR_FORCE_31_22_BitAddressOffset 22
+#define INTR_FORCE_RSVD_INTR_FORCE_31_22_RegisterSize 10
+
+#define QUEUE_STATUS_LEVEL (DWC_mipi_i3c_block_BaseAddress + 0x4c)
+#define QUEUE_STATUS_LEVEL_RegisterSize 32
+#define QUEUE_STATUS_LEVEL_RegisterResetValue 0x0
+#define QUEUE_STATUS_LEVEL_RegisterResetMask 0xffffffff
+
+#define QUEUE_STATUS_LEVEL_CMD_QUEUE_EMPTY_LOC_BitAddressOffset 0
+#define QUEUE_STATUS_LEVEL_CMD_QUEUE_EMPTY_LOC_RegisterSize 8
+
+#define QUEUE_STATUS_LEVEL_RESP_BUF_BLR_BitAddressOffset 8
+#define QUEUE_STATUS_LEVEL_RESP_BUF_BLR_RegisterSize 8
+
+#define QUEUE_STATUS_LEVEL_IBI_BUF_BLR_BitAddressOffset 16
+#define QUEUE_STATUS_LEVEL_IBI_BUF_BLR_RegisterSize 8
+
+#define QUEUE_STATUS_LEVEL_IBI_STS_CNT_BitAddressOffset 24
+#define QUEUE_STATUS_LEVEL_IBI_STS_CNT_RegisterSize 5
+
+#define QUEUE_STATUS_LEVEL_RSVD_QUEUE_STATUS_LEVEL_31_29_BitAddressOffset 29
+#define QUEUE_STATUS_LEVEL_RSVD_QUEUE_STATUS_LEVEL_31_29_RegisterSize 3
+
+#define DATA_BUFFER_STATUS_LEVEL (DWC_mipi_i3c_block_BaseAddress + 0x50)
+#define DATA_BUFFER_STATUS_LEVEL_RegisterSize 32
+#define DATA_BUFFER_STATUS_LEVEL_RegisterResetValue 0x40
+#define DATA_BUFFER_STATUS_LEVEL_RegisterResetMask 0xffffffff
+
+#define DATA_BUFFER_STATUS_LEVEL_TX_BUF_EMPTY_LOC_BitAddressOffset 0
+#define DATA_BUFFER_STATUS_LEVEL_TX_BUF_EMPTY_LOC_RegisterSize 8
+
+#define DATA_BUFFER_STATUS_LEVEL_RSVD_DATA_BUFFER_STATUS_LEVEL_15_8_BitAddressOffset 8
+#define DATA_BUFFER_STATUS_LEVEL_RSVD_DATA_BUFFER_STATUS_LEVEL_15_8_RegisterSize 8
+
+#define DATA_BUFFER_STATUS_LEVEL_RX_BUF_BLR_BitAddressOffset 16
+#define DATA_BUFFER_STATUS_LEVEL_RX_BUF_BLR_RegisterSize 8
+
+#define PRESENT_STATE (DWC_mipi_i3c_block_BaseAddress + 0x54)
+#define PRESENT_STATE_RegisterSize 32
+#define PRESENT_STATE_RegisterResetValue 0x10000007
+#define PRESENT_STATE_RegisterResetMask 0xffffffff
+
+#define PRESENT_STATE_SCL_LINE_SIGNAL_LEVEL_BitAddressOffset 0
+#define PRESENT_STATE_SCL_LINE_SIGNAL_LEVEL_RegisterSize 1
+
+#define PRESENT_STATE_SDA_LINE_SIGNAL_LEVEL_BitAddressOffset 1
+#define PRESENT_STATE_SDA_LINE_SIGNAL_LEVEL_RegisterSize 1
+
+#define PRESENT_STATE_CURRENT_MASTER_BitAddressOffset 2
+#define PRESENT_STATE_CURRENT_MASTER_RegisterSize 1
+
+#define PRESENT_STATE_RSVD_PRESENT_STATE_7_3_BitAddressOffset 3
+#define PRESENT_STATE_RSVD_PRESENT_STATE_7_3_RegisterSize 5
+
+#define PRESENT_STATE_CM_TFR_STS_BitAddressOffset 8
+#define PRESENT_STATE_CM_TFR_STS_RegisterSize 6
+
+#define PRESENT_STATE_RSVD_PRESENT_STATE_15_14_BitAddressOffset 14
+#define PRESENT_STATE_RSVD_PRESENT_STATE_15_14_RegisterSize 2
+
+#define PRESENT_STATE_CM_TFR_ST_STS_BitAddressOffset 16
+#define PRESENT_STATE_CM_TFR_ST_STS_RegisterSize 6
+
+#define PRESENT_STATE_RSVD_PRESENT_STATE_23_22_BitAddressOffset 22
+#define PRESENT_STATE_RSVD_PRESENT_STATE_23_22_RegisterSize 2
+
+#define PRESENT_STATE_CMD_TID_BitAddressOffset 24
+#define PRESENT_STATE_CMD_TID_RegisterSize 4
+
+#define PRESENT_STATE_CONTROLLER_IDLE_BitAddressOffset 28
+#define PRESENT_STATE_CONTROLLER_IDLE_RegisterSize 1
+
+#define PRESENT_STATE_RSVD_PRESENT_STATE_31_29_BitAddressOffset 29
+#define PRESENT_STATE_RSVD_PRESENT_STATE_31_29_RegisterSize 3
+
+#define DEVICE_ADDR_TABLE_POINTER (DWC_mipi_i3c_block_BaseAddress + 0x5c)
+#define DEVICE_ADDR_TABLE_POINTER_RegisterSize 32
+#define DEVICE_ADDR_TABLE_POINTER_RegisterResetValue 0x80280
+#define DEVICE_ADDR_TABLE_POINTER_RegisterResetMask 0xffffffff
+
+#define DEVICE_ADDR_TABLE_POINTER_P_DEV_ADDR_TABLE_START_ADDR_BitAddressOffset 0
+#define DEVICE_ADDR_TABLE_POINTER_P_DEV_ADDR_TABLE_START_ADDR_RegisterSize 16
+
+#define DEVICE_ADDR_TABLE_POINTER_DEV_ADDR_TABLE_DEPTH_BitAddressOffset 16
+#define DEVICE_ADDR_TABLE_POINTER_DEV_ADDR_TABLE_DEPTH_RegisterSize 16
+
+#define DEV_CHAR_TABLE_POINTER (DWC_mipi_i3c_block_BaseAddress + 0x60)
+#define DEV_CHAR_TABLE_POINTER_RegisterSize 32
+#define DEV_CHAR_TABLE_POINTER_RegisterResetValue 0x20200
+#define DEV_CHAR_TABLE_POINTER_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE_POINTER_P_DEV_CHAR_TABLE_START_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE_POINTER_P_DEV_CHAR_TABLE_START_ADDR_RegisterSize 12
+
+#define DEV_CHAR_TABLE_POINTER_DEV_CHAR_TABLE_DEPTH_BitAddressOffset 12
+#define DEV_CHAR_TABLE_POINTER_DEV_CHAR_TABLE_DEPTH_RegisterSize 7
+
+#define DEV_CHAR_TABLE_POINTER_PRESENT_DEV_CHAR_TABLE_INDX_BitAddressOffset 19
+#define DEV_CHAR_TABLE_POINTER_PRESENT_DEV_CHAR_TABLE_INDX_RegisterSize 3
+
+#define VENDOR_SPECIFIC_REG_POINTER (DWC_mipi_i3c_block_BaseAddress + 0x6c)
+#define VENDOR_SPECIFIC_REG_POINTER_RegisterSize 32
+#define VENDOR_SPECIFIC_REG_POINTER_RegisterResetValue 0xb0
+#define VENDOR_SPECIFIC_REG_POINTER_RegisterResetMask 0xffffffff
+
+#define VENDOR_SPECIFIC_REG_POINTER_P_VENDOR_REG_START_ADDR_BitAddressOffset 0
+#define VENDOR_SPECIFIC_REG_POINTER_P_VENDOR_REG_START_ADDR_RegisterSize 16
+
+#define VENDOR_SPECIFIC_REG_POINTER_RSVD_VENDOR_SPECIFIC_REG_POINTER_31_16_BitAddressOffset 16
+#define VENDOR_SPECIFIC_REG_POINTER_RSVD_VENDOR_SPECIFIC_REG_POINTER_31_16_RegisterSize 16
+
+#define DEVICE_CTRL_EXTENDED (DWC_mipi_i3c_block_BaseAddress + 0xb0)
+#define DEVICE_CTRL_EXTENDED_RegisterSize 32
+#define DEVICE_CTRL_EXTENDED_RegisterResetValue 0x0
+#define DEVICE_CTRL_EXTENDED_RegisterResetMask 0xffffffff
+
+#define DEVICE_CTRL_EXTENDED_DEV_OPERATION_MODE_BitAddressOffset 0
+#define DEVICE_CTRL_EXTENDED_DEV_OPERATION_MODE_RegisterSize 2
+
+#define DEVICE_CTRL_EXTENDED_RSVD_DEVICE_CTRL_EXTENDED_2_2_BitAddressOffset 2
+#define DEVICE_CTRL_EXTENDED_RSVD_DEVICE_CTRL_EXTENDED_2_2_RegisterSize 1
+
+#define DEVICE_CTRL_EXTENDED_RSVD_DEVICE_CTRL_EXTENDED_4_4_BitAddressOffset 4
+#define DEVICE_CTRL_EXTENDED_RSVD_DEVICE_CTRL_EXTENDED_4_4_RegisterSize 1
+
+#define DEVICE_CTRL_EXTENDED_RSVD_DEVICE_CTRL_EXTENDED_31_5_BitAddressOffset 5
+#define DEVICE_CTRL_EXTENDED_RSVD_DEVICE_CTRL_EXTENDED_31_5_RegisterSize 27
+
+#define SCL_I3C_OD_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xb4)
+#define SCL_I3C_OD_TIMING_RegisterSize 32
+#define SCL_I3C_OD_TIMING_RegisterResetValue 0xa0010
+#define SCL_I3C_OD_TIMING_RegisterResetMask 0xffffffff
+
+#define SCL_I3C_OD_TIMING_I3C_OD_LCNT_BitAddressOffset 0
+#define SCL_I3C_OD_TIMING_I3C_OD_LCNT_RegisterSize 8
+
+#define SCL_I3C_OD_TIMING_RSVD_SCL_I3C_OD_TIMING_15_8_BitAddressOffset 8
+#define SCL_I3C_OD_TIMING_RSVD_SCL_I3C_OD_TIMING_15_8_RegisterSize 8
+
+#define SCL_I3C_OD_TIMING_I3C_OD_HCNT_BitAddressOffset 16
+#define SCL_I3C_OD_TIMING_I3C_OD_HCNT_RegisterSize 8
+
+#define SCL_I3C_OD_TIMING_RSVD_SCL_I3C_OD_TIMING_31_24_BitAddressOffset 24
+#define SCL_I3C_OD_TIMING_RSVD_SCL_I3C_OD_TIMING_31_24_RegisterSize 8
+
+#define SCL_I3C_PP_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xb8)
+#define SCL_I3C_PP_TIMING_RegisterSize 32
+#define SCL_I3C_PP_TIMING_RegisterResetValue 0xa000a
+#define SCL_I3C_PP_TIMING_RegisterResetMask 0xffffffff
+
+#define SCL_I3C_PP_TIMING_I3C_PP_LCNT_BitAddressOffset 0
+#define SCL_I3C_PP_TIMING_I3C_PP_LCNT_RegisterSize 8
+
+#define SCL_I3C_PP_TIMING_RSVD_SCL_I3C_PP_TIMING_15_8_BitAddressOffset 8
+#define SCL_I3C_PP_TIMING_RSVD_SCL_I3C_PP_TIMING_15_8_RegisterSize 8
+
+#define SCL_I3C_PP_TIMING_I3C_PP_HCNT_BitAddressOffset 16
+#define SCL_I3C_PP_TIMING_I3C_PP_HCNT_RegisterSize 8
+
+#define SCL_I3C_PP_TIMING_RSVD_SCL_I3C_PP_TIMING_31_24_BitAddressOffset 24
+#define SCL_I3C_PP_TIMING_RSVD_SCL_I3C_PP_TIMING_31_24_RegisterSize 8
+
+#define SCL_I2C_FM_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xbc)
+#define SCL_I2C_FM_TIMING_RegisterSize 32
+#define SCL_I2C_FM_TIMING_RegisterResetValue 0x100010
+#define SCL_I2C_FM_TIMING_RegisterResetMask 0xffffffff
+
+#define SCL_I2C_FM_TIMING_I2C_FM_LCNT_BitAddressOffset 0
+#define SCL_I2C_FM_TIMING_I2C_FM_LCNT_RegisterSize 16
+
+#define SCL_I2C_FM_TIMING_I2C_FM_HCNT_BitAddressOffset 16
+#define SCL_I2C_FM_TIMING_I2C_FM_HCNT_RegisterSize 16
+
+#define SCL_I2C_FMP_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xc0)
+#define SCL_I2C_FMP_TIMING_RegisterSize 32
+#define SCL_I2C_FMP_TIMING_RegisterResetValue 0x100010
+#define SCL_I2C_FMP_TIMING_RegisterResetMask 0xffffffff
+
+#define SCL_I2C_FMP_TIMING_I2C_FMP_LCNT_BitAddressOffset 0
+#define SCL_I2C_FMP_TIMING_I2C_FMP_LCNT_RegisterSize 16
+
+#define SCL_I2C_FMP_TIMING_I2C_FMP_HCNT_BitAddressOffset 16
+#define SCL_I2C_FMP_TIMING_I2C_FMP_HCNT_RegisterSize 8
+
+#define SCL_I2C_FMP_TIMING_RSVD_SCL_I2C_FMP_TIMING_31_24_BitAddressOffset 24
+#define SCL_I2C_FMP_TIMING_RSVD_SCL_I2C_FMP_TIMING_31_24_RegisterSize 8
+
+#define SCL_EXT_LCNT_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xc8)
+#define SCL_EXT_LCNT_TIMING_RegisterSize 32
+#define SCL_EXT_LCNT_TIMING_RegisterResetValue 0x20202020
+#define SCL_EXT_LCNT_TIMING_RegisterResetMask 0xffffffff
+
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_1_BitAddressOffset 0
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_1_RegisterSize 8
+
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_2_BitAddressOffset 8
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_2_RegisterSize 8
+
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_3_BitAddressOffset 16
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_3_RegisterSize 8
+
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_4_BitAddressOffset 24
+#define SCL_EXT_LCNT_TIMING_I3C_EXT_LCNT_4_RegisterSize 8
+
+#define SCL_EXT_TERMN_LCNT_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xcc)
+#define SCL_EXT_TERMN_LCNT_TIMING_RegisterSize 32
+#define SCL_EXT_TERMN_LCNT_TIMING_RegisterResetValue 0x10000000
+#define SCL_EXT_TERMN_LCNT_TIMING_RegisterResetMask 0xffffffff
+
+#define SCL_EXT_TERMN_LCNT_TIMING_I3C_EXT_TERMN_LCNT_BitAddressOffset 0
+#define SCL_EXT_TERMN_LCNT_TIMING_I3C_EXT_TERMN_LCNT_RegisterSize 4
+
+#define SCL_EXT_TERMN_LCNT_TIMING_RSVD_SCL_EXT_TERMN_LCNT_TIMING_15_4_BitAddressOffset 4
+#define SCL_EXT_TERMN_LCNT_TIMING_RSVD_SCL_EXT_TERMN_LCNT_TIMING_15_4_RegisterSize 12
+
+#define SCL_EXT_TERMN_LCNT_TIMING_RSVD_SCL_EXT_TERMN_LCNT_TIMING_27_20_BitAddressOffset 20
+#define SCL_EXT_TERMN_LCNT_TIMING_RSVD_SCL_EXT_TERMN_LCNT_TIMING_27_20_RegisterSize 8
+
+#define SCL_EXT_TERMN_LCNT_TIMING_STOP_HLD_CNT_BitAddressOffset 28
+#define SCL_EXT_TERMN_LCNT_TIMING_STOP_HLD_CNT_RegisterSize 4
+
+#define SDA_HOLD_SWITCH_DLY_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xd0)
+#define SDA_HOLD_SWITCH_DLY_TIMING_RegisterSize 32
+#define SDA_HOLD_SWITCH_DLY_TIMING_RegisterResetValue 0x10000
+#define SDA_HOLD_SWITCH_DLY_TIMING_RegisterResetMask 0xffffffff
+
+#define SDA_HOLD_SWITCH_DLY_TIMING_SDA_OD_PP_SWITCH_DLY_BitAddressOffset 0
+#define SDA_HOLD_SWITCH_DLY_TIMING_SDA_OD_PP_SWITCH_DLY_RegisterSize 3
+
+#define SDA_HOLD_SWITCH_DLY_TIMING_RSVD_SDA_HOLD_SWITCH_DLY_TIMING_7_3_BitAddressOffset 3
+#define SDA_HOLD_SWITCH_DLY_TIMING_RSVD_SDA_HOLD_SWITCH_DLY_TIMING_7_3_RegisterSize 5
+
+#define SDA_HOLD_SWITCH_DLY_TIMING_SDA_PP_OD_SWITCH_DLY_BitAddressOffset 8
+#define SDA_HOLD_SWITCH_DLY_TIMING_SDA_PP_OD_SWITCH_DLY_RegisterSize 3
+
+#define SDA_HOLD_SWITCH_DLY_TIMING_RSVD_SDA_HOLD_SWITCH_DLY_TIMING_15_11_BitAddressOffset 11
+#define SDA_HOLD_SWITCH_DLY_TIMING_RSVD_SDA_HOLD_SWITCH_DLY_TIMING_15_11_RegisterSize 5
+
+#define SDA_HOLD_SWITCH_DLY_TIMING_SDA_TX_HOLD_BitAddressOffset 16
+#define SDA_HOLD_SWITCH_DLY_TIMING_SDA_TX_HOLD_RegisterSize 3
+
+#define SDA_HOLD_SWITCH_DLY_TIMING_RSVD_SDA_HOLD_SWITCH_DLY_TIMING_31_19_BitAddressOffset 19
+#define SDA_HOLD_SWITCH_DLY_TIMING_RSVD_SDA_HOLD_SWITCH_DLY_TIMING_31_19_RegisterSize 13
+
+#define BUS_FREE_AVAIL_TIMING (DWC_mipi_i3c_block_BaseAddress + 0xd4)
+#define BUS_FREE_AVAIL_TIMING_RegisterSize 32
+#define BUS_FREE_AVAIL_TIMING_RegisterResetValue 0x20
+#define BUS_FREE_AVAIL_TIMING_RegisterResetMask 0xffffffff
+
+#define BUS_FREE_AVAIL_TIMING_BUS_FREE_TIME_BitAddressOffset 0
+#define BUS_FREE_AVAIL_TIMING_BUS_FREE_TIME_RegisterSize 16
+
+#define I3C_VER_ID (DWC_mipi_i3c_block_BaseAddress + 0xe0)
+#define I3C_VER_ID_RegisterSize 32
+#define I3C_VER_ID_RegisterResetValue 0x3130332a
+#define I3C_VER_ID_RegisterResetMask 0xffffffff
+
+#define I3C_VER_ID_I3C_VER_ID_BitAddressOffset 0
+#define I3C_VER_ID_I3C_VER_ID_RegisterSize 32
+
+#define I3C_VER_TYPE (DWC_mipi_i3c_block_BaseAddress + 0xe4)
+#define I3C_VER_TYPE_RegisterSize 32
+#define I3C_VER_TYPE_RegisterResetValue 0x65613031
+#define I3C_VER_TYPE_RegisterResetMask 0xffffffff
+
+#define I3C_VER_TYPE_I3C_VER_TYPE_BitAddressOffset 0
+#define I3C_VER_TYPE_I3C_VER_TYPE_RegisterSize 32
+
+#define QUEUE_SIZE_CAPABILITY (DWC_mipi_i3c_block_BaseAddress + 0xe8)
+#define QUEUE_SIZE_CAPABILITY_RegisterSize 32
+#define QUEUE_SIZE_CAPABILITY_RegisterResetValue 0x12355
+#define QUEUE_SIZE_CAPABILITY_RegisterResetMask 0xffffffff
+
+#define QUEUE_SIZE_CAPABILITY_TX_BUF_SIZE_BitAddressOffset 0
+#define QUEUE_SIZE_CAPABILITY_TX_BUF_SIZE_RegisterSize 4
+
+#define QUEUE_SIZE_CAPABILITY_RX_BUF_SIZE_BitAddressOffset 4
+#define QUEUE_SIZE_CAPABILITY_RX_BUF_SIZE_RegisterSize 4
+
+#define QUEUE_SIZE_CAPABILITY_CMD_BUF_SIZE_BitAddressOffset 8
+#define QUEUE_SIZE_CAPABILITY_CMD_BUF_SIZE_RegisterSize 4
+
+#define QUEUE_SIZE_CAPABILITY_RESP_BUF_SIZE_BitAddressOffset 12
+#define QUEUE_SIZE_CAPABILITY_RESP_BUF_SIZE_RegisterSize 4
+
+#define QUEUE_SIZE_CAPABILITY_IBI_BUF_SIZE_BitAddressOffset 16
+#define QUEUE_SIZE_CAPABILITY_IBI_BUF_SIZE_RegisterSize 4
+
+#define QUEUE_SIZE_CAPABILITY_RSVD_QUEUE_SIZE_CAPABILITY_20_24_BitAddressOffset 20
+#define QUEUE_SIZE_CAPABILITY_RSVD_QUEUE_SIZE_CAPABILITY_20_24_RegisterSize 4
+
+#define QUEUE_SIZE_CAPABILITY_RSVD_QUEUE_SIZE_CAPABILITY_31_24_BitAddressOffset 24
+#define QUEUE_SIZE_CAPABILITY_RSVD_QUEUE_SIZE_CAPABILITY_31_24_RegisterSize 8
+
+#define DEV_CHAR_TABLE1_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x200)
+#define DEV_CHAR_TABLE1_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE1_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE1_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE1_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE1_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE1_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x204)
+#define DEV_CHAR_TABLE1_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE1_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE1_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE1_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE1_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE1_LOC2_RSVD_DEV_CHAR_TABLE1_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE1_LOC2_RSVD_DEV_CHAR_TABLE1_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE1_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x208)
+#define DEV_CHAR_TABLE1_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE1_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE1_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE1_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE1_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE1_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE1_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE1_LOC3_RSVD_DEV_CHAR_TABLE1_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE1_LOC3_RSVD_DEV_CHAR_TABLE1_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE1_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x20c)
+#define DEV_CHAR_TABLE1_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE1_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE1_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE1_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE1_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE1_LOC4_RSVD_DEV_CHAR_TABLE1_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE1_LOC4_RSVD_DEV_CHAR_TABLE1_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE2_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x210)
+#define DEV_CHAR_TABLE2_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE2_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE2_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE2_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE2_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE2_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x214)
+#define DEV_CHAR_TABLE2_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE2_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE2_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE2_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE2_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE2_LOC2_RSVD_DEV_CHAR_TABLE2_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE2_LOC2_RSVD_DEV_CHAR_TABLE2_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE2_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x218)
+#define DEV_CHAR_TABLE2_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE2_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE2_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE2_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE2_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE2_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE2_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE2_LOC3_RSVD_DEV_CHAR_TABLE2_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE2_LOC3_RSVD_DEV_CHAR_TABLE2_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE2_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x21c)
+#define DEV_CHAR_TABLE2_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE2_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE2_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE2_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE2_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE2_LOC4_RSVD_DEV_CHAR_TABLE2_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE2_LOC4_RSVD_DEV_CHAR_TABLE2_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE3_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x220)
+#define DEV_CHAR_TABLE3_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE3_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE3_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE3_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE3_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE3_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x224)
+#define DEV_CHAR_TABLE3_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE3_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE3_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE3_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE3_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE3_LOC2_RSVD_DEV_CHAR_TABLE3_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE3_LOC2_RSVD_DEV_CHAR_TABLE3_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE3_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x228)
+#define DEV_CHAR_TABLE3_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE3_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE3_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE3_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE3_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE3_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE3_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE3_LOC3_RSVD_DEV_CHAR_TABLE3_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE3_LOC3_RSVD_DEV_CHAR_TABLE3_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE3_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x22c)
+#define DEV_CHAR_TABLE3_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE3_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE3_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE3_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE3_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE3_LOC4_RSVD_DEV_CHAR_TABLE3_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE3_LOC4_RSVD_DEV_CHAR_TABLE3_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE4_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x230)
+#define DEV_CHAR_TABLE4_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE4_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE4_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE4_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE4_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE4_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x234)
+#define DEV_CHAR_TABLE4_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE4_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE4_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE4_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE4_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE4_LOC2_RSVD_DEV_CHAR_TABLE4_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE4_LOC2_RSVD_DEV_CHAR_TABLE4_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE4_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x238)
+#define DEV_CHAR_TABLE4_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE4_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE4_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE4_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE4_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE4_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE4_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE4_LOC3_RSVD_DEV_CHAR_TABLE4_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE4_LOC3_RSVD_DEV_CHAR_TABLE4_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE4_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x23c)
+#define DEV_CHAR_TABLE4_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE4_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE4_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE4_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE4_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE4_LOC4_RSVD_DEV_CHAR_TABLE4_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE4_LOC4_RSVD_DEV_CHAR_TABLE4_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE5_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x240)
+#define DEV_CHAR_TABLE5_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE5_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE5_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE5_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE5_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE5_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x244)
+#define DEV_CHAR_TABLE5_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE5_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE5_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE5_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE5_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE5_LOC2_RSVD_DEV_CHAR_TABLE5_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE5_LOC2_RSVD_DEV_CHAR_TABLE5_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE5_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x248)
+#define DEV_CHAR_TABLE5_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE5_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE5_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE5_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE5_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE5_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE5_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE5_LOC3_RSVD_DEV_CHAR_TABLE5_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE5_LOC3_RSVD_DEV_CHAR_TABLE5_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE5_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x24c)
+#define DEV_CHAR_TABLE5_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE5_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE5_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE5_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE5_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE5_LOC4_RSVD_DEV_CHAR_TABLE5_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE5_LOC4_RSVD_DEV_CHAR_TABLE5_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE6_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x250)
+#define DEV_CHAR_TABLE6_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE6_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE6_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE6_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE6_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE6_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x254)
+#define DEV_CHAR_TABLE6_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE6_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE6_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE6_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE6_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE6_LOC2_RSVD_DEV_CHAR_TABLE6_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE6_LOC2_RSVD_DEV_CHAR_TABLE6_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE6_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x258)
+#define DEV_CHAR_TABLE6_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE6_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE6_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE6_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE6_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE6_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE6_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE6_LOC3_RSVD_DEV_CHAR_TABLE6_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE6_LOC3_RSVD_DEV_CHAR_TABLE6_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE6_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x25c)
+#define DEV_CHAR_TABLE6_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE6_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE6_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE6_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE6_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE6_LOC4_RSVD_DEV_CHAR_TABLE6_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE6_LOC4_RSVD_DEV_CHAR_TABLE6_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE7_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x260)
+#define DEV_CHAR_TABLE7_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE7_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE7_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE7_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE7_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE7_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x264)
+#define DEV_CHAR_TABLE7_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE7_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE7_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE7_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE7_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE7_LOC2_RSVD_DEV_CHAR_TABLE7_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE7_LOC2_RSVD_DEV_CHAR_TABLE7_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE7_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x268)
+#define DEV_CHAR_TABLE7_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE7_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE7_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE7_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE7_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE7_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE7_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE7_LOC3_RSVD_DEV_CHAR_TABLE7_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE7_LOC3_RSVD_DEV_CHAR_TABLE7_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE7_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x26c)
+#define DEV_CHAR_TABLE7_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE7_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE7_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE7_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE7_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE7_LOC4_RSVD_DEV_CHAR_TABLE7_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE7_LOC4_RSVD_DEV_CHAR_TABLE7_LOC4_31_8_RegisterSize 24
+
+#define DEV_CHAR_TABLE8_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x270)
+#define DEV_CHAR_TABLE8_LOC1_RegisterSize 32
+#define DEV_CHAR_TABLE8_LOC1_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE8_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE8_LOC1_MSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE8_LOC1_MSB_PROVISIONAL_ID_RegisterSize 32
+
+#define DEV_CHAR_TABLE8_LOC2 (DWC_mipi_i3c_block_BaseAddress + 0x274)
+#define DEV_CHAR_TABLE8_LOC2_RegisterSize 32
+#define DEV_CHAR_TABLE8_LOC2_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE8_LOC2_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE8_LOC2_LSB_PROVISIONAL_ID_BitAddressOffset 0
+#define DEV_CHAR_TABLE8_LOC2_LSB_PROVISIONAL_ID_RegisterSize 16
+
+#define DEV_CHAR_TABLE8_LOC2_RSVD_DEV_CHAR_TABLE8_LOC2_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE8_LOC2_RSVD_DEV_CHAR_TABLE8_LOC2_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE8_LOC3 (DWC_mipi_i3c_block_BaseAddress + 0x278)
+#define DEV_CHAR_TABLE8_LOC3_RegisterSize 32
+#define DEV_CHAR_TABLE8_LOC3_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE8_LOC3_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE8_LOC3_DCR_BitAddressOffset 0
+#define DEV_CHAR_TABLE8_LOC3_DCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE8_LOC3_BCR_BitAddressOffset 8
+#define DEV_CHAR_TABLE8_LOC3_BCR_RegisterSize 8
+
+#define DEV_CHAR_TABLE8_LOC3_RSVD_DEV_CHAR_TABLE8_LOC3_31_16_BitAddressOffset 16
+#define DEV_CHAR_TABLE8_LOC3_RSVD_DEV_CHAR_TABLE8_LOC3_31_16_RegisterSize 16
+
+#define DEV_CHAR_TABLE8_LOC4 (DWC_mipi_i3c_block_BaseAddress + 0x27c)
+#define DEV_CHAR_TABLE8_LOC4_RegisterSize 32
+#define DEV_CHAR_TABLE8_LOC4_RegisterResetValue 0x0
+#define DEV_CHAR_TABLE8_LOC4_RegisterResetMask 0xffffffff
+
+#define DEV_CHAR_TABLE8_LOC4_DEV_DYNAMIC_ADDR_BitAddressOffset 0
+#define DEV_CHAR_TABLE8_LOC4_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_CHAR_TABLE8_LOC4_RSVD_DEV_CHAR_TABLE8_LOC4_31_8_BitAddressOffset 8
+#define DEV_CHAR_TABLE8_LOC4_RSVD_DEV_CHAR_TABLE8_LOC4_31_8_RegisterSize 24
+
+#define DEV_ADDR_TABLE1_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x280)
+#define DEV_ADDR_TABLE1_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE1_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE1_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE1_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE1_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE_LOC1_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE_LOC1_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE_LOC1_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE_LOC1_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE_LOC1_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE_LOC1_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE1_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE1_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE1_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE1_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE1_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE1_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE1_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE1_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE1_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE1_LOC1_RSVD_DEV_ADDR_TABLE1_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE1_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE1_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE1_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE1_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x284)
+#define DEV_ADDR_TABLE2_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE2_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE2_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE2_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE2_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE_LOC2_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE_LOC2_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE_LOC2_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE_LOC2_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE_LOC2_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE_LOC2_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE2_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE2_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE2_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE2_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE2_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE2_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE2_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE2_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE2_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE2_LOC1_RSVD_DEV_ADDR_TABLE2_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE2_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE2_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE2_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE2_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x288)
+#define DEV_ADDR_TABLE3_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE3_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE3_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE3_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE3_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE_LOC3_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE_LOC3_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE_LOC3_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE_LOC3_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE_LOC3_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE_LOC3_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE3_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE3_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE3_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE3_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE3_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE3_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE3_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE3_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE3_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE3_LOC1_RSVD_DEV_ADDR_TABLE3_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE3_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE3_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE3_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE3_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x28c)
+#define DEV_ADDR_TABLE4_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE4_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE4_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE4_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE4_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE_LOC4_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE_LOC4_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE_LOC4_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE_LOC4_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE_LOC4_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE_LOC4_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE4_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE4_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE4_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE4_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE4_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE4_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE4_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE4_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE4_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE4_LOC1_RSVD_DEV_ADDR_TABLE4_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE4_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE4_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE4_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE4_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x290)
+#define DEV_ADDR_TABLE5_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE5_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE5_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE5_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE5_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE_LOC5_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE_LOC5_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE_LOC5_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE_LOC5_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE_LOC5_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE_LOC5_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE5_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE5_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE5_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE5_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE5_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE5_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE5_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE5_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE5_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE5_LOC1_RSVD_DEV_ADDR_TABLE5_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE5_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE5_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE5_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE5_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x294)
+#define DEV_ADDR_TABLE6_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE6_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE6_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE6_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE6_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE_LOC6_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE_LOC6_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE_LOC6_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE_LOC6_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE_LOC6_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE_LOC6_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE6_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE6_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE6_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE6_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE6_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE6_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE6_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE6_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE6_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE6_LOC1_RSVD_DEV_ADDR_TABLE6_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE6_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE6_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE6_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE6_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x298)
+#define DEV_ADDR_TABLE7_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE7_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE7_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE7_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE7_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE_LOC7_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE_LOC7_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE_LOC7_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE_LOC7_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE_LOC7_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE_LOC7_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE7_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE7_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE7_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE7_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE7_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE7_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE7_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE7_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE7_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE7_LOC1_RSVD_DEV_ADDR_TABLE7_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE7_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE7_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE7_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE7_LOC1_DEVICE_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1 (DWC_mipi_i3c_block_BaseAddress + 0x29c)
+#define DEV_ADDR_TABLE8_LOC1_RegisterSize 32
+#define DEV_ADDR_TABLE8_LOC1_RegisterResetValue 0x0
+#define DEV_ADDR_TABLE8_LOC1_RegisterResetMask 0xffffffff
+
+#define DEV_ADDR_TABLE8_LOC1_STATIC_ADDRESS_BitAddressOffset 0
+#define DEV_ADDR_TABLE8_LOC1_STATIC_ADDRESS_RegisterSize 7
+
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE_LOC8_7_BitAddressOffset 7
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE_LOC8_7_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE_LOC8_8_BitAddressOffset 8
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE_LOC8_8_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE_LOC8_9_BitAddressOffset 9
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE_LOC8_9_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE8_LOC1_10_BitAddressOffset 10
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE8_LOC1_10_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_IBI_PEC_EN_BitAddressOffset 11
+#define DEV_ADDR_TABLE8_LOC1_IBI_PEC_EN_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_IBI_WITH_DATA_BitAddressOffset 12
+#define DEV_ADDR_TABLE8_LOC1_IBI_WITH_DATA_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_SIR_REJECT_BitAddressOffset 13
+#define DEV_ADDR_TABLE8_LOC1_SIR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_MR_REJECT_BitAddressOffset 14
+#define DEV_ADDR_TABLE8_LOC1_MR_REJECT_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEVICE_ADDR_15_15_BitAddressOffset 15
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEVICE_ADDR_15_15_RegisterSize 1
+
+#define DEV_ADDR_TABLE8_LOC1_DEV_DYNAMIC_ADDR_BitAddressOffset 16
+#define DEV_ADDR_TABLE8_LOC1_DEV_DYNAMIC_ADDR_RegisterSize 8
+
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE8_LOC1_28_24_BitAddressOffset 24
+#define DEV_ADDR_TABLE8_LOC1_RSVD_DEV_ADDR_TABLE8_LOC1_28_24_RegisterSize 5
+
+#define DEV_ADDR_TABLE8_LOC1_DEV_NACK_RETRY_CNT_BitAddressOffset 29
+#define DEV_ADDR_TABLE8_LOC1_DEV_NACK_RETRY_CNT_RegisterSize 2
+
+#define DEV_ADDR_TABLE8_LOC1_DEVICE_BitAddressOffset 31
+#define DEV_ADDR_TABLE8_LOC1_DEVICE_RegisterSize 1

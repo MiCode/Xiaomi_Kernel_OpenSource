@@ -1,0 +1,110 @@
+def merge_arrays(kolist1, kolist2):
+    result = list(kolist1)
+    for item in kolist2:
+        if item not in result:
+            result.append(item)
+    return result
+
+dijun_module_list = [
+    "consumerir/ir_spi.ko",
+    "touch_driver/o2s/xiaomi_touch_dijun.ko",
+    "touch_driver/o2s/synaptics_tcm2.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "wifi_gpio/xiaomi_wifi_gpio.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    "mi_net/slm/sla.ko",
+    "mi_net/minet/minet.ko",
+    "mi_net/miscore/miscore.ko",
+    "mi_net/miicmpfilter/miicmpfilter.ko",
+    "mi_net/ftun/ftun.ko",
+    "mi_dynamic_readahead/dynamic_readahead.ko",
+    "vendor_stability/xring/mtd/mtdoops.ko",
+    "vendor_stability/xring/boottime/boottime.ko",
+    "mi_power/mi_power.ko",
+    "mi_power/xm_power.ko",
+]
+
+dijun_eng_module_list = [
+
+]
+
+jinghu_module_list = [
+    "consumerir/ir_spi.ko",
+    "touch_driver/o80/xiaomi_touch_jinghu.ko",
+    "touch_driver/o80/goodix_core.ko",
+    "wifi_gpio/xiaomi_wifi_gpio.ko",
+    "keyboard_driver/jinghu/xiaomi_keyboard_driver.ko",
+    "keyboard_driver/jinghu/nanosic_driver.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    "mi_net/slm/sla.ko",
+    "mi_net/minet/minet.ko",
+    "mi_net/miicmpfilter/miicmpfilter.ko",
+    "mi_net/ftun/ftun.ko",
+    "mi_dynamic_readahead/dynamic_readahead.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "vendor_stability/xring/mtd/mtdoops.ko",
+    "mi_hall/hall_key.ko",
+    "vendor_stability/xring/boottime/boottime.ko",
+    "mi_power/mi_power.ko",
+    "vendor_stability/xring/io_monitor/io_monitor.ko",
+]
+
+jinghu_eng_module_list = [
+
+]
+
+violin_module_list = [
+    "mi_net/slm/sla.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    "wifi_gpio/xiaomi_wifi_gpio.ko",
+    "mi_net/ftun/ftun.ko",
+    "mi_net/minet/minet.ko",
+    "mi_net/miicmpfilter/miicmpfilter.ko",
+    "mi_dynamic_readahead/dynamic_readahead.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "consumerir/ir_spi.ko",
+    "touch_driver/o81a/xiaomi_touch_violin.ko",
+    "touch_driver/o81a/nt36532_tc_touch.ko",
+    "keyboard_driver/violin/nanosic_driver.ko",
+    "keyboard_driver/violin/xiaomi_keyboard_driver.ko",
+    "mi_hall/hall_key.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "mi_power/mi_power.ko",
+    "mi_power/xm_power.ko",
+    "vendor_stability/xring/boottime/boottime.ko",
+    "vendor_stability/xring/mtd/mtdoops.ko",
+    "vendor_stability/xring/io_monitor/io_monitor.ko",
+]
+
+violin_eng_module_list = [
+
+]
+
+F1_XIAOMI_MODULE_DICT = {
+    "xring":{
+        "module_outs": dijun_module_list,
+        "module_outs_eng": dijun_eng_module_list,
+    },
+    "dijun":{
+        "module_outs": dijun_module_list,
+        "module_outs_eng": dijun_eng_module_list,
+    },
+    "jinghu":{
+        "module_outs": jinghu_module_list,
+        "module_outs_eng": jinghu_eng_module_list,
+    },
+    "violin":{
+        "module_outs": violin_module_list,
+        "module_outs_eng": violin_eng_module_list,
+    },
+}
+
+F3_XIAOMI_MODULE_DICT = {
+    "xring":{
+        "module_outs": [],
+        "module_outs_eng": [],
+    },
+
+}

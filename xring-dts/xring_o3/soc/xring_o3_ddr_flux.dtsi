@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * DDR FLUX specification for X-Ring Xring_o3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ */
+
+/ {
+	ddr_flux {
+		compatible = "xring,ddr_flux";
+		ddr_flux_rd_reg = <0xE20610D8 0xE20610D4>;
+		ddr_flux_wr_reg = <0xE20610E0 0xE20610DC>;
+		ddr_cnt_to_bytes = <32>;
+		status = "okay";
+	};
+};

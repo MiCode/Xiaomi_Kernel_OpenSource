@@ -1,0 +1,442 @@
+
+&soc_bus {
+	uha_xring: uha@df400000 {
+		compatible = "xring,uha-xring";
+
+		reg = <0x0 0xdf400000 0x0 0x18000>,  /* ub_uha0 */
+			  <0x0 0xdf480000 0x0 0x18000>,  /* ub_uha1 */
+			  <0x0 0xdf500000 0x0 0x18000>,  /* ub_uha2 */
+			  <0x0 0xdf580000 0x0 0x18000>,  /* ub_uha3 */
+			  <0x0 0xdf600000 0x0 0x18000>,  /* ub_uha4 */
+
+			  <0x0 0xdf418000 0x0 0x4000>,   /* ub_usa0 */
+			  <0x0 0xdf498000 0x0 0x4000>,   /* ub_usa1 */
+			  <0x0 0xdf518000 0x0 0x4000>,   /* ub_usa2 */
+			  <0x0 0xdf598000 0x0 0x4000>,   /* ub_usa3 */
+			  <0x0 0xdf618000 0x0 0x4000>,   /* ub_usa4 */
+
+			  <0x0 0xDF428000 0x0 0x2000>,  /* cpu-m0 */
+			  <0x0 0xDF4a8000 0x0 0x2000>,  /* cpu-m1 */
+			  <0x0 0xDF528000 0x0 0x2000>,  /* cpu-m2 */
+			  <0x0 0xDF5a8000 0x0 0x2000>,  /* cpu-m3 */
+			  <0x0 0xDFD7C000 0x0 0x2000>,  /* gpu2sys3-m-wrap */
+			  <0x0 0xDFD78000 0x0 0x2000>,  /* gpu2sys2-m-wrap */
+			  <0x0 0xDFD74000 0x0 0x2000>,  /* gpu2sys1-m-wrap */
+			  <0x0 0xDFD70000 0x0 0x2000>,  /* gpu2sys0-m-wrap */
+			  <0x0 0xDFD5C000 0x0 0x2000>,  /* npu3-mr-wrap */
+			  <0x0 0xDFD58000 0x0 0x2000>,  /* npu2-mr-wrap */
+			  <0x0 0xDFD54000 0x0 0x2000>,  /* npu1-mr-wrap */
+			  <0x0 0xDFD50000 0x0 0x2000>,  /* npu0-mr-wrap */
+			  <0x0 0xDFD8C000 0x0 0x2000>,  /* m1cub-syscub1-m-wrap */
+			  <0x0 0xDFD88000 0x0 0x2000>,  /* m1cub-syscub0-m-wrap */
+			  <0x0 0xDFD94000 0x0 0x2000>,  /* m2nub-syscub1-wrap */
+			  <0x0 0xDFD90000 0x0 0x2000>,  /* m2nub-syscub0-wrap */
+			  <0x0 0xDFD9C000 0x0 0x2000>;  /* sys-m-wrap */
+
+		interrupts = <GIC_SPI 500 IRQ_TYPE_LEVEL_HIGH>, /* func: 500 */
+					<GIC_SPI 501 IRQ_TYPE_LEVEL_HIGH>; /* err: 501 */
+
+		interrupt-names = "uha-func-irq", "uha-err-irq";
+
+		acpu_lpis_actrl = <0xCF200000 0x2000>;
+
+		addr_hash = <0x1>;
+
+		vwdb = <0x1>;
+		vwdb_th_sel = <0x0>;    /* drity cacheline cnt */
+		vwdb_partid_bitmap = <0xffffff>;
+		lp5_vwdb_th_levels = <0 2000 2100 8191 8192 16384 16385 24576>;
+		lp6_vwdb_th_levels = <0 10000 10100 34936 35000 35001 35064 35080>;
+
+		policy_en = <0x1>;
+		nr_policy = <0x7>;
+
+		nr_partid = <0x18>;		/* 24 */
+
+		platform = <0x0>;       /* asic */
+
+		partid@0 {
+			id = <0x0>;
+			status = "okay";
+			quota_high = <0x4>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@1 {
+			id = <0x1>;
+			status = "disabled";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@2 {
+			id = <0x2>;
+			status = "disabled";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@3 { /* PARTID_NPU_AINR_XNGC */
+			id = <0x3>;
+			status = "okay";
+			quota_high = <0xA00>;           /* 2560 kb, 2.5M */
+			quota_low = <0xA00>;            /* 2560 kb, 2.5M */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x1>;
+			replace_policy = <0x3>;
+			read_mode = <0x3>;  /* 3: read Invalid */
+			write_mode = <0x1>; /* 1: write alloc */
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@4 {
+			id = <0x4>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x2>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@5 {
+			id = <0x5>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x4000>;           /* 16384 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x1>;
+			replace_policy = <0x2>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@6 {
+			id = <0x6>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x4000>;           /* 16384 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x1>;
+			prio = <0x1>;
+			replace_policy = <0x2>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@7 {
+			id = <0x7>;
+			status = "disabled";
+			quota_high = <0x800>;           /* 2048 kb */
+			quota_low = <0x0>;              /*    0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@8 {
+			id = <0x8>;
+			status = "disabled";
+			quota_high = <0x800>;           /* 2048 kb */
+			quota_low = <0x0>;              /*    0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@9 {
+			id = <0x9>;
+			status = "okay";
+			quota_high = <0x800>;           /* 2048 kb */
+			quota_low = <0x800>;            /* 2048 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x0>;
+			same_pri_sticky = <0x1>;
+			prio = <0x1>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@10 {
+			id = <0xa>;
+			status = "okay";
+			quota_high = <0x1d00>;          /* 7424 kb */
+			quota_low = <0x1d00>;           /* 7424 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x0>;
+			same_pri_sticky = <0x1>;
+			prio = <0x1>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@11 {
+			id = <0xb>;
+			status = "okay";
+			quota_high = <0x800>;           /* 2048kb */
+			quota_low = <0x800>;            /* 2048kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@12 {
+			id = <0xc>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@13 {
+			id = <0xd>;
+			status = "disabled";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@14 {
+			id = <0xe>;
+			status = "disabled";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@15 {
+			id = <0xf>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x0>;              /*     0 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@16 {
+			id = <0x10>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@17 {
+			id = <0x11>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@18 {
+			id = <0x12>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@19 {
+			id = <0x13>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@20 {
+			id = <0x14>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@21 {
+			id = <0x15>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@22 {
+			id = <0x16>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+
+		partid@23 {
+			id = <0x17>;
+			status = "okay";
+			quota_high = <0x4000>;          /* 16384 kb */
+			quota_low = <0x500>;            /*  1280 kb */
+			lookup_way_bitmap = <0xffff>;   /* all */
+			alloc_way_bitmap = <0xffff>;    /* all */
+			same_partid_replace = <0x1>;
+			same_pri_sticky = <0x0>;
+			prio = <0x0>;
+			replace_policy = <0x3>;
+			read_mode = <0x1>;
+			write_mode = <0x1>;
+			alloc_policy_sel = <0x0>;
+		};
+	};
+};

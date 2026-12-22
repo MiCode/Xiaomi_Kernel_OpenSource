@@ -1,0 +1,269 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * GPU devfreq specification for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+/ {
+	gpufreq_top: gpufreq_top {
+		compatible = "xring,gpufreq";
+		operating-points-v2 = <&top_opp_table>;
+		gpufreq-id = <0>;
+		vote-mngs = <&m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH6>;
+		vote-mng-names = "gpufreq_vote";
+		vote-mng-ch = <0>;
+		status = "okay";
+		policy = "0:90:576000000:20,85:360000000:90:931200000:95",
+			 "1:90:576000000:20,80:518400000:90:1248000000:95";
+		cl-low-accel-freq = <278530000>;
+		cl-med-accel-freq = <854400000>;
+		cl-high-accel-freq = <1392000000>;
+	};
+
+	gpufreq_core: gpufreq_core {
+		compatible = "xring,gpufreq";
+		operating-points-v2 = <&core_opp_table>;
+		gpufreq-id = <1>;
+		vote-mngs = <&m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH7
+			    &m2_arbiter_xctrlcpu VOTE_MNG_M2_XCTRLCPU_CH6>;
+		vote-mng-names = "gpufreq_vote",
+				 "gpufreq_linked_vote";
+		vote-mng-ch = <0 1>;
+		status = "okay";
+		policy = "0:90:576000000:20,85:360000000:90:931200000:95",
+			 "1:90:576000000:20,80:518400000:90:1248000000:95";
+		cl-low-accel-freq = <278530000>;
+		cl-med-accel-freq = <854400000>;
+		cl-high-accel-freq = <1392000000>;
+		dvfs_policy = <1 40 576000000>;
+
+		gpufreq_linked_table = <
+			238740000  278530000
+			278530000  412800000
+			316800000  460800000
+			364800000  412800000
+			412800000  460800000
+			460800000  518400000
+			518400000  576000000
+			576000000  652800000>;
+	};
+
+	top_opp_table: top-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		opp-240 {
+			opp-hz = /bits/ 64 <238740000>;
+			opp-microvolt = <500000>;
+		};
+
+		opp-280 {
+			opp-hz = /bits/ 64 <278530000>;
+			opp-microvolt = <500000>;
+		};
+
+		opp-320 {
+			opp-hz = /bits/ 64 <316800000>;
+			opp-microvolt = <500000>;
+		};
+
+		opp-360 {
+			opp-hz = /bits/ 64 <364800000>;
+			opp-microvolt = <550000>;
+		};
+
+		opp-410 {
+			opp-hz = /bits/ 64 <412800000>;
+			opp-microvolt = <550000>;
+		};
+
+		opp-460 {
+			opp-hz = /bits/ 64 <460800000>;
+			opp-microvolt = <550000>;
+		};
+
+		opp-520 {
+			opp-hz = /bits/ 64 <518400000>;
+			opp-microvolt = <550000>;
+		};
+
+		opp-580 {
+			opp-hz = /bits/ 64 <576000000>;
+			opp-microvolt = <650000>;
+		};
+
+		opp-650 {
+			opp-hz = /bits/ 64 <652800000>;
+			opp-microvolt = <650000>;
+		};
+
+		opp-750 {
+			opp-hz = /bits/ 64 <748800000>;
+			opp-microvolt = <650000>;
+		};
+
+		opp-850 {
+			opp-hz = /bits/ 64 <854400000>;
+			opp-microvolt = <650000>;
+		};
+
+		opp-980 {
+			opp-hz = /bits/ 64 <979200000>;
+			opp-microvolt = <650000>;
+		};
+
+		opp-1110 {
+			opp-hz = /bits/ 64 <1113600000>;
+			opp-microvolt = <750000>;
+		};
+
+		opp-1250 {
+			opp-hz = /bits/ 64 <1248000000>;
+			opp-microvolt = <750000>;
+		};
+
+		opp-1400 {
+			opp-hz = /bits/ 64 <1392000000>;
+			opp-microvolt = <750000>;
+		};
+
+		opp-1500 {
+			opp-hz = /bits/ 64 <1497600000>;
+			opp-microvolt = <850000>;
+		};
+
+		opp-1600 {
+			opp-hz = /bits/ 64 <1593600000>;
+			opp-microvolt = <850000>;
+		};
+	};
+
+	core_opp_table: core-opp-table {
+		compatible = "operating-points-v2";
+		opp-shared;
+
+		opp@120 {
+			opp-type = "gpu-virtual-freq";
+			opp-hz = /bits/ 64 <119370000>;
+			opp-hz-real = /bits/ 64 <238740000>;
+			opp-microvolt = <500000>;
+			opp-microwatt = <400000>;
+			opp-core-num = <8>;
+		};
+
+		opp@180 {
+			opp-type = "gpu-virtual-freq";
+			opp-hz = /bits/ 64 <179055000>;
+			opp-hz-real = /bits/ 64 <238740000>;
+			opp-microvolt = <500000>;
+			opp-microwatt = <640000>;
+			opp-core-num = <12>;
+		};
+
+		opp-240 {
+			opp-hz = /bits/ 64 <238740000>;
+			opp-microvolt = <500000>;
+			opp-microwatt = <835000>;
+		};
+
+		opp-280 {
+			opp-hz = /bits/ 64 <278530000>;
+			opp-microvolt = <500000>;
+			opp-microwatt = <972000>;
+		};
+
+		opp-320 {
+			opp-hz = /bits/ 64 <316800000>;
+			opp-microvolt = <500000>;
+			opp-microwatt = <1089000>;
+		};
+
+		opp-360 {
+			opp-hz = /bits/ 64 <364800000>;
+			opp-microvolt = <550000>;
+			opp-microwatt = <1313000>;
+		};
+
+		opp-410 {
+			opp-hz = /bits/ 64 <412800000>;
+			opp-microvolt = <550000>;
+			opp-microwatt = <1469000>;
+		};
+
+		opp-460 {
+			opp-hz = /bits/ 64 <460800000>;
+			opp-microvolt = <550000>;
+			opp-microwatt = <1646000>;
+		};
+
+		opp-520 {
+			opp-hz = /bits/ 64 <518400000>;
+			opp-microvolt = <550000>;
+			opp-microwatt = <1884000>;
+		};
+
+		opp-580 {
+			opp-hz = /bits/ 64 <576000000>;
+			opp-microvolt = <650000>;
+			opp-microwatt = <2126000>;
+		};
+
+		opp-650 {
+			opp-hz = /bits/ 64 <652800000>;
+			opp-microvolt = <650000>;
+			opp-microwatt = <2535000>;
+		};
+
+		opp-750 {
+			opp-hz = /bits/ 64 <748800000>;
+			opp-microvolt = <650000>;
+			opp-microwatt = <3162000>;
+		};
+
+		opp-850 {
+			opp-hz = /bits/ 64 <854400000>;
+			opp-microvolt = <650000>;
+			opp-microwatt = <3643000>;
+		};
+
+		opp-980 {
+			opp-hz = /bits/ 64 <979200000>;
+			opp-microvolt = <650000>;
+			opp-microwatt = <4684000>;
+		};
+
+		opp-1110 {
+			opp-hz = /bits/ 64 <1113600000>;
+			opp-microvolt = <750000>;
+			opp-microwatt = <5636000>;
+		};
+
+		opp-1250 {
+			opp-hz = /bits/ 64 <1248000000>;
+			opp-microvolt = <750000>;
+			opp-microwatt = <6913000>;
+		};
+
+		opp-1400 {
+			opp-hz = /bits/ 64 <1392000000>;
+			opp-microvolt = <750000>;
+			opp-microwatt = <9118000>;
+		};
+
+		opp-1500 {
+			opp-hz = /bits/ 64 <1497600000>;
+			opp-microvolt = <850000>;
+			opp-microwatt = <10853000>;
+		};
+
+		opp-1600 {
+			opp-hz = /bits/ 64 <1593600000>;
+			opp-microvolt = <850000>;
+			opp-microwatt = <12213000>;
+		};
+	};
+};
+
+

@@ -1,0 +1,13 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xrsp_driver",
+    srcs = ["xrsp_driver.c"],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+         "//xring-modules/drivers/xr_arm_ffa:xr_ffa-module"
+    ],
+)

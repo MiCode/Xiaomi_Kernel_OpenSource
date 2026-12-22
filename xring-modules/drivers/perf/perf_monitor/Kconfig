@@ -1,0 +1,10 @@
+config XRING_PERF_MONITOR
+        tristate "Support for XRing perf"
+        default n
+
+config XRING_PERF_MONITOR_V2
+        bool "Support for XRing f3 perf"
+        default n
+        depends on XRING_PERF_MONITOR
+        help
+	  support xring perf modules.

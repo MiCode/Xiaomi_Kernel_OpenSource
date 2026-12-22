@@ -1,0 +1,52 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "stmmac",
+    srcs = glob([
+        "stmmac/*.c", "stmmac/*.h",
+        "xring_stmmac/*.c", "xring_stmmac/*.h"]),
+
+    kconfig = "xring_stmmac/Kconfig",
+
+    copts = [
+        "-DCONFIG_XR_STMMAC_SELFTESTS",
+    ],
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/eth:xpcs_xring",
+    ],
+
+    includes = [
+        "stmmac",
+        "xring_stmmac", ],
+
+    hdrs = glob([
+        "stmmac/*.h",
+        "xring_stmmac/*.h", ]),
+)
+
+xring_ddk_module(
+    name = "xpcs_xring",
+    srcs = glob([
+       "xpcs/*.c", "xpcs/*.h",
+        "xring_xpcs/*.c", "xring_xpcs/*.h"]),
+
+    kconfig = "xring_xpcs/Kconfig",
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    includes = [
+        "xring_xpcs",
+        "xpcs",
+      ],
+
+    hdrs = glob([
+        "xring_xpcs/*.h",
+        "xpcs/*.h"]),
+)

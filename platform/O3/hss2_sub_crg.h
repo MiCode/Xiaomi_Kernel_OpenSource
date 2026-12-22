@@ -1,0 +1,1452 @@
+/*
+ * Copyright (C) 2025-2026 XiaoMi, Inc.
+ *
+ * Description: head file for hss2_sub_crg
+ *
+ */
+
+#ifndef __HSS2_SUB_CRG_REGIF_H__
+#define __HSS2_SUB_CRG_REGIF_H__
+
+#define HSS2_SUB_CRG_CLKGT0_SET                            0x0000
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_HSS2_SUB_NOC_DATA_SHIFT                           0
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_HSS2_SUB_NOC_PCIE4_SHIFT                          1
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_PCLK_PCIE_SUB2_APB_SHIFT                              2
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_ACLK_PCIE4_AXI_MST_SHIFT                              3
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_ACLK_PCIE4_AXI_SLV_SHIFT                              4
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_PCIE4_AUX_SHIFT                                   5
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_PCIE4_FW_SHIFT                                    6
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_PCIE5_FW_SHIFT                                    7
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_PCLK_ETH_SCTRL_SHIFT                                  8
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_ETH_PHASE_MODULATOR_SHIFT                         9
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_RXPATH_INV_SHIFT                            10
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_TXPATH_INV_SHIFT                            11
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_LOCAL_PTP_REF_SHIFT                         12
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_PTP_SCH_REF_SHIFT                           13
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_PTP_PPS_REF_SHIFT                           14
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_PTP_TS_REF_SHIFT                            15
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_PTP_REF_SHIFT                               16
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_ACLK_XGMAC_AXI_SHIFT                                  17
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_ACLK_ETH_ABRG_MST_SHIFT                               18
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_PCLK_XGMAC_CSR_SHIFT                                  19
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_CLK_XGMAC_TXPATH_SHIFT                                20
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_PCLK_XPCS_XGMII_CSR_SHIFT                             21
+#define HSS2_SUB_CRG_CLKGT0_SET_GT_ACLK_PCIE4_AXI_ABRG_MST_SHIFT                         31
+#define HSS2_SUB_CRG_CLKGT0_CLR                            0x0004
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_HSS2_SUB_NOC_DATA_SHIFT                           0
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_HSS2_SUB_NOC_PCIE4_SHIFT                          1
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_PCLK_PCIE_SUB2_APB_SHIFT                              2
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_ACLK_PCIE4_AXI_MST_SHIFT                              3
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_ACLK_PCIE4_AXI_SLV_SHIFT                              4
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_PCIE4_AUX_SHIFT                                   5
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_PCIE4_FW_SHIFT                                    6
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_PCIE5_FW_SHIFT                                    7
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_PCLK_ETH_SCTRL_SHIFT                                  8
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_ETH_PHASE_MODULATOR_SHIFT                         9
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_RXPATH_INV_SHIFT                            10
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_TXPATH_INV_SHIFT                            11
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_LOCAL_PTP_REF_SHIFT                         12
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_PTP_SCH_REF_SHIFT                           13
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_PTP_PPS_REF_SHIFT                           14
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_PTP_TS_REF_SHIFT                            15
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_PTP_REF_SHIFT                               16
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_ACLK_XGMAC_AXI_SHIFT                                  17
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_ACLK_ETH_ABRG_MST_SHIFT                               18
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_PCLK_XGMAC_CSR_SHIFT                                  19
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_CLK_XGMAC_TXPATH_SHIFT                                20
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_PCLK_XPCS_XGMII_CSR_SHIFT                             21
+#define HSS2_SUB_CRG_CLKGT0_CLR_GT_ACLK_PCIE4_AXI_ABRG_MST_SHIFT                         31
+#define HSS2_SUB_CRG_CLKGT0_READ                           0x0008
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_HSS2_SUB_NOC_DATA_SHIFT                          0
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_HSS2_SUB_NOC_DATA_MASK                           0x00000001
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_HSS2_SUB_NOC_PCIE4_SHIFT                         1
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_HSS2_SUB_NOC_PCIE4_MASK                          0x00000002
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_PCIE_SUB2_APB_SHIFT                             2
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_PCIE_SUB2_APB_MASK                              0x00000004
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_PCIE4_AXI_MST_SHIFT                             3
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_PCIE4_AXI_MST_MASK                              0x00000008
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_PCIE4_AXI_SLV_SHIFT                             4
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_PCIE4_AXI_SLV_MASK                              0x00000010
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_PCIE4_AUX_SHIFT                                  5
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_PCIE4_AUX_MASK                                   0x00000020
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_PCIE4_FW_SHIFT                                   6
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_PCIE4_FW_MASK                                    0x00000040
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_PCIE5_FW_SHIFT                                   7
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_PCIE5_FW_MASK                                    0x00000080
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_ETH_SCTRL_SHIFT                                 8
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_ETH_SCTRL_MASK                                  0x00000100
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_ETH_PHASE_MODULATOR_SHIFT                        9
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_ETH_PHASE_MODULATOR_MASK                         0x00000200
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_RXPATH_INV_SHIFT                           10
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_RXPATH_INV_MASK                            0x00000400
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_TXPATH_INV_SHIFT                           11
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_TXPATH_INV_MASK                            0x00000800
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_LOCAL_PTP_REF_SHIFT                        12
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_LOCAL_PTP_REF_MASK                         0x00001000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_SCH_REF_SHIFT                          13
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_SCH_REF_MASK                           0x00002000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_PPS_REF_SHIFT                          14
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_PPS_REF_MASK                           0x00004000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_TS_REF_SHIFT                           15
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_TS_REF_MASK                            0x00008000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_REF_SHIFT                              16
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_PTP_REF_MASK                               0x00010000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_XGMAC_AXI_SHIFT                                 17
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_XGMAC_AXI_MASK                                  0x00020000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_ETH_ABRG_MST_SHIFT                              18
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_ETH_ABRG_MST_MASK                               0x00040000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_XGMAC_CSR_SHIFT                                 19
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_XGMAC_CSR_MASK                                  0x00080000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_TXPATH_SHIFT                               20
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_CLK_XGMAC_TXPATH_MASK                                0x00100000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_XPCS_XGMII_CSR_SHIFT                            21
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_PCLK_XPCS_XGMII_CSR_MASK                             0x00200000
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_PCIE4_AXI_ABRG_MST_SHIFT                        31
+#define HSS2_SUB_CRG_CLKGT0_READ_GT_ACLK_PCIE4_AXI_ABRG_MST_MASK                         0x80000000
+#define HSS2_SUB_CRG_CLKST0                                0x000c
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_HSS2_SUB_NOC_DATA_SHIFT                               0
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_HSS2_SUB_NOC_DATA_MASK                                0x00000001
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_HSS2_SUB_NOC_PCIE4_SHIFT                              1
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_HSS2_SUB_NOC_PCIE4_MASK                               0x00000002
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_PCIE_SUB2_APB_SHIFT                                  2
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_PCIE_SUB2_APB_MASK                                   0x00000004
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_PCIE4_AXI_MST_SHIFT                                  3
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_PCIE4_AXI_MST_MASK                                   0x00000008
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_PCIE4_AXI_SLV_SHIFT                                  4
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_PCIE4_AXI_SLV_MASK                                   0x00000010
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_PCIE4_AUX_SHIFT                                       5
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_PCIE4_AUX_MASK                                        0x00000020
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_PCIE4_FW_SHIFT                                        6
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_PCIE4_FW_MASK                                         0x00000040
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_PCIE5_FW_SHIFT                                        7
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_PCIE5_FW_MASK                                         0x00000080
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_ETH_SCTRL_SHIFT                                      8
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_ETH_SCTRL_MASK                                       0x00000100
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_ETH_PHASE_MODULATOR_SHIFT                             9
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_ETH_PHASE_MODULATOR_MASK                              0x00000200
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_RXPATH_INV_SHIFT                                10
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_RXPATH_INV_MASK                                 0x00000400
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_TXPATH_INV_SHIFT                                11
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_TXPATH_INV_MASK                                 0x00000800
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_LOCAL_PTP_REF_SHIFT                             12
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_LOCAL_PTP_REF_MASK                              0x00001000
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_SCH_REF_SHIFT                               13
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_SCH_REF_MASK                                0x00002000
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_PPS_REF_SHIFT                               14
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_PPS_REF_MASK                                0x00004000
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_TS_REF_SHIFT                                15
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_TS_REF_MASK                                 0x00008000
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_REF_SHIFT                                   16
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_PTP_REF_MASK                                    0x00010000
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_XGMAC_AXI_SHIFT                                      17
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_XGMAC_AXI_MASK                                       0x00020000
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_ETH_ABRG_MST_SHIFT                                   18
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_ETH_ABRG_MST_MASK                                    0x00040000
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_XGMAC_CSR_SHIFT                                      19
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_XGMAC_CSR_MASK                                       0x00080000
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_TXPATH_SHIFT                                    20
+#define HSS2_SUB_CRG_CLKST0_ST_CLK_XGMAC_TXPATH_MASK                                     0x00100000
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_XPCS_XGMII_CSR_SHIFT                                 21
+#define HSS2_SUB_CRG_CLKST0_ST_PCLK_XPCS_XGMII_CSR_MASK                                  0x00200000
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_PCIE4_AXI_ABRG_MST_SHIFT                             31
+#define HSS2_SUB_CRG_CLKST0_ST_ACLK_PCIE4_AXI_ABRG_MST_MASK                              0x80000000
+#define HSS2_SUB_CRG_CLKGT1_SET                            0x0010
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_ETH_TPC_SHIFT                                    0
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_PCIE4_TPC_SHIFT                                  1
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_ETH_PERF_STAT_SHIFT                              2
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_PCIE4_PERF_STAT_SHIFT                            3
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_HSS2_SUB_SCTRL_SHIFT                             4
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_HSS2_SUB_SMMU_SCTRL_SHIFT                        5
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV_SHIFT               6
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_ACLK_HSS2_ETH_TBU_SHIFT                               7
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_ACLK_HSS2_PCIE4_TBU_SHIFT                             8
+#define HSS2_SUB_CRG_CLKGT1_SET_GT_CLK_ETH_COMBOPHY_REF_SHIFT                            9
+#define HSS2_SUB_CRG_CLKGT1_CLR                            0x0014
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_ETH_TPC_SHIFT                                    0
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_PCIE4_TPC_SHIFT                                  1
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_ETH_PERF_STAT_SHIFT                              2
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_PCIE4_PERF_STAT_SHIFT                            3
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_HSS2_SUB_SCTRL_SHIFT                             4
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_HSS2_SUB_SMMU_SCTRL_SHIFT                        5
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV_SHIFT               6
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_ACLK_HSS2_ETH_TBU_SHIFT                               7
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_ACLK_HSS2_PCIE4_TBU_SHIFT                             8
+#define HSS2_SUB_CRG_CLKGT1_CLR_GT_CLK_ETH_COMBOPHY_REF_SHIFT                            9
+#define HSS2_SUB_CRG_CLKGT1_READ                           0x0018
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_ETH_TPC_SHIFT                                   0
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_ETH_TPC_MASK                                    0x00000001
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_PCIE4_TPC_SHIFT                                 1
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_PCIE4_TPC_MASK                                  0x00000002
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_ETH_PERF_STAT_SHIFT                             2
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_ETH_PERF_STAT_MASK                              0x00000004
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_PCIE4_PERF_STAT_SHIFT                           3
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_PCIE4_PERF_STAT_MASK                            0x00000008
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_HSS2_SUB_SCTRL_SHIFT                            4
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_HSS2_SUB_SCTRL_MASK                             0x00000010
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_HSS2_SUB_SMMU_SCTRL_SHIFT                       5
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_HSS2_SUB_SMMU_SCTRL_MASK                        0x00000020
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV_SHIFT              6
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV_MASK               0x00000040
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_ACLK_HSS2_ETH_TBU_SHIFT                              7
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_ACLK_HSS2_ETH_TBU_MASK                               0x00000080
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_ACLK_HSS2_PCIE4_TBU_SHIFT                            8
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_ACLK_HSS2_PCIE4_TBU_MASK                             0x00000100
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_CLK_ETH_COMBOPHY_REF_SHIFT                           9
+#define HSS2_SUB_CRG_CLKGT1_READ_GT_CLK_ETH_COMBOPHY_REF_MASK                            0x00000200
+#define HSS2_SUB_CRG_CLKST1                                0x001c
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_ETH_TPC_SHIFT                                        0
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_ETH_TPC_MASK                                         0x00000001
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_PCIE4_TPC_SHIFT                                      1
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_PCIE4_TPC_MASK                                       0x00000002
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_ETH_PERF_STAT_SHIFT                                  2
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_ETH_PERF_STAT_MASK                                   0x00000004
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_PCIE4_PERF_STAT_SHIFT                                3
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_PCIE4_PERF_STAT_MASK                                 0x00000008
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_HSS2_SUB_SCTRL_SHIFT                                 4
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_HSS2_SUB_SCTRL_MASK                                  0x00000010
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_HSS2_SUB_SMMU_SCTRL_SHIFT                            5
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_HSS2_SUB_SMMU_SCTRL_MASK                             0x00000020
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV_SHIFT                   6
+#define HSS2_SUB_CRG_CLKST1_ST_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV_MASK                    0x00000040
+#define HSS2_SUB_CRG_CLKST1_ST_ACLK_HSS2_ETH_TBU_SHIFT                                   7
+#define HSS2_SUB_CRG_CLKST1_ST_ACLK_HSS2_ETH_TBU_MASK                                    0x00000080
+#define HSS2_SUB_CRG_CLKST1_ST_ACLK_HSS2_PCIE4_TBU_SHIFT                                 8
+#define HSS2_SUB_CRG_CLKST1_ST_ACLK_HSS2_PCIE4_TBU_MASK                                  0x00000100
+#define HSS2_SUB_CRG_CLKST1_ST_CLK_ETH_COMBOPHY_REF_SHIFT                                9
+#define HSS2_SUB_CRG_CLKST1_ST_CLK_ETH_COMBOPHY_REF_MASK                                 0x00000200
+#define HSS2_SUB_CRG_RST0_SET                              0x0020
+#define HSS2_SUB_CRG_RST0_SET_IP_PRST_HSS2_SUB_SCTRL_N_SHIFT                             0
+#define HSS2_SUB_CRG_RST0_SET_IP_ARST_HSS2_ETH_TBU_N_SHIFT                               1
+#define HSS2_SUB_CRG_RST0_SET_IP_ARST_HSS2_PCIE4_TBU_N_SHIFT                             2
+#define HSS2_SUB_CRG_RST0_SET_IP_RST_ETH_N_SHIFT                                         3
+#define HSS2_SUB_CRG_RST0_SET_IP_PRST_ETH_SCTRL_N_SHIFT                                  4
+#define HSS2_SUB_CRG_RST0_SET_IP_ARST_XGMAC_N_SHIFT                                      5
+#define HSS2_SUB_CRG_RST0_SET_IP_RST_PCIE4_POWER_UP_N_SHIFT                              6
+#define HSS2_SUB_CRG_RST0_SET_IP_RST_PCIE4_MUXD_AUX_N_SHIFT                              7
+#define HSS2_SUB_CRG_RST0_SET_IP_RST_PCIE4_AUX_N_SHIFT                                   8
+#define HSS2_SUB_CRG_RST0_SET_IP_PRST_PCIE_SUB2_APB_N_SHIFT                              9
+#define HSS2_SUB_CRG_RST0_SET_IP_RST_ETH_XPCS_N_SHIFT                                    10
+#define HSS2_SUB_CRG_RST0_SET_IP_ARST_PCIE4_TIMEOUT_N_SHIFT                              11
+#define HSS2_SUB_CRG_RST0_CLR                              0x0024
+#define HSS2_SUB_CRG_RST0_CLR_IP_PRST_HSS2_SUB_SCTRL_N_SHIFT                             0
+#define HSS2_SUB_CRG_RST0_CLR_IP_ARST_HSS2_ETH_TBU_N_SHIFT                               1
+#define HSS2_SUB_CRG_RST0_CLR_IP_ARST_HSS2_PCIE4_TBU_N_SHIFT                             2
+#define HSS2_SUB_CRG_RST0_CLR_IP_RST_ETH_N_SHIFT                                         3
+#define HSS2_SUB_CRG_RST0_CLR_IP_PRST_ETH_SCTRL_N_SHIFT                                  4
+#define HSS2_SUB_CRG_RST0_CLR_IP_ARST_XGMAC_N_SHIFT                                      5
+#define HSS2_SUB_CRG_RST0_CLR_IP_RST_PCIE4_POWER_UP_N_SHIFT                              6
+#define HSS2_SUB_CRG_RST0_CLR_IP_RST_PCIE4_MUXD_AUX_N_SHIFT                              7
+#define HSS2_SUB_CRG_RST0_CLR_IP_RST_PCIE4_AUX_N_SHIFT                                   8
+#define HSS2_SUB_CRG_RST0_CLR_IP_PRST_PCIE_SUB2_APB_N_SHIFT                              9
+#define HSS2_SUB_CRG_RST0_CLR_IP_RST_ETH_XPCS_N_SHIFT                                    10
+#define HSS2_SUB_CRG_RST0_CLR_IP_ARST_PCIE4_TIMEOUT_N_SHIFT                              11
+#define HSS2_SUB_CRG_RST0_READ                             0x0028
+#define HSS2_SUB_CRG_RST0_READ_IP_PRST_HSS2_SUB_SCTRL_N_SHIFT                            0
+#define HSS2_SUB_CRG_RST0_READ_IP_PRST_HSS2_SUB_SCTRL_N_MASK                             0x00000001
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_HSS2_ETH_TBU_N_SHIFT                              1
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_HSS2_ETH_TBU_N_MASK                               0x00000002
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_HSS2_PCIE4_TBU_N_SHIFT                            2
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_HSS2_PCIE4_TBU_N_MASK                             0x00000004
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_ETH_N_SHIFT                                        3
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_ETH_N_MASK                                         0x00000008
+#define HSS2_SUB_CRG_RST0_READ_IP_PRST_ETH_SCTRL_N_SHIFT                                 4
+#define HSS2_SUB_CRG_RST0_READ_IP_PRST_ETH_SCTRL_N_MASK                                  0x00000010
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_XGMAC_N_SHIFT                                     5
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_XGMAC_N_MASK                                      0x00000020
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_PCIE4_POWER_UP_N_SHIFT                             6
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_PCIE4_POWER_UP_N_MASK                              0x00000040
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_PCIE4_MUXD_AUX_N_SHIFT                             7
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_PCIE4_MUXD_AUX_N_MASK                              0x00000080
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_PCIE4_AUX_N_SHIFT                                  8
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_PCIE4_AUX_N_MASK                                   0x00000100
+#define HSS2_SUB_CRG_RST0_READ_IP_PRST_PCIE_SUB2_APB_N_SHIFT                             9
+#define HSS2_SUB_CRG_RST0_READ_IP_PRST_PCIE_SUB2_APB_N_MASK                              0x00000200
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_ETH_XPCS_N_SHIFT                                   10
+#define HSS2_SUB_CRG_RST0_READ_IP_RST_ETH_XPCS_N_MASK                                    0x00000400
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_PCIE4_TIMEOUT_N_SHIFT                             11
+#define HSS2_SUB_CRG_RST0_READ_IP_ARST_PCIE4_TIMEOUT_N_MASK                              0x00000800
+#define HSS2_SUB_CRG_CLKDIV0                               0x0030
+#define HSS2_SUB_CRG_CLKDIV0_DIV_CLK_XGMAC_TXPATH_SHIFT                                  0
+#define HSS2_SUB_CRG_CLKDIV0_DIV_CLK_XGMAC_TXPATH_MASK                                   0x0000003f
+#define HSS2_SUB_CRG_CLKDIV0_DIV_CLK_ETH_PHASE_MODULATOR_SHIFT                           6
+#define HSS2_SUB_CRG_CLKDIV0_DIV_CLK_ETH_PHASE_MODULATOR_MASK                            0x00000fc0
+#define HSS2_SUB_CRG_CLKDIV0_SC_GT_CLK_XGMAC_TXPATH_SHIFT                                12
+#define HSS2_SUB_CRG_CLKDIV0_SC_GT_CLK_XGMAC_TXPATH_MASK                                 0x00001000
+#define HSS2_SUB_CRG_CLKDIV0_SC_CLK_ETH_PHASE_MODULATOR_SHIFT                            13
+#define HSS2_SUB_CRG_CLKDIV0_SC_CLK_ETH_PHASE_MODULATOR_MASK                             0x00002000
+#define HSS2_SUB_CRG_CLKDIV1                               0x0040
+#define HSS2_SUB_CRG_CLKDIV2                               0x0050
+#define HSS2_SUB_CRG_CLKDIV2_DIV_CLK_ETH_PLL_TEST_SHIFT                                  0
+#define HSS2_SUB_CRG_CLKDIV2_DIV_CLK_ETH_PLL_TEST_MASK                                   0x0000003f
+#define HSS2_SUB_CRG_CLKDIV2_SC_GT_CLK_ETH_PLL_TEST_SHIFT                                6
+#define HSS2_SUB_CRG_CLKDIV2_SC_GT_CLK_ETH_PLL_TEST_MASK                                 0x00000040
+#define HSS2_SUB_CRG_CLKDIV2_SC_GT_CLK_PCIE_PLL_TEST_SHIFT                               7
+#define HSS2_SUB_CRG_CLKDIV2_SC_GT_CLK_PCIE_PLL_TEST_MASK                                0x00000080
+#define HSS2_SUB_CRG_CLKST3                                0x0060
+#define HSS2_SUB_CRG_CLKST3_DIV_DONE_CLK_XGMAC_TXPATH_SHIFT                              0
+#define HSS2_SUB_CRG_CLKST3_DIV_DONE_CLK_XGMAC_TXPATH_MASK                               0x00000001
+#define HSS2_SUB_CRG_CLKST3_DIV_DONE_CLK_ETH_PHASE_MODULATOR_SHIFT                       1
+#define HSS2_SUB_CRG_CLKST3_DIV_DONE_CLK_ETH_PHASE_MODULATOR_MASK                        0x00000002
+#define HSS2_SUB_CRG_CLKST4                                0x0070
+#define HSS2_SUB_CRG_CLKST4_SW_ACK_CLK_XGMAC_PTP_SCH_REF_SHIFT                           0
+#define HSS2_SUB_CRG_CLKST4_SW_ACK_CLK_XGMAC_PTP_SCH_REF_MASK                            0x00000003
+#define HSS2_SUB_CRG_CLKST4_SW_ACK_CLK_XGMAC_PTP_PPS_REF_SHIFT                           2
+#define HSS2_SUB_CRG_CLKST4_SW_ACK_CLK_XGMAC_PTP_PPS_REF_MASK                            0x0000000c
+#define HSS2_SUB_CRG_CLKST4_SW_ACK_CLK_XGMAC_PTP_TS_REF_SHIFT                            4
+#define HSS2_SUB_CRG_CLKST4_SW_ACK_CLK_XGMAC_PTP_TS_REF_MASK                             0x00000030
+#define HSS2_SUB_CRG_HSS2SUB_CTRL0                         0x0080
+#define HSS2_SUB_CRG_HSS2SUB_CTRL0_REQ_CLK_PCIE4_FW_BYPASS_SHIFT                         0
+#define HSS2_SUB_CRG_HSS2SUB_CTRL0_REQ_CLK_PCIE4_FW_BYPASS_MASK                          0x00000001
+#define HSS2_SUB_CRG_HSS2SUB_CTRL0_REQ_CLK_PCIE5_FW_BYPASS_SHIFT                         1
+#define HSS2_SUB_CRG_HSS2SUB_CTRL0_REQ_CLK_PCIE5_FW_BYPASS_MASK                          0x00000002
+#define HSS2_SUB_CRG_HSS2SUB_STAT0                         0x0084
+#define HSS2_SUB_CRG_HSS2SUB_STAT0_REQ_CLK_PCIE4_FW_SHIFT                                0
+#define HSS2_SUB_CRG_HSS2SUB_STAT0_REQ_CLK_PCIE4_FW_MASK                                 0x00000001
+#define HSS2_SUB_CRG_HSS2SUB_STAT0_REQ_CLK_PCIE5_FW_SHIFT                                1
+#define HSS2_SUB_CRG_HSS2SUB_STAT0_REQ_CLK_PCIE5_FW_MASK                                 0x00000002
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1                         0x0090
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_TPC_BYPASS_SHIFT                      0
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_TPC_BYPASS_MASK                       0x00000001
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE4_TPC_BYPASS_SHIFT                    1
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE4_TPC_BYPASS_MASK                     0x00000002
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE_ETH_SMMU_SCTRL_BYPASS_SHIFT          2
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE_ETH_SMMU_SCTRL_BYPASS_MASK           0x00000004
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE_ETH_SYS_SCTRL_BYPASS_SHIFT           3
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE_ETH_SYS_SCTRL_BYPASS_MASK            0x00000008
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_SCTRL_BYPASS_SHIFT                    4
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_SCTRL_BYPASS_MASK                     0x00000010
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_XPCS_BYPASS_SHIFT                     5
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_XPCS_BYPASS_MASK                      0x00000020
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_XGMAC_BYPASS_SHIFT                    6
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_ETH_XGMAC_BYPASS_MASK                     0x00000040
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE4_CTRL_DBI_BYPASS_SHIFT               7
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE4_CTRL_DBI_BYPASS_MASK                0x00000080
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE_SUB2_BYPASS_SHIFT                    8
+#define HSS2_SUB_CRG_HSS2SUB_CTRL1_CLKRST_FLAG_PCIE_SUB2_BYPASS_MASK                     0x00000100
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL                     0x0100
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL_INTR_MASK_VOTE_EN_ERR_ETH_PLL_SHIFT               0
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL_INTR_MASK_VOTE_EN_ERR_ETH_PLL_MASK                0x00000001
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL_INTR_MASK_PLL_UNLOCK_ETH_PLL_SHIFT                1
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL_INTR_MASK_PLL_UNLOCK_ETH_PLL_MASK                 0x00000002
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL_INTR_MASK_PLL_INI_ERR_ETH_PLL_SHIFT               2
+#define HSS2_SUB_CRG_INTR_MASK_ETH_PLL_INTR_MASK_PLL_INI_ERR_ETH_PLL_MASK                0x00000004
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL                    0x0110
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL_INTR_MASK_VOTE_EN_ERR_PCIE_PLL_SHIFT             0
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL_INTR_MASK_VOTE_EN_ERR_PCIE_PLL_MASK              0x00000001
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL_INTR_MASK_PLL_UNLOCK_PCIE_PLL_SHIFT              1
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL_INTR_MASK_PLL_UNLOCK_PCIE_PLL_MASK               0x00000002
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL_INTR_MASK_PLL_INI_ERR_PCIE_PLL_SHIFT             2
+#define HSS2_SUB_CRG_INTR_MASK_PCIE_PLL_INTR_MASK_PLL_INI_ERR_PCIE_PLL_MASK              0x00000004
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL                    0x0120
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL_INTR_CLEAR_VOTE_EN_ERR_ETH_PLL_SHIFT             0
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL_INTR_CLEAR_VOTE_EN_ERR_ETH_PLL_MASK              0x00000001
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL_INTR_CLEAR_PLL_UNLOCK_ETH_PLL_SHIFT              1
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL_INTR_CLEAR_PLL_UNLOCK_ETH_PLL_MASK               0x00000002
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL_INTR_CLEAR_PLL_INI_ERR_ETH_PLL_SHIFT             2
+#define HSS2_SUB_CRG_INTR_CLEAR_ETH_PLL_INTR_CLEAR_PLL_INI_ERR_ETH_PLL_MASK              0x00000004
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL                   0x0130
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL_INTR_CLEAR_VOTE_EN_ERR_PCIE_PLL_SHIFT           0
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL_INTR_CLEAR_VOTE_EN_ERR_PCIE_PLL_MASK            0x00000001
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL_INTR_CLEAR_PLL_UNLOCK_PCIE_PLL_SHIFT            1
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL_INTR_CLEAR_PLL_UNLOCK_PCIE_PLL_MASK             0x00000002
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL_INTR_CLEAR_PLL_INI_ERR_PCIE_PLL_SHIFT           2
+#define HSS2_SUB_CRG_INTR_CLEAR_PCIE_PLL_INTR_CLEAR_PLL_INI_ERR_PCIE_PLL_MASK            0x00000004
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL                   0x0140
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL_INTR_VOTE_EN_ERR_STATUS_ETH_PLL_SHIFT           0
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL_INTR_VOTE_EN_ERR_STATUS_ETH_PLL_MASK            0x00000001
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL_INTR_PLL_UNLOCK_STATUS_ETH_PLL_SHIFT            1
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL_INTR_PLL_UNLOCK_STATUS_ETH_PLL_MASK             0x00000002
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL_INTR_PLL_INI_ERR_STATUS_ETH_PLL_SHIFT           2
+#define HSS2_SUB_CRG_INTR_STATUS_ETH_PLL_INTR_PLL_INI_ERR_STATUS_ETH_PLL_MASK            0x00000004
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL                  0x0150
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL_INTR_VOTE_EN_ERR_STATUS_PCIE_PLL_SHIFT         0
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL_INTR_VOTE_EN_ERR_STATUS_PCIE_PLL_MASK          0x00000001
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL_INTR_PLL_UNLOCK_STATUS_PCIE_PLL_SHIFT          1
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL_INTR_PLL_UNLOCK_STATUS_PCIE_PLL_MASK           0x00000002
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL_INTR_PLL_INI_ERR_STATUS_PCIE_PLL_SHIFT         2
+#define HSS2_SUB_CRG_INTR_STATUS_PCIE_PLL_INTR_PLL_INI_ERR_STATUS_PCIE_PLL_MASK          0x00000004
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL              0x0160
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_ETH_PLL_SHIFT  0
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_ETH_PLL_MASK   0x00000001
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL_INTR_PLL_UNLOCK_STATUS_MSK_ETH_PLL_SHIFT   1
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL_INTR_PLL_UNLOCK_STATUS_MSK_ETH_PLL_MASK    0x00000002
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL_INTR_PLL_INI_ERR_STATUS_MSK_ETH_PLL_SHIFT  2
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_ETH_PLL_INTR_PLL_INI_ERR_STATUS_MSK_ETH_PLL_MASK   0x00000004
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL             0x0170
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_PCIE_PLL_SHIFT 0
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL_INTR_VOTE_EN_ERR_STATUS_MSK_PCIE_PLL_MASK  0x00000001
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL_INTR_PLL_UNLOCK_STATUS_MSK_PCIE_PLL_SHIFT 1
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL_INTR_PLL_UNLOCK_STATUS_MSK_PCIE_PLL_MASK  0x00000002
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL_INTR_PLL_INI_ERR_STATUS_MSK_PCIE_PLL_SHIFT 2
+#define HSS2_SUB_CRG_INTR_STATUS_MASK_PCIE_PLL_INTR_PLL_INI_ERR_STATUS_MSK_PCIE_PLL_MASK  0x00000004
+#define HSS2_SUB_CRG_PLL_LOCK_STATE                        0x0180
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_STATE_PCIE_PLL_SHIFT                        0
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_STATE_PCIE_PLL_MASK                         0x00000001
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_PCIE_PLL_SHIFT                              1
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_PCIE_PLL_MASK                               0x00000002
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_STATE_ETH_PLL_SHIFT                         2
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_STATE_ETH_PLL_MASK                          0x00000004
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_ETH_PLL_SHIFT                               3
+#define HSS2_SUB_CRG_PLL_LOCK_STATE_PLL_LOCK_ETH_PLL_MASK                                0x00000008
+#define HSS2_SUB_CRG_PLL_VOTE_EN_PCIE_PLL                  0x0200
+#define HSS2_SUB_CRG_PLL_VOTE_EN_PCIE_PLL_PLL_VOTE_EN_PCIE_PLL_SHIFT                     0
+#define HSS2_SUB_CRG_PLL_VOTE_EN_PCIE_PLL_PLL_VOTE_EN_PCIE_PLL_MASK                      0x000000ff
+#define HSS2_SUB_CRG_PLL_VOTE_EN_ETH_PLL                   0x0210
+#define HSS2_SUB_CRG_PLL_VOTE_EN_ETH_PLL_PLL_VOTE_EN_ETH_PLL_SHIFT                       0
+#define HSS2_SUB_CRG_PLL_VOTE_EN_ETH_PLL_PLL_VOTE_EN_ETH_PLL_MASK                        0x000000ff
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL                 0x3010
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_FSM_BYPASS_PCIE_PLL_SHIFT                 0
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_FSM_BYPASS_PCIE_PLL_MASK                  0x00000001
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_LOCK_TIMEOUT_PCIE_PLL_SHIFT               1
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_LOCK_TIMEOUT_PCIE_PLL_MASK                0x000003fe
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_RETRY_TIMES_CFG_PCIE_PLL_SHIFT            10
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_RETRY_TIMES_CFG_PCIE_PLL_MASK             0x00001c00
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_FSM_EN_PCIE_PLL_SHIFT                     13
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_FSM_EN_PCIE_PLL_MASK                      0x00002000
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_POWERON_BYPASS_SHIFT                          14
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_POWERON_BYPASS_MASK                           0x00004000
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_LOCK_CNT_CFG_SHIFT                            15
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_LOCK_CNT_CFG_MASK                             0x001f8000
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_CFG_RSV0_PCIE_PLL_SHIFT                   21
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_PCIE_PLL_PLL_CFG_RSV0_PCIE_PLL_MASK                    0xffe00000
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL               0x3020
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL_PLL_PRESS_TEST_EN_PCIE_PLL_SHIFT            0
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL_PLL_PRESS_TEST_EN_PCIE_PLL_MASK             0x00000001
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL_PLL_PRESS_TEST_TIMES_PCIE_PLL_SHIFT         1
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL_PLL_PRESS_TEST_TIMES_PCIE_PLL_MASK          0x01fffffe
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL_PLL_CFG_RSV1_PCIE_PLL_SHIFT                 25
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_PCIE_PLL_PLL_CFG_RSV1_PCIE_PLL_MASK                  0xfe000000
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_PCIE_PLL             0x3030
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_PCIE_PLL_ERR_BOOT_CNT_PCIE_PLL_SHIFT               0
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_PCIE_PLL_ERR_BOOT_CNT_PCIE_PLL_MASK                0x00ffffff
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_PCIE_PLL_PRESS_TEST_END_PCIE_PLL_SHIFT             24
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_PCIE_PLL_PRESS_TEST_END_PCIE_PLL_MASK              0x01000000
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL                0x3040
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL_PLL_HW_VOTE_MASK_PCIE_PLL_SHIFT              0
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL_PLL_HW_VOTE_MASK_PCIE_PLL_MASK               0x000000ff
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL_PLL_SFT_VOTE_MASK_PCIE_PLL_SHIFT             8
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL_PLL_SFT_VOTE_MASK_PCIE_PLL_MASK              0x0000ff00
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL_PLL_CFG_RSV2_PCIE_PLL_SHIFT                  16
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_PCIE_PLL_PLL_CFG_RSV2_PCIE_PLL_MASK                   0xffff0000
+#define HSS2_SUB_CRG_PLL_VOTE_BYPASS_PCIE_PLL              0x3060
+#define HSS2_SUB_CRG_PLL_VOTE_BYPASS_PCIE_PLL_PLL_VOTE_BYPASS_PCIE_PLL_SHIFT             0
+#define HSS2_SUB_CRG_PLL_VOTE_BYPASS_PCIE_PLL_PLL_VOTE_BYPASS_PCIE_PLL_MASK              0x000000ff
+#define HSS2_SUB_CRG_PLL_VOTE_GT_PCIE_PLL                  0x3070
+#define HSS2_SUB_CRG_PLL_VOTE_GT_PCIE_PLL_PLL_VOTE_GT_PCIE_PLL_SHIFT                     0
+#define HSS2_SUB_CRG_PLL_VOTE_GT_PCIE_PLL_PLL_VOTE_GT_PCIE_PLL_MASK                      0x000000ff
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL                0x3080
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL_PLL_SSMD_PCIE_PLL_SHIFT                      0
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL_PLL_SSMD_PCIE_PLL_MASK                       0x000000ff
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL_PLL_SSMF_PCIE_PLL_SHIFT                      8
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL_PLL_SSMF_PCIE_PLL_MASK                       0x0007ff00
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL_PLL_CFG_RSV3_PCIE_PLL_SHIFT                  19
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_PCIE_PLL_PLL_CFG_RSV3_PCIE_PLL_MASK                   0xfff80000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL             0x3090
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_EN_ABK_PLL_SHIFT                      0
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_EN_ABK_PLL_MASK                       0x00000001
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_BYPASS_ABK_PLL_SHIFT                  1
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_BYPASS_ABK_PLL_MASK                   0x00000002
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_FBDIV_ABK_PLL_SHIFT                   8
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_FBDIV_ABK_PLL_MASK                    0x0003ff00
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_POSTDIV1_ABK_PLL_SHIFT                18
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_POSTDIV1_ABK_PLL_MASK                 0x007c0000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_POSTDIV2_ABK_PLL_SHIFT                23
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_POSTDIV2_ABK_PLL_MASK                 0x03800000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_CFG_VALID_ABK_PLL_SHIFT               26
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_CFG_VALID_ABK_PLL_MASK                0x04000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_GT_ABK_PLL_SHIFT                      27
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_GT_ABK_PLL_MASK                       0x08000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_PWRDWN_ABK_PLL_SHIFT                  28
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_PWRDWN_ABK_PLL_MASK                   0x10000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_RESET_ABK_PLL_SHIFT                   29
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_RESET_ABK_PLL_MASK                    0x20000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_CAL_RESET_ABK_PLL_SHIFT               30
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_CAL_RESET_ABK_PLL_MASK                0x40000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_NEWDIV_ABK_PLL_SHIFT                  31
+#define HSS2_SUB_CRG_PLL_CTRL0_ABKPCB_PCIE_PLL_PLL_NEWDIV_ABK_PLL_MASK                   0x80000000
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL                 0x30a0
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_EN_SC_PLL_SHIFT                           0
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_EN_SC_PLL_MASK                            0x00000001
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_BYPASS_SC_PLL_SHIFT                       1
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_BYPASS_SC_PLL_MASK                        0x00000002
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_REFDIV_SC_PLL_SHIFT                       2
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_REFDIV_SC_PLL_MASK                        0x000000fc
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_FBDIV_SC_PLL_SHIFT                        8
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_FBDIV_SC_PLL_MASK                         0x000fff00
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_POSTDIV_SC_PLL_SHIFT                      20
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_POSTDIV_SC_PLL_MASK                       0x07f00000
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_CFG_VALID_SC_PLL_SHIFT                    27
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_CFG_VALID_SC_PLL_MASK                     0x08000000
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_GT_SC_PLL_SHIFT                           28
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_GT_SC_PLL_MASK                            0x10000000
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_CFG_RSV4_SC_PLL_SHIFT                     29
+#define HSS2_SUB_CRG_PLL_CTRL0_SC_PCIE_PLL_PLL_CFG_RSV4_SC_PLL_MASK                      0xe0000000
+#define HSS2_SUB_CRG_PLL_CTRL1_PCIE_PLL                    0x30b0
+#define HSS2_SUB_CRG_PLL_CTRL1_PCIE_PLL_PLL_FRAC_PCIE_PLL_SHIFT                          0
+#define HSS2_SUB_CRG_PLL_CTRL1_PCIE_PLL_PLL_FRAC_PCIE_PLL_MASK                           0x00ffffff
+#define HSS2_SUB_CRG_PLL_CTRL1_PCIE_PLL_PLL_CFG_RSV5_PCIE_PLL_SHIFT                      25
+#define HSS2_SUB_CRG_PLL_CTRL1_PCIE_PLL_PLL_CFG_RSV5_PCIE_PLL_MASK                       0xfe000000
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL                   0x30c0
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_MODE_SEL_PCIE_PLL_SHIFT                     0
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_MODE_SEL_PCIE_PLL_MASK                      0x0000001f
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_LOCK_BYPASS_PCIE_PLL_SHIFT                  5
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_LOCK_BYPASS_PCIE_PLL_MASK                   0x00000020
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_ICP_PCIE_PLL_SHIFT                          6
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_ICP_PCIE_PLL_MASK                           0x000003c0
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_CP2_ENA_PCIE_PLL_SHIFT                      10
+#define HSS2_SUB_CRG_PLL_DEBUG0_PCIE_PLL_PLL_CP2_ENA_PCIE_PLL_MASK                       0x00000400
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL                   0x30d0
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_FILT_RES_PCIE_PLL_SHIFT                         0
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_FILT_RES_PCIE_PLL_MASK                          0x00000003
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_VCO_AMP_PCIE_PLL_SHIFT                          2
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_VCO_AMP_PCIE_PLL_MASK                           0x0000001c
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_VCO_BIAS_PCIE_PLL_SHIFT                         5
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_VCO_BIAS_PCIE_PLL_MASK                          0x000000e0
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_VCO_CTL_PCIE_PLL_SHIFT                          8
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_VCO_CTL_PCIE_PLL_MASK                           0x00000700
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_WAIT_PCIE_PLL_SHIFT                         11
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_WAIT_PCIE_PLL_MASK                          0x00001800
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_STEPS_PCIE_PLL_SHIFT                        13
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_STEPS_PCIE_PLL_MASK                         0x00006000
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_BYPASS_PCIE_PLL_SHIFT                       15
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_BYPASS_PCIE_PLL_MASK                        0x00008000
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_RESET_PCIE_PLL_SHIFT                        16
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_RESET_PCIE_PLL_MASK                         0x00010000
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_IN_PCIE_PLL_SHIFT                           17
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CAL_IN_PCIE_PLL_MASK                            0x007e0000
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CFG_PCIE_PLL_SHIFT                              23
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_CFG_PCIE_PLL_MASK                               0x07800000
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_BG_BYPASS_PCIE_PLL_SHIFT                        27
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_BG_BYPASS_PCIE_PLL_MASK                         0x08000000
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_BG_WAIT_PCIE_PLL_SHIFT                          28
+#define HSS2_SUB_CRG_PLL_DEBUG1_PCIE_PLL_BG_WAIT_PCIE_PLL_MASK                           0x30000000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL              0x30e0
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_EN_STATE_PCIE_PLL_SHIFT                0
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_EN_STATE_PCIE_PLL_MASK                 0x00000001
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_FSM_CUR_STATE_PCIE_PLL_SHIFT           15
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_FSM_CUR_STATE_PCIE_PLL_MASK            0x00078000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_RETRY_TIMES_CNT_PCIE_PLL_SHIFT         19
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_RETRY_TIMES_CNT_PCIE_PLL_MASK          0x00380000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_ST_CLK_PLL_PCIE_PLL_SHIFT                  22
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_ST_CLK_PLL_PCIE_PLL_MASK                   0x00400000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_DIVACK_PCIE_PLL_SHIFT                  23
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_PCIE_PLL_PLL_DIVACK_PCIE_PLL_MASK                   0x00800000
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL                  0x3100
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_FSM_BYPASS_ETH_PLL_SHIFT                   0
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_FSM_BYPASS_ETH_PLL_MASK                    0x00000001
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_LOCK_TIMEOUT_ETH_PLL_SHIFT                 1
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_LOCK_TIMEOUT_ETH_PLL_MASK                  0x000003fe
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_RETRY_TIMES_CFG_ETH_PLL_SHIFT              10
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_RETRY_TIMES_CFG_ETH_PLL_MASK               0x00001c00
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_FSM_EN_ETH_PLL_SHIFT                       13
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_FSM_EN_ETH_PLL_MASK                        0x00002000
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_CFG_RSV0_ETH_PLL_SHIFT                     14
+#define HSS2_SUB_CRG_PLL_VOTE_CFG_ETH_PLL_PLL_CFG_RSV0_ETH_PLL_MASK                      0xffffc000
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL                0x3110
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL_PLL_PRESS_TEST_EN_ETH_PLL_SHIFT              0
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL_PLL_PRESS_TEST_EN_ETH_PLL_MASK               0x00000001
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL_PLL_PRESS_TEST_TIMES_ETH_PLL_SHIFT           1
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL_PLL_PRESS_TEST_TIMES_ETH_PLL_MASK            0x01fffffe
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL_PLL_CFG_RSV1_ETH_PLL_SHIFT                   25
+#define HSS2_SUB_CRG_PLL_PRESS_TEST_ETH_PLL_PLL_CFG_RSV1_ETH_PLL_MASK                    0xfe000000
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_ETH_PLL              0x3120
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_ETH_PLL_ERR_BOOT_CNT_ETH_PLL_SHIFT                 0
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_ETH_PLL_ERR_BOOT_CNT_ETH_PLL_MASK                  0x00ffffff
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_ETH_PLL_PRESS_TEST_END_ETH_PLL_SHIFT               24
+#define HSS2_SUB_CRG_PLL_ERR_BOOT_CNT_ETH_PLL_PRESS_TEST_END_ETH_PLL_MASK                0x01000000
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL                 0x3130
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL_PLL_HW_VOTE_MASK_ETH_PLL_SHIFT                0
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL_PLL_HW_VOTE_MASK_ETH_PLL_MASK                 0x000000ff
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL_PLL_SFT_VOTE_MASK_ETH_PLL_SHIFT               8
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL_PLL_SFT_VOTE_MASK_ETH_PLL_MASK                0x0000ff00
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL_PLL_CFG_RSV2_ETH_PLL_SHIFT                    16
+#define HSS2_SUB_CRG_PLL_VOTE_MASK_ETH_PLL_PLL_CFG_RSV2_ETH_PLL_MASK                     0xffff0000
+#define HSS2_SUB_CRG_PLL_VOTE_BYPASS_ETH_PLL               0x3150
+#define HSS2_SUB_CRG_PLL_VOTE_BYPASS_ETH_PLL_PLL_VOTE_BYPASS_ETH_PLL_SHIFT               0
+#define HSS2_SUB_CRG_PLL_VOTE_BYPASS_ETH_PLL_PLL_VOTE_BYPASS_ETH_PLL_MASK                0x000000ff
+#define HSS2_SUB_CRG_PLL_VOTE_GT_ETH_PLL                   0x3160
+#define HSS2_SUB_CRG_PLL_VOTE_GT_ETH_PLL_PLL_VOTE_GT_ETH_PLL_SHIFT                       0
+#define HSS2_SUB_CRG_PLL_VOTE_GT_ETH_PLL_PLL_VOTE_GT_ETH_PLL_MASK                        0x000000ff
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL                 0x3170
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_SSMOD_EN_ETH_PLL_SHIFT                    0
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_SSMOD_EN_ETH_PLL_MASK                     0x00000001
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_DIVVAL_ETH_PLL_SHIFT                      1
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_DIVVAL_ETH_PLL_MASK                       0x0000007e
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_SPREAD_ETH_PLL_SHIFT                      7
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_SPREAD_ETH_PLL_MASK                       0x00000f80
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_DOWNSPREAD_ETH_PLL_SHIFT                  12
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_DOWNSPREAD_ETH_PLL_MASK                   0x00001000
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_CFG_RSV3_ETH_PLL_SHIFT                    13
+#define HSS2_SUB_CRG_PLL_SSMOD_CFG_ETH_PLL_PLL_CFG_RSV3_ETH_PLL_MASK                     0xffffe000
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL                     0x3180
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_EN_ETH_PLL_SHIFT                              0
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_EN_ETH_PLL_MASK                               0x00000001
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_BYPASS_ETH_PLL_SHIFT                          1
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_BYPASS_ETH_PLL_MASK                           0x00000002
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_REFDIV_ETH_PLL_SHIFT                          2
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_REFDIV_ETH_PLL_MASK                           0x000000fc
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_FBDIV_ETH_PLL_SHIFT                           8
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_FBDIV_ETH_PLL_MASK                            0x000fff00
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_POSTDIV1_ETH_PLL_SHIFT                        20
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_POSTDIV1_ETH_PLL_MASK                         0x00700000
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_POSTDIV2_ETH_PLL_SHIFT                        23
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_POSTDIV2_ETH_PLL_MASK                         0x03800000
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_CFG_VALID_ETH_PLL_SHIFT                       26
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_CFG_VALID_ETH_PLL_MASK                        0x04000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_GT_ETH_PLL_SHIFT                              27
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_GT_ETH_PLL_MASK                               0x08000000
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_CFG_RSV4_ETH_PLL_SHIFT                        28
+#define HSS2_SUB_CRG_PLL_CTRL0_ETH_PLL_PLL_CFG_RSV4_ETH_PLL_MASK                         0xf0000000
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL                     0x3190
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_FRAC_ETH_PLL_SHIFT                            0
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_FRAC_ETH_PLL_MASK                             0x00ffffff
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_DSMEN_ETH_PLL_SHIFT                           24
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_DSMEN_ETH_PLL_MASK                            0x01000000
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_DACEN_ETH_PLL_SHIFT                           25
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_DACEN_ETH_PLL_MASK                            0x02000000
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_CFG_RSV5_ETH_PLL_SHIFT                        26
+#define HSS2_SUB_CRG_PLL_CTRL1_ETH_PLL_PLL_CFG_RSV5_ETH_PLL_MASK                         0xfc000000
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL                     0x31a0
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALBYP_ETH_PLL_SHIFT                    0
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALBYP_ETH_PLL_MASK                     0x00000001
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALCNT_ETH_PLL_SHIFT                    1
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALCNT_ETH_PLL_MASK                     0x0000000e
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALEN_ETH_PLL_SHIFT                     4
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALEN_ETH_PLL_MASK                      0x00000010
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALIN_ETH_PLL_SHIFT                     5
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALIN_ETH_PLL_MASK                      0x0001ffe0
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALRSTN_ETH_PLL_SHIFT                   17
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETCALRSTN_ETH_PLL_MASK                    0x00020000
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETFASTCAL_ETH_PLL_SHIFT                   18
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_OFFSETFASTCAL_ETH_PLL_MASK                    0x00040000
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_CFG_RSV6_ETH_PLL_SHIFT                        19
+#define HSS2_SUB_CRG_PLL_DEBUG_ETH_PLL_PLL_CFG_RSV6_ETH_PLL_MASK                         0xfff80000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL               0x31b0
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_PLL_EN_STATE_ETH_PLL_SHIFT                  0
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_PLL_EN_STATE_ETH_PLL_MASK                   0x00000001
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_OFFSETCALOUT_ETH_PLL_SHIFT                  1
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_OFFSETCALOUT_ETH_PLL_MASK                   0x00001ffe
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_OFFSETCALLOCK_ETH_PLL_SHIFT                 13
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_OFFSETCALLOCK_ETH_PLL_MASK                  0x00002000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_OFFSETCALOVF_ETH_PLL_SHIFT                  14
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_OFFSETCALOVF_ETH_PLL_MASK                   0x00004000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_PLL_FSM_CUR_STATE_ETH_PLL_SHIFT             15
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_PLL_FSM_CUR_STATE_ETH_PLL_MASK              0x00078000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_PLL_RETRY_TIMES_CNT_ETH_PLL_SHIFT           19
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_PLL_RETRY_TIMES_CNT_ETH_PLL_MASK            0x00380000
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_ST_CLK_PLL_ETH_PLL_SHIFT                    22
+#define HSS2_SUB_CRG_PLL_DEBUG_STATE_ETH_PLL_ST_CLK_PLL_ETH_PLL_MASK                     0x00400000
+#define HSS2_SUB_CRG_CLKGT2_SET                            0x3200
+#define HSS2_SUB_CRG_CLKGT2_SET_GT_CLK_PCIE_PLL_LOGIC_SHIFT                              0
+#define HSS2_SUB_CRG_CLKGT2_SET_GT_CLK_ETH_PLL_LOGIC_SHIFT                               1
+#define HSS2_SUB_CRG_CLKGT2_CLR                            0x3204
+#define HSS2_SUB_CRG_CLKGT2_CLR_GT_CLK_PCIE_PLL_LOGIC_SHIFT                              0
+#define HSS2_SUB_CRG_CLKGT2_CLR_GT_CLK_ETH_PLL_LOGIC_SHIFT                               1
+#define HSS2_SUB_CRG_CLKGT2_READ                           0x3208
+#define HSS2_SUB_CRG_CLKGT2_READ_GT_CLK_PCIE_PLL_LOGIC_SHIFT                             0
+#define HSS2_SUB_CRG_CLKGT2_READ_GT_CLK_PCIE_PLL_LOGIC_MASK                              0x00000001
+#define HSS2_SUB_CRG_CLKGT2_READ_GT_CLK_ETH_PLL_LOGIC_SHIFT                              1
+#define HSS2_SUB_CRG_CLKGT2_READ_GT_CLK_ETH_PLL_LOGIC_MASK                               0x00000002
+#define HSS2_SUB_CRG_CLKST2                                0x320c
+#define HSS2_SUB_CRG_CLKST2_ST_CLK_PCIE_PLL_LOGIC_SHIFT                                  0
+#define HSS2_SUB_CRG_CLKST2_ST_CLK_PCIE_PLL_LOGIC_MASK                                   0x00000001
+#define HSS2_SUB_CRG_CLKST2_ST_CLK_ETH_PLL_LOGIC_SHIFT                                   1
+#define HSS2_SUB_CRG_CLKST2_ST_CLK_ETH_PLL_LOGIC_MASK                                    0x00000002
+#define HSS2_SUB_CRG_RST3_SET                              0x3210
+#define HSS2_SUB_CRG_RST3_SET_IP_RST_PCIE_PLL_LOGIC_N_SHIFT                              0
+#define HSS2_SUB_CRG_RST3_SET_IP_RST_ETH_PLL_LOGIC_N_SHIFT                               1
+#define HSS2_SUB_CRG_RST3_SET_IP_RST_ETH_PLL_SSMOD_N_SHIFT                               2
+#define HSS2_SUB_CRG_RST3_CLR                              0x3214
+#define HSS2_SUB_CRG_RST3_CLR_IP_RST_PCIE_PLL_LOGIC_N_SHIFT                              0
+#define HSS2_SUB_CRG_RST3_CLR_IP_RST_ETH_PLL_LOGIC_N_SHIFT                               1
+#define HSS2_SUB_CRG_RST3_CLR_IP_RST_ETH_PLL_SSMOD_N_SHIFT                               2
+#define HSS2_SUB_CRG_RST3_READ                             0x3218
+#define HSS2_SUB_CRG_RST3_READ_IP_RST_PCIE_PLL_LOGIC_N_SHIFT                             0
+#define HSS2_SUB_CRG_RST3_READ_IP_RST_PCIE_PLL_LOGIC_N_MASK                              0x00000001
+#define HSS2_SUB_CRG_RST3_READ_IP_RST_ETH_PLL_LOGIC_N_SHIFT                              1
+#define HSS2_SUB_CRG_RST3_READ_IP_RST_ETH_PLL_LOGIC_N_MASK                               0x00000002
+#define HSS2_SUB_CRG_RST3_READ_IP_RST_ETH_PLL_SSMOD_N_SHIFT                              2
+#define HSS2_SUB_CRG_RST3_READ_IP_RST_ETH_PLL_SSMOD_N_MASK                               0x00000004
+#define HSS2_SUB_CRG_VERSION                               0x3ffc
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_hss2_sub_noc_data   :  1;
+        unsigned int gt_clk_hss2_sub_noc_pcie4  :  1;
+        unsigned int gt_pclk_pcie_sub2_apb      :  1;
+        unsigned int gt_aclk_pcie4_axi_mst      :  1;
+        unsigned int gt_aclk_pcie4_axi_slv      :  1;
+        unsigned int gt_clk_pcie4_aux           :  1;
+        unsigned int gt_clk_pcie4_fw            :  1;
+        unsigned int gt_clk_pcie5_fw            :  1;
+        unsigned int gt_pclk_eth_sctrl          :  1;
+        unsigned int gt_clk_eth_phase_modulator :  1;
+        unsigned int gt_clk_xgmac_rxpath_inv    :  1;
+        unsigned int gt_clk_xgmac_txpath_inv    :  1;
+        unsigned int gt_clk_xgmac_local_ptp_ref :  1;
+        unsigned int gt_clk_xgmac_ptp_sch_ref   :  1;
+        unsigned int gt_clk_xgmac_ptp_pps_ref   :  1;
+        unsigned int gt_clk_xgmac_ptp_ts_ref    :  1;
+        unsigned int gt_clk_xgmac_ptp_ref       :  1;
+        unsigned int gt_aclk_xgmac_axi          :  1;
+        unsigned int gt_aclk_eth_abrg_mst       :  1;
+        unsigned int gt_pclk_xgmac_csr          :  1;
+        unsigned int gt_clk_xgmac_txpath        :  1;
+        unsigned int gt_pclk_xpcs_xgmii_csr     :  1;
+        unsigned int reserved_0                 :  9;
+        unsigned int gt_aclk_pcie4_axi_abrg_mst :  1;
+    } reg;
+} hss2_sub_crg_clkgt0_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_hss2_sub_noc_data   :  1;
+        unsigned int gt_clk_hss2_sub_noc_pcie4  :  1;
+        unsigned int gt_pclk_pcie_sub2_apb      :  1;
+        unsigned int gt_aclk_pcie4_axi_mst      :  1;
+        unsigned int gt_aclk_pcie4_axi_slv      :  1;
+        unsigned int gt_clk_pcie4_aux           :  1;
+        unsigned int gt_clk_pcie4_fw            :  1;
+        unsigned int gt_clk_pcie5_fw            :  1;
+        unsigned int gt_pclk_eth_sctrl          :  1;
+        unsigned int gt_clk_eth_phase_modulator :  1;
+        unsigned int gt_clk_xgmac_rxpath_inv    :  1;
+        unsigned int gt_clk_xgmac_txpath_inv    :  1;
+        unsigned int gt_clk_xgmac_local_ptp_ref :  1;
+        unsigned int gt_clk_xgmac_ptp_sch_ref   :  1;
+        unsigned int gt_clk_xgmac_ptp_pps_ref   :  1;
+        unsigned int gt_clk_xgmac_ptp_ts_ref    :  1;
+        unsigned int gt_clk_xgmac_ptp_ref       :  1;
+        unsigned int gt_aclk_xgmac_axi          :  1;
+        unsigned int gt_aclk_eth_abrg_mst       :  1;
+        unsigned int gt_pclk_xgmac_csr          :  1;
+        unsigned int gt_clk_xgmac_txpath        :  1;
+        unsigned int gt_pclk_xpcs_xgmii_csr     :  1;
+        unsigned int reserved_0                 :  9;
+        unsigned int gt_aclk_pcie4_axi_abrg_mst :  1;
+    } reg;
+} hss2_sub_crg_clkgt0_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_hss2_sub_noc_data   :  1;
+        unsigned int gt_clk_hss2_sub_noc_pcie4  :  1;
+        unsigned int gt_pclk_pcie_sub2_apb      :  1;
+        unsigned int gt_aclk_pcie4_axi_mst      :  1;
+        unsigned int gt_aclk_pcie4_axi_slv      :  1;
+        unsigned int gt_clk_pcie4_aux           :  1;
+        unsigned int gt_clk_pcie4_fw            :  1;
+        unsigned int gt_clk_pcie5_fw            :  1;
+        unsigned int gt_pclk_eth_sctrl          :  1;
+        unsigned int gt_clk_eth_phase_modulator :  1;
+        unsigned int gt_clk_xgmac_rxpath_inv    :  1;
+        unsigned int gt_clk_xgmac_txpath_inv    :  1;
+        unsigned int gt_clk_xgmac_local_ptp_ref :  1;
+        unsigned int gt_clk_xgmac_ptp_sch_ref   :  1;
+        unsigned int gt_clk_xgmac_ptp_pps_ref   :  1;
+        unsigned int gt_clk_xgmac_ptp_ts_ref    :  1;
+        unsigned int gt_clk_xgmac_ptp_ref       :  1;
+        unsigned int gt_aclk_xgmac_axi          :  1;
+        unsigned int gt_aclk_eth_abrg_mst       :  1;
+        unsigned int gt_pclk_xgmac_csr          :  1;
+        unsigned int gt_clk_xgmac_txpath        :  1;
+        unsigned int gt_pclk_xpcs_xgmii_csr     :  1;
+        unsigned int reserved_0                 :  9;
+        unsigned int gt_aclk_pcie4_axi_abrg_mst :  1;
+    } reg;
+} hss2_sub_crg_clkgt0_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int st_clk_hss2_sub_noc_data   :  1;
+        unsigned int st_clk_hss2_sub_noc_pcie4  :  1;
+        unsigned int st_pclk_pcie_sub2_apb      :  1;
+        unsigned int st_aclk_pcie4_axi_mst      :  1;
+        unsigned int st_aclk_pcie4_axi_slv      :  1;
+        unsigned int st_clk_pcie4_aux           :  1;
+        unsigned int st_clk_pcie4_fw            :  1;
+        unsigned int st_clk_pcie5_fw            :  1;
+        unsigned int st_pclk_eth_sctrl          :  1;
+        unsigned int st_clk_eth_phase_modulator :  1;
+        unsigned int st_clk_xgmac_rxpath_inv    :  1;
+        unsigned int st_clk_xgmac_txpath_inv    :  1;
+        unsigned int st_clk_xgmac_local_ptp_ref :  1;
+        unsigned int st_clk_xgmac_ptp_sch_ref   :  1;
+        unsigned int st_clk_xgmac_ptp_pps_ref   :  1;
+        unsigned int st_clk_xgmac_ptp_ts_ref    :  1;
+        unsigned int st_clk_xgmac_ptp_ref       :  1;
+        unsigned int st_aclk_xgmac_axi          :  1;
+        unsigned int st_aclk_eth_abrg_mst       :  1;
+        unsigned int st_pclk_xgmac_csr          :  1;
+        unsigned int st_clk_xgmac_txpath        :  1;
+        unsigned int st_pclk_xpcs_xgmii_csr     :  1;
+        unsigned int reserved_0                 :  9;
+        unsigned int st_aclk_pcie4_axi_abrg_mst :  1;
+    } reg;
+} hss2_sub_crg_clkst0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_pclk_eth_tpc                      :  1;
+        unsigned int gt_pclk_pcie4_tpc                    :  1;
+        unsigned int gt_pclk_eth_perf_stat                :  1;
+        unsigned int gt_pclk_pcie4_perf_stat              :  1;
+        unsigned int gt_pclk_hss2_sub_sctrl               :  1;
+        unsigned int gt_pclk_hss2_sub_smmu_sctrl          :  1;
+        unsigned int gt_pclk_hss2_sub_smmu_sctrl_abrg_slv :  1;
+        unsigned int gt_aclk_hss2_eth_tbu                 :  1;
+        unsigned int gt_aclk_hss2_pcie4_tbu               :  1;
+        unsigned int gt_clk_eth_combophy_ref              :  1;
+        unsigned int reserved_0                           : 22;
+    } reg;
+} hss2_sub_crg_clkgt1_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_pclk_eth_tpc                      :  1;
+        unsigned int gt_pclk_pcie4_tpc                    :  1;
+        unsigned int gt_pclk_eth_perf_stat                :  1;
+        unsigned int gt_pclk_pcie4_perf_stat              :  1;
+        unsigned int gt_pclk_hss2_sub_sctrl               :  1;
+        unsigned int gt_pclk_hss2_sub_smmu_sctrl          :  1;
+        unsigned int gt_pclk_hss2_sub_smmu_sctrl_abrg_slv :  1;
+        unsigned int gt_aclk_hss2_eth_tbu                 :  1;
+        unsigned int gt_aclk_hss2_pcie4_tbu               :  1;
+        unsigned int gt_clk_eth_combophy_ref              :  1;
+        unsigned int reserved_0                           : 22;
+    } reg;
+} hss2_sub_crg_clkgt1_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_pclk_eth_tpc                      :  1;
+        unsigned int gt_pclk_pcie4_tpc                    :  1;
+        unsigned int gt_pclk_eth_perf_stat                :  1;
+        unsigned int gt_pclk_pcie4_perf_stat              :  1;
+        unsigned int gt_pclk_hss2_sub_sctrl               :  1;
+        unsigned int gt_pclk_hss2_sub_smmu_sctrl          :  1;
+        unsigned int gt_pclk_hss2_sub_smmu_sctrl_abrg_slv :  1;
+        unsigned int gt_aclk_hss2_eth_tbu                 :  1;
+        unsigned int gt_aclk_hss2_pcie4_tbu               :  1;
+        unsigned int gt_clk_eth_combophy_ref              :  1;
+        unsigned int reserved_0                           : 22;
+    } reg;
+} hss2_sub_crg_clkgt1_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int st_pclk_eth_tpc                      :  1;
+        unsigned int st_pclk_pcie4_tpc                    :  1;
+        unsigned int st_pclk_eth_perf_stat                :  1;
+        unsigned int st_pclk_pcie4_perf_stat              :  1;
+        unsigned int st_pclk_hss2_sub_sctrl               :  1;
+        unsigned int st_pclk_hss2_sub_smmu_sctrl          :  1;
+        unsigned int st_pclk_hss2_sub_smmu_sctrl_abrg_slv :  1;
+        unsigned int st_aclk_hss2_eth_tbu                 :  1;
+        unsigned int st_aclk_hss2_pcie4_tbu               :  1;
+        unsigned int st_clk_eth_combophy_ref              :  1;
+        unsigned int reserved_0                           : 22;
+    } reg;
+} hss2_sub_crg_clkst1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_prst_hss2_sub_sctrl_n :  1;
+        unsigned int ip_arst_hss2_eth_tbu_n   :  1;
+        unsigned int ip_arst_hss2_pcie4_tbu_n :  1;
+        unsigned int ip_rst_eth_n             :  1;
+        unsigned int ip_prst_eth_sctrl_n      :  1;
+        unsigned int ip_arst_xgmac_n          :  1;
+        unsigned int ip_rst_pcie4_power_up_n  :  1;
+        unsigned int ip_rst_pcie4_muxd_aux_n  :  1;
+        unsigned int ip_rst_pcie4_aux_n       :  1;
+        unsigned int ip_prst_pcie_sub2_apb_n  :  1;
+        unsigned int ip_rst_eth_xpcs_n        :  1;
+        unsigned int ip_arst_pcie4_timeout_n  :  1;
+        unsigned int reserved_0               : 20;
+    } reg;
+} hss2_sub_crg_rst0_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_prst_hss2_sub_sctrl_n :  1;
+        unsigned int ip_arst_hss2_eth_tbu_n   :  1;
+        unsigned int ip_arst_hss2_pcie4_tbu_n :  1;
+        unsigned int ip_rst_eth_n             :  1;
+        unsigned int ip_prst_eth_sctrl_n      :  1;
+        unsigned int ip_arst_xgmac_n          :  1;
+        unsigned int ip_rst_pcie4_power_up_n  :  1;
+        unsigned int ip_rst_pcie4_muxd_aux_n  :  1;
+        unsigned int ip_rst_pcie4_aux_n       :  1;
+        unsigned int ip_prst_pcie_sub2_apb_n  :  1;
+        unsigned int ip_rst_eth_xpcs_n        :  1;
+        unsigned int ip_arst_pcie4_timeout_n  :  1;
+        unsigned int reserved_0               : 20;
+    } reg;
+} hss2_sub_crg_rst0_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_prst_hss2_sub_sctrl_n :  1;
+        unsigned int ip_arst_hss2_eth_tbu_n   :  1;
+        unsigned int ip_arst_hss2_pcie4_tbu_n :  1;
+        unsigned int ip_rst_eth_n             :  1;
+        unsigned int ip_prst_eth_sctrl_n      :  1;
+        unsigned int ip_arst_xgmac_n          :  1;
+        unsigned int ip_rst_pcie4_power_up_n  :  1;
+        unsigned int ip_rst_pcie4_muxd_aux_n  :  1;
+        unsigned int ip_rst_pcie4_aux_n       :  1;
+        unsigned int ip_prst_pcie_sub2_apb_n  :  1;
+        unsigned int ip_rst_eth_xpcs_n        :  1;
+        unsigned int ip_arst_pcie4_timeout_n  :  1;
+        unsigned int reserved_0               : 20;
+    } reg;
+} hss2_sub_crg_rst0_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_xgmac_txpath        :  6;
+        unsigned int div_clk_eth_phase_modulator :  6;
+        unsigned int sc_gt_clk_xgmac_txpath      :  1;
+        unsigned int sc_clk_eth_phase_modulator  :  1;
+        unsigned int reserved_0                  :  2;
+        unsigned int _bm_                        : 16;
+    } reg;
+} hss2_sub_crg_clkdiv0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int reserved_0 : 32;
+    } reg;
+} hss2_sub_crg_clkdiv1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_clk_eth_pll_test    :  6;
+        unsigned int sc_gt_clk_eth_pll_test  :  1;
+        unsigned int sc_gt_clk_pcie_pll_test :  1;
+        unsigned int reserved_0              :  8;
+        unsigned int _bm_                    : 16;
+    } reg;
+} hss2_sub_crg_clkdiv2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int div_done_clk_xgmac_txpath        :  1;
+        unsigned int div_done_clk_eth_phase_modulator :  1;
+        unsigned int reserved_0                       : 30;
+    } reg;
+} hss2_sub_crg_clkst3_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int sw_ack_clk_xgmac_ptp_sch_ref :  2;
+        unsigned int sw_ack_clk_xgmac_ptp_pps_ref :  2;
+        unsigned int sw_ack_clk_xgmac_ptp_ts_ref  :  2;
+        unsigned int reserved_0                   : 26;
+    } reg;
+} hss2_sub_crg_clkst4_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int req_clk_pcie4_fw_bypass :  1;
+        unsigned int req_clk_pcie5_fw_bypass :  1;
+        unsigned int reserved_0              : 30;
+    } reg;
+} hss2_sub_crg_hss2sub_ctrl0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int req_clk_pcie4_fw :  1;
+        unsigned int req_clk_pcie5_fw :  1;
+        unsigned int reserved_0       : 30;
+    } reg;
+} hss2_sub_crg_hss2sub_stat0_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int clkrst_flag_eth_tpc_bypass             :  1;
+        unsigned int clkrst_flag_pcie4_tpc_bypass           :  1;
+        unsigned int clkrst_flag_pcie_eth_smmu_sctrl_bypass :  1;
+        unsigned int clkrst_flag_pcie_eth_sys_sctrl_bypass  :  1;
+        unsigned int clkrst_flag_eth_sctrl_bypass           :  1;
+        unsigned int clkrst_flag_eth_xpcs_bypass            :  1;
+        unsigned int clkrst_flag_eth_xgmac_bypass           :  1;
+        unsigned int clkrst_flag_pcie4_ctrl_dbi_bypass      :  1;
+        unsigned int clkrst_flag_pcie_sub2_bypass           :  1;
+        unsigned int reserved_0                             : 23;
+    } reg;
+} hss2_sub_crg_hss2sub_ctrl1_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_mask_vote_en_err_eth_pll :  1;
+        unsigned int intr_mask_pll_unlock_eth_pll  :  1;
+        unsigned int intr_mask_pll_ini_err_eth_pll :  1;
+        unsigned int reserved_0                    : 29;
+    } reg;
+} hss2_sub_crg_intr_mask_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_mask_vote_en_err_pcie_pll :  1;
+        unsigned int intr_mask_pll_unlock_pcie_pll  :  1;
+        unsigned int intr_mask_pll_ini_err_pcie_pll :  1;
+        unsigned int reserved_0                     : 29;
+    } reg;
+} hss2_sub_crg_intr_mask_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_clear_vote_en_err_eth_pll :  1;
+        unsigned int intr_clear_pll_unlock_eth_pll  :  1;
+        unsigned int intr_clear_pll_ini_err_eth_pll :  1;
+        unsigned int reserved_0                     : 29;
+    } reg;
+} hss2_sub_crg_intr_clear_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_clear_vote_en_err_pcie_pll :  1;
+        unsigned int intr_clear_pll_unlock_pcie_pll  :  1;
+        unsigned int intr_clear_pll_ini_err_pcie_pll :  1;
+        unsigned int reserved_0                      : 29;
+    } reg;
+} hss2_sub_crg_intr_clear_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vote_en_err_status_eth_pll :  1;
+        unsigned int intr_pll_unlock_status_eth_pll  :  1;
+        unsigned int intr_pll_ini_err_status_eth_pll :  1;
+        unsigned int reserved_0                      : 29;
+    } reg;
+} hss2_sub_crg_intr_status_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vote_en_err_status_pcie_pll :  1;
+        unsigned int intr_pll_unlock_status_pcie_pll  :  1;
+        unsigned int intr_pll_ini_err_status_pcie_pll :  1;
+        unsigned int reserved_0                       : 29;
+    } reg;
+} hss2_sub_crg_intr_status_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vote_en_err_status_msk_eth_pll :  1;
+        unsigned int intr_pll_unlock_status_msk_eth_pll  :  1;
+        unsigned int intr_pll_ini_err_status_msk_eth_pll :  1;
+        unsigned int reserved_0                          : 29;
+    } reg;
+} hss2_sub_crg_intr_status_mask_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int intr_vote_en_err_status_msk_pcie_pll :  1;
+        unsigned int intr_pll_unlock_status_msk_pcie_pll  :  1;
+        unsigned int intr_pll_ini_err_status_msk_pcie_pll :  1;
+        unsigned int reserved_0                           : 29;
+    } reg;
+} hss2_sub_crg_intr_status_mask_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_lock_state_pcie_pll :  1;
+        unsigned int pll_lock_pcie_pll       :  1;
+        unsigned int pll_lock_state_eth_pll  :  1;
+        unsigned int pll_lock_eth_pll        :  1;
+        unsigned int reserved_0              : 28;
+    } reg;
+} hss2_sub_crg_pll_lock_state_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_vote_en_pcie_pll :  8;
+        unsigned int reserved_0           :  8;
+        unsigned int _bm_                 : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_en_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_vote_en_eth_pll :  8;
+        unsigned int reserved_0          :  8;
+        unsigned int _bm_                : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_en_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_fsm_bypass_pcie_pll      :  1;
+        unsigned int pll_lock_timeout_pcie_pll    :  9;
+        unsigned int pll_retry_times_cfg_pcie_pll :  3;
+        unsigned int pll_fsm_en_pcie_pll          :  1;
+        unsigned int poweron_bypass               :  1;
+        unsigned int lock_cnt_cfg                 :  6;
+        unsigned int pll_cfg_rsv0_pcie_pll        : 11;
+    } reg;
+} hss2_sub_crg_pll_vote_cfg_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_press_test_en_pcie_pll    :  1;
+        unsigned int pll_press_test_times_pcie_pll : 24;
+        unsigned int pll_cfg_rsv1_pcie_pll         :  7;
+    } reg;
+} hss2_sub_crg_pll_press_test_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int err_boot_cnt_pcie_pll   : 24;
+        unsigned int press_test_end_pcie_pll :  1;
+        unsigned int reserved_0              :  7;
+    } reg;
+} hss2_sub_crg_pll_err_boot_cnt_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_hw_vote_mask_pcie_pll  :  8;
+        unsigned int pll_sft_vote_mask_pcie_pll :  8;
+        unsigned int pll_cfg_rsv2_pcie_pll      : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_mask_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_vote_bypass_pcie_pll :  8;
+        unsigned int reserved_0               :  8;
+        unsigned int _bm_                     : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_bypass_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_vote_gt_pcie_pll :  8;
+        unsigned int reserved_0           :  8;
+        unsigned int _bm_                 : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_gt_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_ssmd_pcie_pll     :  8;
+        unsigned int pll_ssmf_pcie_pll     : 11;
+        unsigned int pll_cfg_rsv3_pcie_pll : 13;
+    } reg;
+} hss2_sub_crg_pll_ssmod_cfg_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_en_abk_pll        :  1;
+        unsigned int pll_bypass_abk_pll    :  1;
+        unsigned int reserved_0            :  6;
+        unsigned int pll_fbdiv_abk_pll     : 10;
+        unsigned int pll_postdiv1_abk_pll  :  5;
+        unsigned int pll_postdiv2_abk_pll  :  3;
+        unsigned int pll_cfg_valid_abk_pll :  1;
+        unsigned int pll_gt_abk_pll        :  1;
+        unsigned int pll_pwrdwn_abk_pll    :  1;
+        unsigned int pll_reset_abk_pll     :  1;
+        unsigned int pll_cal_reset_abk_pll :  1;
+        unsigned int pll_newdiv_abk_pll    :  1;
+    } reg;
+} hss2_sub_crg_pll_ctrl0_abkpcb_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_en_sc_pll        :  1;
+        unsigned int pll_bypass_sc_pll    :  1;
+        unsigned int pll_refdiv_sc_pll    :  6;
+        unsigned int pll_fbdiv_sc_pll     : 12;
+        unsigned int pll_postdiv_sc_pll   :  7;
+        unsigned int pll_cfg_valid_sc_pll :  1;
+        unsigned int pll_gt_sc_pll        :  1;
+        unsigned int pll_cfg_rsv4_sc_pll  :  3;
+    } reg;
+} hss2_sub_crg_pll_ctrl0_sc_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_frac_pcie_pll     : 24;
+        unsigned int reserved_0            :  1;
+        unsigned int pll_cfg_rsv5_pcie_pll :  7;
+    } reg;
+} hss2_sub_crg_pll_ctrl1_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_mode_sel_pcie_pll    :  5;
+        unsigned int pll_lock_bypass_pcie_pll :  1;
+        unsigned int pll_icp_pcie_pll         :  4;
+        unsigned int pll_cp2_ena_pcie_pll     :  1;
+        unsigned int reserved_0               : 21;
+    } reg;
+} hss2_sub_crg_pll_debug0_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int filt_res_pcie_pll   :  2;
+        unsigned int vco_amp_pcie_pll    :  3;
+        unsigned int vco_bias_pcie_pll   :  3;
+        unsigned int vco_ctl_pcie_pll    :  3;
+        unsigned int cal_wait_pcie_pll   :  2;
+        unsigned int cal_steps_pcie_pll  :  2;
+        unsigned int cal_bypass_pcie_pll :  1;
+        unsigned int cal_reset_pcie_pll  :  1;
+        unsigned int cal_in_pcie_pll     :  6;
+        unsigned int cfg_pcie_pll        :  4;
+        unsigned int bg_bypass_pcie_pll  :  1;
+        unsigned int bg_wait_pcie_pll    :  2;
+        unsigned int reserved_0          :  2;
+    } reg;
+} hss2_sub_crg_pll_debug1_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_en_state_pcie_pll        :  1;
+        unsigned int reserved_0                   : 14;
+        unsigned int pll_fsm_cur_state_pcie_pll   :  4;
+        unsigned int pll_retry_times_cnt_pcie_pll :  3;
+        unsigned int st_clk_pll_pcie_pll          :  1;
+        unsigned int pll_divack_pcie_pll          :  1;
+        unsigned int reserved_1                   :  8;
+    } reg;
+} hss2_sub_crg_pll_debug_state_pcie_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_fsm_bypass_eth_pll      :  1;
+        unsigned int pll_lock_timeout_eth_pll    :  9;
+        unsigned int pll_retry_times_cfg_eth_pll :  3;
+        unsigned int pll_fsm_en_eth_pll          :  1;
+        unsigned int pll_cfg_rsv0_eth_pll        : 18;
+    } reg;
+} hss2_sub_crg_pll_vote_cfg_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_press_test_en_eth_pll    :  1;
+        unsigned int pll_press_test_times_eth_pll : 24;
+        unsigned int pll_cfg_rsv1_eth_pll         :  7;
+    } reg;
+} hss2_sub_crg_pll_press_test_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int err_boot_cnt_eth_pll   : 24;
+        unsigned int press_test_end_eth_pll :  1;
+        unsigned int reserved_0             :  7;
+    } reg;
+} hss2_sub_crg_pll_err_boot_cnt_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_hw_vote_mask_eth_pll  :  8;
+        unsigned int pll_sft_vote_mask_eth_pll :  8;
+        unsigned int pll_cfg_rsv2_eth_pll      : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_mask_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_vote_bypass_eth_pll :  8;
+        unsigned int reserved_0              :  8;
+        unsigned int _bm_                    : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_bypass_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_vote_gt_eth_pll :  8;
+        unsigned int reserved_0          :  8;
+        unsigned int _bm_                : 16;
+    } reg;
+} hss2_sub_crg_pll_vote_gt_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_ssmod_en_eth_pll   :  1;
+        unsigned int pll_divval_eth_pll     :  6;
+        unsigned int pll_spread_eth_pll     :  5;
+        unsigned int pll_downspread_eth_pll :  1;
+        unsigned int pll_cfg_rsv3_eth_pll   : 19;
+    } reg;
+} hss2_sub_crg_pll_ssmod_cfg_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_en_eth_pll        :  1;
+        unsigned int pll_bypass_eth_pll    :  1;
+        unsigned int pll_refdiv_eth_pll    :  6;
+        unsigned int pll_fbdiv_eth_pll     : 12;
+        unsigned int pll_postdiv1_eth_pll  :  3;
+        unsigned int pll_postdiv2_eth_pll  :  3;
+        unsigned int pll_cfg_valid_eth_pll :  1;
+        unsigned int pll_gt_eth_pll        :  1;
+        unsigned int pll_cfg_rsv4_eth_pll  :  4;
+    } reg;
+} hss2_sub_crg_pll_ctrl0_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_frac_eth_pll     : 24;
+        unsigned int pll_dsmen_eth_pll    :  1;
+        unsigned int pll_dacen_eth_pll    :  1;
+        unsigned int pll_cfg_rsv5_eth_pll :  6;
+    } reg;
+} hss2_sub_crg_pll_ctrl1_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_offsetcalbyp_eth_pll  :  1;
+        unsigned int pll_offsetcalcnt_eth_pll  :  3;
+        unsigned int pll_offsetcalen_eth_pll   :  1;
+        unsigned int pll_offsetcalin_eth_pll   : 12;
+        unsigned int pll_offsetcalrstn_eth_pll :  1;
+        unsigned int pll_offsetfastcal_eth_pll :  1;
+        unsigned int pll_cfg_rsv6_eth_pll      : 13;
+    } reg;
+} hss2_sub_crg_pll_debug_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int pll_en_state_eth_pll        :  1;
+        unsigned int offsetcalout_eth_pll        : 12;
+        unsigned int offsetcallock_eth_pll       :  1;
+        unsigned int offsetcalovf_eth_pll        :  1;
+        unsigned int pll_fsm_cur_state_eth_pll   :  4;
+        unsigned int pll_retry_times_cnt_eth_pll :  3;
+        unsigned int st_clk_pll_eth_pll          :  1;
+        unsigned int reserved_0                  :  9;
+    } reg;
+} hss2_sub_crg_pll_debug_state_eth_pll_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_pcie_pll_logic :  1;
+        unsigned int gt_clk_eth_pll_logic  :  1;
+        unsigned int reserved_0            : 30;
+    } reg;
+} hss2_sub_crg_clkgt2_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_pcie_pll_logic :  1;
+        unsigned int gt_clk_eth_pll_logic  :  1;
+        unsigned int reserved_0            : 30;
+    } reg;
+} hss2_sub_crg_clkgt2_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int gt_clk_pcie_pll_logic :  1;
+        unsigned int gt_clk_eth_pll_logic  :  1;
+        unsigned int reserved_0            : 30;
+    } reg;
+} hss2_sub_crg_clkgt2_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int st_clk_pcie_pll_logic :  1;
+        unsigned int st_clk_eth_pll_logic  :  1;
+        unsigned int reserved_0            : 30;
+    } reg;
+} hss2_sub_crg_clkst2_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_pcie_pll_logic_n :  1;
+        unsigned int ip_rst_eth_pll_logic_n  :  1;
+        unsigned int ip_rst_eth_pll_ssmod_n  :  1;
+        unsigned int reserved_0              : 29;
+    } reg;
+} hss2_sub_crg_rst3_set_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_pcie_pll_logic_n :  1;
+        unsigned int ip_rst_eth_pll_logic_n  :  1;
+        unsigned int ip_rst_eth_pll_ssmod_n  :  1;
+        unsigned int reserved_0              : 29;
+    } reg;
+} hss2_sub_crg_rst3_clr_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int ip_rst_pcie_pll_logic_n :  1;
+        unsigned int ip_rst_eth_pll_logic_n  :  1;
+        unsigned int ip_rst_eth_pll_ssmod_n  :  1;
+        unsigned int reserved_0              : 29;
+    } reg;
+} hss2_sub_crg_rst3_read_t;
+
+typedef union {
+    unsigned int val;
+    struct {
+        unsigned int hss2_sub_crg_version : 32;
+    } reg;
+} hss2_sub_crg_version_t;
+
+#endif

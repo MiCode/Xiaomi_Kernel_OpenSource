@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# sys flowctrl subsystem configuration
+#
+
+config XRING_SYS_FLOWCTRL
+	tristate "XRING SYS FLOWCTRL driver"
+	default n
+	help
+		Say yes here to Support sys flowctrl
+
+config XRING_SYS_FLOWCTRL_O1
+	bool "XRING SYS FLOWCTRL for o1"
+	default n
+	depends on XRING_SYS_FLOWCTRL
+	help
+	  This is an option to select different configuration on platfrom o1
+
+config XRING_SYS_FLOWCTRL_O3
+	bool "XRING SYS FLOWCTRL for o3"
+	default n
+	depends on XRING_SYS_FLOWCTRL
+	help
+	  This is an option to select different configuration on platfrom o3

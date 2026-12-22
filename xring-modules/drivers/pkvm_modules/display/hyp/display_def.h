@@ -1,0 +1,110 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later */
+/*
+ * Copyright (C) 2025-2026 XiaoMi, Inc.
+ * Description: EL2 DISPLAY HVC interfaces definition
+ * Create time: 2025-10-21
+ */
+#ifndef __DISPLAY_DEF_H
+#define __DISPLAY_DEF_H
+
+#include <asm/kvm_pkvm_module.h>
+
+#define DPU_SID_CONFIG_START_ADDR       0xD1D04000
+#define DPU_SID_CONFIG_SIZE             (0x50)
+
+#define DPU_RCH0_SID_REG_OFFSET         (0x00)
+#define DPU_RCH1_SID_REG_OFFSET         (0x04)
+#define DPU_RCH2_SID_REG_OFFSET         (0x08)
+#define DPU_RCH3_SID_REG_OFFSET         (0x0c)
+#define DPU_RCH4_SID_REG_OFFSET         (0x10)
+#define DPU_RCH5_SID_REG_OFFSET         (0x14)
+#define DPU_RCH6_SID_REG_OFFSET         (0x18)
+#define DPU_RCH7_SID_REG_OFFSET         (0x1c)
+#define DPU_RCH8_SID_REG_OFFSET         (0x20)
+#define DPU_RCH9_SID_REG_OFFSET         (0x24)
+
+#define DPU_WB0_SID_REG_OFFSET          (0x28)
+#define DPU_WB1_SID_REG_OFFSET          (0x2c)
+
+#define VEU_BYPASS_SID_REG_OFFSET       (0x44)
+#define VEU_RCH_SID_REG_OFFSET          (0x48)
+#define VEU_WB_SID_REG_OFFSET           (0x4C)
+
+enum dpu_rch {
+	DPU_RCH_G_0 = 0,
+	DPU_RCH_V_0,
+	DPU_RCH_G_1,
+	DPU_RCH_V_1,
+	DPU_RCH_G_2,
+	DPU_RCH_G_3,
+	DPU_RCH_G_4,
+	DPU_RCH_V_2,
+	DPU_RCH_V_3,
+	DPU_RCH_G_5
+};
+
+enum dpu_wb_core {
+	DPU_WB_CORE_0 = 0,
+	DPU_WB_CORE_1
+};
+
+enum veu_rch {
+	VEU_RCH = 0
+};
+
+enum veu_wb {
+	VEU_WB = 0
+};
+
+enum dpu_sid_type {
+	DPU_BYPASS_SID = 3,
+	DPU_NML_SID_START = 4,
+	DPU_RDMA0_NML_SID = DPU_NML_SID_START,
+	DPU_RDMA1_NML_SID,
+	DPU_RDMA2_NML_SID,
+	DPU_RDMA3_NML_SID,
+	DPU_RDMA4_NML_SID,
+	DPU_RDMA5_NML_SID,
+	DPU_RDMA6_NML_SID,
+	DPU_RDMA7_NML_SID,
+	DPU_RDMA8_NML_SID,
+	DPU_RDMA9_NML_SID,
+	DPU_WB0_NML_SID,
+	DPU_WB1_NML_SID,
+	DPU_DSCW_NML_SID,
+	DPU_DEBURNIN_W_NML_SID,
+	DPU_DSCR_NML_SID,
+	DPU_DEBURNIN_R_NML_SID,
+	DPU_DEMURA_NML_SID,
+	DPU_NML_SID_END = DPU_DEMURA_NML_SID,
+
+	DPU_DRM_SID_START = 44,
+	DPU_RDMA0_DRM_SID = DPU_DRM_SID_START,
+	DPU_RDMA1_DRM_SID,
+	DPU_RDMA2_DRM_SID,
+	DPU_RDMA3_DRM_SID,
+	DPU_RDMA4_DRM_SID,
+	DPU_RDMA5_DRM_SID,
+	DPU_RDMA6_DRM_SID,
+	DPU_RDMA7_DRM_SID,
+	DPU_RDMA8_DRM_SID,
+	DPU_RDMA9_DRM_SID,
+	DPU_WB0_DRM_SID,
+	DPU_WB1_DRM_SID,
+	DPU_DSCW_DRM_SID,
+	DPU_DEBURNIN_W_DRM_SID,
+	DPU_DSCR_DRM_SID,
+	DPU_DEBURNIN_R_DRM_SID,
+	DPU_DEMURA_DRM_SID,
+	DPU_DRM_SID_END = DPU_DEMURA_DRM_SID,
+};
+
+enum veu_sid_type {
+	VEU_BYPASS_SID = 3,
+	VEU_RDMA_NML_SID = 21,
+	VEU_WB_NML_SID = 22,
+	VEU_RDMA_DRM_SID = 61,
+	VEU_WB_DRM_SID = 62,
+};
+
+#endif

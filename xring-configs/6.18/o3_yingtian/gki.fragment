@@ -1,0 +1,5 @@
+# gki 内核中的配置放在本文件
+# 用于编译出原生内核中的某个 ko
+
+CONFIG_REGULATOR_RT6160=m
+CONFIG_NTSYNC=m

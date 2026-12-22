@@ -1,0 +1,147 @@
+CFLAGS_trace.o                          += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/hw/third/codec
+CFLAGS_trace.o                          += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/hw/third/smartpa
+
+ifneq ($(CONFIG_TRACING),)
+	xring_audio_hw_third-objs += codec/codec-trace.o
+	xring_audio_hw_third-objs += smartpa/pa-trace.o
+endif
+
+ifeq ($(CONFIG_XRING_SMARTPA_CS35L41B),m)
+xring_audio_hw_third-objs += smartpa/cs35l41b/cs35l41b.o
+xring_audio_hw_third-objs += smartpa/cs35l41b/cs35l41b-i2c.o
+endif
+
+ifeq ($(CONFIG_XRING_SMARTPA_CS35L43),m)
+xring_audio_hw_third-objs += smartpa/cs35l43/cs_dsp.o
+xring_audio_hw_third-objs += smartpa/cs35l43/wm_adsp.o
+xring_audio_hw_third-objs += smartpa/cs35l43/cs35l43-tables.o
+//xring_audio_hw_third-objs += smartpa/cs35l43/cs35l43-cal.o
+xring_audio_hw_third-objs += smartpa/cs35l43/cs35l43.o
+xring_audio_hw_third-objs += smartpa/cs35l43/cs35l43-i2c.o
+endif
+
+ifeq ($(CONFIG_XRING_SMARTPA_CS35L45),m)
+xring_audio_hw_third-objs += smartpa/cs35l45/wm_adsp.o
+xring_audio_hw_third-objs += smartpa/cs35l45/cs35l45-tables.o
+xring_audio_hw_third-objs += smartpa/cs35l45/cs35l45.o
+xring_audio_hw_third-objs += smartpa/cs35l45/cs35l45-i2c.o
+endif
+
+ifeq ($(CONFIG_XRING_SMARTPA_AW882XX),m)
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_monitor.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_init.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_dsp.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_device.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_calib.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_bin_parse.o
+xring_audio_hw_third-objs += smartpa/aw882xx/aw882xx_spin.o
+endif
+
+ifeq ($(CONFIG_XRING_SMARTPA_AW85XXX),m)
+xring_audio_hw_third-objs += smartpa/aw85xxx/aw85xxx.o
+xring_audio_hw_third-objs += smartpa/aw85xxx/aw85xxx_device.o
+xring_audio_hw_third-objs += smartpa/aw85xxx/aw85xxx_bin_parse.o
+xring_audio_hw_third-objs += smartpa/aw85xxx/aw85xxx_init.o
+xring_audio_hw_third-objs += smartpa/aw85xxx/aw85xxx_monitor.o
+xring_audio_hw_third-objs += smartpa/aw85xxx/aw85xxx_calib.o
+endif
+
+ifeq ($(CONFIG_XRING_SMARTPA_TFA98XX),m)
+xring_audio_hw_third-objs += smartpa/tfa98xx/tfa98xx.o
+xring_audio_hw_third-objs += smartpa/tfa98xx/tfa_container.o
+xring_audio_hw_third-objs += smartpa/tfa98xx/tfa_dsp.o
+xring_audio_hw_third-objs += smartpa/tfa98xx/tfa_init.o
+endif
+
+ifeq ($(CONFIG_XRING_PA_SIA91XX),m)
+xring_audio_hw_third-objs += smartpa/sia91xx/sipa.o
+xring_audio_hw_third-objs += smartpa/sia91xx/sipa_regmap.o
+xring_audio_hw_third-objs += smartpa/sia91xx/sipa_aux_dev_if.o
+xring_audio_hw_third-objs += smartpa/sia91xx/sipa_91xx.o
+xring_audio_hw_third-objs += smartpa/sia91xx/sipa_parameter.o
+//xring_audio_hw_third-objs += smartpa/sia91xx/sipa_tuning_misc.o
+endif
+
+xring_audio_hw_third-objs += smartpa/xring-smartpa.o
+
+ifeq ($(CONFIG_XRING_HAPTIC_CS40L26),m)
+xring_audio_hw_third-objs += haptic/cs40l26/firmware/cl_dsp-debugfs.o
+xring_audio_hw_third-objs += haptic/cs40l26/firmware/cl_dsp.o
+xring_audio_hw_third-objs += haptic/cs40l26/cs40l26-tables.o
+xring_audio_hw_third-objs += haptic/cs40l26/cs40l26.o
+xring_audio_hw_third-objs += haptic/cs40l26/cs40l26-sysfs.o
+xring_audio_hw_third-objs += haptic/cs40l26/cs40l26-debugfs.o
+xring_audio_hw_third-objs += haptic/cs40l26/cs40l26-i2c.o
+xring_audio_hw_third-objs += haptic/cs40l26/platform/cs40l26.o
+endif
+
+ifeq ($(CONFIG_XRING_HAPTIC_AW86938),m)
+xring_audio_hw_third-objs += haptic/aw86938/aw869x.o
+xring_audio_hw_third-objs += haptic/aw86938/aw869xx.o
+xring_audio_hw_third-objs += haptic/aw86938/aw8671x.o
+xring_audio_hw_third-objs += haptic/aw86938/aw8672x.o
+xring_audio_hw_third-objs += haptic/aw86938/aw8692x.o
+xring_audio_hw_third-objs += haptic/aw86938/aw8693x.o
+xring_audio_hw_third-objs += haptic/aw86938/aw8693xs.o
+xring_audio_hw_third-objs += haptic/aw86938/haptic_hv.o
+endif
+
+ifeq ($(CONFIG_XRING_HAPTIC_FS3001),m)
+xring_audio_hw_third-objs += haptic/fs3001/fshaptic.o
+xring_audio_hw_third-objs += haptic/fs3001/fshaptic3001.o
+endif
+
+xring_audio_hw_third-objs += haptic/xring-haptic.o
+
+ifeq ($(CONFIG_XRING_CODEC_MFD_CODEC),m)
+xring_audio_hw_third-objs += codec/madera/mfd/madera-core.o
+ifeq ($(CONFIG_XRING_CODEC_MFD_CS47L15),y)
+xring_audio_hw_third-objs += codec/madera/mfd/cs47l15-tables.o
+endif
+ifeq ($(CONFIG_XRING_CODEC_MFD_CS47L35),m)
+xring_audio_hw_third-objs += codec/madera/mfd/cs47l35-tables.o
+endif
+ifeq ($(CONFIG_XRING_CODEC_MFD_CS47L85),m)
+xring_audio_hw_third-objs += codec/madera/mfd/cs47l85-tables.o
+endif
+ifeq ($(CONFIG_XRING_CODEC_MFD_CS47L90),m)
+xring_audio_hw_third-objs += codec/madera/mfd/cs47l90-tables.o
+endif
+ifeq ($(CONFIG_XRING_CODEC_MFD_CS47L92),m)
+xring_audio_hw_third-objs += codec/madera/mfd/cs47l92-tables.o
+endif
+xring_audio_hw_third-objs += codec/madera/mfd/madera-i2c.o
+xring_audio_hw_third-objs += codec/madera/pinctrl/pinctrl-cs47l92.o
+xring_audio_hw_third-objs += codec/madera/pinctrl/pinctrl-madera-core.o
+xring_audio_hw_third-objs += codec/madera/irqchip/irq-madera.o
+xring_audio_hw_third-objs += codec/madera/gpio/gpio-madera.o
+xring_audio_hw_third-objs += codec/madera/regulator/arizona-ldo1.o
+xring_audio_hw_third-objs += codec/madera/regulator/arizona-micsupp.o
+xring_audio_hw_third-objs += codec/madera/soc-codecs/madera.o
+xring_audio_hw_third-objs += codec/madera/soc-codecs/wm_adsp.o
+xring_audio_hw_third-objs += codec/madera/soc-codecs/cs47l92.o
+xring_audio_hw_third-objs += codec/madera/extcon/extcon-madera.o
+xring_audio_hw_third-objs += codec/madera/madera-codec-init.o
+endif
+
+
+
+ifeq ($(CONFIG_XRING_CODEC_TLV320AIC3X),m)
+xring_audio_hw_third-objs += codec/tlv320aic3x/tlv320aic3x.o
+xring_audio_hw_third-objs += codec/tlv320aic3x/tas5411.o
+xring_audio_hw_third-objs += codec/tlv320aic3x/tlv320aic3x-i2c.o
+endif
+
+xring_audio_hw_third-objs += codec/xring-codec.o
+xring_audio_hw_third-objs += hw-third-init.o
+
+ifeq ($(CONFIG_XRING_FM_TEF668X),m)
+xring_audio_hw_third-objs += fm/tef668x/radio_dev.o
+xring_audio_hw_third-objs += fm/tef668x/tef668x.o
+endif
+
+obj-$(CONFIG_XRING_AUDIO_HW_THIRD) += xring_audio_hw_third.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/hw/third/codec
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sound/hw/third/smartpa

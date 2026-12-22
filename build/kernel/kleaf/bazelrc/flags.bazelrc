@@ -1,0 +1,103 @@
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#       http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# User defined flags.
+
+# flags that control toolchains
+build --flag_alias=experimental_kernel_use_resolved_toolchains=@kleaf//build/kernel/kleaf:incompatible_kernel_use_resolved_toolchains
+build --flag_alias=noexperimental_kernel_use_resolved_toolchains=no@kleaf//build/kernel/kleaf:incompatible_kernel_use_resolved_toolchains
+build --flag_alias=incompatible_kernel_use_resolved_toolchains=@kleaf//build/kernel/kleaf:incompatible_kernel_use_resolved_toolchains
+build --flag_alias=noincompatible_kernel_use_resolved_toolchains=no@kleaf//build/kernel/kleaf:incompatible_kernel_use_resolved_toolchains
+build --flag_alias=incompatible_disable_hermetic_tools_symlink_source=@kleaf//build/kernel/kleaf:incompatible_disable_hermetic_tools_symlink_source
+build --flag_alias=noincompatible_disable_hermetic_tools_symlink_source=no@kleaf//build/kernel/kleaf:incompatible_disable_hermetic_tools_symlink_source
+build --flag_alias=incompatible_kernel_module_fail=@kleaf//build/kernel/kleaf:incompatible_kernel_module_fail
+build --flag_alias=noincompatible_kernel_module_fail=no@kleaf//build/kernel/kleaf:incompatible_kernel_module_fail
+build --flag_alias=workaround_btrfs_b292212788=@kleaf//build/kernel/kleaf:workaround_btrfs_b292212788
+build --flag_alias=experimental_gzip_is_pigz=@kleaf//build/kernel/kleaf:gzip_is_pigz
+build --flag_alias=noexperimental_gzip_is_pigz=no@kleaf//build/kernel/kleaf:gzip_is_pigz
+build --flag_alias=gzip_is_pigz=@kleaf//build/kernel/kleaf:gzip_is_pigz
+build --flag_alias=nogzip_is_pigz=no@kleaf//build/kernel/kleaf:gzip_is_pigz
+build --flag_alias=toolchain_from_sources=@kleaf//build/kernel/kleaf:toolchain_from_sources
+build --flag_alias=notoolchain_from_sources=no@kleaf//build/kernel/kleaf:toolchain_from_sources
+build --flag_alias=depmod_from_sources=@kleaf//build/kernel/kleaf:depmod_from_sources
+build --flag_alias=nodepmod_from_sources=no@kleaf//build/kernel/kleaf:depmod_from_sources
+build --flag_alias=dtc_from_sources=@kleaf//build/kernel/kleaf:dtc_from_sources
+build --flag_alias=nodtc_from_sources=no@kleaf//build/kernel/kleaf:dtc_from_sources
+build --flag_alias=pahole_from_sources=@kleaf//build/kernel/kleaf:pahole_from_sources
+build --flag_alias=nopahole_from_sources=no@kleaf//build/kernel/kleaf:pahole_from_sources
+
+# flags that control kleaf integrity checking
+build --flag_alias=allow_ddk_unsafe_headers=@kleaf//build/kernel/kleaf:allow_ddk_unsafe_headers
+build --flag_alias=allow_undeclared_modules=@kleaf//build/kernel/kleaf:allow_undeclared_modules
+build --flag_alias=nowarn_undeclared_modules=no@kleaf//build/kernel/kleaf:warn_undeclared_modules
+build --flag_alias=nokmi_symbol_list_strict_mode=no@kleaf//build/kernel/kleaf:kmi_symbol_list_strict_mode
+build --flag_alias=nokmi_symbol_list_violations_check=no@kleaf//build/kernel/kleaf:kmi_symbol_list_violations_check
+build --flag_alias=user_kmi_symbol_lists=@kleaf//build/kernel/kleaf:user_kmi_symbol_lists
+build --flag_alias=user_ddk_unsafe_headers=@kleaf//build/kernel/kleaf:user_ddk_unsafe_headers
+
+# flags that control binary features
+build --flag_alias=gcov=@kleaf//build/kernel/kleaf:gcov
+build --flag_alias=kasan=@kleaf//build/kernel/kleaf:kasan
+build --flag_alias=kasan_sw_tags=@kleaf//build/kernel/kleaf:kasan_sw_tags
+build --flag_alias=kasan_generic=@kleaf//build/kernel/kleaf:kasan_generic
+build --flag_alias=kcsan=@kleaf//build/kernel/kleaf:kcsan
+build --flag_alias=kcov=@kleaf//build/kernel/kleaf:kcov
+build --flag_alias=lto=@kleaf//build/kernel/kleaf:lto
+build --flag_alias=notrim=@kleaf//build/kernel/kleaf/impl:force_disable_trim
+build --flag_alias=debug=@kleaf//build/kernel/kleaf:debug
+build --flag_alias=btf_debug_info=@kleaf//build/kernel/kleaf:btf_debug_info
+build --flag_alias=noset_ext_modules=no@kleaf//build/kernel/kleaf:set_ext_modules
+build --flag_alias=gki_build_config_fragment=@kleaf//build/kernel/kleaf:gki_build_config_fragment
+build --flag_alias=defconfig_fragment=@kleaf//build/kernel/kleaf:defconfig_fragment
+build --flag_alias=page_size=@kleaf//build/kernel/kleaf:page_size
+build --flag_alias=rust=@kleaf//build/kernel/kleaf:rust
+build --flag_alias=norust=no@kleaf//build/kernel/kleaf:rust
+build --flag_alias=rust_ashmem=@kleaf//build/kernel/kleaf:rust_ashmem
+build --flag_alias=norust_ashmem=no@kleaf//build/kernel/kleaf:rust_ashmem
+build --flag_alias=nozstd_dwarf_compression=no@kleaf//build/kernel/kleaf:zstd_dwarf_compression
+build --flag_alias=kconfig_werror=@kleaf//build/kernel/kleaf:kconfig_werror
+build --flag_alias=nokconfig_werror=no@kleaf//build/kernel/kleaf:kconfig_werror
+build --flag_alias=incompatible_inherit_pre_defconfig_fragments_from_base_kernel=@kleaf//build/kernel/kleaf:inherit_pre_defconfig_fragments_from_base_kernel
+build --flag_alias=noincompatible_inherit_pre_defconfig_fragments_from_base_kernel=no@kleaf//build/kernel/kleaf:inherit_pre_defconfig_fragments_from_base_kernel
+build --flag_alias=incompatible_inherit_post_defconfig_fragments_from_base_kernel=@kleaf//build/kernel/kleaf:inherit_post_defconfig_fragments_from_base_kernel
+build --flag_alias=noincompatible_inherit_post_defconfig_fragments_from_base_kernel=no@kleaf//build/kernel/kleaf:inherit_post_defconfig_fragments_from_base_kernel
+build --flag_alias=livepatch=@kleaf//build/kernel/kleaf:livepatch
+build --flag_alias=nohermetic_tools_use_symlinks=no@kleaf//build/kernel/kleaf:hermetic_tools_use_symlinks
+
+# flags that control the build process
+build --flag_alias=experimental_optimize_ddk_config_actions=@kleaf//build/kernel/kleaf:optimize_ddk_config_actions
+build --flag_alias=noexperimental_optimize_ddk_config_actions=no@kleaf//build/kernel/kleaf:optimize_ddk_config_actions
+build --flag_alias=optimize_ddk_config_actions=@kleaf//build/kernel/kleaf:optimize_ddk_config_actions
+build --flag_alias=nooptimize_ddk_config_actions=no@kleaf//build/kernel/kleaf:optimize_ddk_config_actions
+build --flag_alias=incompatible_autoload_build_config_constants=@kleaf//build/kernel/kleaf:autoload_build_config_constants
+build --flag_alias=clippy=@kleaf//build/kernel/kleaf:clippy
+build --flag_alias=noclippy=no@kleaf//build/kernel/kleaf:clippy
+
+# flags that control the distribution
+build --flag_alias=kbuild_symtypes=@kleaf//build/kernel/kleaf:kbuild_symtypes
+build --flag_alias=kgdb=@kleaf//build/kernel/kleaf:kgdb
+build --flag_alias=gdb=@kleaf//build/kernel/kleaf:gdb
+build --flag_alias=preserve_kbuild_output=@kleaf//build/kernel/kleaf:preserve_kbuild_output
+
+# flags alias to allow passing --debug_* flags
+build --flag_alias=debug_annotate_scripts=@kleaf//build/kernel/kleaf:debug_annotate_scripts
+build --flag_alias=debug_cache_dir_conflict=@kleaf//build/kernel/kleaf:debug_cache_dir_conflict
+build --flag_alias=debug_make_verbosity=@kleaf//build/kernel/kleaf:debug_make_verbosity
+build --flag_alias=debug_modpost_warn=@kleaf//build/kernel/kleaf:debug_modpost_warn
+build --flag_alias=debug_print_platforms=@kleaf//build/kernel/kleaf:debug_print_platforms
+build --flag_alias=debug_print_scripts=@kleaf//build/kernel/kleaf:debug_print_scripts
+
+# flags for DDK header analysis
+build --flag_alias=gen_ddk_headers_target=@kleaf//build/kernel/kleaf:gen_ddk_headers_target
+build --flag_alias=gen_ddk_headers_gen_files_archives=@kleaf//build/kernel/kleaf:gen_ddk_headers_gen_files_archives

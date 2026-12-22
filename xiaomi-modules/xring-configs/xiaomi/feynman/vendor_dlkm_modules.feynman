@@ -1,0 +1,7 @@
+hardwareinfo.ko
+connsys_genl.ko
+wlan_drv_gen4m_mt7921pcie_mtreset.ko
+wlan_drv_gen4m_mt7921pcie_prealloc.ko
+wlan_drv_gen4m_mt7921pcie.ko
+btmtk_uart_unify_7921.ko
+blepower.ko

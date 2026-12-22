@@ -1,0 +1,399 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Display subsystem overlay dts for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ */
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+
+&mldo9 {
+	regulator-state-mem {
+		regulator-on-in-suspend;
+	};
+};
+
+&dw_i2c0 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	/* TFA Smart PA1 */
+	tfa98_1: tfa98XX@34 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x34>;
+		irq-gpio = <&dw_gpio4 13 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio4>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		cnt-name = "tfa98xx_udp_8PA.cnt";
+		dev-name = "tfa98xx-34-bus0";
+	};
+
+	/* TFA Smart PA2 */
+	tfa98_2: tfa98XX@35 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x35>;
+		irq-gpio = <&dw_gpio4 13 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio4>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		dev-name = "tfa98xx-35-bus0";
+	};
+
+	/* TFA Smart PA3 */
+	tfa98_3: tfa98XX@36 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x36>;
+		irq-gpio = <&dw_gpio4 13 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio4>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		dev-name = "tfa98xx-36-bus0";
+	};
+
+	/* TFA Smart PA4 */
+	tfa98_4: tfa98XX@37 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x37>;
+		irq-gpio = <&dw_gpio4 13 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio4>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		dev-name = "tfa98xx-37-bus0";
+	};
+};
+
+&dw_i2c1 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	/* TFA Smart PA5 */
+	tfa98_5: tfa98XX@34 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x34>;
+		irq-gpio = <&dw_gpio1 18 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio1>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		is-aux-i2c=<1>;
+		dev-name = "tfa98xx-34-bus1";
+	};
+
+	/* TFA Smart PA6 */
+	tfa98_6: tfa98XX@35 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x35>;
+		irq-gpio = <&dw_gpio1 18 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio1>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		is-aux-i2c=<1>;
+		dev-name = "tfa98xx-35-bus1";
+	};
+
+	/* TFA Smart PA7 */
+	tfa98_7: tfa98XX@36 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x36>;
+		irq-gpio = <&dw_gpio1 18 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio1>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		is-aux-i2c=<1>;
+		dev-name = "tfa98xx-36-bus1";
+	};
+
+	/* TFA Smart PA8 */
+	tfa98_8: tfa98XX@37 {
+		status = "okay";
+		compatible = "tfa,tfa98xx";
+		reset-gpio = <&dw_gpio7 11 0>;
+		reg = <0x37>;
+		irq-gpio = <&dw_gpio1 18 0x0>;
+		reset-polarity=<0>;
+		interrupt-parent = <&dw_gpio1>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		interrupt-names = "smartpa_irq";
+		is-aux-i2c=<1>;
+		dev-name = "tfa98xx-37-bus1";
+	};
+
+};
+
+&dw_i2c2 {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	cs47l92: codec@1a {
+		status = "okay";
+		compatible = "cirrus,cs47l92";
+		reg = <0x1a>;
+		reset-gpios = <&dw_gpio8 2 0>;
+		irq-gpio = <&dw_gpio2 0 0x0>;
+		interrupt-parent = <&dw_gpio2>;
+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
+		clock-frequency = <12288000>;
+		clocks = <&xr_clk XR_CLK_CODEC>;
+		clock-names = "mclk1";
+		AVDD-supply = <&mldo9>;
+		DBVDD1-supply = <&mldo9>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&pinsettings>;
+		pinsettings: pin-settings {
+			aif1-pins {
+				groups = "aif1";
+				function = "aif1";
+				bias-bus-hold;
+			};
+		};
+		micvdd {
+			regulator-min-microvolt = <3300000>;
+			regulator-max-microvolt = <3300000>;
+		};
+		MICBIAS1 {
+			cirrus,ext-cap = <0>;
+			regulator-active-discharge = <1>;
+			regulator-min-microvolt = <2800000>;
+			regulator-max-microvolt = <2800000>;
+		};
+		MICBIAS2 {
+			cirrus,ext-cap = <0>;
+			regulator-active-discharge = <1>;
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+		};
+		cirrus,accdet {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			acc@1 {
+				reg = <1>;
+				cirrus,micd-bias-start-time = <0x1>;
+				cirrus,micd-pol-gpios = <0>;
+				cirrus,micd-rate = <0x7>;
+				cirrus,micd-detect-debounce-ms = <300>;
+				cirrus,micd-clamp-mode = <0x0>;
+				//cirrus,jd-use-jd2 = <0>;
+				cirrus,hs-mic = <1>;
+				cirrus,init-delay-ms = <30>;
+				cirrus,micd-dbtime = <0x1>;
+				cirrus,micd-timeout-ms = <1000>;
+				cirrus,micd-force-micbias;
+				cirrus,hpdet-short-circuit-imp = <2>;
+				cirrus,micd-ranges = <
+						116 226
+						173 582
+						321 115
+						752 114
+						1257 217
+				>;
+				cirrus,micd-software-compare;
+				cirrus,micd-open-circuit-declare = <1>;
+				//cirrus,jd-wake-time = <5000>;
+				cirrus,hpdet-ext-res = <0>;
+				/*MICDET1|MICDET2/HPOUTFB2|MICBIAS2A|micd-poll-gpio pin= NONE|HPGND=MICDET2*/
+				cirrus,micd-configs = <0 1 4 0 1>;
+				/*HPOUT1L|HPOUT1R*/
+				cirrus,hpd-pins = <0 4 1 5>;
+			};
+		};
+	};
+};
+
+
+&dai_i2s0_rx {
+	status = "okay";
+};
+
+&dai_i2s0_tx {
+	status = "okay";
+};
+
+&dai_i2s1_rx {
+	status = "disable";
+};
+
+&dai_i2s1_tx {
+	status = "disable";
+};
+
+&dai_i2s2_rx {
+	status = "okay";
+};
+
+&dai_i2s2_tx {
+	status = "okay";
+};
+
+&dai_i2s3_tx {
+	status = "okay";
+	xring,be-port-info-update = <1>;
+	xring,be-port-sample = <48000>;
+	xring,be-port-bit-width = <32>;
+	xring,be-port-channels = <2>;
+	/* 0: slave, 1: master */
+	xring,be-port-ms-mode = <0>;
+};
+
+&dai_i2s6_rx {
+	status = "disable";
+};
+
+&dai_i2s7_rx {
+	status = "okay";
+};
+
+&dai_i2s7_tx {
+	status = "disable";
+};
+
+&dai_i2s8_rx {
+	status = "disable";
+};
+
+&dai_i2s8_tx {
+	status = "disable";
+};
+
+&dai_i2s9_rx {
+	status = "okay";
+	xring,audio-dp-intf = <1>;
+};
+
+&dai_i2s10_rx {
+	status = "disable";
+};
+
+&dai_i2s10_tx {
+	status = "disable";
+};
+
+&dai_i2s11_rx {
+	status = "okay";
+};
+
+&dai_i2s11_tx {
+	status = "okay";
+};
+
+&dai_i2s13_rx {
+	status = "disable";
+};
+
+&dai_i2s16_tx {
+	status = "disable";
+};
+
+&dai_i2s7_8_tx {
+	status = "disable";
+};
+
+&dai_i2s7_8_rx {
+	status = "disable";
+};
+
+&dai_pdm0 {
+	status = "okay";
+};
+
+&dai_pdm1 {
+	status = "okay";
+};
+
+&dai_pdm3 {
+	status = "okay";
+};
+
+&dai_audio_usb_rx {
+	status = "okay";
+};
+
+&dai_audio_usb_tx {
+	status = "okay";
+};
+
+&dai_proxy_rx {
+	status = "okay";
+};
+
+&dai_proxy_tx {
+	status = "okay";
+};
+
+&adsp_boot {
+	device-type = <1>;
+};
+
+&xr_audio_pinctrl {
+	status = "okay";
+	pinctrl-names =
+		"i2s0_init", "i2s0_default", "i2s0_sleep",
+		"i2s2_init", "i2s2_default", "i2s2_sleep",
+		"i2s7_init", "i2s7_default", "i2s7_sleep",
+		"i2s11_init", "i2s11_default", "i2s11_sleep",
+		"pdm0_init", "pdm0_default", "pdm0_sleep",
+		"pdm1_init", "pdm1_default", "pdm1_sleep",
+		"pdm2_init", "pdm2_default", "pdm2_sleep",
+		"pdm3_init", "pdm3_default", "pdm3_sleep",
+		"codec_mclk_init", "codec_mclk_default", "codec_mclk_sleep",
+		"default";
+	pinctrl-0 = <&i2s0_sck_init>, <&i2s0_ws_init>, <&i2s0_di_init>, <&i2s0_do_init>;
+	pinctrl-1 = <&i2s0_sck_default>, <&i2s0_ws_default>, <&i2s0_di_default>, <&i2s0_do_default>;
+	pinctrl-2 = <&i2s0_sck_sleep>, <&i2s0_ws_sleep>, <&i2s0_di_sleep>, <&i2s0_do_sleep>;
+	pinctrl-3 = <&i2s2_sck_init>, <&i2s2_ws_init>, <&i2s2_di_init>, <&i2s2_do_init>;
+	pinctrl-4 = <&i2s2_sck_default>, <&i2s2_ws_default>, <&i2s2_di_default>, <&i2s2_do_default>;
+	pinctrl-5 = <&i2s2_sck_sleep>, <&i2s2_ws_sleep>, <&i2s2_di_sleep>, <&i2s2_do_sleep>;
+	pinctrl-6 = <&mi2s7_sck_init>, <&mi2s7_ws_init>, <&mi2s7_di1_init>, <&mi2s7_do1_init>, <&mi2s7_di2_init>, <&mi2s7_do2_init>;
+	pinctrl-7 = <&mi2s7_sck_default>, <&mi2s7_ws_default>, <&mi2s7_di1_default>, <&mi2s7_do1_default>, <&mi2s7_di2_default>, <&mi2s7_do2_default>;
+	pinctrl-8 = <&mi2s7_sck_sleep>, <&mi2s7_ws_sleep>, <&mi2s7_di1_sleep>, <&mi2s7_do1_sleep>, <&mi2s7_di2_sleep>, <&mi2s7_do2_sleep>;
+	pinctrl-9 = <&i2s11_sck_init>, <&i2s11_ws_init>, <&i2s11_do_init>;
+	pinctrl-10 = <&i2s11_sck_default>, <&i2s11_ws_default>, <&i2s11_do_default>;
+	pinctrl-11 = <&i2s11_sck_sleep>, <&i2s11_ws_sleep>, <&i2s11_do_sleep>;
+	pinctrl-12 = <&pdm0_clk_init>, <&pdm0_data_init>;
+	pinctrl-13 = <&pdm0_clk_default>, <&pdm0_data_default>;
+	pinctrl-14 = <&pdm0_clk_sleep>, <&pdm0_data_sleep>;
+	pinctrl-15 = <&pdm1_clk_init>, <&pdm1_data_init>;
+	pinctrl-16 = <&pdm1_clk_default>, <&pdm1_data_default>;
+	pinctrl-17 = <&pdm1_clk_sleep>, <&pdm1_data_sleep>;
+	pinctrl-18 = <&pdm2_clk_init>, <&pdm2_data_init>;
+	pinctrl-19 = <&pdm2_clk_default>, <&pdm2_data_default>;
+	pinctrl-20 = <&pdm2_clk_sleep>, <&pdm2_data_sleep>;
+	pinctrl-21 = <&pdm0_clk_init>, <&pdm0_data_init>;
+	pinctrl-22 = <&pdm0_clk_sleep>, <&pdm0_data_sleep>;
+	pinctrl-23 = <&pdm0_clk_sleep>, <&pdm0_data_sleep>;
+	pinctrl-24 = <&cdc_clk_init>;
+	pinctrl-25 = <&cdc_clk_default>;
+	pinctrl-26 = <&cdc_clk_sleep>;
+	pinctrl-27 = <&gpio_209_default>, <&gpio_122_default>, <&gpio_186_default>;
+};
+
+&xr_snd {
+	asoc-codec = <&cs47l92>, <&tfa98_1>, <&tfa98_2>, <&tfa98_3>, <&tfa98_4>, <&tfa98_5>, <&tfa98_6>, <&tfa98_7>, <&tfa98_8>;
+	asoc-codec-names = "xring-codec", "tfa_1", "tfa_2", "tfa_3", "tfa_4", "tfa_5", "tfa_6", "tfa_7", "tfa_8";
+};
+
+&xr_audio_tools {
+         smartpai2s = <7>; /*PORT_ID_LMS_IIS7*/
+};

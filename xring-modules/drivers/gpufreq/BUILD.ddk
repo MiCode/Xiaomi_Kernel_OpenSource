@@ -1,0 +1,38 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_gpufreq",
+    srcs = [
+        "xr_gpuprofile.c",
+        "xr_gpu_freq.c",
+        "xr_dynamic_governor.h",
+        "gpufreq_trace.h",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers"
+    ],
+    module_deps = [
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/atf_shmem:atf_shmem",
+    ],
+    kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+    name = "xr_dynamic_governor",
+    srcs = [
+        "xr_dynamic_governor.c",
+        "xr_dynamic_governor.h",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers"
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/clk:xr-clk",
+        "//xring-modules/drivers/powerinsight/gpu_stats:xr_powerinsight_gpu_stats",
+    ],
+    kconfig = "Kconfig",
+)

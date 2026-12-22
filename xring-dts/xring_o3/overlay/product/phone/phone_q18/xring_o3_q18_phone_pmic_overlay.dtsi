@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2026 - 2027, X-Ring, Inc.
+ */
+
+&pmic_coul_defense {
+    status = "okay";
+};

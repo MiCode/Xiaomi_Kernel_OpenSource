@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config LOG_LEVEL
+	int "log level definition for XKIP"
+	range 0 30
+	default 20
+	help
+	  This is a numeric configuration value for log level.
+	  It can be between 0 and 30.

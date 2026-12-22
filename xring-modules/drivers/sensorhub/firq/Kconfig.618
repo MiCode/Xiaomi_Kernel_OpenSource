@@ -1,0 +1,13 @@
+choice
+	prompt "XRing FIRQ driver"
+	default XRING_FIRQ_V2
+	help
+		"Choose AOC driver platform."
+
+config XRING_FIRQ_V1
+	bool "XRing FIRQ driver V1"
+
+config XRING_FIRQ_V2
+	bool "XRing FIRQ driver V2"
+
+endchoice

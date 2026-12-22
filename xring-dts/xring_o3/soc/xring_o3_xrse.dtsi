@@ -1,0 +1,61 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * XRSE specification for X-Ring Franklin
+ *
+ * (C) Copyright 2025, X-Ring, Inc.
+ *
+ */
+
+#define MODID_XRSE_SYS_PANIC 0xc0001101
+#define MODID_XRSE_WDT_TIMEOUT 0xc0001103
+#define MODID_XRSE_AO_STM_ERR 0xc0001108
+#define MODID_XRSE_STM_ERR 0xc0001109
+#define XRSE_MDR_IPC_VC_ID 0x66
+
+/ {
+	xrse: xrse {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		compatible = "xring,xrse";
+		lpis_actrl_addr = <0xcf200000>;
+		xrse_status_reg_addr = <0x1fa4>;
+
+		xrse_dfx: xrse_dfx {
+			compatible = "xring,xrse_dfx";
+			xrse_boot_retry_offset_addr = <0x1fe8>;
+			xrse_ecc_offset_addr = <0x1fe8>;
+			xrse_log_base_addr = <0x173000>;
+			xrse_log_size = <0x20000>;
+			interrupt-parent = <&gic>;
+			irq-num = <4>;
+			interrupts = <GIC_SPI 40 IRQ_TYPE_LEVEL_HIGH>, /* intr_ao_stm */
+			             <GIC_SPI 38 IRQ_TYPE_LEVEL_HIGH>,  /* intr_sysreset */
+			             <GIC_SPI 453 IRQ_TYPE_LEVEL_HIGH>, /* intr_wdt */
+			             <GIC_SPI 503 IRQ_TYPE_LEVEL_HIGH>; /* intr_stm */
+			irq_name = "ao_stm_intr",
+			           "sysrst_intr",
+			           "wdt_intr",
+					   "stm_intr";
+			irq_modeid = <MODID_XRSE_AO_STM_ERR>,
+			             <MODID_XRSE_SYS_PANIC>,
+			             <MODID_XRSE_WDT_TIMEOUT>,
+			             <MODID_XRSE_STM_ERR>;
+			aggregated_irq = <0>,
+			                 <0>,
+			                 <0>,
+			                 <1>;
+			bit_mask = <0>,
+			           <0>,
+			           <0>,
+			           <1>; /* only aggregated_irq valid */
+			irq_status_addr = <0>,
+			                  <0>,
+			                  <0>,
+			                  <0xDE842320>; /* only aggregated_irq */
+			vc_id = <XRSE_MDR_IPC_VC_ID>;
+			xring,dfx-upload-mode = "mievent";
+			xring,enable-boot-retry;
+			xring,enable-ecc;
+		};
+	};
+};

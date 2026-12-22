@@ -1,0 +1,236 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+    name = "tmi3_fsm_headers",
+    hdrs = glob(["tmi3/common/*.h"]),
+    includes = ["tmi3/common"],
+)
+
+# wwan_gpio_pwrctl module - Power control module for modem
+xring_ddk_module(
+    name = "wwan_gpio_pwrctl",
+    out = "wwan_gpio_pwrctl.ko",
+    defconfig = "defconfig",
+    copts = [
+        "-Werror",
+        "-mcmodel=large",
+        "-fsanitize=integer-divide-by-zero",
+    ],
+    srcs = [
+        # Common power control files
+        #"pwrctl/common/mtk_pwrctl_common.c",
+        #"pwrctl/common/mtk_pwrctl_common.h",
+        # Interface files
+        #"pwrctl/interface/pcie/mtk_pwrctl_interface.c",
+        #"pwrctl/interface/pcie/mtk_pwrctl_interface.h",
+        # Device-specific files for M9XX
+        #"pwrctl/device/m9xx/mtk_pwrctl_device.c",
+        #"pwrctl/device/m9xx/mtk_pwrctl.h",
+        #"pwrctl/device/m9xx/mdm_mdr.c",
+        #"pwrctl/device/m9xx/mdm_mdr.h",
+        ]
+        + glob([
+                    "pwrctl/**/*.c",
+                    "pwrctl/**/*.h"
+    ]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        #"//xring-uapi:xring_uapi_headers",
+    ],
+    includes = [
+        "pwrctl/common",
+        "pwrctl/interface/pcie",
+        "pwrctl/device/m9xx",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/modem/T9X/mediatek/gpio_sap_ctrl:gpio_sap_ctrl",
+        "//xring-modules/drivers/pci:pcie_xring",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/sensorhub/connectivity:shub_conn_ipc_if",
+        "//xring-modules/drivers/dump_display:dump_display",
+        "//xring-modules/drivers/pm_comm:xr_pm_comm",
+    ],
+    hdrs = [ "pwrctl/common/mtk_pwrctl_common.h" ],
+)
+
+# tmi3 module - Main modem driver
+xring_ddk_module(
+    name = "tmi3",
+    out = "mtk_common.ko",
+    defconfig = "defconfig",
+    copts = [
+        "-Werror",
+        "-DCONFIG_DATA_CPU_LOADING_OPTIMIZE",
+        "-DCONFIG_MTK_HOST_DRV_WWAN_SUPPORT",
+        "-DCONFIG_MTK_MEMLOG_EVENT_SUPPORT",
+        "-DCONFIG_MTK_DEVLINK_LOGDUMP_SUPPORT",
+    ],
+    srcs = [
+        # Common files
+        "tmi3/common/mtk_bm.c",
+        "tmi3/common/mtk_bm.h",
+        "tmi3/common/mtk_ctrl_plane.c",
+        "tmi3/common/mtk_ctrl_plane.h",
+        "tmi3/common/mtk_data_plane.c",
+        "tmi3/common/mtk_data_plane.h",
+        "tmi3/common/mtk_debug.c",
+        "tmi3/common/mtk_debug.h",
+        "tmi3/common/mtk_dev.c",
+        "tmi3/common/mtk_dev.h",
+        "tmi3/common/mtk_ethtool.c",
+        "tmi3/common/mtk_fsm.c",
+        "tmi3/common/mtk_fsm.h",
+        "tmi3/common/mtk_memlog.c",
+        "tmi3/common/mtk_memlog.h",
+        "tmi3/common/mtk_port.c",
+        "tmi3/common/mtk_port.h",
+        "tmi3/common/mtk_port_io.c",
+        "tmi3/common/mtk_port_io.h",
+        #"tmi3/common/mtk_port_io_tty.c",
+        #"tmi3/common/mtk_port_io_tty.h",
+        "tmi3/common/mtk_statistics.c",
+        "tmi3/common/mtk_statistics.h",
+        "tmi3/common/mtk_trace.c",
+        "tmi3/common/mtk_trace.h",
+        "tmi3/common/mtk_utility.h",
+        "tmi3/common/xiaomi_extend.h",
+        # Build configuration files
+        #"tmi3/common/label.ini",
+    ],
+    conditional_srcs = {
+        # Conditionally include debugfs support
+        "CONFIG_DEBUG_FS": {
+            True: ["tmi3/common/mtk_debugfs.c", "tmi3/common/mtk_debugfs.h"],
+        },
+        # Conditionally include devlink support
+        "CONFIG_MTK_DEVLINK": {
+            True: ["tmi3/common/mtk_devlink.c", "tmi3/common/mtk_devlink.h"],
+        },
+        # Conditionally include WWAN support
+        "CONFIG_MTK_HOST_DRV_WWAN_SUPPORT": {
+            True: ["tmi3/common/mtk_wwan.c", "tmi3/common/mtk_wwan.h"],
+            False: ["tmi3/common/mtk_wwan_legacy.c"],
+        },
+    },
+    kconfig = "Kconfig",
+    deps = [
+    #    "//xring-uapi:xring_uapi_headers",
+         "//xring-modules:xring_modules_headers",
+    ],
+    includes = [
+        "tmi3/common",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/modem/T9X/mediatek/wwan:wwan_gpio_pwrctl",
+        "//xring-modules/drivers/ddr:xr_ddr",
+    ],
+)
+
+# tmi3_pcie module - PCIe specific driver
+xring_ddk_module(
+    name = "tmi3_pcie",
+    out = "mtk_pcie.ko",
+    defconfig = "defconfig",
+    copts = [
+        "-Werror",
+        "-DCONFIG_MTK_WWAN_PWRCTL_SUPPORT",
+        "-DCONFIG_MTK_MEMLOG_EVENT_SUPPORT",
+        "-DCONFIG_DATA_CPU_LOADING_OPTIMIZE",
+
+    ],
+    srcs = [
+        # PCIe core files
+        "tmi3/pcie/core/mtk_cldma.c",
+        "tmi3/pcie/core/mtk_cldma.h",
+        "tmi3/pcie/core/mtk_cldma_drv.c",
+        "tmi3/pcie/core/mtk_cldma_drv.h",
+        "tmi3/pcie/core/mtk_dpmaif.c",
+        "tmi3/pcie/core/mtk_dpmaif.h",
+        "tmi3/pcie/core/mtk_dpmaif_drv.c",
+        "tmi3/pcie/core/mtk_dpmaif_drv.h",
+        "tmi3/pcie/core/mtk_dpmaif_reg.h",
+        "tmi3/pcie/core/mtk_dpmaif_ring.c",
+        "tmi3/pcie/core/mtk_dpmaif_ring.h",
+        "tmi3/pcie/core/mtk_except.c",
+        "tmi3/pcie/core/mtk_except.h",
+        "tmi3/pcie/core/mtk_frc.c",
+        "tmi3/pcie/core/mtk_frc.h",
+        "tmi3/pcie/core/mtk_pci.c",
+        "tmi3/pcie/core/mtk_pci.h",
+        "tmi3/pcie/core/mtk_pcie_memlog.h",
+        "tmi3/pcie/core/mtk_pcie_trace.c",
+        "tmi3/pcie/core/mtk_pcie_trace.h",
+        "tmi3/pcie/core/mtk_pci_reg.h",
+        #"tmi3/pcie/core/mtk_pcimsg.h",
+        "tmi3/pcie/core/mtk_pm.c",
+        "tmi3/pcie/core/mtk_pm.h",
+        "tmi3/pcie/core/mtk_trans_ctrl.c",
+        "tmi3/pcie/core/mtk_trans_ctrl.h",
+        # M9XX specific files
+        "tmi3/pcie/m9xx/mtk_cldma_drv_m9xx.c",
+        "tmi3/pcie/m9xx/mtk_cldma_drv_m9xx.h",
+        "tmi3/pcie/m9xx/mtk_ctrl_cfg_m9xx.c",
+        "tmi3/pcie/m9xx/mtk_dpmaif_drv_m9xx.c",
+        "tmi3/pcie/m9xx/mtk_dpmaif_reg_m9xx.h",
+        "tmi3/pcie/m9xx/mtk_pci_drv_m9xx.c",
+        "tmi3/pcie/m9xx/mtk_pci_drv_m9xx.h",
+        "tmi3/pcie/m9xx/mtk_utility_cfg_m9xx.c",
+        # ADSP specific files (conditionally compiled)
+        #"tmi3/pcie/customize/adsp/mtk_pcimsg_adsp.c",
+        # Build configuration files
+        #"tmi3/pcie/core/label.ini",
+        #"tmi3/pcie/core/mtk_auto_gen_build_info.pl",
+        #"tmi3/pcie/core/mtk_auto_gen_hw_interface.pl",
+        # Add pcie need header
+        "tmi3/common/mtk_dev.h",
+        "tmi3/common/mtk_data_plane.h",
+        "tmi3/common/mtk_bm.h",
+        "tmi3/common/mtk_debug.h",
+        "tmi3/common/mtk_utility.h",
+        "tmi3/common/mtk_ctrl_plane.h",
+        "tmi3/common/mtk_memlog.h",
+        "tmi3/common/mtk_fsm.h",
+        "tmi3/common/mtk_statistics.h",
+        "tmi3/common/mtk_port.h",
+        "tmi3/common/mtk_trace.h",
+        "tmi3/common/mtk_debugfs.h",
+        "tmi3/common/mtk_devlink.h",
+        "tmi3/common/mtk_wwan.h",
+        "tmi3/common/mtk_port_io.h",
+        "tmi3/common/xiaomi_extend.h",
+        "tmi3/pcie/core/mtk_build_info.h",
+        "tmi3/pcie/core/mtk_pci_dev_cfg.h",
+        "tmi3/pcie/core/mtk_cldma_hw_interface.h",
+        "tmi3/pcie/core/mtk_dpmaif_drv_interface.h",
+        "tmi3/pcie/core/mtk_ctrl_cfg.h",
+        "tmi3/pcie/core/mtk_utility_cfg.h",
+        "pwrctl/device/m9xx/mtk_pwrctl.h",
+
+    ],
+    conditional_srcs = {
+        # Conditionally include ADSP support
+        "CONFIG_MTK_AUDIODSP_SUPPORT": {
+            True: ["tmi3/pcie/customize/adsp/mtk_pcimsg_adsp.c"],
+            False:["tmi3/pcie/core/mtk_pcimsg.h"],
+        },
+    },
+    kconfig = "Kconfig",
+    #deps = [
+    #    "//xring-uapi:xring_uapi_headers",
+    #],
+    includes = [
+        "tmi3/pcie/core",
+        "tmi3/pcie/m9xx",
+        "tmi3/pcie/customize/adsp",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/modem/T9X/mediatek/wwan:wwan_gpio_pwrctl",
+        "//xring-modules/drivers/modem/T9X/mediatek/wwan:tmi3",
+        "//xring-modules/drivers/pci:pcie_xring",
+        "//xring-modules/drivers/ddr:xr_ddr",
+    ],
+)

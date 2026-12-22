@@ -1,0 +1,21 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "shub_conn_ipc_if",
+    srcs = [
+        "shub_conn_ipc_if.c",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+        "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+    ],
+)

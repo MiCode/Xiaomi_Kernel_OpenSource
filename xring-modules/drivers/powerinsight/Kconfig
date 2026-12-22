@@ -1,0 +1,7 @@
+menu "XR Powerinsight Configuration"
+
+source "../xring-modules/drivers/powerinsight/gpu_stats/Kconfig"
+source "../xring-modules/drivers/powerinsight/gpu_freq_stats/Kconfig"
+source "../xring-modules/drivers/powerinsight/common/Kconfig"
+
+endmenu

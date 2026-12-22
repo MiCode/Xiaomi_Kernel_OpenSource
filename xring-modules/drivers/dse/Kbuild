@@ -1,0 +1,2 @@
+obj-$(CONFIG_XRING_DSE) := dse.o
+dse-objs := dsu.o cpu.o dse_platform.o

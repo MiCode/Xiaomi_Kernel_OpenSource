@@ -1,0 +1,17 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_kdump",
+    srcs = [
+        "xr_kdump.c",
+        "kernel_cma_618.h",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/dfx:xr_dfx",
+    ],
+    kconfig = "Kconfig",
+)

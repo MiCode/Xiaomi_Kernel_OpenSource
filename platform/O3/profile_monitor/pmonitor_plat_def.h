@@ -1,0 +1,44 @@
+/*
+* Copyright (C) 2024 XiaoMi, Inc.
+*/
+#ifndef __PMONITOR_PLAT_DEF_H__
+#define __PMONITOR_PLAT_DEF_H__
+
+#include "../tsens/tsens_id.h"
+
+#define PMONITOR_GPU_NUM	3
+#define PMONITOR_CLUSTER_NUM	3
+#define PMONITOR_COUNTER_NUM	12
+
+#define TSENSOR_CLUSTER0_BITMAP	TSENS_SUBSYS_CPUL
+#define TSENSOR_CLUSTER1_BITMAP	TSENS_SUBSYS_CPUM
+#define TSENSOR_CLUSTER2_BITMAP	TSENS_SUBSYS_CPUB
+#define TSENSOR_CLUSTER3_BITMAP	0
+#define TSENSOR_CLUSTER4_BITMAP	0
+
+#define L3_CLUSTER		3
+
+#define GPU_SUFFIX_0		"_top"
+#define GPU_SUFFIX_1		"_core"
+#define GPU_SUFFIX_2		"_ne"
+
+#define BCL_NPU_LIMIT_BIT	0
+#define BCL_GPU_LIMIT_BIT	1
+#define BCL_CPUM_LIMIT_BIT	2
+#define BCL_CPUB_LIMIT_BIT	3
+
+#define BCL_LIMIT_REG		SC_RSV_NS_BASE_8
+#define BCL_LIMIT_ACTRL_SHIFT	12
+#define BCL_LIMIT_ACTRL_MASK	(0xf << (BCL_LIMIT_ACTRL_SHIFT))
+
+#define PMONITOR_GPU_ADDR	0xD2000000
+
+#define PMONITOR_PERI_ATTR_MASK		0x61
+#define PMONITOR_MEDIA_ATTR_MASK	0x1f2
+
+#define PMONITOR_MEDIA1_DATA_CLK_NAME	"clk_media1_noc_data"
+#define PMONITOR_MEDIA1_PCLK_NAME	"pclk_media1_sys_cfg"
+#define PMONITOR_MEDIA2_DATA_CLK_NAME	"clk_media2_noc_data_ini"
+#define PMONITOR_MEDIA2_PCLK_NAME	"clk_media2_noc_cfg"
+
+#endif

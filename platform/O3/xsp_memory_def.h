@@ -1,0 +1,34 @@
+/*
+ * Copyright (C) 2024 XiaoMi, Inc.
+ * Description: xsp memory layout head file.
+ */
+#pragma once
+
+#ifdef XR_VERSION_FPGA
+#include "fpga/memory_layout.h"
+#else
+#include "asic/memory_layout.h"
+#endif
+#include "dfx_memory_layout.h"
+
+#define XSP_LOG_BUFFER_HEAD_ADDR    DFX_MEM_XSP_LOG_ADDR
+#define XSP_LOG_BUFFER_HEAD_SIZE    (0x1000)
+
+#define XSP_LOG_BUFFER_ADDR         (XSP_LOG_BUFFER_HEAD_ADDR + XSP_LOG_BUFFER_HEAD_SIZE)
+#define XSP_LOG_BUFFER_SIZE         (DFX_MEM_XSP_LOG_SIZE - XSP_LOG_BUFFER_HEAD_SIZE)
+
+#define XSP_LOG_BUFFER_PING_ADDR    (XSP_LOG_BUFFER_ADDR)
+#define XSP_LOG_BUFFER_PING_SIZE    (XSP_LOG_BUFFER_SIZE / 2)
+
+#define XSP_LOG_BUFFER_PONG_ADDR    (XSP_LOG_BUFFER_PING_ADDR + XSP_LOG_BUFFER_PING_SIZE)
+#define XSP_LOG_BUFFER_PONG_SIZE    (XSP_LOG_BUFFER_SIZE - XSP_LOG_BUFFER_PING_SIZE)
+
+#define XSP_SAVE_PING_LOG_MAGIC     (0x5A5A5A5A)
+#define XSP_SAVE_PONG_LOG_MAGIC     (0xA5A5A5A5)
+#define XSP_NO_NEED_SAVE_LOG_MAGIC  (0x0)
+
+#define XSP_LOG_SAVE_FLAG_OFFSET    (0x0)
+#define XSP_LOG_WROFFSET_OFFSET     (0x8)
+
+#define XSP_LOG_SAVE_FLAG_ADDR      (XSP_LOG_BUFFER_HEAD_ADDR + XSP_LOG_SAVE_FLAG_OFFSET)
+#define XSP_LOG_WROFFSET_ADDR       (XSP_LOG_BUFFER_HEAD_ADDR + XSP_LOG_WROFFSET_OFFSET)

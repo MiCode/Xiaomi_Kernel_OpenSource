@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: GPL-2.0
+
+config XRING_PKVM_SMMU
+	tristate "XRING PKVM SMMU"
+	default n
+	help
+	  A new option CONFIG_XRING_PKVM_SMMU for the feature.
+	  This is used for handling smmu in pKVM(EL2). If you
+	  are not sure about whether to enable it or not,
+	  please set n.
+

@@ -1,0 +1,10 @@
+ccflags-y += -g \
+	-I$(KERNEL_SRC)/../xring-modules/drivers/video/include
+
+ifdef CONFIG_XRING_VIDEO_VPU_O3
+	include $(KERNEL_SRC)/../xring-modules/drivers/video/configs/o3/defconfig_memmap
+endif
+
+xring_vpu_memmap-objs += xring_memmap.o
+
+obj-m += xring_vpu_memmap.o

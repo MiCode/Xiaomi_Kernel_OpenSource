@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * XCTRL CPU DEBUG specification for X-Ring o3
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+
+/ {
+	xctrl_cpu_debug: xctrl_cpu_debug {
+		compatible = "xring,xctrl_cpu_debug";
+		status = "disabled";
+	};
+	lpctrl_rpc: lpctrl_rpc {
+		compatible = "xring,lpctrl_rpc";
+		status = "disabled";
+	};
+};

@@ -1,0 +1,39 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+    name = "shub_dfx_priv_header",
+    hdrs = [
+        "shub_dfx_priv.h",
+    ],
+    includes = [ "." ],
+    visibility = ["//visibility:public"],
+)
+
+xring_ddk_module(
+    name = "shub_dfx",
+    srcs = [
+        "shub_dfx_priv.h",
+        "shub_dmd.c",
+        "shub_log.c",
+        "shub_mdr.c",
+        "shub_reset.c",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig.618",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/sensorhub/firq:xr_firq",
+        "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+        "//xring-modules/drivers/ipc:xr_ipc",
+        "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/dmd:dmd",
+        "//xring-modules/drivers/noc:xring-noc",
+    ],
+)

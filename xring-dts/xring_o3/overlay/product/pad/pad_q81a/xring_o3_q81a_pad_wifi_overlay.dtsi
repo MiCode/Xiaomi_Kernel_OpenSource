@@ -1,0 +1,258 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * wifi subsystem specification for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include "xring_o3_q81a_pad_cust_mt6653_connfem_overlay.dtsi"
+
+&wifi_smmu {
+	status = "okay";
+	compatible = "xring,wifi_smmu";
+
+	/* PCIE smmu config */
+	/* pci-smmu-stage:
+	 *    0: tbu bypass;
+	 *    2: stage 2 only;
+	 *    3: stage 1 + stage 2
+	 */
+	pcie-smmu-stage = <3>;
+
+	/* iommus: sid:
+	 * phone/pad: pcie 2(0x1e)
+	 * auto: pcie1 (0x1d)
+	 * iommus: ssid:
+	 * phone/pad: pcie 2(0x35)
+	 */
+	iommus = <&hss2_smmu 0x1e 0x35 0x0>;
+
+	/* enable stage 1 and 2, default stage 1 */
+	smmu_stage1_stage2;
+
+	/* enable stage 2 only */
+	// smmu_stage2;
+
+	/* dma_map/unmap_single called in atomic context (spinklock) */
+	smmu_atomic_map;
+
+	/* smmu tbu name:
+	 * phone/pad: hss2_smmu_tbu2
+	 * auto: hss2_smmu_tbu1
+	 */
+	smmu-tbu-name = "hss2_smmu_tbu2";
+
+	iova-info {
+		/* iove reserve for:
+		 * 1. rsv_mem_wifi_reserve
+		 * 2. rsv_mem_wifi_tx
+		 * 3. rsv_mem_wifi_misc
+		 */
+		iova-reserve= /bits/ 64 <0x0 0x100000000>;
+	};
+};
+
+&wifi {
+	status = "okay";
+	compatible = "xring,wifi";
+
+	/* config wifi pcie port for fpga / asic */
+	pcie-port = <2>;
+
+	/* ASIC: GPIO_034: WCN_PCIE_WAKE_N */
+	wf-wk-gpio = <&dw_gpio1 2 0>;
+
+	pinctrl-names = "wf_rst_off",
+		"wf_rst_on",
+		"wf_wk_host_on",
+		"wf_wk_host_off";
+
+	/* ASIC: GPIO_197: AP_WIFI_RESET_N */
+	pinctrl-0 = <&gpio_197_init>;
+	pinctrl-1 = <&gpio_197_default>;
+
+	/* ASIC: GPIO_034: WCN_PCIE_WAKE_N */
+	pinctrl-2 = <&gpio_034_default>;
+	pinctrl-3 = <&gpio_034_init>;
+
+	emi-size = <0x1900000>;
+	memory-region = <&wifi_mem>;
+};
+
+&wifi_tx_cma {
+	status = "okay";
+	compatible = "mediatek,wifi_tx_cma";
+	emi-size = <0x2000000>;
+	memory-region = <&wifi_tx_mem>;
+};
+
+&wifi_misc {
+	status = "okay";
+	compatible = "mediatek,wifi_misc";
+	/* EMI: WF1 12M; WF2: 0xa0000 */
+	emi-size = <0xca0000>;
+	memory-region = <&wifi_misc_mem>;
+};
+
+&wifi_page_pool {
+	/* for SMMU STATE1; disabled for temp */
+	status = "okay";
+	compatible = "mediatek,wifi_page_pool";
+	dynamic-alloc = <1>;
+	emi-size = <0x5400000>;
+	memory-region = <&wifi_rx_mem>;
+};
+
+&wmt_cdev {
+	status = "okay";
+	compatible = "xring,wmt-cdev";
+	/* config wifi onoff timeout(ms) for fpga / asic */
+	onoff-timeout = <15000>;
+};
+
+&connfem {
+	status = "okay";
+	compatible = "mediatek,connfem";
+	sku {
+		hw-names = "vc536421_vc576821"; /* legacy name */
+		hw-0 {
+			using-fems =	<&vc536421>,
+					<&vc576821>;
+			layout-flag = <0x00000000>;
+			layout =		<&g_wf0_bt0_vc536421>,
+						<&g_wf1_bt1_vc536421>,
+						<&a_wf0_vc576821>,
+						<&a_wf1_vc576821>;
+			layout-spdt = <&spdt_a_wf1_antswap>;
+			common {
+				flags {
+					fe-ant-cnt		= [85];
+					fe-conn-dpdt-sp3t 	= [80];
+					fe-conn-spdt		= [80];
+					fe-bt-wf-usage 	= [80];
+					fe-conn-spdt-2	= [C0];
+				};
+			};
+			wifi {
+				using-states =	<&vc536421_rxl>,
+							<&vc576821_rxl_rxh>;
+			};
+			bt {
+				flags {
+					efem-mode	= [03]; /* 3:epa_elna */
+					rx-mode	= [24];
+				};
+			};
+		};
+	};
+};
+
+&connv3 {
+	status = "okay";
+	compatible = "xring,connv3";
+
+	/* radio-off-mode: 0 means turn off pmic when all radio off */
+	radio-off-mode = <0>;
+
+	/*1: 1.2V 32K; 0: 1.8V 32k */
+	co-clock = <1>;
+
+	ext-32k-ticks = <0>;
+
+	/* pmic-uvlo-level: 0: skip, 1: 2.0V, 2: 2.1V, 3: 2.2V */
+	pmic-uvlo-level = <1>;
+	/* pmic-rising-uvlo-level: 0: skip, 1: 2.6V, 2: 2.7V, ..., 8: 3.3V */
+	pmic-rising-uvlo-level = <1>;
+
+	/* 2: skip pre-cal - Only Set to 2 in fpga / asic bringup */
+	/* pre-cal-mode = <2>; */
+
+	pinctrl-names = "connsys-pin-pmic-en-default",
+			"connsys-pin-pmic-en-set",
+			"connsys-pin-pmic-en-clr",
+			"connsys-pin-pmic-faultb-default",
+			"connsys-pin-pmic-faultb-enable",
+			"connsys-pin-uart-txd-init",
+			"connsys-pin-uart-txd-default",
+			"connsys-pin-uart-rxd-init",
+			"connsys-pin-uart-rxd-default",
+			"connsys-pin-uart-txd-pre",
+			"connsys-pin-uart-rxd-pre",
+			"connsys-pin-dfd-init",
+			"connsys-pin-dfd-trigger",
+			"connsys-pin-dfd-release",
+			"connsys-pin-por-init",
+			"connsys-pin-por-reset-trigger",
+			"connsys-pin-por-reset-done";
+
+	/* ASIC: GPIO_199: WCN_PMIC_EN */
+	pinctrl-0 = <&gpio_199_init>;
+	pinctrl-1 = <&gpio_199_default>;
+	pinctrl-2 = <&gpio_199_init>;
+
+	/* ASIC: GPIO_096: WCN_PMIC_FAULT_N */
+	pinctrl-3 = <&gpio_096_init>;
+	pinctrl-4 = <&gpio_096_default>;
+
+	/* ASIC: SCP UART9_4_TXD */
+	pinctrl-5 = <&uart9_4_txd_init>;
+	pinctrl-6 = <&uart9_4_txd_default>;
+
+	/* ASIC: SCP UART9_4_RXD */
+	pinctrl-7 = <&uart9_4_rxd_init>;
+	pinctrl-8 = <&uart9_4_rxd_default>;
+
+	/* ASIC: SCP UART9_4_RXD/TXD pre */
+	/* TODO: change to pre when pin dts ok */
+	pinctrl-9 = <&uart9_4_txd_init>;
+	pinctrl-10 = <&uart9_4_rxd_init>;
+
+	/* ASIC: GPIO_149: AP_WAKE_MDM->WCN_DFD */
+	pinctrl-11 = <&gpio_149_init>;
+	pinctrl-12 = <&gpio_149_default>;
+	pinctrl-13 = <&gpio_149_init>;
+
+	/* ASIC: GPIO_188: PMIC_COANT->WCN_PMIC_POR */
+	pinctrl-14 = <&gpio_188_init>;
+	pinctrl-15 = <&gpio_188_default>;
+	pinctrl-16 = <&gpio_188_init>;
+
+	#interrupt-parent = <&dw_gpio5>;
+	pmic-gpio = <&dw_gpio3 0 0>, /* ASIC: GPIO_096: faultb gpio */
+		    <&dw_gpio7 24 0>; /* ASIC: GPIO_199: pmic en gpio */
+	#interrupts = <1 IRQ_TYPE_EDGE_FALLING>;
+
+	/* CLK_32K_O2 */
+	clocks = <&xr_clk XR_CLK_32K_O2>;
+	clock-names = "clk_32k_o2";
+};
+
+&dw_i2c5 {
+	rt6160@75 {
+		/* richtek,rt6160-vbb compatbile is for is-existed property */
+		compatible = "richtek,rt6160",
+			     "richtek,rt6160-vbb";
+		reg = <0x75>;
+		//enable-gpios = <&gpio26 2 0>;
+		regulator-name = "rt6160-buckboost-i2c5";
+		regulator-min-microvolt = <2025000>;
+		regulator-max-microvolt = <5200000>;
+		regulator-always-on;
+
+		dbg {
+			compatible = "richtek,rt6160-dbg";
+		};
+	};
+};
+
+&xiaomi_wifi_gpio {
+	status = "disabled";
+	compatible = "wlan,xiaomi_wifi_gpio";
+	status-gpio = <&dw_gpio1 7 0>; /* NOT USED anymore! */
+	debounce-time = <30>;
+	pinctrl-names = "default";
+	//pinctrl-0 = <&gpio_039_default>;
+};

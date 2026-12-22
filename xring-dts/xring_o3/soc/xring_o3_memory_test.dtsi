@@ -1,0 +1,10 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * Smmu subsystem specification for X-Ring
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+&soc_bus {
+};

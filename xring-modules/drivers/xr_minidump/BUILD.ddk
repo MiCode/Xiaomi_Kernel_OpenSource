@@ -1,0 +1,17 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_minidump",
+    srcs = [
+        "xr_minidump.c",
+        "printk_ringbuffer.h",
+        "include/xr_minidump.h",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+    ],
+    kconfig = "Kconfig",
+)

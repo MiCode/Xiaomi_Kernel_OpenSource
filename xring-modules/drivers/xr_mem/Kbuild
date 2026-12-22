@@ -1,0 +1,66 @@
+# smmu
+obj-$(CONFIG_XRING_O1_SMMU_ENABLE) += smmu/
+obj-$(CONFIG_XRING_O3_SMMU_ENABLE) += smmu_o3/
+
+# slc
+obj-$(CONFIG_XRING_SLC) += slc/
+
+obj-$(CONFIG_XR_MEM_STAGE1) += xr_mem_s1.o
+xr_mem_s1-objs += xr_mem_stage1.o
+
+# mem_adapter
+ifneq ($(CONFIG_XRING_MEM_ADAPTER),n)
+	xr_mem_s1-objs += mem_adapter/xring_mem_adapter.o
+	xr_mem_s1-objs += mem_adapter/xring_dmabuf.o
+	xr_mem_s1-objs += mem_adapter/xring_reclaim.o mem_adapter/xring_killer.o
+	xr_mem_s1-objs += mem_adapter/xring_pgtable.o mem_adapter/xring_meminfo.o
+	xr_mem_s1-objs += mem_adapter/xring_meminfo_notify_lmkd.o
+	xr_mem_s1-objs += mem_adapter/xring_meminfo_process_val.o
+	xr_mem_s1-objs += mem_adapter/xring_mm_syms.o
+endif
+
+# heaps
+ifneq ($(CONFIG_XRING_DMABUF_HEAPS),n)
+xr_mem_s1-objs += heaps/cma_heap.o heaps/carveout_heap.o heaps/system_heap.o heaps/page_pool.o
+xr_mem_s1-objs += heaps/xring_heaps.o heaps/sga_heap.o heaps/cga_heap.o heaps/cpa_heap.o
+xr_mem_s1-objs += heaps/xr_heap_tee_ops.o heaps/xr_dmabuf_helper.o heaps/xr_dmabuf_pagepool.o heaps/xr_camera_reserve_pool.o
+xr_mem_s1-objs += heaps/deferred-free-helper.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/tee/mitee/mitee/tee/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xr_mem/slc
+endif
+
+# meminfo
+ifneq ($(CONFIG_XRING_MEMINFO),n)
+	xr_mem_s1-objs += meminfo/meminfo_dev.o
+	xr_mem_s1-objs += meminfo/meminfo_func.o
+	xr_mem_s1-objs += meminfo/lowmem_shrinker.o
+endif
+
+# memtrack
+ifneq ($(CONFIG_XRING_MEMTRACK),n)
+	xr_mem_s1-objs += memtrack/memory_track.o
+	xr_mem_s1-objs += memtrack/slub_track.o
+	xr_mem_s1-objs += memtrack/vmalloc_track.o
+	xr_mem_s1-objs += memtrack/cma_track.o
+	xr_mem_s1-objs += memtrack/pin_track.o
+endif
+
+# mm_event
+xr_mem_s1-$(CONFIG_XRING_MM_EVENT) += mm_event/mm_event.o
+
+
+obj-$(CONFIG_XR_MEM_STAGE2) += xr_mem_s2.o
+xr_mem_s2-objs += xr_mem_stage2.o
+
+# lowmemorykiller
+xr_mem_s2-$(CONFIG_XRING_LMK) += lowmemorykiller/xring_lmk.o
+
+# abord_mm_opt
+xr_mem_s2-$(CONFIG_XRING_MM_ABORD) += abord_mm_opt/xr_mm_abord.o
+
+# kshrink_slabd
+xr_mem_s2-$(CONFIG_XRING_KSHRINK_SLABD) += kshrink_slabd/xr_kshrink_slabd.o
+
+# fault_ahead
+xr_mem_s2-$(CONFIG_XRING_FAULT_AHEAD) += fault_ahead/fault_ahead.o

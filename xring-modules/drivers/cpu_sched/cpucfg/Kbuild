@@ -1,0 +1,2 @@
+obj-$(CONFIG_XRING_CPU_CFG) := xr_cpucfg.o
+xr_cpucfg-objs := cpucfg.o util.o

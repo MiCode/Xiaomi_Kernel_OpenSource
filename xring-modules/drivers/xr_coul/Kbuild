@@ -1,0 +1,11 @@
+# DRV_SRC ?= $(KERNEL_SRC)/../xring-modules/drivers/xr_coul
+
+# LINUXINCLUDE += $(foreach dir, $(shell find $(DRV_SRC) -maxdepth 5 -type d), -I$(dir))
+
+# xr_coul.ko
+obj-$(CONFIG_XRING_COUL) += xr_coul.o
+
+xr_coul-objs += xr_coul_nv.o
+xr_coul-objs += xr_coul_sysfs.o
+
+xr_coul-$(CONFIG_XRING_COUL_SP_V500) += xr_coul_sp_v500.o

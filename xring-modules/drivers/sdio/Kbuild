@@ -1,0 +1,7 @@
+obj-$(CONFIG_XRING_SDIO_DWCMSHC) += xr_sdio.o
+
+xr_sdio-objs := xr_dwcmshc.o
+
+xr_sdio-$(CONFIG_XRING_SDIO_DWCMSHC_O3) += xring_o3/platform.o
+
+ccflags-y += -I$(KERNEL_SRC)

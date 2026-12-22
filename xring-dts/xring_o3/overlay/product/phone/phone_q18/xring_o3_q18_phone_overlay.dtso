@@ -1,0 +1,940 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2025 XiaoMi
+ */
+
+/dts-v1/;
+/plugin/;
+#include "xring_o3_q18_phone.dtsi"
+#include <dt-bindings/gpio/gpio.h>
+#include "../../xring_o3_product.dtsi"
+#include "xring_o3_q18_phone_pinctrl_overlay.dtsi"
+#include "xring_o3_q18_phone_pinctrl_uefi_overlay.dtsi"
+#include "xring_o3_q18_phone_pmic_overlay.dtsi"
+#include "xring_o3_q18_phone_regulator_overlay.dtsi"
+#include "xring_o3_q18_phone_display_overlay.dtsi"
+#include "xring_o3_q18_phone_uwb_overlay.dtsi"
+#include "xring_o3_q18_phone_wifi_overlay.dtsi"
+#include "xring_o3_q18_phone_bt_overlay.dtsi"
+#include "xring_o3_q18_phone_vpu_overlay.dtsi"
+#include "xring_o3_q18_phone_audio_overlay.dtsi"
+#include "xring_o3_q18_eth.dtsi"
+#include "xring_o3_q18_phone_gs_overlay.dtsi"
+#include "xring_o3_q18_phone_camera_overlay.dtsi"
+#include "xring_o3_q18_phone_modem_t9x.dtsi"
+#include "xring_o3_q18_phone_charger_mca_overlay.dtsi"
+#include "xring_o3_q18_phone_charger_overlay.dtsi"
+#include "xring_o3_q18_phone_nfc_overlay.dtsi"
+#include "xring_o3_q18_phone_thermal_overlay.dtsi"
+#include <dt-bindings/xring/xr-id.h>
+#include "xring_o3_q18_phone_rf_chip_overlay.dtsi"
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include "xring_o3_q18_phone_bcl_overlay.dtsi"
+
+#define PRODUCT_ID          0x01        // product id, ADC6 coded value
+#define PRODUCT_LOT         0x00        // product lot id, ADC7 coded value
+#define PRODUCT_SUB_LOT     0x00        // product sub lot id, ADC8 coded value
+
+// 1 - UDP Phone
+// 2 - UDP Pad
+// 3 - UDP CDC
+// 4 - SLT Phone
+// 5 - SLT CDC
+// 6 - UDP SBS
+
+#define BOARD_ID            ((O3_CS_CHIPID << 24) | (PRODUCT_ID << 16) | (PRODUCT_LOT << 8) | PRODUCT_SUB_LOT)
+
+/ {
+    board_id = <BOARD_ID>;
+    board_rev = <0x00000000>;
+};
+
+&chosen {
+    // Add vendor board bootargs at here!
+    bootargs_ext = " ";
+};
+
+&dw_i2c8 {
+    status = "okay";
+    clock-frequency = <400000>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+    repeater_PTN3222: PTN3222@4f {
+        compatible = "usb-repeater,PTN3222";
+        reg = <0x4f>;
+        device-repeater =
+                <0x21 0x07
+                 0x64 0x08
+                 0x03 0x0A>;
+        host-repeater =
+                <0x21 0x07
+                 0x64 0x08
+                 0x03 0x0A>;
+
+        pinctrl-names = "init","release","reset";
+        pinctrl-0 = <&gpio_170_init>;
+        pinctrl-1 = <&gpio_170_default>;
+        pinctrl-2 = <&gpio_170_sleep>;
+        status = "okay";
+    };
+};
+
+&usb_hsphy {
+    usb-repeater = <&repeater_PTN3222>;
+};
+
+&pcie0 {
+        max-link-speed = <4>;
+        phy_reg_accessable = <1>;
+        diffbuff_control = <1>;
+        phy_pma_control = <1>;
+        phy_firmware_upd = <1>;
+        mem_sd_disable = <1>;
+        used_ctrl1 = <1>;
+        num-lanes = <1>;
+        l11-disable;
+        resistor_connection = "parallel";
+        perstn-gpio-enabled;
+        smmu_bypass = <1>;
+        check-ep-state;
+        ep-pmic-en-gpio = <&dw_gpio4 14 0>;
+        pinctrl-names = "default","sleep";
+        pinctrl-0 = <&pcie0_clk_req_n_default>;
+        pinctrl-1 = <&pcie0_clk_req_n_init>;
+        perstn-gpios = <&dw_gpio10 3 GPIO_ACTIVE_HIGH>;
+        status = "okay";
+};
+
+&pcie2 {
+        max-link-speed = <3>;
+        phy_reg_accessable = <1>;
+        used_ctrl1 = <1>;
+        smmu_ssid = <0x35>;
+        phy_firmware_upd = <1>;
+        num-lanes = <1>;
+        diffbuff_control = <1>;
+        phy_pma_control = <1>;
+        mem_sd_disable = <1>;
+        perstn-gpio-enabled;
+        //smmu_bypass = <1>;
+        resistor_connection = "parallel";
+        check-ep-state;
+        ep-pmic-en-gpio = <&dw_gpio7 24 0>;
+        pinctrl-names = "default","sleep";
+        pinctrl-0 = <&pcie2_clk_req_n_default>;
+        pinctrl-1 = <&pcie2_clk_req_n_init>;
+        perstn-gpios = <&dw_gpio10 26 GPIO_ACTIVE_HIGH>;
+        status = "okay";
+};
+
+&mldo1 {
+    // Q18_PHONE: TP0_IO_1P8 voltage add 10mv
+    regulator-min-microvolt = <1810000>;
+    regulator-max-microvolt = <1810000>;
+};
+
+//dw_spi2 {
+//   #address-cells = <1>;
+//   #size-cells = <0>;
+//   status = "okay";
+//   skip-pinctrl;
+//   spidev@0 {
+//       compatible = "linux,spidev";
+//       spi-max-frequency = <1000000>;
+//       reg = <0>;
+//   };
+//;
+
+&soc_bus {
+	xiaomi_touch {
+		compatible = "xiaomi-touch-lhasa";
+		status = "okay";
+		touch,name = "xiaomi-touch-lhasa";
+	};
+};
+
+&dw_spi15 {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    autosuspend-delay = <10>;
+    bus-num = <15>;
+    pinctrl-bypass;
+    pinctrl-0 = <&spi15_clk_init>, <&spi15_mosi_init>,
+                <&spi15_miso_init>;
+    pinctrl-1 = <&spi15_clk_default>, <&spi15_mosi_default>,
+                <&spi15_miso_default>;
+    pinctrl-2 = <&spi15_clk_sleep>, <&spi15_mosi_sleep>,
+                <&spi15_miso_sleep>;
+    pinctrl-names = "init", "default", "sleep";
+    cs-gpios = <&dw_gpio0 25 GPIO_ACTIVE_LOW>;
+    status = "okay";
+    touch_pri@0 {
+		compatible = "xiaomi,touch-gt9976", "novatek,NVT-ts-spi-lhasa";
+        reg = <0x0>;
+		spi-max-frequency = <20000000>;
+		pinctrl-0 = <&gpio_025_init>;
+		pinctrl-1 = <&gpio_025_default>;
+		pinctrl-2 = <&gpio_025_sleep>;
+		pinctrl-names = "init", "pmx_ts_active", "pmx_ts_suspend";
+
+		novatek,tp-reset-gpio = <&dw_gpio0 30 0>;
+		novatek,irq-gpio = <&dw_gpio0 26 0>;
+		novatek,tddi-status;
+	};
+};
+
+&dw_spi16 {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    autosuspend-delay = <10>;
+    bus-num = <16>;
+    pinctrl-bypass;
+    pinctrl-0 = <&spi16_clk_init>, <&spi16_mosi_init>,
+                <&spi16_miso_init>, <&gpio_035_init>;
+    pinctrl-1 = <&spi16_clk_default>, <&spi16_mosi_default>,
+                <&spi16_miso_default>, <&gpio_035_default>;
+    pinctrl-2 = <&spi16_clk_sleep>, <&spi16_mosi_sleep>,
+                <&spi16_miso_sleep>, <&gpio_035_sleep>;
+    pinctrl-names = "init", "default", "sleep";
+    cs-gpios = <&dw_gpio1 3 GPIO_ACTIVE_LOW>;
+    wait-timeout = <10000>;
+    status = "okay";
+    goodix9926@0 {
+		compatible = "xiaomi,touch-gt9926";
+        reg = <0x0>;
+		spi-max-frequency = <16000000>;
+        goodix,iovdd-name = "iovdd";
+		iovdd-supply = <&et5907mv_regulator_l3>;
+		goodix,avdd-name = "avdd";
+		avdd-supply = <&et5907mv_regulator_l6>;
+		pinctrl-names = "pmx_ts_active", "pmx_ts_suspend";
+		pinctrl-0 = <&mi_ts_int_active &mi_ts_reset_active>;
+		pinctrl-1 = <&mi_ts_int_suspend &mi_ts_reset_suspend>;
+		goodix,irq-gpio = <&dw_gpio0 31 0>;
+		goodix,reset-gpio = <&dw_gpio2 0 0>;
+		goodix,irq-flags = <2>;
+		goodix,panel-max-x = <116800>;
+		goodix,panel-max-y = <171200>;
+		goodix,panel-max-w = <255>;
+		goodix,panel-max-p = <4096>;
+		goodix,fod-lx=<597>;
+		goodix,fod-ly=<2406>;
+		goodix,fod-x-size=<246>;
+		goodix,fod-y-size=<246>;
+		goodix,support-super-resolution = <100>;
+		goodix,firmware-name = "goodix9926_firmware_lhasa";
+		goodix,config-name = "goodix9926_cfg_group_lhasa";
+	};
+};
+
+&hldo4 {
+    regulator-min-microvolt = <3300000>;
+    regulator-max-microvolt = <3300000>;
+    regulator-state-mem {
+        regulator-on-in-suspend;
+    };
+};
+
+&{/} {
+    xiaomi_fingerprint {
+        compatible = "xiaomi,xiaomi-fp";
+        xiaomi,gpio_rst = <&dw_gpio7 19 0>;  //GPIO_194
+        xiaomi,gpio_irq = <&dw_gpio1 4 0x0>; //GPIO_036
+        fp_3v3_vreg-supply = <&hldo4>;
+        netlink-event = <29>;
+        extension_vreg-supply = <&buckboost2>;  // only for LHASA
+        pinctrl-names = "reset_high", "reset_low","irq_default", "spi_default";
+        pinctrl-0 = <&fingerprint_reset_high>;
+        pinctrl-1 = <&fingerprint_reset_low>;
+        pinctrl-2 = <&fingerprint_irq_default>;
+        pinctrl-3 = <&spi1_clk_default>, <&spi1_mosi_default>,
+                    <&spi1_miso_default>, <&spi1_cs_default>;
+        status = "okay";
+    };
+};
+
+&dw_spi6 {
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+    pinctrl-0 = <&spi6_mosi_init>;
+    pinctrl-1 = <&spi6_mosi_default>;
+    pinctrl-2 = <&spi6_mosi_sleep>;
+    pinctrl-names = "init", "default", "sleep";
+    ir-spi@0 {
+        compatible = "ir-spi";
+        reg = <0>;
+        spi-max-frequency = <19200000>;
+        status = "okay";
+    };
+};
+
+&dw_i2c0 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c0_scl_init>, <&i2c0_sda_init>;
+    pinctrl-1 = <&i2c0_scl_default>, <&i2c0_sda_default>;
+    pinctrl-2 = <&i2c0_scl_sleep>, <&i2c0_sda_sleep>;
+};
+
+&dw_i2c2 {
+    status = "okay";
+    clock-frequency = <400000>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c2_scl_init>, <&i2c2_sda_init>;
+    pinctrl-1 = <&i2c2_scl_default>, <&i2c2_sda_default>;
+    pinctrl-2 = <&i2c2_scl_sleep>, <&i2c2_sda_sleep>;
+    adv4101: adv4101@22 {
+        compatible = "adi,adv4101";
+        reg = <0x22>;
+
+        /* Pinmux configuration: one selected function per pin */
+        adi,pinmux-options = <
+            0 0 0 0 0 0 0 0 0 0 0 0
+            0 0 0 0 1 1 1 1 0 0 0 0
+            0 1 1 1 1 0 0 0 0 1 1 0
+            0 0 0 0 0 0 0 0 0 0 0 1
+            1 0 0
+        >;
+
+        /* IRQ pin configuration */
+        interrupt-parent = <&dw_gpio2>;
+        interrupts = <5 1>;  /* GPIO PIN 69 and IRQ_TYPE_TRIGGER_LOW */
+        hw-reset-gpios = <&dw_gpio9 13 GPIO_ACTIVE_HIGH>; /* GPIO PIN 223 */
+
+        /* Basic device configuration */
+        adi,remote-i2c-addr = <0x20>;
+        adi,local-i2c-addr = <0x22>;
+        adi,link-frequency = <115200000>; /* 115.2 MHz */
+        adi,p2-link-clk-hz = <115200000>;
+        adi,p0-link-clk-hz = <4000000>;
+        adi,p2-link-clk-mult = <6>;
+        adi,p1-p2-i2c-sys-clk-hz = <9600000>;
+        adi,p1-i2c-clk-hz = <10000000>;
+        adi,p2-i2c-clk-hz = <10000000>;
+        adi,audio-enable;
+        adi,audio-mode = <0>; /* Bidirectional I2S */
+
+        /* GPIO configuration: 51 GPIO pins */
+        adi,gpio-enable = <
+            /* GPIO0_0 - GPIO0_11 */
+            1 1 1 1 1 1 1 1 1 0 0 0
+            /* GPIO1_0 - GPIO1_12 */
+            0 0 0 0 0 0 0 0 1 0 0 0 0
+            /* GPIO2_0 - GPIO2_11 */
+            0 0 0 0 0 0 0 1 1 1 1 1
+            /* GPIO3_0 - GPIO3_12 */
+            1 1 1 1 0 0 0 0 0 0 1 1 1
+            /* GPIO0_14 */
+            1
+        >;
+
+        adi,gpio-direction = <
+            /* GPIO0_0 - GPIO0_11 */
+            0 1 1 1 1 0 0 1 0 0 0 0
+            /* GPIO1_0 - GPIO1_12 */
+            0 0 1 1 0 0 0 0 1 0 0 0 0
+            /* GPIO2_0 - GPIO2_11 */
+            0 0 0 0 0 1 1 0 1 1 0 1
+            /* GPIO3_0 - GPIO3_12 */
+            0 0 0 0 0 0 0 0 1 0 1 0 0
+            /* GPIO0_14 */
+            1
+        >;
+
+        /* I2C tunnel interfaces configuration */
+        adi,i2c-tunnel-0 {
+            adi,frequency = <400000>;
+            adi,bit-stretch;
+        };
+
+        adi,i2c-tunnel-1 {
+            adi,frequency = <400000>;
+            adi,bit-stretch;
+        };
+
+        adi,i2c-tunnel-3 {
+            adi,frequency = <1000000>;
+            adi,bit-stretch;
+        };
+
+        adi,i2c-tunnel-4 {
+            adi,frequency = <1000000>;
+        };
+
+        /* SPI tunnel interfaces configuration */
+        adi,spi-tunnel-0 {
+            adi,cs-frequencies = <7020000 0 0 0>;
+        };
+
+        adi,spi-tunnel-1 {
+            adi,cs-frequencies = <16000000 0 0 0>;
+        };
+    };
+};
+
+&dw_i2c3 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c3_scl_init>, <&i2c3_sda_init>;
+    pinctrl-1 = <&i2c3_scl_default>, <&i2c3_sda_default>;
+    pinctrl-2 = <&i2c3_scl_sleep>, <&i2c3_sda_sleep>;
+};
+
+&dw_i2c5 {
+    status = "okay";
+    clock-frequency = <400000>;
+    #address-cells = <1>;
+    #size-cells = <0>;
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c5_scl_init>, <&i2c5_sda_init>;
+    pinctrl-1 = <&i2c5_scl_default>, <&i2c5_sda_default>;
+    pinctrl-2 = <&i2c5_scl_sleep>, <&i2c5_sda_sleep>;
+    HL5281@42 {
+        compatible = "xring,hl5281-i2c";
+        reg = <0x42>;
+        status = "okay";
+        lpd-irq-gpio = <&dw_gpio7 10 0>;
+        support-external-lpd;
+        pinctrl-names = "init", "default", "active";
+        pinctrl-0 = <&gpio_185_default>, <&gpio_173_default>;
+        pinctrl-1 = <&gpio_185_default>, <&gpio_173_default>;
+        pinctrl-2 = <&gpio_185_default>, <&gpio_173_hight>;
+    };
+};
+
+&dw_i2c6 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c6_scl_init>, <&i2c6_sda_init>;
+    pinctrl-1 = <&i2c6_scl_default>, <&i2c6_sda_default>;
+    pinctrl-2 = <&i2c6_scl_sleep>, <&i2c6_sda_sleep>;
+};
+
+&dw_i2c8 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c8_scl_init>, <&i2c8_sda_init>;
+    pinctrl-1 = <&i2c8_scl_default>, <&i2c8_sda_default>;
+    pinctrl-2 = <&i2c8_scl_sleep>, <&i2c8_sda_sleep>;
+};
+
+&dw_i2c13 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c13_scl_init>, <&i2c13_sda_init>;
+    pinctrl-1 = <&i2c13_scl_default>, <&i2c13_sda_default>;
+    pinctrl-2 = <&i2c13_scl_sleep>, <&i2c13_sda_sleep>;
+};
+
+
+&dw_i2c14 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c14_scl_init>, <&i2c14_sda_init>;
+    pinctrl-1 = <&i2c14_scl_default>, <&i2c14_sda_default>;
+    pinctrl-2 = <&i2c14_scl_sleep>, <&i2c14_sda_sleep>;
+};
+
+&dw_i2c16 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c16_scl_init>, <&i2c16_sda_init>;
+    pinctrl-1 = <&i2c16_scl_default>, <&i2c16_sda_default>;
+    pinctrl-2 = <&i2c16_scl_sleep>, <&i2c16_sda_sleep>;
+};
+
+&dw_i2c18 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c18_scl_init>, <&i2c18_sda_init>;
+    pinctrl-1 = <&i2c18_scl_default>, <&i2c18_sda_default>;
+    pinctrl-2 = <&i2c18_scl_sleep>, <&i2c18_sda_sleep>;
+};
+
+&dw_i2c19 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c19_scl_init>, <&i2c19_sda_init>;
+    pinctrl-1 = <&i2c19_scl_default>, <&i2c19_sda_default>;
+    pinctrl-2 = <&i2c19_scl_sleep>, <&i2c19_sda_sleep>;
+};
+
+&dw_i2c28 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c28_scl_init>, <&i2c28_sda_init>;
+    pinctrl-1 = <&i2c28_scl_default>, <&i2c28_sda_default>;
+    pinctrl-2 = <&i2c28_scl_sleep>, <&i2c28_sda_sleep>;
+};
+
+&dw_i2c29 {
+    pinctrl-names = "init", "default", "sleep";
+    pinctrl-0 = <&i2c29_scl_init>, <&i2c29_sda_init>;
+    pinctrl-1 = <&i2c29_scl_default>, <&i2c29_sda_default>;
+    pinctrl-2 = <&i2c29_scl_sleep>, <&i2c29_sda_sleep>;
+};
+
+&media1_crgctrl {
+    status = "okay";
+};
+
+&media1_ctrl {
+    status = "okay";
+};
+
+&media2_subchip_crgctrl {
+    status = "okay";
+};
+
+&media2_crgctrl {
+    status = "okay";
+};
+
+&soc_bus {
+    xiaomi_nfcese {
+        compatible = "xiaomi,xiaomi-nfcese";
+        pinctrl-names = "init", "default", "sleep";
+        pinctrl-0 = <&spi0_clk_init>, <&spi0_mosi_init>,
+                    <&spi0_miso_init>, <&spi0_cs_init>;
+        pinctrl-1 = <&spi0_clk_default>, <&spi0_mosi_default>,
+                    <&spi0_miso_default>, <&spi0_cs_default>;
+        pinctrl-2 = <&spi0_clk_sleep>, <&spi0_mosi_sleep>,
+                    <&spi0_miso_sleep>, <&spi0_cs_sleep>;
+        cs-gpios = <&dw_gpio4 29 GPIO_ACTIVE_LOW>;
+        status = "okay";
+    };
+};
+
+&soc_bus {
+    xiaomi_goodixse {
+        compatible = "xiaomi,xiaomi-nfcese";
+        pinctrl-names = "init", "default", "sleep";
+        pinctrl-0 = <&spi7_clk_init>, <&spi7_mosi_init>,
+                    <&spi7_miso_init>, <&spi7_cs_init>;
+        pinctrl-1 = <&spi7_clk_default>, <&spi7_mosi_default>,
+                    <&spi7_miso_default>, <&spi7_cs_default>;
+        pinctrl-2 = <&spi7_clk_sleep>, <&spi7_mosi_sleep>,
+                    <&spi7_miso_sleep>, <&spi7_cs_sleep>;
+        cs-gpios = <&dw_gpio4 29 GPIO_ACTIVE_LOW>;
+        status = "okay";
+    };
+};
+
+&lldo6 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&mldo4 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&mldo6 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&hldo2 {
+    regulator-state-mem {
+    	regulator-on-in-suspend;
+    };
+};
+
+&sensorhub {
+    sensor_power {
+        status = "okay";
+        power-supply = <&lldo6 &mldo4 &mldo6 &hldo2>;
+        power-id-volt = <MPMIC_LLDO6 1200000 MPMIC_MLDO4 1800000 MPMIC_MLDO6 1800000 MPMIC_HLDO2 3300000>;
+    };
+    sh_dts_platform_info: plat_info {
+        status = "okay";
+        sh_device_type = <1>;
+        sh_device_time = <26>;
+        sh_device_series = <18>;
+    };
+    i3c {
+        status = "okay";
+        i3c7 {
+            i3c-slave-num = <0>;
+            i2c-slave-num = <2>;
+            status = "okay";
+        };
+        i3c8 {
+            i3c-slave-num = <0>;
+            i2c-slave-num = <1>;
+            status = "okay";
+        };
+    };
+    sensordriver {
+        status = "okay";
+        amg {
+            status = "okay";
+            amg1 {
+                compatible = "st,lsm6dsvq320x";
+                bus_type = <2>;
+                bus_num = <12>;
+                slave_address = <0>; // if i2c slave
+                bus_speed_khz = <9800>;
+                i3c_device_id_flags = <0xF>;
+                i3c_device_id_dcr = <0x44>;
+                i3c_device_id_pid = /bits/ 64 <0x02080073120B>; // xring_o3
+                driver_id = "lsm6dsvq320x";
+                orientation = /bits/ 8 <4 1 5>;
+                irq_num = /bits/ 8 <57>;
+                chip_id_addr = <0xF>;
+                chip_id_value = <0x73>;
+                status = "okay";
+            };
+        };
+        amg_flip {
+            status = "okay";
+            amg_flip1 {
+                compatible = "st,bmi3xy";
+                bus_type = <2>;
+                bus_num = <14>;
+                slave_address = <0>; // if i2c slave
+                bus_speed_khz = <8000>;
+                i3c_device_id_flags = <0>;
+                i3c_device_id_dcr = <0>;
+                i3c_device_id_pid = /bits/ 64 <0>;
+                driver_id = "bmi3xy";
+                orientation = /bits/ 8 <1 3 5>;
+                irq_num = /bits/ 8 <92>;
+                chip_id_addr = <0>;
+                chip_id_value = <0x41>;
+                preset = <4>;
+                status = "okay";
+            };
+        };
+        mag {
+            status = "okay";
+            mag1 {
+                compatible = "akm,ak09919c";
+                bus_type = <0>;
+                bus_num = <23>;
+                slave_address = <0x0E>; // if i2c slave
+                bus_speed_khz = <400>;
+                chip_id_addr = <0x0>;
+                chip_id_value = <0x0E48>;
+                orientation = /bits/ 8 <2 4 5>;
+                driver_id = "ak09919c";
+                status = "okay";
+            };
+            mag2 {
+                compatible = "tdk,ict1531x";
+                bus_type = <0>;
+                bus_num = <23>;
+                slave_address = <0x1E>; // if i2c slave
+                bus_speed_khz = <1000>;
+                chip_id_addr = <0x1>;
+                chip_id_value = <0x45>;
+                preset = <1>;
+                orientation = /bits/ 8 <2 4 5>;
+                driver_id = "ict1531x";
+                status = "okay";
+            };
+        };
+        dighall {
+            status = "okay";
+            dighall1 {
+                compatible = "akm,ak09919c";
+                bus_type = <0>;
+                bus_num = <26>;
+                slave_address = <0x0E>; // if i2c slave
+                bus_speed_khz = <400>;
+                driver_id = "ak09919c_hall";
+                orientation = /bits/ 8 <2 4 5>;
+                chip_id_addr = <0x0>;
+                chip_id_value = <0x0E48>;
+                status = "okay";
+            };
+        };
+        flicker {
+            status = "okay";
+            flicker1 {
+                compatible = "ams,tcs3425";
+                bus_type = <0>;
+                bus_num = <23>;
+                slave_address = <0x39>; // if i2c slave
+                bus_speed_khz = <1000>;
+                driver_id = "tcs3425";
+                chip_id_addr = <0x92>;
+                chip_id_value = <0xA3>;
+                status = "okay";
+            };
+        };
+        bar {
+            status = "okay";
+            bar1 {
+                compatible = "Bosch,bmp580";
+                bus_type = <0>;
+                bus_num = <26>;
+                slave_address = <0x46>; // if i2c slave
+                bus_speed_khz = <400>;
+                driver_id = "bmp580";
+                chip_id_addr = <0x01>;
+                chip_id_value = <0x50>;
+                status = "okay";
+            };
+        };
+        als {
+            status = "okay";
+            als1 {
+                compatible = "ams,tcs3760";
+                bus_type = <0>;
+                bus_num = <25>;
+                slave_address = <0x39>; // if i2c slave
+                bus_speed_khz = <1000>;
+                driver_id = "tcs3760";
+                chip_id_addr = <0x92>;
+                chip_id_value = <0xA1>;
+                preset = <5>;
+                irq_num = /bits/ 8 <82>;
+                vsync_irq_num = /bits/ 8 <234>;
+                status = "okay";
+            };
+        };
+        als_flip {
+            status = "okay";
+            als_flip1 {
+                compatible = "ams,tcs3760";
+                bus_type = <0>;
+                bus_num = <24>;
+                slave_address = <0x39>; // if i2c slave
+                bus_speed_khz = <1000>;
+                driver_id = "tcs3760";
+                chip_id_addr = <0x92>;
+                chip_id_value = <0xA1>;
+                preset = <14>;
+                irq_num = /bits/ 8 <27>;
+                vsync_irq_num = /bits/ 8 <233>;
+                status = "okay";
+            };
+        };
+        sar {
+            status = "okay";
+            sar1 {
+                compatible = "sx,sx9373";
+                bus_type = <0>;
+                bus_num = <26>;
+                slave_address = <0x2C>; // if i2c slave
+                bus_speed_khz = <400>;
+                driver_id = "sx937x";
+                chip_id_addr = <0x42cc>;
+                chip_id_value = <0x9373>;
+                preset = <1>;
+                status = "okay";
+            };
+        };
+    };
+    multi_ois {
+        status = "okay";
+        multi_ois_names = "wide_ois", "tele_ois";
+        wide_ois {
+            cam_id = <0>;
+            ois_ic_name = "aw86033a";
+            ois {
+                spi_bus_num = <13>;
+                spi_bus_speed_khz = <9800>;
+                ois_bus_num = <21>;
+                ois_slave_addr = <0x0E>;
+                bus_speed_khz = <1000>;
+            };
+            ois_rgltr {
+                wldo_name = "et5907_2";
+                i2c_mst_port = <29>;
+                rgltr_slave_addr = <0x35>;
+                wldo_i2c_freq = <1000>;
+                ldo_regaddrs = <0xA>;
+                rgltr-voltage = <3300000>;//uV
+                shub_power_ctl = <0>;
+            };
+            gpio {
+                gpio-names = "gpio_sda", "gpio_scl", "gpio_vsync", "gpio_rst";
+                gpio-nums = <3 2 76 0>;
+                gpio-mode = <0 0 0 0>; // 0:OUTPUT,1:INPUT
+                gpio-def-val = <0 0 0 0>; // 0:low,1:high
+            };
+            dvs {
+                dvs_en = <1>;// 0: disable 1: enable
+                gpio_num = <255>;//enable, Production Board: 255
+                dvs_bus_num = <20>;
+                dvs_slave_addr = <0x75>;
+                dvs_bus_speed_khz = <1000>;//fast mode plus
+            };
+        };
+        tele_ois {
+            cam_id = <3>;
+            ois_ic_name = "ak7323";
+            ois {
+                spi_bus_num = <13>;
+                spi_bus_speed_khz = <9800>;
+                ois_bus_num = <22>;
+                ois_slave_addr = <0x0E>;
+                bus_speed_khz = <1000>;
+            };
+            ois_rgltr {
+                wldo_name = "et5907_2";
+                i2c_mst_port = <29>;
+                rgltr_slave_addr = <0x35>;
+                wldo_i2c_freq = <1000>;
+                ldo_regaddrs = <0xA>;
+                rgltr-voltage = <3100000>;//uV
+                shub_power_ctl = <0>;
+            };
+            gpio {
+                gpio-names = "gpio_sda", "gpio_scl", "gpio_vsync", "gpio_rst";
+                gpio-nums = <5 4 91 0>; //gpio_rst for second cam
+                gpio-mode = <0 0 0 0>;
+                gpio-def-val = <0 0 0 0>; // 0:low,1:high
+            };
+            dvs {
+                dvs_en = <0>;
+                gpio_num = <255>;
+                dvs_bus_num = <20>;//need to confirm
+                dvs_slave_addr = <0x75>;
+                dvs_bus_speed_khz = <1000>;
+            };
+        };
+    };
+    spi {
+        status = "okay";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        spi12 {
+                status = "okay";
+        };
+        spi13 {
+                status = "okay";
+        };
+        spi14 {
+                is_wrapper = <1>;
+                status = "okay";
+        };
+    };
+
+    aoc_cam {
+        status = "okay";
+        aoc_cam_names  = "rear", "front", "front_aux";
+        aoc_wldo_names = "et5907mv2", "et5907mv3";
+
+        et5907mv2 {
+            i2c_mst_name     = "i2c28";
+            i2c_mst_port     = <28>;
+            wldo_chipid      = <0x01>;
+            wldo_chipid_addr = <0x00>;
+            wldo_en_addr     = <0x03>;
+            wldo_slave_addr  = <0x35>;
+            wldo_i2c_freq    = <400000>;
+            ldo_names        = "ldo1", "ldo2", "ldo3", "ldo4", "ldo5", "ldo6", "ldo7";
+            ldo_regaddrs     = <0x4 0x5 0x6 0x7 0x8 0x9 0x0A>;
+            ldo_volt_base    = <600000 600000 1200000 1200000 1200000 1200000 1200000>;
+            ldo_volt_step    = <6000 6000 10000 10000 10000 10000 10000>;
+        };
+
+        et5907mv3 {
+            i2c_mst_name     = "i2c29";
+            i2c_mst_port     = <29>;
+            wldo_chipid      = <0x01>;
+            wldo_chipid_addr = <0x00>;
+            wldo_en_addr     = <0x03>;
+            wldo_slave_addr  = <0x35>;
+            wldo_i2c_freq    = <400000>;
+            ldo_names        = "ldo1", "ldo2", "ldo3", "ldo4", "ldo5", "ldo6", "ldo7";
+            ldo_regaddrs     = <0x4 0x5 0x6 0x7 0x8 0x9 0x0A>;
+            ldo_volt_base    = <600000 600000 1200000 1200000 1200000 1200000 1200000>;
+            ldo_volt_step    = <6000 6000 10000 10000 10000 10000 10000>;
+        };
+
+        csiphy {
+            csi-fixvp = "csi_power";
+            volt-names = "csi-fixvp";
+            clk_name = "clk_csi_sys";
+            clk_rate_low = <0>;
+            clk_rate_standby = <245>;
+            clk_rate_normal = <600>;
+        };
+
+        rear {
+            aoc_cam_id = <0>;
+            ap_cam_id = <2>;
+        };
+
+        front {
+            aoc_cam_id = <1>;
+            ap_cam_id = <1>;
+            int_gpio = <29>;
+            cam_rgltr {
+                wldo_name         = "et5907mv2";
+                volt-names        = "cam_vana", "cam_vdig", "cam_vio", "cam_bob1";
+                ldo-names         = "WL1_LDO3", "WL1_LDO1", "lldo4", "hldo5";
+                rgltr-min-voltage = <2800000 1200000 1200000 3300000>;
+                rgltr-max-voltage = <2800000 1200000 1200000 3300000>;
+            };
+            aoc_gpio {
+                gpio-names   = "gpio-rst", "gpio_custom1";
+                gpio-nums    = <41 90>;
+                gpio-mode    = <0 0>;
+                gpio-def-val = <0 0>;
+            };
+            clk_info {
+                clock-names = "cam_mclk";
+                clock-nums = <XR_CLK_38M4_O7>;
+                clock-rates-normal = <19200000>;
+            };
+        };
+
+        front_aux {
+            aoc_cam_id = <2>;
+            ap_cam_id = <4>;
+            int_gpio = <86>;
+            cam_rgltr {
+                wldo_name         = "et5907mv3";
+                volt-names        = "cam_vana", "cam_vdig", "cam_vio", "cam_bob1";
+                ldo-names         = "WL2_LDO5", "WL2_LDO1", "WL2_LDO2", "hldo5";
+                rgltr-min-voltage = <2800000 1200000 1200000 3300000>;
+                rgltr-max-voltage = <2800000 1200000 1200000 3300000>;
+            };
+            aoc_gpio {
+                gpio-names   = "gpio-rst", "gpio_custom1";
+                gpio-nums    = <73 90>;
+                gpio-mode    = <0 0>;
+                gpio-def-val = <0 0>;
+            };
+            clk_info {
+                clock-names = "cam_mclk";
+                clock-nums = <XR_CLK_38M4_O7>;
+                clock-rates-normal = <19200000>;
+            };
+        };
+    };
+};
+
+&i3c2 {
+    status = "okay";
+    #address-cells = <3>;
+    #size-cells = <0>;
+    share-pinctrl;
+    i2c-mode;
+};
+
+&i3c3 {
+    status = "okay";
+    #address-cells = <3>;
+    #size-cells = <0>;
+    share-pinctrl;
+    i2c-mode;
+};
+
+&i3c4 {
+    status = "okay";
+    #address-cells = <3>;
+    #size-cells = <0>;
+    share-pinctrl;
+    i2c-mode;
+};
+
+&dw_i2c17{
+    status = "okay";
+    #address-cells = <1>;
+    #size-cells = <0>;
+    share-pinctrl;
+    share-irq;
+};

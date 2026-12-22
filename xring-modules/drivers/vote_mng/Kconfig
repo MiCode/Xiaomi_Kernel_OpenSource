@@ -1,0 +1,17 @@
+config XRING_VOTE_MNG
+	tristate "support kernel vote mng"
+	help
+	  Say yes here to support kernel vote management
+
+config XRING_VOTEMNG_XRING_O1
+	bool "XRING VOTEMNG for xring_o1"
+	depends on XRING_VOTE_MNG
+	help
+	  This is an option to select different configuration on platfrom xring_o1
+
+config XRING_VOTEMNG_XRING_O3
+	bool "XRING VOTEMNG for xring_o3"
+	depends on XRING_VOTE_MNG
+	help
+	  This is an option to select different configuration on platfrom xring_o3
+

@@ -1,0 +1,207 @@
+dsi-panel-off-command = [
+    39 00 00 40 00 00 06 F0 55 AA 52 08 00
+    15 00 00 40 00 00 02 6F 05
+    15 00 00 00 50 00 02 BE 00
+    15 00 00 40 00 00 02 6F 22
+    39 00 00 40 00 00 0A 8E A1 00 00 00 00 00 00 00 04 //touch must suspend before this command
+    05 00 00 00 0A 00 01 28
+    05 00 00 00 64 00 01 10
+    15 00 00 00 00 00 02 4F 01
+];
+dsi-panel-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dimmingon-command = [
+	15 00 00 00 00 00 02 53 28
+];
+mi,dsi-panel-dimmingon-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dimmingoff-command = [
+	15 00 00 00 00 00 02 53 20
+];
+mi,dsi-panel-dimmingoff-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-hbm-on-command = [
+	39 00 00 00 00 00 03 51 34 58
+];
+mi,dsi-panel-hbm-on-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-hbm-off-command = [
+	39 00 00 00 00 00 03 51 34 58
+];
+/* <mipi_address  update_index  update_length> */
+mi,dsi-panel-hbm-off-command-update = <0x51 0 2>;
+mi,dsi-panel-hbm-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-round-corner-on-command = [
+	39 00 00 40 00 00 06 F0 55 AA 52 08 07
+	15 00 00 00 00 00 02 C0 07
+];
+mi,dsi-panel-round-corner-on-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-round-corner-off-command = [
+	39 00 00 40 00 00 06 F0 55 AA 52 08 07
+	15 00 00 00 00 00 02 C0 06
+];
+mi,dsi-panel-round-corner-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dc-on-command = [
+	/* DC Mode */
+	39 00 00 40 00 00 06 F0 55 AA 52 08 00
+	15 00 00 40 00 00 02 6F 0E
+	15 00 00 40 00 00 02 C0 00
+	15 00 00 40 00 00 02 6F DE
+	15 00 00 40 00 00 02 BA 04
+	39 00 00 40 00 00 04 8C 00 00 00
+	15 00 00 40 00 00 02 6F 04
+	15 00 00 40 00 00 02 35 00
+	15 00 00 40 00 00 02 6F 14
+	15 00 00 40 00 00 02 35 00
+	15 00 00 00 28 00 02 6D C0
+];
+mi,dsi-panel-dc-on-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dc-on-sec-part-command = [
+	39 00 00 00 64 00 1A A9 10 4D 00 00 26 10 A2 00 0F 03 00 01 81 10 4D 00 01 50 00 00 00 00 00 00 00
+];
+mi,dsi-panel-dc-on-sec-part-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dc-off-command = [
+	/* PWM Mode */
+	39 00 00 40 00 00 06 F0 55 AA 52 08 00
+	15 00 00 40 00 00 02 6F 0E
+	15 00 00 40 00 00 02 C0 00
+	15 00 00 40 00 00 02 6F DE
+	15 00 00 40 00 00 02 BA 04
+	39 00 00 40 00 00 04 8C 00 00 00
+	15 00 00 40 00 00 02 6F 04
+	15 00 00 40 00 00 02 35 00
+	15 00 00 40 00 00 02 6F 14
+	15 00 00 40 00 00 02 35 00
+	15 00 00 40 00 00 02 6D C0
+	39 00 00 40 00 00 06 F0 55 AA 52 08 01
+	15 00 00 40 00 00 02 6F CD
+	39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+	15 00 00 40 00 00 02 6F E4
+	39 00 00 40 00 00 0E E5 7F 7F 7F 7F 7F 00 00 00 00 00 00 00 00
+	15 00 00 40 00 00 02 6F E0
+	15 00 00 00 28 00 02 E2 04
+];
+mi,dsi-panel-dc-off-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-dc-off-sec-part-command = [
+	39 00 00 00 64 00 1A A9 10 4D 00 00 25 10 A2 00 0F 03 00 01 81 10 4D 00 01 88 01 00 00 00 00 00 00
+];
+mi,dsi-panel-dc-off-sec-part-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-pwm-flicker-improvement-by-51-low-command = [
+	39 00 00 00 00 00 49 A9 10 68 00 00 11 29 BD 0A 0E 40 5B 80 C8 FF 29 BD 1A 1E FF FF FF FF FF 29 BD 00 00 85 10 A2 00 27 73 00 01 83 29 BD 00 00 84 00 00 00 00 00 00 00 29 BD 0A 0E 08 10 18 20 24 00 00 00 29 BD 1A 1E 30 40 80 F3 FF 00 00 00
+];
+mi,dsi-panel-pwm-flicker-improvement-by-51-low-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-pwm-flicker-improvement-by-51-high-command = [
+	39 00 00 00 00 00 49 A9 10 68 00 00 31 29 BD 0A 0E 40 5B 80 C8 FF 29 BD 1A 1E FF FF FF FF FF 29 BD 00 00 85 10 A2 00 27 73 00 01 83 29 BD 00 00 84 00 00 00 00 00 00 00 29 BD 0A 0E 08 10 18 20 24 00 00 00 29 BD 1A 1E 30 40 80 F3 FF 00 00 00
+];
+mi,dsi-panel-pwm-flicker-improvement-by-51-high-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-hbm-command = [
+];
+mi,dsi-panel-doze-hbm-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-lbm-command = [
+];
+mi,dsi-panel-doze-lbm-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-hbm-nolp-command = [
+	//exit AOD ESD detect 0A
+	39 00 00 40 00 00 06 F0 55 AA 52 08 00
+	15 00 00 40 00 00 02 6F 19
+	39 00 00 40 00 00 05 BE 10 0A 00 9C
+	//exit AOD
+	05 00 00 40 00 00 01 38
+	39 00 00 00 00 00 03 51 03 CB
+];
+mi,dsi-panel-doze-hbm-nolp-command-state = "dsi_hs_mode";
+
+mi,dsi-panel-doze-lbm-nolp-command = [
+	//exit AOD ESD detect 0A
+	39 00 00 40 00 00 06 F0 55 AA 52 08 00
+	15 00 00 40 00 00 02 6F 19
+	39 00 00 40 00 00 05 BE 10 0A 00 9C
+	//exit AOD
+	05 00 00 40 00 00 01 38
+	39 00 00 00 00 00 03 51 00 CD
+];
+mi,dsi-panel-doze-lbm-nolp-command-state = "dsi_hs_mode";
+
+//GMA OFS
+/* DC mode dbi confing */
+mi,dsi-dbi-dc-off-command = [ //[<= 28]
+	39 00 00 00 00 00 03 81 03 1C
+];
+mi,dsi-dbi-dc-off-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp1-command = [ //[29, 30
+	39 00 00 00 00 00 03 81 03 1D
+];
+mi,dsi-dbi-dc-temp1-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp2-command = [ //[32, 33）
+	39 00 00 00 00 00 03 81 03 20
+];
+mi,dsi-dbi-dc-temp2-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp3-command = [ //[36, 37)
+	39 00 00 00 00 00 03 81 03 24
+];
+mi,dsi-dbi-dc-temp3-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp4-command = [  //[40,41)
+	39 00 00 00 00 00 03 81 03 28
+];
+mi,dsi-dbi-dc-temp4-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp5-command = [  //[44,45)
+	39 00 00 00 00 00 03 81 03 2C
+];
+mi,dsi-dbi-dc-temp5-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-dc-temp6-command = [ //48
+	39 00 00 00 00 00 03 81 03 30
+];
+mi,dsi-dbi-dc-temp6-command-state = "dsi_hs_mode";
+
+/* PWM mode dbi confing */
+mi,dsi-dbi-pwm-off-command = [ //[<= 28]
+	39 00 00 00 00 00 03 81 03 1C
+];
+mi,dsi-dbi-pwm-off-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp1-command = [ //[29, 30
+	39 00 00 00 00 00 03 81 03 1D
+];
+mi,dsi-dbi-pwm-temp1-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp2-command = [ //[32, 33）
+	39 00 00 00 00 00 03 81 03 20
+];
+mi,dsi-dbi-pwm-temp2-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp3-command = [ //[36, 37)
+	39 00 00 00 00 00 03 81 03 24
+];
+mi,dsi-dbi-pwm-temp3-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp4-command = [  //[40,41)
+	39 00 00 00 00 00 03 81 03 28
+];
+mi,dsi-dbi-pwm-temp4-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp5-command = [  //[44,45)
+	39 00 00 00 00 00 03 81 03 2C
+];
+mi,dsi-dbi-pwm-temp5-command-state = "dsi_hs_mode";
+
+mi,dsi-dbi-pwm-temp6-command = [ //48
+	39 00 00 00 00 00 03 81 03 30
+];
+mi,dsi-dbi-pwm-temp6-command-state = "dsi_hs_mode";

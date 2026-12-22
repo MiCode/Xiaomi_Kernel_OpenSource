@@ -1,0 +1,9 @@
+config XRING_DIO_DMA_MAPPER
+	tristate "DMA-BUF mapper for DirectIO"
+	depends on DMABUF_HEAPS
+	default m
+	help
+	  DMA-BUF mapper for DirectIO: attach dmabuf for GUP-compatible
+	  mmap and kernel-side vfs direct IO. Provides a misc device
+	  (/dev/dio_dma_mapper_misc) that allows userspace to attach
+	  DMA-BUFs and perform direct I/O between DMA-BUFs and files.

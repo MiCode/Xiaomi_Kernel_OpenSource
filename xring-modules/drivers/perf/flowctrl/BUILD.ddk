@@ -1,0 +1,29 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+#for perf-actuator
+xring_ddk_module(
+    name = "flowctrl",
+    out = "flowctrl.ko",
+    srcs = [
+        "flowctrl_core.c",
+        "flowctrl_internal.h",
+    ],
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+        "xring_o1",
+        "xring_o3",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_SYS_FLOWCTRL_O1": {
+            True: ["xring_o1/flowctrl_cfg.c","xring_o1/flowctrl_reg.h"],
+        },
+        "CONFIG_XRING_SYS_FLOWCTRL_O3": {
+            True: ["xring_o3/flowctrl_cfg.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

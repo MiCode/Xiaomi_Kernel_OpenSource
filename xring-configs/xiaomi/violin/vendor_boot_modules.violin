@@ -1,0 +1,3 @@
+ir_spi.ko
+bootinfo.ko
+boottime.ko

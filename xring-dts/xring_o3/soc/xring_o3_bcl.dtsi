@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * BCL specification for X-Ring O3
+ *
+ * (C) Copyright 2026 - 2026, X-Ring, Inc.
+ *
+ * Zhengshaobo <zhengshaobo1@xiaomi.com>
+ */
+
+/ {
+	bcl: bcl {
+		compatible = "xring,xring-bcl";
+		status = "disabled";
+
+		polling-interval-ms = <1000>;
+		gpu_top = <&gpufreq_top>;	/* GPU devfreq phandle */
+		gpu_core = <&gpufreq_core>;	/* GPU devfreq phandle */
+		npu = <&npufreq>;		/* NPU devfreq phandle */
+	};
+};

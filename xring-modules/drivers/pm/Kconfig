@@ -1,0 +1,82 @@
+menu "Xring PM Module Driver"
+
+config XRING_SYS_PM
+	tristate "support kernel sys pm plat func"
+	depends on PM_SLEEP
+	depends on SUSPEND
+	default n
+	help
+	  support kernel sys pm plat func
+
+config XRING_SYS_PM_WKSRC_ACTIVE
+	bool "actvie x_sys_pm_wksrc"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  support active wakeupsource x_sys_pm_wksrc
+	  during the development phase x_sys_pm_wksrc
+	  is used to prevent system standby
+	  commercial software does not use
+
+config XRING_SYS_PM_DFX
+	bool "enable sys_pm dfx"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  support kernel sys pm dfx
+
+config XRING_SYS_PM_DETAILED_PRINT
+	bool "enable sys_pm dfx"
+	depends on XRING_SYS_PM_DFX
+	default n
+	help
+	  support print detailed DFX info
+
+config XRING_SYS_PM_DFX_F3_TEMP
+	bool "XRING SYS_PM_DFX_F3_TEMP for xring_o3"
+	depends on XRING_SYS_PM
+	help
+	  This is an option to select different configuration on platfrom xring_o3
+
+config XRING_SYS_PM_GIC_DFX
+	bool "enable sys_pm gic dfx"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  support kernel sys pm gic dfx
+
+config XRING_SYS_PM_DETAILED_PRINT
+	bool "enable sys_pm dfx"
+	depends on XRING_SYS_PM_DFX
+	default n
+	help
+	  This is an option to select different configuration on platfrom xring_o3
+
+config XRING_SYS_PM_DFX_F1_POWER
+	bool "XRING_SYS_PM_DFX_F1_POWER for xring_o1"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  This is an option to select different configuration on platfrom xring_o1
+
+config XRING_SYS_PM_DFX_F3_POWER
+	bool "XRING_SYS_PM_DFX_F1_POWER for xring_o3"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  This is an option to select different configuration on platfrom xring_o3
+
+config XRING_SYS_PM_STATE_DFX
+	bool "XRING_SYS_PM_STATE_DFX for xring_o3"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  This is an option to select different configuration on platfrom xring_o3
+
+config XRING_SYS_PM_ULTRA_LOW_POWER
+	bool "XRING_SYS_PM_ULTRA_LOW_POWER for xring_o3"
+	depends on XRING_SYS_PM
+	default n
+	help
+	  This is an option to select different configuration on platfrom xring_o3
+endmenu

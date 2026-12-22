@@ -1,0 +1,98 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * (C) Copyright 2026 - 2027, X-Ring, Inc.
+ */
+
+&buckboost1 {
+	status = "okay";
+};
+
+&buckboost2 {
+	status = "okay";
+};
+
+&hldo1 {
+	vin-supply = <&buckboost1>;
+};
+
+&hldo2 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo3 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo4 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo5 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo6 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo7 {
+	vin-supply = <&buckboost2>;
+};
+
+&hldo8 {
+	vin-supply = <&buckboost2>;
+};
+
+&{/} {
+	vir_regl_test_bob1_1: vir_regl_test_bob1_1 {
+		compatible = "xring,regulator_virtual";
+		regulator-name = "vir_regl_test_bob1_1";
+		regulator-id = <0>;
+		vin-supply = <&buckboost1>;
+		status = "okay";
+	};
+
+	vir_regl_test_bob1_2: vir_regl_test_bob1_2 {
+		compatible = "xring,regulator_virtual";
+		regulator-name = "vir_regl_test_bob1_2";
+		regulator-id = <1>;
+		vin-supply = <&buckboost1>;
+		status = "okay";
+	};
+
+
+	vir_regl_test_bob2_1: vir_regl_test_bob2_1 {
+		compatible = "xring,regulator_virtual";
+		regulator-name = "vir_regl_test_bob2_1";
+		regulator-id = <2>;
+		vin-supply = <&buckboost2>;
+		status = "okay";
+	};
+
+	vir_regl_test_bob2_2: vir_regl_test_bob2_2 {
+		compatible = "xring,regulator_virtual";
+		regulator-name = "vir_regl_test_bob2_2";
+		regulator-id = <3>;
+		vin-supply = <&buckboost2>;
+		status = "okay";
+	};
+};
+
+&volt_switch_mng_1 {
+	/* the last param is vote voltage, unit: mv*/
+	vote0-supply = <&hldo1 3100>;
+	vote1-supply = <&vir_regl_test_bob1_1 3150>;
+	vote2-supply = <&vir_regl_test_bob1_2 3200>;
+	volt_vote_num = <3>;
+	status = "okay";
+};
+
+&volt_switch_mng_2 {
+	/* the last param is vote voltage, unit: mv*/
+	vote0-supply = <&hldo8 3500>;
+	vote1-supply = <&hldo7 3360>;
+	vote2-supply = <&vir_regl_test_bob2_1 3550>;
+	vote3-supply = <&vir_regl_test_bob2_2 3575>;
+	volt_vote_num = <4>;
+	status = "okay";
+};

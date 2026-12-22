@@ -1,0 +1,31 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "sfp_core",
+    out = "sfp_core.ko",
+    srcs = [
+        "sfp_mgr.c",
+        "sfp_fwd.c",
+        "sfp_intf.c",
+        "sfp_proc.c",
+        "sysctl_net_sfp.c",
+        "sfp_ct.c",
+        "sfp_hook.c",
+        "sfp_tuple.c",
+        "sfp_netlink.c",
+    ] + glob(["*.h"]),
+    kconfig = "Kconfig",
+    conditional_srcs = {
+        "CONFIG_XIAOMI_SFP_TEST": {
+            True: [
+                "sfp_test.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    includes = ["."],
+)

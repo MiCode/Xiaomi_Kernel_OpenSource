@@ -1,0 +1,348 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * camera subsystem overlay dts for X-Ring Franklin
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ */
+
+#include <dt-bindings/xring/platform-specific/wldo/wldo_regulator_def.h>
+#include <dt-bindings/xring/platform-specific/xrisp_sensorgroup_def.h>
+
+&xrisp_et5907mv12 {
+	status = "okay";
+	slave-id = <0x35>;
+	gpio-names = "LDO_RST";
+	gpios = <&dw_gpio2 26 0>;    /* gpio_090 */
+	gpio-req-tab-idx = <0>;
+	pinctrl-names ="pin_active", "pin_sleep";
+	pinctrl-0 = <&gpio_090_default &gpio_029_default>;
+	pinctrl-1 = <&gpio_090_sleep &gpio_029_sleep>;
+	sensorgroup-type = <SENSOR_GROUP_PLATE>;
+	regulator-names = "WL11_LDO1", "WL11_LDO2", "WL11_LDO3",
+		"WL11_LDO4", "WL11_LDO5", "WL11_LDO6", "WL11_LDO7";
+	WL11_LDO1: WL11_LDO1 {
+		regulator-name = "WL1_LDO1";
+		regulator-regaddr   = <0x4>;
+		regulator-id = <WL1_LDO1_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL11_LDO2: WL11_LDO2 {
+		regulator-name = "WL1_LDO2";
+		regulator-regaddr   = <0x5>;
+		regulator-id = <WL1_LDO2_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL11_LDO3: WL11_LDO3 {
+		regulator-name = "WL1_LDO3";
+		regulator-regaddr   = <0x6>;
+		regulator-id = <WL1_LDO3_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL11_LDO4: WL11_LDO4 {
+		regulator-name = "WL1_LDO4";
+		regulator-regaddr   = <0x7>;
+		regulator-id = <WL1_LDO4_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL11_LDO5: WL11_LDO5 {
+		regulator-name = "WL1_LDO5";
+		regulator-regaddr   = <0x8>;
+		regulator-id = <WL1_LDO5_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL11_LDO6: WL11_LDO6 {
+		regulator-name = "WL1_LDO6";
+		regulator-regaddr   = <0x9>;
+		regulator-id = <WL1_LDO6_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL11_LDO7: WL11_LDO7 {
+		regulator-name = "WL1_LDO7";
+		regulator-regaddr   = <0xA>;
+		regulator-id = <WL1_LDO7_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+};
+
+&xrisp_et5907mv13 {
+	status = "okay";
+	slave-id = <0x35>;
+	gpio-names = "LDO_RST";
+	gpios = <&dw_gpio2 13 0>;    /* gpio_077 */
+	gpio-req-tab-idx = <0>;
+	pinctrl-names ="pin_active", "pin_sleep";
+	pinctrl-0 = <&gpio_093_default &gpio_077_default>;
+	pinctrl-1 = <&gpio_093_sleep &gpio_077_sleep>;
+	sensorgroup-type = <SENSOR_GROUP_PLATE>;
+	regulator-names = "WL12_LDO1", "WL12_LDO2", "WL12_LDO3",
+		"WL12_LDO4", "WL12_LDO5", "WL12_LDO6", "WL12_LDO7";
+	WL12_LDO1: WL12_LDO1  {
+		regulator-name = "WL2_LDO1";
+		regulator-regaddr   = <0x4>;
+		regulator-id = <WL2_LDO1_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL12_LDO2: WL12_LDO2 {
+		regulator-name = "WL2_LDO2";
+		regulator-regaddr   = <0x5>;
+		regulator-id = <WL2_LDO2_ID>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1800000>;
+	};
+	WL12_LDO3: WL12_LDO3 {
+		regulator-name = "WL2_LDO3";
+		regulator-regaddr   = <0x6>;
+		regulator-id = <WL2_LDO3_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL12_LDO4: WL12_LDO4 {
+		regulator-name = "WL2_LDO4";
+		regulator-regaddr   = <0x7>;
+		regulator-id = <WL2_LDO4_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL12_LDO5: WL12_LDO5 {
+		regulator-name = "WL2_LDO5";
+		regulator-regaddr   = <0x8>;
+		regulator-id = <WL2_LDO5_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL12_LDO6: WL12_LDO6 {
+		regulator-name = "WL2_LDO6";
+		regulator-regaddr   = <0x9>;
+		regulator-id = <WL2_LDO6_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+	WL12_LDO7: WL12_LDO7 {
+		regulator-name = "WL2_LDO7";
+		regulator-regaddr   = <0xA>;
+		regulator-id = <WL2_LDO7_ID>;
+		regulator-min-microvolt = <1500000>;
+		regulator-max-microvolt = <3750000>;
+	};
+};
+
+// wide
+&xrcam_sensor10 {
+	status = "okay";
+	rgltr-supported;
+	cam_vana  = "WL1_LDO5";
+	cam_vaf   = "WL2_LDO5";
+	cam_vio   = "lldo3";
+	cam_bob1  = "WL2_LDO7"; // ML1_CAM_IOVDD_1P8
+	volt-names = "cam_vana", "cam_vaf", "cam_vio", "cam_bob1";
+	rgltr-min-voltage = <2200000 3150000 1200000 1800000>;
+	rgltr-max-voltage = <2200000 3150000 1200000 1800000>;
+	rgltr-load-current = <195000 600000 600000 10000 10000>;
+	pinctrl-supported;
+	pinctrl-names = "cam_active", "cam_sleep";
+	pinctrl-0 = <&gpio_135_default &gpio_073_default &gpio_045_default &cam_mclk1_default
+		&i3c2_scl_default &i3c2_sda_default>;
+	pinctrl-1 = <&gpio_135_sleep &gpio_073_sleep &gpio_045_sleep &cam_mclk1_sleep
+		&i3c2_scl_sleep &i3c2_sda_sleep>;
+	gpios =
+		<&dw_gpio4 26 0>,    // GPIO_135, reset
+		<&dw_gpio2 9  0>,    // GPIO_073, DVDD
+		<&dw_gpio1 13 0>,    // GPIO_045, w_ois
+		<&dw_gpio5 22 0>;    // GPIO_163, cam_mclk1
+	gpio-rst   = <0>;
+	gpio-dvdd  = <1>;
+	gpio-vois  = <2>;
+	gpio-req-tab-idx = <0 1 2>;
+	gpio-req-tab-flags = <0 0 0>;
+	gpio-req-tab-label = "gpio_rst", "gpio_dvdd", "gpio_vois";
+	clk-supported;
+	clocks = <&xr_clk XR_CLK_CAM1>;
+	clock-names = "cam_mclk";
+	clock-cntl-level = "normal";
+	clock-rates = <38400000>;
+	sensor-pu = <&xrcam10_sensor_pu>;
+	sensor-pd = <&xrcam10_sensor_pd>;
+	sensorgroup-type = <SENSOR_GROUP_PLATE>;
+};
+
+// front
+&xrcam_sensor11 {
+	status = "okay";
+	rgltr-supported;
+	cam_vana  = "WL1_LDO3";
+	cam_vdig  = "WL1_LDO1";
+	cam_vio   = "lldo4";
+	volt-names = "cam_vana", "cam_vdig", "cam_vio";
+	rgltr-min-voltage = <2800000 1200000 1200000>;
+	rgltr-max-voltage = <2800000 1200000 1200000>;
+	rgltr-load-current = <195000 600000  600000>;
+	pinctrl-supported;
+	pinctrl-names = "cam_active", "cam_sleep";
+	pinctrl-0 = <&gpio_041_default &i3c7_scl_default &i3c7_sda_default>;
+	pinctrl-1 = <&gpio_041_sleep &i3c7_scl_sleep &i3c7_sda_sleep>;
+	gpios =
+		<&dw_gpio1 9  0>;    // gpio_041 reset
+	gpio-rst   = <0>;
+	gpio-req-tab-idx = <0>;
+	gpio-req-tab-flags = <0>;
+	gpio-req-tab-label = "gpio_rst";
+	clk-supported;
+	clocks = <&xr_clk XR_CLK_38M4_O7>;
+	clock-names = "cam_mclk";
+	clock-cntl-level = "normal";
+	clock-rates = <19200000>;
+	sensor-pu = <&xrcam11_sensor_pu>;
+	sensor-pd = <&xrcam11_sensor_pd>;
+	sensorgroup-type = <SENSOR_GROUP_PLATE>;
+};
+
+// uwide
+&xrcam_sensor12 {
+	status = "okay";
+	rgltr-supported;
+	cam_vana  = "WL1_LDO4";
+	cam_vdig  = "WL1_LDO2";
+	volt-names = "cam_vana", "cam_vdig";
+	rgltr-min-voltage = <2800000 1100000>;
+	rgltr-max-voltage = <2800000 1100000>;
+	rgltr-load-current = <195000 600000>;
+	pinctrl-supported;
+	pinctrl-names = "cam_active", "cam_sleep";
+	pinctrl-0 = <&gpio_074_default &gpio_075_default &cam_mclk6_default
+		&i3c8_scl_default &i3c8_sda_default>;
+	pinctrl-1 = <&gpio_074_sleep &gpio_075_sleep &cam_mclk6_sleep
+		&i3c8_scl_sleep &i3c8_sda_sleep>;
+	gpios =
+		<&dw_gpio2 11 0>,   // GPIO_075 Reset
+		<&dw_gpio2 10 0>,   // GPIO_074 IOVDD
+		<&dw_gpio2 31 0>;   // GPIO_095 MCLK
+	gpio-rst    = <0>;
+	gpio-vio    = <1>;
+	gpio-req-tab-idx = <0 1>;
+	gpio-req-tab-flags = <0 0>;
+	gpio-req-tab-label = "gpio_rst", "gpio_vio";
+	clk-supported;
+	clocks = <&xr_clk XR_CLK_CAM6>;
+	clock-names = "cam_mclk";
+	clock-cntl-level = "normal";
+	clock-rates = <19200000>;
+	sensor-pu = <&xrcam12_sensor_pu>;
+	sensor-pd = <&xrcam12_sensor_pd>;
+	sensorgroup-type = <SENSOR_GROUP_PLATE>;
+};
+
+// utele
+&xrcam_sensor13 {
+	status = "okay";
+	rgltr-supported;
+	cam_vio   = "lldo3";
+	cam_bob1  = "WL2_LDO7";  // ML1_CAM_IOVDD_1P8
+	cam_vaf  = "WL1_LDO6";
+	cam_vois  = "WL1_LDO7";
+	volt-names = "cam_vio", "cam_bob1", "cam_vaf", "cam_vois";
+	rgltr-cntrl-support;
+	rgltr-min-voltage = <1200000 1800000 3100000 3300000>;
+	rgltr-max-voltage = <1200000 1800000 3100000 3300000>;
+	rgltr-load-current = <600000 600000 600000 600000>;
+	pinctrl-supported;
+	pinctrl-names = "cam_active", "cam_sleep";
+	pinctrl-0 = <&gpio_052_default &cam_mclk2_default &gpio_044_default &gpio_070_default
+		&gpio_258_I2C15_SCL &gpio_259_I2C15_SDA>;
+	pinctrl-1 = <&gpio_052_sleep &cam_mclk2_sleep &gpio_044_sleep &gpio_070_sleep
+		&gpio_258_sleep &gpio_259_sleep>;
+	gpios =
+		<&dw_gpio1 20  0>,  // GPIO_052 Reset
+		<&dw_gpio5 23 0>,   // GPIO_164 MCLK
+		<&dw_gpio1 12 0>,   // GPIO_044 DVDD
+		<&dw_gpio2 6  0>;   // GPIO_070 AVDD
+	gpio-rst    = <0>;
+	gpio-dvdd   = <2>;
+	gpio-vana   = <3>;
+	gpio-req-tab-idx = <0 2 3>;
+	gpio-req-tab-flags = <0 0 0>;
+	gpio-req-tab-label = "gpio_rst", "gpio_dvdd", "gpio_vana";
+	clk-supported;
+	clocks = <&xr_clk XR_CLK_CAM2>;
+	clock-names = "cam_mclk";
+	clock-cntl-level = "normal";
+	clock-rates = <38400000>;
+	sensor-pu = <&xrcam13_sensor_pu>;
+	sensor-pd = <&xrcam13_sensor_pd>;
+	sensorgroup-type = <SENSOR_GROUP_PLATE>;
+};
+
+&soc_bus {
+	xrcam10_sensor_pu: xrcam10_sensor_pu_setting {
+		seq-names = "sensor_camio", "sensor_bob1", "sensor_avdd", "sensor_dvdd", "sensor_af",
+			"sensor_ois", "sensor_mclk", "sensor_reset";
+		seq-table = <5 2 1 0 3 4 9 8>;
+		seq-delay = <6 6 6 6 6 6 8 10>;
+		seq-val   = <0 0 0 0 0 0 0 0>;
+	};
+
+	xrcam10_sensor_pd: xrcam10_sensor_pd_setting {
+		seq-names = "sensor_mclk", "sensor_reset", "sensor_ois",
+			"sensor_af", "sensor_dvdd", "sensor_avdd", "sensor_bob1", "sensor_camio";
+		seq-table = <9 8 4 3 0 1 2 5>;
+		seq-delay = <1 1 0 1 0 0 0 0>;
+		seq-val   = <0 0 0 0 0 0 0 0>;
+	};
+
+	xrcam11_sensor_pu: xrcam11_sensor_pu_setting {
+		seq-names = "sensor_camio", "sensor_avdd",
+			"sensor_dvdd", "sensor_mclk", "sensor_reset";
+		seq-table = <5 1 0 9 8>;
+		seq-delay = <10 10 10 20 30>;
+		seq-val   = <0 0 0 0 0>;
+	};
+
+	xrcam11_sensor_pd: xrcam11_sensor_pd_setting {
+		seq-names = "sensor_mclk", "sensor_reset", "sensor_dvdd",
+			"sensor_avdd", "sensor_camio";
+		seq-table = <9 8 0 1 5>;
+		seq-delay = <5 5 5 5 5>;
+		seq-val   = <0 0 0 0 0>;
+	};
+
+	// JN5 uwide
+	xrcam12_sensor_pu: xrcam12_sensor_pu_setting {
+		seq-names = "sensor_camio", "sensor_avdd", "sensor_dvdd",
+			"sensor_mclk", "sensor_reset";
+		seq-table = <5 1 0 9 8>;
+		seq-delay = <6 6 6 8 10>;
+		seq-val   = <0 0 0 0 0>;
+	};
+
+	xrcam12_sensor_pd: xrcam12_sensor_pd_setting {
+		seq-names = "sensor_mclk", "sensor_reset",
+			"sensor_dvdd", "sensor_avdd", "sensor_camio";
+		seq-table = <9 8 0 1 5>;
+		seq-delay = <1 1 0 0 0>;
+		seq-val   = <0 0 0 0 0>;
+	};
+
+	// HPE utele
+	xrcam13_sensor_pu: xrcam13_sensor_pu_setting {
+		seq-names = "sensor_camio", "sensor_bob1", "sensor_avdd", "sensor_dvdd",
+			"sensor_af", "sensor_vois", "sensor_mclk", "sensor_reset";
+		seq-table = <5 2 1 0 3 4 9 8>;
+		seq-delay = <6 6 6 6 6 6 8 30>;
+		seq-val   = <0 0 0 0 0 0 0 0>;
+	};
+
+	xrcam13_sensor_pd: xrcam13_sensor_pd_setting {
+		seq-names = "sensor_mclk", "sensor_reset", "sensor_vois", "sensor_af",
+			"sensor_dvdd", "sensor_avdd", "sensor_bob1", "sensor_camio";
+		seq-table = <9 8 4 3 0 1 2 5>;
+		seq-delay = <1 1 1 0 0 0 0 0>;
+		seq-val   = <0 0 0 0 0 0 0 0>;
+	};
+};

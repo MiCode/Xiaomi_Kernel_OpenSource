@@ -1,0 +1,106 @@
+/*
+  this file is for charger
+*/
+
+#define SHENG_REGULATOR_OCP
+&{/}  {
+/*
+	virtual-FuelGauge{
+		compatible = "xiaomi,virtual-FuelGauge";
+		bq,ignore-digest-debug;
+		bq,shutdown-delay-enable;
+		bq,recharge-voltage = <4380>;
+		bq,soc_decimal_rate = <
+			0  38
+			10 35
+			20 33
+			30 33
+			40 33
+			50 33
+			60 33
+			70 30
+			80 25
+			90 20
+			95 10 >;
+
+	};
+*/
+	nanosic:nanosic {
+		compatible = "nanosic,platform";
+		status = "okay";
+	};
+
+	xm_battmngr {
+		status = "okay";
+		compatible = "xiaomi,battmngr";
+
+
+		/* charger */
+		xm,fv-max-uv = <4530000>;
+		xm,fcc-max-ua = <12300000>;
+		xm,fv-max-design-uv = <9000000>;
+		xm,icl-max-ua = <2800000>;
+		xm,step-chg-enable = <1>;
+		xm,sw-jeita-enable = <1>;
+		xm,non_ffc_iterm = <200000>;
+		xm,ffc_cv = <4530000>;
+		xm,non_ffc_cv = <4480000>;
+		xm,non_ffc_cc = <3000000>;
+
+
+		/* stepchg_jeita */
+		xm,charger-jeita-fv-max-mv = <4480000>;
+		xm,charger-jeita-fcc-max-ma = <121000000>;
+		xm,charger-jeita-too-hot = <580>;
+		xm,charger-jeita-too-cold = <(-100)>;
+		xm,charger-jeita-fcc-ranges
+					= <(-100) 0  984000
+					    1   50   1968000
+					    51  100  4920000
+					    101 150  7872000
+					    151 479  12100000
+					    480 580  4920000>;
+		xm,charger-jeita-fv-ranges
+					= <(-100)  0  4480000
+					    1   50   4480000
+					    51  100  4480000
+					    101 150  4480000
+					    151 479  4480000
+					    480 580  4100000>;
+		xm,charger-jeita-hysteresis = <20 20>;
+
+		/* thermal */
+		xm,thermal-mitigation-icl
+				= <2800000 2700000 2600000 2400000 2200000 2100000 2000000
+				   1800000 1600000 1500000 1400000 1300000 1200000 1100000
+				   950000 750000>;
+		xm,thermal-mitigation
+                		= <3000000 2800000 2600000 2400000 2200000 2100000 2000000
+				   1800000 1600000 1500000 1400000 1200000 1000000 900000
+				   800000 500000>;
+		xm,thermal-mitigation-dcp
+				= <1500000 1500000 1500000 1500000 1500000 1500000 1500000
+				   1500000 1500000 1500000 1500000 1400000 1200000 1100000
+				   1100000 1000000>;
+		xm,thermal-mitigation-qc2
+				= <1500000 1500000 1500000 1500000 1450000 1400000 1350000
+				   1300000 1150000 1100000 1000000 900000 850000 750000
+				   650000 500000>;
+		xm,thermal-mitigation-pd
+				= <6000000 5500000 5000000 4500000 4000000 3500000 3000000
+				   2500000 2000000 1500000 1200000 1200000 1200000 1200000
+				   1000000 500000>;
+		xm,thermal-mitigation-pd-cp
+				= <12300000 9900000 8700000 7900000 6500000 5900000 5450000
+				   4950000 3950000 2970000 2570000 2110000 1880000 1480000
+				   490000 290000>;
+		};
+
+	xm_main_charge {
+		status = "okay";
+		compatible = "xiaomi,pogocharge";
+		xm,charge-current = <500>;
+		xm,term-current = <200>;
+	};
+
+};

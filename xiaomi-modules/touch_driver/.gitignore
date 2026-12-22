@@ -1,0 +1,6 @@
+q18/adv4101_config/BUILD.bazel
+q18/goodix9926/BUILD.bazel
+q18/nt38xxx/BUILD.bazel
+q18/xiaomi/BUILD.bazel
+q81a/BUILD.bazel
+q81a/xiaomi/BUILD.bazel

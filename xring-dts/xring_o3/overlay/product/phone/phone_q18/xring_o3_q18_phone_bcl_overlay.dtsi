@@ -1,0 +1,162 @@
+/* SPDX-License-Identifier: GPL-2.0+
+ *
+ * bcl subsystem specification for X-Ring
+ *
+ * (C) Copyright 2026 - 2026, X-Ring, Inc.
+ *
+ */
+
+&bcl {
+	status = "okay";
+
+	/*
+	* Policy: [Operation, Frequency]
+	* Operation Type:
+	* 0 = No Operation, 1 = Frequency Limiting,
+	* 2 = Core Removal
+	* hysteresis mean switch only when the power increases from <80W to 81W or above
+	*/
+	policy-0 {
+		power-cap = <80000>;
+		hysteresis = <1000>;
+		cpu-policy = <
+			0 0  //khz
+			0 0
+			0 0
+			0 0
+			0 0
+			0 0
+			0 0
+			0 0
+			1 4195200
+			1 4195200
+		>;
+
+		gpu-freq-limit = <0>; //no limit
+		gpu-core-reserved = <16>;
+
+		npu-freq-limit = <0>; //no limit
+	};
+
+	policy-1 {
+		power-cap = <63000>;
+		hysteresis = <1000>;
+		cpu-policy = <
+			0 0  //khz
+			0 0
+			0 0
+			0 0
+			0 0
+			0 0
+			0 0
+			0 0
+			1 4051200
+			1 4051200
+		>;
+
+		gpu-freq-limit = <0>; //no limit
+		gpu-core-reserved = <16>;
+
+		npu-freq-limit = <0>; //no limit
+	};
+
+	policy-2 {
+		power-cap = <53000>;  // 53W
+		hysteresis = <1000>;
+		cpu-policy = <
+			1 2544000
+			1 2544000
+			1 2544000
+			1 2544000
+			1 2544000
+			1 2544000
+			1 2544000
+			1 2544000
+			2 0
+			2 0
+		>;
+
+		gpu-freq-limit = <1113600>;
+		gpu-core-reserved = <16>;
+
+		npu-freq-limit = <0>;
+	};
+
+	policy-3 {
+		power-cap = <30000>;  // 30W
+		hysteresis = <1000>;
+		cpu-policy = <
+			1 1785600
+			1 1785600
+			1 1785600
+			1 1785600
+			1 1804800
+			1 1804800
+			1 1804800
+			1 1804800
+			2 0
+			2 0	// hotplug
+		>;
+
+		gpu-freq-limit = <576000>;
+		gpu-core-reserved = <16>;
+
+		npu-freq-limit = <620000>;
+	};
+
+	policy-4 {
+		power-cap = <27000>;  // 27W
+		hysteresis = <1000>;
+		cpu-policy = <
+			1 912000
+			1 912000
+			1 912000
+			1 912000
+			1 1296000
+			1 1296000
+			1 1296000
+			2 0
+			2 0
+			2 0	// hotplug
+		>;
+
+		gpu-freq-limit = <518400>;
+		gpu-core-reserved = <16>;
+
+		npu-freq-limit = <620000>;
+	};
+
+	/* Temperature-Power Meter */
+	capacity-table {
+		temperatures = <(-200) (-100) 0 250>;
+		soc-levels = <0 10 30 50 70 90>;
+		capacity = <
+			22413 25217 31757 38822 48538 57048
+			23000 30310 37267 44759 55194 64472
+			25000 38206 46873 55821 68132 80906
+			48363 56299 67771 79086 93242 106042
+		>;
+	};
+
+	/* Aging coefficient mapping */
+	cycle-ratio-map {
+		cycle-ratio = <
+			0   1000
+			300 900
+			500 850
+			800 800
+		>;
+	};
+
+	soc-pcd-table {
+		power-cap-num = <4>;
+		power-cap-thresholds = <10000 20000 30000 40000>; //mW
+		soc-pcd-thresholds = <500 501 502 503>;
+	};
+
+	soc-vbd-table {
+		temperatures = <(-200) (-100) 0 100>;
+		vbd-enter-thresholds = <2700 2600 2600 2500 2500>;
+		vbd-exit-thresholds = <2900 2800 2800 2700 2700>;
+	};
+};

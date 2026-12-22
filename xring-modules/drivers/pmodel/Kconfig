@@ -1,0 +1,15 @@
+config XRING_PMODEL
+	tristate "Support for XRing power model"
+	help
+	  Say yes here to Support xring power model
+
+if XRING_PMODEL
+
+config XRING_PMODEL_DEBUG
+	bool "Enable debug features for pmodel"
+	default n
+	help
+	  Enable ioctl, DPM/PCD write operations for debugging.
+	  Disable in userroot builds for security.
+
+endif # XRING_PMODEL

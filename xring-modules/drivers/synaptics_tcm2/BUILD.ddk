@@ -1,0 +1,43 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xr_synaptics_tcm2",
+    srcs = [ "syna_tcm2.c",
+            "tcm/synaptics_touchcom_core_v1.c",
+            "tcm/synaptics_touchcom_core_v2.c",
+            "tcm/synaptics_touchcom_func_base.c",
+            "tcm/synaptics_touchcom_func_touch.c",
+            "tcm/synaptics_touchcom_func_reflash.c",
+            "tcm/synaptics_touchcom_func_romboot.c",
+            "syna_tcm2_platform_spi.c",
+            "syna_tcm2_sysfs.c",
+            "syna_tcm2_testing.c",
+        ] +  glob(["*.h", "tcm/*.h"]),
+
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/display/dpu:xring-drm",
+    ],
+)
+xring_ddk_module(
+    name = "xr_synaptics_tcm2_cdc",
+    srcs = [ "syna_tcm2.c",
+            "tcm/synaptics_touchcom_core_v1.c",
+            "tcm/synaptics_touchcom_core_v2.c",
+            "tcm/synaptics_touchcom_func_base.c",
+            "tcm/synaptics_touchcom_func_touch.c",
+            "tcm/synaptics_touchcom_func_reflash.c",
+            "tcm/synaptics_touchcom_func_romboot.c",
+            "syna_tcm2_platform_spi.c",
+            "syna_tcm2_sysfs.c",
+            "syna_tcm2_testing.c",
+        ] +  glob(["*.h", "tcm/*.h"]),
+
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

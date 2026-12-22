@@ -1,0 +1,10 @@
+MODULE_NAME := xring_slc
+
+obj-$(CONFIG_XRING_SLC) += $(MODULE_NAME).o
+
+$(MODULE_NAME)-objs += xring_slc_api.o
+$(MODULE_NAME)-objs += xring_slc_driver.o
+$(MODULE_NAME)-objs += xring_slc_hw.o
+
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/xsp
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/dmd

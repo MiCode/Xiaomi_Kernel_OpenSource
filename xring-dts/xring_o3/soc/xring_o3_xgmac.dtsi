@@ -1,0 +1,146 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+* Copyright 2024 XiaoMi
+*
+*/
+
+#include <dt-bindings/xring/xr-bits.h>
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include "xring_o3_clock.dtsi"
+#include "xring_o3_reset.dtsi"
+
+&soc_bus{
+    ethernet0: ethernet@CA800000 {
+        compatible = "xiaomi,xr-dwmac", "snps,dwxgmac";
+
+        reg = <0x00 0xCA800000 0x00 0x4000>,
+              <0x00 0xCA808000 0x00 0x4000>,
+              <0x00 0xCF200000 0x00 0x4000>,
+              <0x00 0xDE840000 0x00 0xC000>,
+              <0x00 0xCA910000 0x00 0x4000>,
+              <0x00 0xCA91c000 0x00 0x4000>,
+              <0x00 0xCA900000 0x00 0x10000>,
+              <0x00 0xCA918000 0x00 0x4000>;
+        reg-names = "xgmac", "eth_sctrl", "lpis_actrl", "peri_pctrl", "hss2_subcrg",
+                    "pcie_eth_smmu_sctrl", "pcie_eth_sys_sctrl", "eth_tpc";
+        interrupt-parent = <&gic>;
+        interrupts = <GIC_SPI 44 IRQ_TYPE_LEVEL_HIGH>,
+                     <GIC_SPI 45 IRQ_TYPE_LEVEL_HIGH>;
+        interrupt-names = "macirq", "eth_lpi";
+
+        mac-address = [ 00 1A 2B 3C 4D 5E ]; /* Filled in by UEFI */
+
+        /*Reset raw config for uefi, Don't remove! */
+        reset = <0x0020 BIT(1) ACTIVE_LOW>,
+                <0x0020 BIT(3) ACTIVE_LOW>,
+                <0x0020 BIT(4) ACTIVE_LOW>,
+                <0x0020 BIT(5) ACTIVE_LOW>;
+
+        resets = <&hss2_rst XR_HSS2_PRST_TBU>,
+                 <&hss2_rst XR_HSS2_PRST_SUBETH>,
+                 <&hss2_rst XR_HSS2_PRST_SCTRL>,
+                 <&hss2_rst XR_HSS2_PRST_XGMAC>;
+        reset-names = "rst_tbu", "rst_eth", "rst_sctrl", "rst_xgmac";
+
+        clocks = <&xr_clk XR_PCLK_ETH_SCTRL>, <&xr_clk XR_ACLK_HSS2_ETH_TBU>, <&xr_clk XR_PCLK_ETH_PERF_STAT>,
+                 <&xr_clk XR_PCLK_ETH_TPC>, <&xr_clk XR_CLK_XGMAC_LOCAL_PTP_REF>, <&xr_clk XR_CLK_XGMAC_PTP_SCH_REF>,
+                 <&xr_clk XR_CLK_XGMAC_PTP_PPS_REF>, <&xr_clk XR_CLK_XGMAC_PTP_TS_REF>, <&xr_clk XR_CLK_XGMAC_PTP_REF>,
+                 <&xr_clk XR_ACLK_XGMAC_AXI>, <&xr_clk XR_ACLK_ETH_ABRG_MST>, <&xr_clk XR_PCLK_XGMAC_CSR>,
+                 <&xr_clk XR_CLK_ETH_PHASE_MODULATOR>, <&xr_clk XR_CLK_XGMAC_TXPATH_INV>, <&xr_clk XR_CLK_XGMAC_RXPATH_INV>,
+                 <&xr_clk XR_CLK_XGMAC_TXPATH>, <&xr_clk XR_PCLK_HSS2_SUB_SMMU_SCTRL>, <&xr_clk XR_PCLK_HSS2_SUB_SCTRL>,
+                 <&xr_clk XR_CLK_ETH_PLL>, <&xr_clk XR_PCLK_HSS2_SUB_SMMU_SCTRL_ABRG_SLV>;
+        clock-names = "pclk_eth_sctrl",       "aclk_hss2_eth_tbu",   "pclk_eth_perf_stat",
+                      "pclk_eth_tpc",         "local_ptp_ref",       "ptp_sch_ref",
+                      "ptp_pps_ref",          "ptp_ts_ref",          "ptp_ref",
+                      "aclk_xgmac_axi",       "eth_abrg_mst",        "pclk_xgmac_csr",
+                      "eth_phase_modulator",  "xgmac_txpath_inv",    "xgmac_rxpath_inv",
+                      "xgmac_txpath",         "pclk_smmu_sctrl",     "pclk_sub_sctrl",
+                      "clk_eth_pll",          "pclk_smmu_sctrl_abrg_slv";
+        clocks-freq = <208900000>,            <417792000>,          <104450000>,
+                      <208900000>,            <208900000>,          <208900000>,
+                      <208900000>,            <208900000>,          <208900000>,
+                      <208900000>,            <417792000>,          <208900000>,
+                      <1000000000>,           <125000000>,          <125000000>,
+                      <125000000>,            <417792000>,          <208900000>,
+                      <1000000000>,            <208900000>;
+        rgmii-pll-freq = <1000000000>;
+        sgmii-pll-freq = <100000000>;
+        rgmii-clock-names = "eth_phase_modulator", "xgmac_txpath_inv", "xgmac_rxpath_inv", "xgmac_txpath";
+        mac-core-clock-names = "pclk_eth_perf_stat", "pclk_eth_tpc", "local_ptp_ref", "ptp_sch_ref",
+                               "ptp_pps_ref", "ptp_ts_ref", "ptp_ref", "aclk_xgmac_axi", "eth_abrg_mst",
+                               "pclk_xgmac_csr", "eth_phase_modulator", "xgmac_txpath_inv",
+                               "xgmac_rxpath_inv", "xgmac_txpath", "pclk_sub_sctrl";
+
+        status = "disabled";
+        mac-supply = <&pcie_eth>;
+
+        /* MDC Clock Config */
+        snps,clk-csr = <1>;
+        /* RGMII TX Delay */
+        tx_delay = <0x02>;
+
+        /* giant packet size Limit */
+        giant-size = <1522>;
+
+        /* smmu config */
+        eth,smmu_enable;
+        iommus = <&hss2_smmu 35 0 0>;
+        smmu_stage2;
+        smmu_default_iommu;
+        eth,smmu-sid = <35>;
+        eth,smmu-ssid = <0>;
+        eth,smmu-ssidv = <0>;
+
+        /* DMA Config */
+        snps,aal;
+        snps,tso;
+        snps,txpbl = <32>;
+        snps,rxpbl = <32>;
+        snps,pbl = <32>;
+        /* Static RX,TX FIFO Depth */
+        rx-fifo-depth = <32768>;
+        tx-fifo-depth = <32768>;
+        snps,force_sf_dma_mode;
+        snps,axi-config = <&stmmac_axi_setup>;  //64 bit data, 40bit addr
+
+        stmmac_axi_setup: stmmac-axi-config {
+            snps,fb;
+            snps,wr_osr_lmt = <31>; //max 32
+            snps,rd_osr_lmt = <31>; //max 32
+            snps,blen = <256 128 64 32 16 8 4>;
+        };
+
+        mdio {
+            compatible = "snps,dwmac-mdio";
+            #address-cells = <1>;
+            #size-cells = <0>;
+        };
+    };
+
+    ethernet0_xpcs: ethernet-xpcs@CA804000 {
+        compatible = "snps,dw-xpcs";
+        status = "disabled";
+
+        reg = <0x00 0xCA804000 0x00 0x4000>,
+              <0x00 0xCA808000 0x00 0x4000>,
+              <0x00 0xCA910000 0x00 0x4000>,
+              <0x00 0xDE840000 0x00 0xC000>,
+              <0x00 0xCA410000 0x00 0x4000>,
+              <0x00 0xCA600000 0x00 0x100000>,
+              <0x00 0xCA900000 0x00 0x10000>;
+        reg-names = "xpcs", "eth_sctrl", "hss2_subcrg", "peri_pctrl", "phy45_ext", "phy5_cr", "pcie_eth_sys_sctrl";
+        reg-indirect;
+        reg-io-width = <4>;
+
+        resets = <&hss2_rst XR_HSS2_PRST_SUBETH>,
+                 <&hss2_rst XR_HSS2_PRST_SCTRL>,
+                 <&hss2_rst XR_HSS2_PRST_XPCS>,
+                 <&hss2_rst XR_HSS2_PRST_PHY5>;
+        reset-names = "rst_eth", "rst_sctrl", "rst_xpcs", "rst_eth_phy";
+
+        clocks = <&xr_clk XR_PCLK_ETH_SCTRL>, <&xr_clk XR_PCLK_XPCS_XGMII_CSR>, <&xr_clk XR_PCLK_PCIE_SUB2_APB>, <&xr_clk XR_CLK_ETH_COMBOPHY_REF>;
+        clocks-freq = <208900000>, <208900000>, <208900000>, <100000000>;
+        clock-names = "pclk_eth_sctrl", "xpcs_csr", "pclk_pcie_sub2_apb",  "eth_combophy_ref";
+        xpcs-supply = <&pcie_eth>;
+    };
+};

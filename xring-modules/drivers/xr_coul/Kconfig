@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-2.0-only
+menuconfig XRING_COUL
+	tristate "Xring's coul support"
+	help
+	  If you want XRING_COUL support, you should say Y here.Xring coul
+	  driver which use the periodic sampling of the battery voltage
+	  and current to determine the battery state-of-charge (SOC)
+	  and supports other battery management features.
+
+if XRING_COUL
+config XRING_COUL_SP_V500
+	tristate "Xring xoul device driver support"
+	help
+	  If you want CONFIG_XRING_COUL_SP_V500 support, you should say Y here.
+	  The XRING COUL SP_V500 driver is used to initializing
+	  the Coulomb Counter Hardware and get params form the
+	  Coulomb Counter Hardware.
+
+endif # XRING_COUL

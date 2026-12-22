@@ -1,0 +1,11 @@
+
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+xring_ddk_module(
+    name = "atf_shmem",
+    srcs = ["atf_shmem.c"],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

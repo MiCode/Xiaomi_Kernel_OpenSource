@@ -1,0 +1,4 @@
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/common/profile_monitor/include
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/dt-bindings/xring/platform-specific
+
+obj-$(CONFIG_XRING_IP_FREQ_TRACE) += xr_ip_freq_trace.o

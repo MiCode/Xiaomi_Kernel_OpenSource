@@ -1,0 +1,4 @@
+# XRing CME
+obj-$(CONFIG_XRING_CME) := xr_cme.o
+
+xr_cme-objs := cme.o sme.o

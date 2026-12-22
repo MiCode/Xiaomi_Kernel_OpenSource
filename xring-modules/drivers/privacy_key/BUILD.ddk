@@ -1,0 +1,18 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_privacy_key",
+    srcs = [
+        "xr_privacy_key.c",
+    ],
+
+    copts = [
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+	],
+    kconfig = "Kconfig",
+)

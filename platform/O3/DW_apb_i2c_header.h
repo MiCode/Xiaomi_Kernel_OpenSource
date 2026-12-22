@@ -1,0 +1,983 @@
+
+#define DW_apb_i2c_addr_block1_BaseAddress 0x0
+
+#define IC_CON (DW_apb_i2c_addr_block1_BaseAddress + 0x0)
+#define IC_CON_RegisterSize 32
+#define IC_CON_RegisterResetValue 0x7f
+#define IC_CON_RegisterResetMask 0xffffffff
+
+#define IC_CON_MASTER_MODE_BitAddressOffset 0
+#define IC_CON_MASTER_MODE_RegisterSize 1
+
+#define IC_CON_SPEED_BitAddressOffset 1
+#define IC_CON_SPEED_RegisterSize 2
+
+#define IC_CON_IC_10BITADDR_SLAVE_BitAddressOffset 3
+#define IC_CON_IC_10BITADDR_SLAVE_RegisterSize 1
+
+#define IC_CON_IC_10BITADDR_MASTER_rd_only_BitAddressOffset 4
+#define IC_CON_IC_10BITADDR_MASTER_rd_only_RegisterSize 1
+
+#define IC_CON_IC_RESTART_EN_BitAddressOffset 5
+#define IC_CON_IC_RESTART_EN_RegisterSize 1
+
+#define IC_CON_IC_SLAVE_DISABLE_BitAddressOffset 6
+#define IC_CON_IC_SLAVE_DISABLE_RegisterSize 1
+
+#define IC_CON_STOP_DET_IFADDRESSED_BitAddressOffset 7
+#define IC_CON_STOP_DET_IFADDRESSED_RegisterSize 1
+
+#define IC_CON_TX_EMPTY_CTRL_BitAddressOffset 8
+#define IC_CON_TX_EMPTY_CTRL_RegisterSize 1
+
+#define IC_CON_RX_FIFO_FULL_HLD_CTRL_BitAddressOffset 9
+#define IC_CON_RX_FIFO_FULL_HLD_CTRL_RegisterSize 1
+
+#define IC_CON_STOP_DET_IF_MASTER_ACTIVE_BitAddressOffset 10
+#define IC_CON_STOP_DET_IF_MASTER_ACTIVE_RegisterSize 1
+
+#define IC_CON_BUS_CLEAR_FEATURE_CTRL_BitAddressOffset 11
+#define IC_CON_BUS_CLEAR_FEATURE_CTRL_RegisterSize 1
+
+#define IC_CON_RSVD_IC_CON_1_BitAddressOffset 12
+#define IC_CON_RSVD_IC_CON_1_RegisterSize 4
+
+#define IC_CON_RSVD_OPTIONAL_SAR_CTRL_BitAddressOffset 16
+#define IC_CON_RSVD_OPTIONAL_SAR_CTRL_RegisterSize 1
+
+#define IC_CON_RSVD_SMBUS_SLAVE_QUICK_EN_BitAddressOffset 17
+#define IC_CON_RSVD_SMBUS_SLAVE_QUICK_EN_RegisterSize 1
+
+#define IC_CON_RSVD_SMBUS_ARP_EN_BitAddressOffset 18
+#define IC_CON_RSVD_SMBUS_ARP_EN_RegisterSize 1
+
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR_EN_BitAddressOffset 19
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR_EN_RegisterSize 1
+
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR2_EN_BitAddressOffset 20
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR2_EN_RegisterSize 1
+
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR3_EN_BitAddressOffset 21
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR3_EN_RegisterSize 1
+
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR4_EN_BitAddressOffset 22
+#define IC_CON_RSVD_SMBUS_PERSISTENT_SLV_ADDR4_EN_RegisterSize 1
+
+#define IC_CON_RSVD_IC_SAR2_SMBUS_ARP_EN_BitAddressOffset 23
+#define IC_CON_RSVD_IC_SAR2_SMBUS_ARP_EN_RegisterSize 1
+
+#define IC_CON_RSVD_IC_SAR3_SMBUS_ARP_EN_BitAddressOffset 24
+#define IC_CON_RSVD_IC_SAR3_SMBUS_ARP_EN_RegisterSize 1
+
+#define IC_CON_RSVD_IC_SAR4_SMBUS_ARP_EN_BitAddressOffset 25
+#define IC_CON_RSVD_IC_SAR4_SMBUS_ARP_EN_RegisterSize 1
+
+#define IC_CON_RSVD_IC_CON_2_BitAddressOffset 26
+#define IC_CON_RSVD_IC_CON_2_RegisterSize 6
+
+#define IC_TAR (DW_apb_i2c_addr_block1_BaseAddress + 0x4)
+#define IC_TAR_RegisterSize 32
+#define IC_TAR_RegisterResetValue 0x1055
+#define IC_TAR_RegisterResetMask 0xffffffff
+
+#define IC_TAR_IC_TAR_BitAddressOffset 0
+#define IC_TAR_IC_TAR_RegisterSize 10
+
+#define IC_TAR_GC_OR_START_BitAddressOffset 10
+#define IC_TAR_GC_OR_START_RegisterSize 1
+
+#define IC_TAR_SPECIAL_BitAddressOffset 11
+#define IC_TAR_SPECIAL_RegisterSize 1
+
+#define IC_TAR_IC_10BITADDR_MASTER_BitAddressOffset 12
+#define IC_TAR_IC_10BITADDR_MASTER_RegisterSize 1
+
+#define IC_TAR_RSVD_DEVICE_ID_BitAddressOffset 13
+#define IC_TAR_RSVD_DEVICE_ID_RegisterSize 1
+
+#define IC_TAR_RSVD_IC_TAR_1_BitAddressOffset 14
+#define IC_TAR_RSVD_IC_TAR_1_RegisterSize 2
+
+#define IC_TAR_RSVD_SMBUS_QUICK_CMD_BitAddressOffset 16
+#define IC_TAR_RSVD_SMBUS_QUICK_CMD_RegisterSize 1
+
+#define IC_TAR_RSVD_IC_TAR_2_BitAddressOffset 17
+#define IC_TAR_RSVD_IC_TAR_2_RegisterSize 15
+
+#define IC_SAR (DW_apb_i2c_addr_block1_BaseAddress + 0x8)
+#define IC_SAR_RegisterSize 32
+#define IC_SAR_RegisterResetValue 0x55
+#define IC_SAR_RegisterResetMask 0xffffffff
+
+#define IC_SAR_IC_SAR_BitAddressOffset 0
+#define IC_SAR_IC_SAR_RegisterSize 10
+
+#define IC_SAR_RSVD_IC_SAR_BitAddressOffset 10
+#define IC_SAR_RSVD_IC_SAR_RegisterSize 22
+
+#define IC_HS_MADDR (DW_apb_i2c_addr_block1_BaseAddress + 0xc)
+#define IC_HS_MADDR_RegisterSize 32
+#define IC_HS_MADDR_RegisterResetValue 0x1
+#define IC_HS_MADDR_RegisterResetMask 0xffffffff
+
+#define IC_HS_MADDR_IC_HS_MAR_BitAddressOffset 0
+#define IC_HS_MADDR_IC_HS_MAR_RegisterSize 3
+
+#define IC_HS_MADDR_RSVD_IC_HS_MAR_BitAddressOffset 3
+#define IC_HS_MADDR_RSVD_IC_HS_MAR_RegisterSize 29
+
+#define IC_DATA_CMD (DW_apb_i2c_addr_block1_BaseAddress + 0x10)
+#define IC_DATA_CMD_RegisterSize 32
+#define IC_DATA_CMD_RegisterResetValue 0x0
+#define IC_DATA_CMD_RegisterResetMask 0xffffffff
+
+#define IC_DATA_CMD_DAT_BitAddressOffset 0
+#define IC_DATA_CMD_DAT_RegisterSize 8
+
+#define IC_DATA_CMD_CMD_BitAddressOffset 8
+#define IC_DATA_CMD_CMD_RegisterSize 1
+
+#define IC_DATA_CMD_STOP_BitAddressOffset 9
+#define IC_DATA_CMD_STOP_RegisterSize 1
+
+#define IC_DATA_CMD_RESTART_BitAddressOffset 10
+#define IC_DATA_CMD_RESTART_RegisterSize 1
+
+#define IC_DATA_CMD_FIRST_DATA_BYTE_BitAddressOffset 11
+#define IC_DATA_CMD_FIRST_DATA_BYTE_RegisterSize 1
+
+#define IC_DATA_CMD_RSVD_IC_DATA_CMD_BitAddressOffset 12
+#define IC_DATA_CMD_RSVD_IC_DATA_CMD_RegisterSize 20
+
+#define IC_SS_SCL_HCNT (DW_apb_i2c_addr_block1_BaseAddress + 0x14)
+#define IC_SS_SCL_HCNT_RegisterSize 32
+#define IC_SS_SCL_HCNT_RegisterResetValue 0x190
+#define IC_SS_SCL_HCNT_RegisterResetMask 0xffffffff
+
+#define IC_SS_SCL_HCNT_IC_SS_SCL_HCNT_BitAddressOffset 0
+#define IC_SS_SCL_HCNT_IC_SS_SCL_HCNT_RegisterSize 16
+
+#define IC_SS_SCL_HCNT_RSVD_IC_SS_SCL_HIGH_COUNT_BitAddressOffset 16
+#define IC_SS_SCL_HCNT_RSVD_IC_SS_SCL_HIGH_COUNT_RegisterSize 16
+
+#define IC_SS_SCL_LCNT (DW_apb_i2c_addr_block1_BaseAddress + 0x18)
+#define IC_SS_SCL_LCNT_RegisterSize 32
+#define IC_SS_SCL_LCNT_RegisterResetValue 0x1d6
+#define IC_SS_SCL_LCNT_RegisterResetMask 0xffffffff
+
+#define IC_SS_SCL_LCNT_IC_SS_SCL_LCNT_BitAddressOffset 0
+#define IC_SS_SCL_LCNT_IC_SS_SCL_LCNT_RegisterSize 16
+
+#define IC_SS_SCL_LCNT_RSVD_IC_SS_SCL_LOW_COUNT_BitAddressOffset 16
+#define IC_SS_SCL_LCNT_RSVD_IC_SS_SCL_LOW_COUNT_RegisterSize 16
+
+#define IC_FS_SCL_HCNT (DW_apb_i2c_addr_block1_BaseAddress + 0x1c)
+#define IC_FS_SCL_HCNT_RegisterSize 32
+#define IC_FS_SCL_HCNT_RegisterResetValue 0x3c
+#define IC_FS_SCL_HCNT_RegisterResetMask 0xffffffff
+
+#define IC_FS_SCL_HCNT_IC_FS_SCL_HCNT_BitAddressOffset 0
+#define IC_FS_SCL_HCNT_IC_FS_SCL_HCNT_RegisterSize 16
+
+#define IC_FS_SCL_HCNT_RSVD_IC_FS_SCL_HCNT_BitAddressOffset 16
+#define IC_FS_SCL_HCNT_RSVD_IC_FS_SCL_HCNT_RegisterSize 16
+
+#define IC_FS_SCL_LCNT (DW_apb_i2c_addr_block1_BaseAddress + 0x20)
+#define IC_FS_SCL_LCNT_RegisterSize 32
+#define IC_FS_SCL_LCNT_RegisterResetValue 0x82
+#define IC_FS_SCL_LCNT_RegisterResetMask 0xffffffff
+
+#define IC_FS_SCL_LCNT_IC_FS_SCL_LCNT_BitAddressOffset 0
+#define IC_FS_SCL_LCNT_IC_FS_SCL_LCNT_RegisterSize 16
+
+#define IC_FS_SCL_LCNT_RSVD_IC_FS_SCL_LCNT_BitAddressOffset 16
+#define IC_FS_SCL_LCNT_RSVD_IC_FS_SCL_LCNT_RegisterSize 16
+
+#define IC_HS_SCL_HCNT (DW_apb_i2c_addr_block1_BaseAddress + 0x24)
+#define IC_HS_SCL_HCNT_RegisterSize 32
+#define IC_HS_SCL_HCNT_RegisterResetValue 0x6
+#define IC_HS_SCL_HCNT_RegisterResetMask 0xffffffff
+
+#define IC_HS_SCL_HCNT_IC_HS_SCL_HCNT_BitAddressOffset 0
+#define IC_HS_SCL_HCNT_IC_HS_SCL_HCNT_RegisterSize 16
+
+#define IC_HS_SCL_HCNT_RSVD_IC_HS_SCL_HCNT_BitAddressOffset 16
+#define IC_HS_SCL_HCNT_RSVD_IC_HS_SCL_HCNT_RegisterSize 16
+
+#define IC_HS_SCL_LCNT (DW_apb_i2c_addr_block1_BaseAddress + 0x28)
+#define IC_HS_SCL_LCNT_RegisterSize 32
+#define IC_HS_SCL_LCNT_RegisterResetValue 0x10
+#define IC_HS_SCL_LCNT_RegisterResetMask 0xffffffff
+
+#define IC_HS_SCL_LCNT_IC_HS_SCL_LCNT_BitAddressOffset 0
+#define IC_HS_SCL_LCNT_IC_HS_SCL_LCNT_RegisterSize 16
+
+#define IC_HS_SCL_LCNT_RSVD_IC_HS_SCL_LOW_CNT_BitAddressOffset 16
+#define IC_HS_SCL_LCNT_RSVD_IC_HS_SCL_LOW_CNT_RegisterSize 16
+
+#define IC_INTR_STAT (DW_apb_i2c_addr_block1_BaseAddress + 0x2c)
+#define IC_INTR_STAT_RegisterSize 32
+#define IC_INTR_STAT_RegisterResetValue 0x0
+#define IC_INTR_STAT_RegisterResetMask 0xffffffff
+
+#define IC_INTR_STAT_R_RX_UNDER_BitAddressOffset 0
+#define IC_INTR_STAT_R_RX_UNDER_RegisterSize 1
+
+#define IC_INTR_STAT_R_RX_OVER_BitAddressOffset 1
+#define IC_INTR_STAT_R_RX_OVER_RegisterSize 1
+
+#define IC_INTR_STAT_R_RX_FULL_BitAddressOffset 2
+#define IC_INTR_STAT_R_RX_FULL_RegisterSize 1
+
+#define IC_INTR_STAT_R_TX_OVER_BitAddressOffset 3
+#define IC_INTR_STAT_R_TX_OVER_RegisterSize 1
+
+#define IC_INTR_STAT_R_TX_EMPTY_BitAddressOffset 4
+#define IC_INTR_STAT_R_TX_EMPTY_RegisterSize 1
+
+#define IC_INTR_STAT_R_RD_REQ_BitAddressOffset 5
+#define IC_INTR_STAT_R_RD_REQ_RegisterSize 1
+
+#define IC_INTR_STAT_R_TX_ABRT_BitAddressOffset 6
+#define IC_INTR_STAT_R_TX_ABRT_RegisterSize 1
+
+#define IC_INTR_STAT_R_RX_DONE_BitAddressOffset 7
+#define IC_INTR_STAT_R_RX_DONE_RegisterSize 1
+
+#define IC_INTR_STAT_R_ACTIVITY_BitAddressOffset 8
+#define IC_INTR_STAT_R_ACTIVITY_RegisterSize 1
+
+#define IC_INTR_STAT_R_STOP_DET_BitAddressOffset 9
+#define IC_INTR_STAT_R_STOP_DET_RegisterSize 1
+
+#define IC_INTR_STAT_R_START_DET_BitAddressOffset 10
+#define IC_INTR_STAT_R_START_DET_RegisterSize 1
+
+#define IC_INTR_STAT_R_GEN_CALL_BitAddressOffset 11
+#define IC_INTR_STAT_R_GEN_CALL_RegisterSize 1
+
+#define IC_INTR_STAT_R_RESTART_DET_BitAddressOffset 12
+#define IC_INTR_STAT_R_RESTART_DET_RegisterSize 1
+
+#define IC_INTR_STAT_R_MASTER_ON_HOLD_BitAddressOffset 13
+#define IC_INTR_STAT_R_MASTER_ON_HOLD_RegisterSize 1
+
+#define IC_INTR_STAT_R_SCL_STUCK_AT_LOW_BitAddressOffset 14
+#define IC_INTR_STAT_R_SCL_STUCK_AT_LOW_RegisterSize 1
+
+#define IC_INTR_STAT_RSVD_R_WR_REQ_BitAddressOffset 15
+#define IC_INTR_STAT_RSVD_R_WR_REQ_RegisterSize 1
+
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR1_TAG_BitAddressOffset 16
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR1_TAG_RegisterSize 1
+
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR2_TAG_BitAddressOffset 17
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR2_TAG_RegisterSize 1
+
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR3_TAG_BitAddressOffset 18
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR3_TAG_RegisterSize 1
+
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR4_TAG_BitAddressOffset 19
+#define IC_INTR_STAT_RSVD_R_SLV_ADDR4_TAG_RegisterSize 1
+
+#define IC_INTR_STAT_RSVD_IC_INTR_STAT_BitAddressOffset 20
+#define IC_INTR_STAT_RSVD_IC_INTR_STAT_RegisterSize 12
+
+#define IC_INTR_MASK (DW_apb_i2c_addr_block1_BaseAddress + 0x30)
+#define IC_INTR_MASK_RegisterSize 32
+#define IC_INTR_MASK_RegisterResetValue 0x48ff
+#define IC_INTR_MASK_RegisterResetMask 0xffffffff
+
+#define IC_INTR_MASK_M_RX_UNDER_BitAddressOffset 0
+#define IC_INTR_MASK_M_RX_UNDER_RegisterSize 1
+
+#define IC_INTR_MASK_M_RX_OVER_BitAddressOffset 1
+#define IC_INTR_MASK_M_RX_OVER_RegisterSize 1
+
+#define IC_INTR_MASK_M_RX_FULL_BitAddressOffset 2
+#define IC_INTR_MASK_M_RX_FULL_RegisterSize 1
+
+#define IC_INTR_MASK_M_TX_OVER_BitAddressOffset 3
+#define IC_INTR_MASK_M_TX_OVER_RegisterSize 1
+
+#define IC_INTR_MASK_M_TX_EMPTY_BitAddressOffset 4
+#define IC_INTR_MASK_M_TX_EMPTY_RegisterSize 1
+
+#define IC_INTR_MASK_M_RD_REQ_BitAddressOffset 5
+#define IC_INTR_MASK_M_RD_REQ_RegisterSize 1
+
+#define IC_INTR_MASK_M_TX_ABRT_BitAddressOffset 6
+#define IC_INTR_MASK_M_TX_ABRT_RegisterSize 1
+
+#define IC_INTR_MASK_M_RX_DONE_BitAddressOffset 7
+#define IC_INTR_MASK_M_RX_DONE_RegisterSize 1
+
+#define IC_INTR_MASK_M_ACTIVITY_BitAddressOffset 8
+#define IC_INTR_MASK_M_ACTIVITY_RegisterSize 1
+
+#define IC_INTR_MASK_M_STOP_DET_BitAddressOffset 9
+#define IC_INTR_MASK_M_STOP_DET_RegisterSize 1
+
+#define IC_INTR_MASK_M_START_DET_BitAddressOffset 10
+#define IC_INTR_MASK_M_START_DET_RegisterSize 1
+
+#define IC_INTR_MASK_M_GEN_CALL_BitAddressOffset 11
+#define IC_INTR_MASK_M_GEN_CALL_RegisterSize 1
+
+#define IC_INTR_MASK_M_RESTART_DET_read_only_BitAddressOffset 12
+#define IC_INTR_MASK_M_RESTART_DET_read_only_RegisterSize 1
+
+#define IC_INTR_MASK_M_MASTER_ON_HOLD_BitAddressOffset 13
+#define IC_INTR_MASK_M_MASTER_ON_HOLD_RegisterSize 1
+
+#define IC_INTR_MASK_M_SCL_STUCK_AT_LOW_BitAddressOffset 14
+#define IC_INTR_MASK_M_SCL_STUCK_AT_LOW_RegisterSize 1
+
+#define IC_INTR_MASK_RSVD_M_WR_REQ_BitAddressOffset 15
+#define IC_INTR_MASK_RSVD_M_WR_REQ_RegisterSize 1
+
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR1_TAG_BitAddressOffset 16
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR1_TAG_RegisterSize 1
+
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR2_TAG_BitAddressOffset 17
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR2_TAG_RegisterSize 1
+
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR3_TAG_BitAddressOffset 18
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR3_TAG_RegisterSize 1
+
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR4_TAG_BitAddressOffset 19
+#define IC_INTR_MASK_RSVD_M_SLV_ADDR4_TAG_RegisterSize 1
+
+#define IC_INTR_MASK_RSVD_IC_INTR_STAT_BitAddressOffset 20
+#define IC_INTR_MASK_RSVD_IC_INTR_STAT_RegisterSize 12
+
+#define IC_RAW_INTR_STAT (DW_apb_i2c_addr_block1_BaseAddress + 0x34)
+#define IC_RAW_INTR_STAT_RegisterSize 32
+#define IC_RAW_INTR_STAT_RegisterResetValue 0x0
+#define IC_RAW_INTR_STAT_RegisterResetMask 0xffffffff
+
+#define IC_RAW_INTR_STAT_RX_UNDER_BitAddressOffset 0
+#define IC_RAW_INTR_STAT_RX_UNDER_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RX_OVER_BitAddressOffset 1
+#define IC_RAW_INTR_STAT_RX_OVER_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RX_FULL_BitAddressOffset 2
+#define IC_RAW_INTR_STAT_RX_FULL_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_TX_OVER_BitAddressOffset 3
+#define IC_RAW_INTR_STAT_TX_OVER_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_TX_EMPTY_BitAddressOffset 4
+#define IC_RAW_INTR_STAT_TX_EMPTY_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RD_REQ_BitAddressOffset 5
+#define IC_RAW_INTR_STAT_RD_REQ_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_TX_ABRT_BitAddressOffset 6
+#define IC_RAW_INTR_STAT_TX_ABRT_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RX_DONE_BitAddressOffset 7
+#define IC_RAW_INTR_STAT_RX_DONE_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_ACTIVITY_BitAddressOffset 8
+#define IC_RAW_INTR_STAT_ACTIVITY_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_STOP_DET_BitAddressOffset 9
+#define IC_RAW_INTR_STAT_STOP_DET_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_START_DET_BitAddressOffset 10
+#define IC_RAW_INTR_STAT_START_DET_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_GEN_CALL_BitAddressOffset 11
+#define IC_RAW_INTR_STAT_GEN_CALL_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RESTART_DET_BitAddressOffset 12
+#define IC_RAW_INTR_STAT_RESTART_DET_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_MASTER_ON_HOLD_BitAddressOffset 13
+#define IC_RAW_INTR_STAT_MASTER_ON_HOLD_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_SCL_STUCK_AT_LOW_BitAddressOffset 14
+#define IC_RAW_INTR_STAT_SCL_STUCK_AT_LOW_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RSVD_WR_REQ_BitAddressOffset 15
+#define IC_RAW_INTR_STAT_RSVD_WR_REQ_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR1_TAG_BitAddressOffset 16
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR1_TAG_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR2_TAG_BitAddressOffset 17
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR2_TAG_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR3_TAG_BitAddressOffset 18
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR3_TAG_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR4_TAG_BitAddressOffset 19
+#define IC_RAW_INTR_STAT_RSVD_SLV_ADDR4_TAG_RegisterSize 1
+
+#define IC_RAW_INTR_STAT_RSVD_IC_RAW_INTR_STAT_BitAddressOffset 20
+#define IC_RAW_INTR_STAT_RSVD_IC_RAW_INTR_STAT_RegisterSize 12
+
+#define IC_RX_TL (DW_apb_i2c_addr_block1_BaseAddress + 0x38)
+#define IC_RX_TL_RegisterSize 32
+#define IC_RX_TL_RegisterResetValue 0x0
+#define IC_RX_TL_RegisterResetMask 0xffffffff
+
+#define IC_RX_TL_RX_TL_BitAddressOffset 0
+#define IC_RX_TL_RX_TL_RegisterSize 8
+
+#define IC_RX_TL_RSVD_IC_RX_TL_BitAddressOffset 8
+#define IC_RX_TL_RSVD_IC_RX_TL_RegisterSize 24
+
+#define IC_TX_TL (DW_apb_i2c_addr_block1_BaseAddress + 0x3c)
+#define IC_TX_TL_RegisterSize 32
+#define IC_TX_TL_RegisterResetValue 0x0
+#define IC_TX_TL_RegisterResetMask 0xffffffff
+
+#define IC_TX_TL_TX_TL_BitAddressOffset 0
+#define IC_TX_TL_TX_TL_RegisterSize 8
+
+#define IC_TX_TL_RSVD_IC_TX_TL_BitAddressOffset 8
+#define IC_TX_TL_RSVD_IC_TX_TL_RegisterSize 24
+
+#define IC_CLR_INTR (DW_apb_i2c_addr_block1_BaseAddress + 0x40)
+#define IC_CLR_INTR_RegisterSize 32
+#define IC_CLR_INTR_RegisterResetValue 0x0
+#define IC_CLR_INTR_RegisterResetMask 0xffffffff
+
+#define IC_CLR_INTR_CLR_INTR_BitAddressOffset 0
+#define IC_CLR_INTR_CLR_INTR_RegisterSize 1
+
+#define IC_CLR_INTR_RSVD_IC_CLR_INTR_BitAddressOffset 1
+#define IC_CLR_INTR_RSVD_IC_CLR_INTR_RegisterSize 31
+
+#define IC_CLR_RX_UNDER (DW_apb_i2c_addr_block1_BaseAddress + 0x44)
+#define IC_CLR_RX_UNDER_RegisterSize 32
+#define IC_CLR_RX_UNDER_RegisterResetValue 0x0
+#define IC_CLR_RX_UNDER_RegisterResetMask 0xffffffff
+
+#define IC_CLR_RX_UNDER_CLR_RX_UNDER_BitAddressOffset 0
+#define IC_CLR_RX_UNDER_CLR_RX_UNDER_RegisterSize 1
+
+#define IC_CLR_RX_UNDER_RSVD_IC_CLR_RX_UNDER_BitAddressOffset 1
+#define IC_CLR_RX_UNDER_RSVD_IC_CLR_RX_UNDER_RegisterSize 31
+
+#define IC_CLR_RX_OVER (DW_apb_i2c_addr_block1_BaseAddress + 0x48)
+#define IC_CLR_RX_OVER_RegisterSize 32
+#define IC_CLR_RX_OVER_RegisterResetValue 0x0
+#define IC_CLR_RX_OVER_RegisterResetMask 0xffffffff
+
+#define IC_CLR_RX_OVER_CLR_RX_OVER_BitAddressOffset 0
+#define IC_CLR_RX_OVER_CLR_RX_OVER_RegisterSize 1
+
+#define IC_CLR_RX_OVER_RSVD_IC_CLR_RX_OVER_BitAddressOffset 1
+#define IC_CLR_RX_OVER_RSVD_IC_CLR_RX_OVER_RegisterSize 31
+
+#define IC_CLR_TX_OVER (DW_apb_i2c_addr_block1_BaseAddress + 0x4c)
+#define IC_CLR_TX_OVER_RegisterSize 32
+#define IC_CLR_TX_OVER_RegisterResetValue 0x0
+#define IC_CLR_TX_OVER_RegisterResetMask 0xffffffff
+
+#define IC_CLR_TX_OVER_CLR_TX_OVER_BitAddressOffset 0
+#define IC_CLR_TX_OVER_CLR_TX_OVER_RegisterSize 1
+
+#define IC_CLR_TX_OVER_RSVD_IC_CLR_TX_OVER_BitAddressOffset 1
+#define IC_CLR_TX_OVER_RSVD_IC_CLR_TX_OVER_RegisterSize 31
+
+#define IC_CLR_RD_REQ (DW_apb_i2c_addr_block1_BaseAddress + 0x50)
+#define IC_CLR_RD_REQ_RegisterSize 32
+#define IC_CLR_RD_REQ_RegisterResetValue 0x0
+#define IC_CLR_RD_REQ_RegisterResetMask 0xffffffff
+
+#define IC_CLR_RD_REQ_CLR_RD_REQ_BitAddressOffset 0
+#define IC_CLR_RD_REQ_CLR_RD_REQ_RegisterSize 1
+
+#define IC_CLR_RD_REQ_RSVD_IC_CLR_RD_REQ_BitAddressOffset 1
+#define IC_CLR_RD_REQ_RSVD_IC_CLR_RD_REQ_RegisterSize 31
+
+#define IC_CLR_TX_ABRT (DW_apb_i2c_addr_block1_BaseAddress + 0x54)
+#define IC_CLR_TX_ABRT_RegisterSize 32
+#define IC_CLR_TX_ABRT_RegisterResetValue 0x0
+#define IC_CLR_TX_ABRT_RegisterResetMask 0xffffffff
+
+#define IC_CLR_TX_ABRT_CLR_TX_ABRT_BitAddressOffset 0
+#define IC_CLR_TX_ABRT_CLR_TX_ABRT_RegisterSize 1
+
+#define IC_CLR_TX_ABRT_RSVD_IC_CLR_TX_ABRT_BitAddressOffset 1
+#define IC_CLR_TX_ABRT_RSVD_IC_CLR_TX_ABRT_RegisterSize 31
+
+#define IC_CLR_RX_DONE (DW_apb_i2c_addr_block1_BaseAddress + 0x58)
+#define IC_CLR_RX_DONE_RegisterSize 32
+#define IC_CLR_RX_DONE_RegisterResetValue 0x0
+#define IC_CLR_RX_DONE_RegisterResetMask 0xffffffff
+
+#define IC_CLR_RX_DONE_CLR_RX_DONE_BitAddressOffset 0
+#define IC_CLR_RX_DONE_CLR_RX_DONE_RegisterSize 1
+
+#define IC_CLR_RX_DONE_RSVD_IC_CLR_RX_DONE_BitAddressOffset 1
+#define IC_CLR_RX_DONE_RSVD_IC_CLR_RX_DONE_RegisterSize 31
+
+#define IC_CLR_ACTIVITY (DW_apb_i2c_addr_block1_BaseAddress + 0x5c)
+#define IC_CLR_ACTIVITY_RegisterSize 32
+#define IC_CLR_ACTIVITY_RegisterResetValue 0x0
+#define IC_CLR_ACTIVITY_RegisterResetMask 0xffffffff
+
+#define IC_CLR_ACTIVITY_CLR_ACTIVITY_BitAddressOffset 0
+#define IC_CLR_ACTIVITY_CLR_ACTIVITY_RegisterSize 1
+
+#define IC_CLR_ACTIVITY_RSVD_IC_CLR_ACTIVITY_BitAddressOffset 1
+#define IC_CLR_ACTIVITY_RSVD_IC_CLR_ACTIVITY_RegisterSize 31
+
+#define IC_CLR_STOP_DET (DW_apb_i2c_addr_block1_BaseAddress + 0x60)
+#define IC_CLR_STOP_DET_RegisterSize 32
+#define IC_CLR_STOP_DET_RegisterResetValue 0x0
+#define IC_CLR_STOP_DET_RegisterResetMask 0xffffffff
+
+#define IC_CLR_STOP_DET_CLR_STOP_DET_BitAddressOffset 0
+#define IC_CLR_STOP_DET_CLR_STOP_DET_RegisterSize 1
+
+#define IC_CLR_STOP_DET_RSVD_IC_CLR_STOP_DET_BitAddressOffset 1
+#define IC_CLR_STOP_DET_RSVD_IC_CLR_STOP_DET_RegisterSize 31
+
+#define IC_CLR_START_DET (DW_apb_i2c_addr_block1_BaseAddress + 0x64)
+#define IC_CLR_START_DET_RegisterSize 32
+#define IC_CLR_START_DET_RegisterResetValue 0x0
+#define IC_CLR_START_DET_RegisterResetMask 0xffffffff
+
+#define IC_CLR_START_DET_CLR_START_DET_BitAddressOffset 0
+#define IC_CLR_START_DET_CLR_START_DET_RegisterSize 1
+
+#define IC_CLR_START_DET_RSVD_IC_CLR_START_DET_BitAddressOffset 1
+#define IC_CLR_START_DET_RSVD_IC_CLR_START_DET_RegisterSize 31
+
+#define IC_CLR_GEN_CALL (DW_apb_i2c_addr_block1_BaseAddress + 0x68)
+#define IC_CLR_GEN_CALL_RegisterSize 32
+#define IC_CLR_GEN_CALL_RegisterResetValue 0x0
+#define IC_CLR_GEN_CALL_RegisterResetMask 0xffffffff
+
+#define IC_CLR_GEN_CALL_CLR_GEN_CALL_BitAddressOffset 0
+#define IC_CLR_GEN_CALL_CLR_GEN_CALL_RegisterSize 1
+
+#define IC_CLR_GEN_CALL_RSVD_IC_CLR_GEN_CALL_BitAddressOffset 1
+#define IC_CLR_GEN_CALL_RSVD_IC_CLR_GEN_CALL_RegisterSize 31
+
+#define IC_ENABLE (DW_apb_i2c_addr_block1_BaseAddress + 0x6c)
+#define IC_ENABLE_RegisterSize 32
+#define IC_ENABLE_RegisterResetValue 0x0
+#define IC_ENABLE_RegisterResetMask 0xffffffff
+
+#define IC_ENABLE_ENABLE_BitAddressOffset 0
+#define IC_ENABLE_ENABLE_RegisterSize 1
+
+#define IC_ENABLE_ABORT_BitAddressOffset 1
+#define IC_ENABLE_ABORT_RegisterSize 1
+
+#define IC_ENABLE_TX_CMD_BLOCK_BitAddressOffset 2
+#define IC_ENABLE_TX_CMD_BLOCK_RegisterSize 1
+
+#define IC_ENABLE_SDA_STUCK_RECOVERY_ENABLE_BitAddressOffset 3
+#define IC_ENABLE_SDA_STUCK_RECOVERY_ENABLE_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_ENABLE_1_BitAddressOffset 4
+#define IC_ENABLE_RSVD_IC_ENABLE_1_RegisterSize 12
+
+#define IC_ENABLE_RSVD_SMBUS_CLK_RESET_BitAddressOffset 16
+#define IC_ENABLE_RSVD_SMBUS_CLK_RESET_RegisterSize 1
+
+#define IC_ENABLE_RSVD_SMBUS_SUSPEND_EN_BitAddressOffset 17
+#define IC_ENABLE_RSVD_SMBUS_SUSPEND_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_MBUS_ALERT_EN_BitAddressOffset 18
+#define IC_ENABLE_RSVD_MBUS_ALERT_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_SAR_EN_BitAddressOffset 19
+#define IC_ENABLE_RSVD_IC_SAR_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_SAR2_EN_BitAddressOffset 20
+#define IC_ENABLE_RSVD_IC_SAR2_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_SAR3_EN_BitAddressOffset 21
+#define IC_ENABLE_RSVD_IC_SAR3_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_SAR4_EN_BitAddressOffset 22
+#define IC_ENABLE_RSVD_IC_SAR4_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_SAR3_SMBUS_ALERT_EN_BitAddressOffset 24
+#define IC_ENABLE_RSVD_IC_SAR3_SMBUS_ALERT_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_SAR4_SMBUS_ALERT_EN_BitAddressOffset 25
+#define IC_ENABLE_RSVD_IC_SAR4_SMBUS_ALERT_EN_RegisterSize 1
+
+#define IC_ENABLE_RSVD_IC_ENABLE_2_BitAddressOffset 26
+#define IC_ENABLE_RSVD_IC_ENABLE_2_RegisterSize 6
+
+#define IC_STATUS (DW_apb_i2c_addr_block1_BaseAddress + 0x70)
+#define IC_STATUS_RegisterSize 32
+#define IC_STATUS_RegisterResetValue 0x6
+#define IC_STATUS_RegisterResetMask 0xffffffff
+
+#define IC_STATUS_ACTIVITY_BitAddressOffset 0
+#define IC_STATUS_ACTIVITY_RegisterSize 1
+
+#define IC_STATUS_TFNF_BitAddressOffset 1
+#define IC_STATUS_TFNF_RegisterSize 1
+
+#define IC_STATUS_TFE_BitAddressOffset 2
+#define IC_STATUS_TFE_RegisterSize 1
+
+#define IC_STATUS_RFNE_BitAddressOffset 3
+#define IC_STATUS_RFNE_RegisterSize 1
+
+#define IC_STATUS_RFF_BitAddressOffset 4
+#define IC_STATUS_RFF_RegisterSize 1
+
+#define IC_STATUS_MST_ACTIVITY_BitAddressOffset 5
+#define IC_STATUS_MST_ACTIVITY_RegisterSize 1
+
+#define IC_STATUS_SLV_ACTIVITY_BitAddressOffset 6
+#define IC_STATUS_SLV_ACTIVITY_RegisterSize 1
+
+#define IC_STATUS_MST_HOLD_TX_FIFO_EMPTY_BitAddressOffset 7
+#define IC_STATUS_MST_HOLD_TX_FIFO_EMPTY_RegisterSize 1
+
+#define IC_STATUS_MST_HOLD_RX_FIFO_FULL_BitAddressOffset 8
+#define IC_STATUS_MST_HOLD_RX_FIFO_FULL_RegisterSize 1
+
+#define IC_STATUS_SLV_HOLD_TX_FIFO_EMPTY_BitAddressOffset 9
+#define IC_STATUS_SLV_HOLD_TX_FIFO_EMPTY_RegisterSize 1
+
+#define IC_STATUS_SLV_HOLD_RX_FIFO_FULL_BitAddressOffset 10
+#define IC_STATUS_SLV_HOLD_RX_FIFO_FULL_RegisterSize 1
+
+#define IC_STATUS_SDA_STUCK_NOT_RECOVERED_BitAddressOffset 11
+#define IC_STATUS_SDA_STUCK_NOT_RECOVERED_RegisterSize 1
+
+#define IC_STATUS_RSVD_SLV_ISO_SAR_DATA_CLK_STRETCH_BitAddressOffset 12
+#define IC_STATUS_RSVD_SLV_ISO_SAR_DATA_CLK_STRETCH_RegisterSize 1
+
+#define IC_STATUS_RSVD_IC_STATUS_1_BitAddressOffset 13
+#define IC_STATUS_RSVD_IC_STATUS_1_RegisterSize 3
+
+#define IC_STATUS_RSVD_SMBUS_QUICK_CMD_BIT_BitAddressOffset 16
+#define IC_STATUS_RSVD_SMBUS_QUICK_CMD_BIT_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR_VALID_BitAddressOffset 17
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR_VALID_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR_RESOLVED_BitAddressOffset 18
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR_RESOLVED_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SUSPEND_STATUS_BitAddressOffset 19
+#define IC_STATUS_RSVD_SMBUS_SUSPEND_STATUS_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_ALERT_STATUS_BitAddressOffset 20
+#define IC_STATUS_RSVD_SMBUS_ALERT_STATUS_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR2_VALID_BitAddressOffset 21
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR2_VALID_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR2_RESOLVED_BitAddressOffset 22
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR2_RESOLVED_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR3_VALID_BitAddressOffset 23
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR3_VALID_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR3_RESOLVED_BitAddressOffset 24
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR3_RESOLVED_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR4_VALID_BitAddressOffset 25
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR4_VALID_RegisterSize 1
+
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR4_RESOLVED_BitAddressOffset 26
+#define IC_STATUS_RSVD_SMBUS_SLAVE_ADDR4_RESOLVED_RegisterSize 1
+
+#define IC_STATUS_RSVD_IC_STATUS_2_BitAddressOffset 27
+#define IC_STATUS_RSVD_IC_STATUS_2_RegisterSize 5
+
+#define IC_TXFLR (DW_apb_i2c_addr_block1_BaseAddress + 0x74)
+#define IC_TXFLR_RegisterSize 32
+#define IC_TXFLR_RegisterResetValue 0x0
+#define IC_TXFLR_RegisterResetMask 0xffffffff
+
+#define IC_TXFLR_TXFLR_BitAddressOffset 0
+#define IC_TXFLR_TXFLR_RegisterSize 7
+
+#define IC_TXFLR_RSVD_TXFLR_BitAddressOffset 7
+#define IC_TXFLR_RSVD_TXFLR_RegisterSize 25
+
+#define IC_RXFLR (DW_apb_i2c_addr_block1_BaseAddress + 0x78)
+#define IC_RXFLR_RegisterSize 32
+#define IC_RXFLR_RegisterResetValue 0x0
+#define IC_RXFLR_RegisterResetMask 0xffffffff
+
+#define IC_RXFLR_RXFLR_BitAddressOffset 0
+#define IC_RXFLR_RXFLR_RegisterSize 7
+
+#define IC_RXFLR_RSVD_RXFLR_BitAddressOffset 7
+#define IC_RXFLR_RSVD_RXFLR_RegisterSize 25
+
+#define IC_SDA_HOLD (DW_apb_i2c_addr_block1_BaseAddress + 0x7c)
+#define IC_SDA_HOLD_RegisterSize 32
+#define IC_SDA_HOLD_RegisterResetValue 0x1
+#define IC_SDA_HOLD_RegisterResetMask 0xffffffff
+
+#define IC_SDA_HOLD_IC_SDA_TX_HOLD_BitAddressOffset 0
+#define IC_SDA_HOLD_IC_SDA_TX_HOLD_RegisterSize 16
+
+#define IC_SDA_HOLD_IC_SDA_RX_HOLD_BitAddressOffset 16
+#define IC_SDA_HOLD_IC_SDA_RX_HOLD_RegisterSize 8
+
+#define IC_SDA_HOLD_RSVD_IC_SDA_HOLD_BitAddressOffset 24
+#define IC_SDA_HOLD_RSVD_IC_SDA_HOLD_RegisterSize 8
+
+#define IC_TX_ABRT_SOURCE (DW_apb_i2c_addr_block1_BaseAddress + 0x80)
+#define IC_TX_ABRT_SOURCE_RegisterSize 32
+#define IC_TX_ABRT_SOURCE_RegisterResetValue 0x0
+#define IC_TX_ABRT_SOURCE_RegisterResetMask 0xffffffff
+
+#define IC_TX_ABRT_SOURCE_ABRT_7B_ADDR_NOACK_BitAddressOffset 0
+#define IC_TX_ABRT_SOURCE_ABRT_7B_ADDR_NOACK_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_10ADDR1_NOACK_BitAddressOffset 1
+#define IC_TX_ABRT_SOURCE_ABRT_10ADDR1_NOACK_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_10ADDR2_NOACK_BitAddressOffset 2
+#define IC_TX_ABRT_SOURCE_ABRT_10ADDR2_NOACK_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_TXDATA_NOACK_BitAddressOffset 3
+#define IC_TX_ABRT_SOURCE_ABRT_TXDATA_NOACK_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_GCALL_NOACK_BitAddressOffset 4
+#define IC_TX_ABRT_SOURCE_ABRT_GCALL_NOACK_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_GCALL_READ_BitAddressOffset 5
+#define IC_TX_ABRT_SOURCE_ABRT_GCALL_READ_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_HS_ACKDET_BitAddressOffset 6
+#define IC_TX_ABRT_SOURCE_ABRT_HS_ACKDET_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_SBYTE_ACKDET_BitAddressOffset 7
+#define IC_TX_ABRT_SOURCE_ABRT_SBYTE_ACKDET_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_HS_NORSTRT_BitAddressOffset 8
+#define IC_TX_ABRT_SOURCE_ABRT_HS_NORSTRT_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_SBYTE_NORSTRT_BitAddressOffset 9
+#define IC_TX_ABRT_SOURCE_ABRT_SBYTE_NORSTRT_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_10B_RD_NORSTRT_BitAddressOffset 10
+#define IC_TX_ABRT_SOURCE_ABRT_10B_RD_NORSTRT_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_MASTER_DIS_BitAddressOffset 11
+#define IC_TX_ABRT_SOURCE_ABRT_MASTER_DIS_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ARB_LOST_BitAddressOffset 12
+#define IC_TX_ABRT_SOURCE_ARB_LOST_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_SLVFLUSH_TXFIFO_BitAddressOffset 13
+#define IC_TX_ABRT_SOURCE_ABRT_SLVFLUSH_TXFIFO_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_SLV_ARBLOST_BitAddressOffset 14
+#define IC_TX_ABRT_SOURCE_ABRT_SLV_ARBLOST_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_SLVRD_INTX_BitAddressOffset 15
+#define IC_TX_ABRT_SOURCE_ABRT_SLVRD_INTX_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_USER_ABRT_BitAddressOffset 16
+#define IC_TX_ABRT_SOURCE_ABRT_USER_ABRT_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_ABRT_SDA_STUCK_AT_LOW_BitAddressOffset 17
+#define IC_TX_ABRT_SOURCE_ABRT_SDA_STUCK_AT_LOW_RegisterSize 1
+
+#define IC_TX_ABRT_SOURCE_RSVD_ABRT_DEVICE_WRITE_BitAddressOffset 18
+#define IC_TX_ABRT_SOURCE_RSVD_ABRT_DEVICE_WRITE_RegisterSize 3
+
+#define IC_TX_ABRT_SOURCE_RSVD_IC_TX_ABRT_SOURCE_BitAddressOffset 21
+#define IC_TX_ABRT_SOURCE_RSVD_IC_TX_ABRT_SOURCE_RegisterSize 2
+
+#define IC_TX_ABRT_SOURCE_TX_FLUSH_CNT_BitAddressOffset 23
+#define IC_TX_ABRT_SOURCE_TX_FLUSH_CNT_RegisterSize 9
+
+#define IC_DMA_CR (DW_apb_i2c_addr_block1_BaseAddress + 0x88)
+#define IC_DMA_CR_RegisterSize 32
+#define IC_DMA_CR_RegisterResetValue 0x0
+#define IC_DMA_CR_RegisterResetMask 0xffffffff
+
+#define IC_DMA_CR_RDMAE_BitAddressOffset 0
+#define IC_DMA_CR_RDMAE_RegisterSize 1
+
+#define IC_DMA_CR_TDMAE_BitAddressOffset 1
+#define IC_DMA_CR_TDMAE_RegisterSize 1
+
+#define IC_DMA_CR_RSVD_IC_DMA_CR_2_31_BitAddressOffset 2
+#define IC_DMA_CR_RSVD_IC_DMA_CR_2_31_RegisterSize 30
+
+#define IC_DMA_TDLR (DW_apb_i2c_addr_block1_BaseAddress + 0x8c)
+#define IC_DMA_TDLR_RegisterSize 32
+#define IC_DMA_TDLR_RegisterResetValue 0x0
+#define IC_DMA_TDLR_RegisterResetMask 0xffffffff
+
+#define IC_DMA_TDLR_DMATDL_BitAddressOffset 0
+#define IC_DMA_TDLR_DMATDL_RegisterSize 6
+
+#define IC_DMA_TDLR_RSVD_DMA_TDLR_BitAddressOffset 6
+#define IC_DMA_TDLR_RSVD_DMA_TDLR_RegisterSize 26
+
+#define IC_DMA_RDLR (DW_apb_i2c_addr_block1_BaseAddress + 0x90)
+#define IC_DMA_RDLR_RegisterSize 32
+#define IC_DMA_RDLR_RegisterResetValue 0x0
+#define IC_DMA_RDLR_RegisterResetMask 0xffffffff
+
+#define IC_DMA_RDLR_DMARDL_BitAddressOffset 0
+#define IC_DMA_RDLR_DMARDL_RegisterSize 6
+
+#define IC_DMA_RDLR_RSVD_DMA_RDLR_BitAddressOffset 6
+#define IC_DMA_RDLR_RSVD_DMA_RDLR_RegisterSize 26
+
+#define IC_SDA_SETUP (DW_apb_i2c_addr_block1_BaseAddress + 0x94)
+#define IC_SDA_SETUP_RegisterSize 32
+#define IC_SDA_SETUP_RegisterResetValue 0x64
+#define IC_SDA_SETUP_RegisterResetMask 0xffffffff
+
+#define IC_SDA_SETUP_SDA_SETUP_BitAddressOffset 0
+#define IC_SDA_SETUP_SDA_SETUP_RegisterSize 8
+
+#define IC_SDA_SETUP_RSVD_IC_SDA_SETUP_BitAddressOffset 8
+#define IC_SDA_SETUP_RSVD_IC_SDA_SETUP_RegisterSize 24
+
+#define IC_ACK_GENERAL_CALL (DW_apb_i2c_addr_block1_BaseAddress + 0x98)
+#define IC_ACK_GENERAL_CALL_RegisterSize 32
+#define IC_ACK_GENERAL_CALL_RegisterResetValue 0x1
+#define IC_ACK_GENERAL_CALL_RegisterResetMask 0xffffffff
+
+#define IC_ACK_GENERAL_CALL_ACK_GEN_CALL_BitAddressOffset 0
+#define IC_ACK_GENERAL_CALL_ACK_GEN_CALL_RegisterSize 1
+
+#define IC_ACK_GENERAL_CALL_RSVD_IC_ACK_GEN_1_31_BitAddressOffset 1
+#define IC_ACK_GENERAL_CALL_RSVD_IC_ACK_GEN_1_31_RegisterSize 31
+
+#define IC_ENABLE_STATUS (DW_apb_i2c_addr_block1_BaseAddress + 0x9c)
+#define IC_ENABLE_STATUS_RegisterSize 32
+#define IC_ENABLE_STATUS_RegisterResetValue 0x0
+#define IC_ENABLE_STATUS_RegisterResetMask 0xffffffff
+
+#define IC_ENABLE_STATUS_IC_EN_BitAddressOffset 0
+#define IC_ENABLE_STATUS_IC_EN_RegisterSize 1
+
+#define IC_ENABLE_STATUS_SLV_DISABLED_WHILE_BUSY_BitAddressOffset 1
+#define IC_ENABLE_STATUS_SLV_DISABLED_WHILE_BUSY_RegisterSize 1
+
+#define IC_ENABLE_STATUS_SLV_RX_DATA_LOST_BitAddressOffset 2
+#define IC_ENABLE_STATUS_SLV_RX_DATA_LOST_RegisterSize 1
+
+#define IC_ENABLE_STATUS_RSVD_IC_ENABLE_STATUS_BitAddressOffset 3
+#define IC_ENABLE_STATUS_RSVD_IC_ENABLE_STATUS_RegisterSize 29
+
+#define IC_FS_SPKLEN (DW_apb_i2c_addr_block1_BaseAddress + 0xa0)
+#define IC_FS_SPKLEN_RegisterSize 32
+#define IC_FS_SPKLEN_RegisterResetValue 0x5
+#define IC_FS_SPKLEN_RegisterResetMask 0xffffffff
+
+#define IC_FS_SPKLEN_IC_FS_SPKLEN_BitAddressOffset 0
+#define IC_FS_SPKLEN_IC_FS_SPKLEN_RegisterSize 8
+
+#define IC_FS_SPKLEN_RSVD_IC_FS_SPKLEN_BitAddressOffset 8
+#define IC_FS_SPKLEN_RSVD_IC_FS_SPKLEN_RegisterSize 24
+
+#define IC_HS_SPKLEN (DW_apb_i2c_addr_block1_BaseAddress + 0xa4)
+#define IC_HS_SPKLEN_RegisterSize 32
+#define IC_HS_SPKLEN_RegisterResetValue 0x1
+#define IC_HS_SPKLEN_RegisterResetMask 0xffffffff
+
+#define IC_HS_SPKLEN_IC_HS_SPKLEN_BitAddressOffset 0
+#define IC_HS_SPKLEN_IC_HS_SPKLEN_RegisterSize 8
+
+#define IC_HS_SPKLEN_RSVD_IC_HS_SPKLEN_BitAddressOffset 8
+#define IC_HS_SPKLEN_RSVD_IC_HS_SPKLEN_RegisterSize 24
+
+#define IC_SCL_STUCK_AT_LOW_TIMEOUT (DW_apb_i2c_addr_block1_BaseAddress + 0xac)
+#define IC_SCL_STUCK_AT_LOW_TIMEOUT_RegisterSize 32
+#define IC_SCL_STUCK_AT_LOW_TIMEOUT_RegisterResetValue 0xffffffff
+#define IC_SCL_STUCK_AT_LOW_TIMEOUT_RegisterResetMask 0xffffffff
+
+#define IC_SCL_STUCK_AT_LOW_TIMEOUT_IC_SCL_STUCK_LOW_TIMEOUT_BitAddressOffset 0
+#define IC_SCL_STUCK_AT_LOW_TIMEOUT_IC_SCL_STUCK_LOW_TIMEOUT_RegisterSize 32
+
+#define IC_SDA_STUCK_AT_LOW_TIMEOUT (DW_apb_i2c_addr_block1_BaseAddress + 0xb0)
+#define IC_SDA_STUCK_AT_LOW_TIMEOUT_RegisterSize 32
+#define IC_SDA_STUCK_AT_LOW_TIMEOUT_RegisterResetValue 0xffffffff
+#define IC_SDA_STUCK_AT_LOW_TIMEOUT_RegisterResetMask 0xffffffff
+
+#define IC_SDA_STUCK_AT_LOW_TIMEOUT_IC_SDA_STUCK_LOW_TIMEOUT_BitAddressOffset 0
+#define IC_SDA_STUCK_AT_LOW_TIMEOUT_IC_SDA_STUCK_LOW_TIMEOUT_RegisterSize 32
+
+#define IC_CLR_SCL_STUCK_DET (DW_apb_i2c_addr_block1_BaseAddress + 0xb4)
+#define IC_CLR_SCL_STUCK_DET_RegisterSize 32
+#define IC_CLR_SCL_STUCK_DET_RegisterResetValue 0x0
+#define IC_CLR_SCL_STUCK_DET_RegisterResetMask 0xffffffff
+
+#define IC_CLR_SCL_STUCK_DET_CLR_SCL_STUCK_DET_BitAddressOffset 0
+#define IC_CLR_SCL_STUCK_DET_CLR_SCL_STUCK_DET_RegisterSize 1
+
+#define IC_CLR_SCL_STUCK_DET_RSVD_CLR_SCL_STUCK_DET_BitAddressOffset 1
+#define IC_CLR_SCL_STUCK_DET_RSVD_CLR_SCL_STUCK_DET_RegisterSize 31
+
+#define REG_TIMEOUT_RST (DW_apb_i2c_addr_block1_BaseAddress + 0xf0)
+#define REG_TIMEOUT_RST_RegisterSize 32
+#define REG_TIMEOUT_RST_RegisterResetValue 0x8
+#define REG_TIMEOUT_RST_RegisterResetMask 0xffffffff
+
+#define REG_TIMEOUT_RST_REG_TIMEOUT_RST_rw_BitAddressOffset 0
+#define REG_TIMEOUT_RST_REG_TIMEOUT_RST_rw_RegisterSize 4
+
+#define REG_TIMEOUT_RST_RSVD_REG_TIMEOUT_RST_BitAddressOffset 4
+#define REG_TIMEOUT_RST_RSVD_REG_TIMEOUT_RST_RegisterSize 28
+
+#define IC_COMP_PARAM_1 (DW_apb_i2c_addr_block1_BaseAddress + 0xf4)
+#define IC_COMP_PARAM_1_RegisterSize 32
+#define IC_COMP_PARAM_1_RegisterResetValue 0x3f3fee
+#define IC_COMP_PARAM_1_RegisterResetMask 0xffffffff
+
+#define IC_COMP_PARAM_1_APB_DATA_WIDTH_BitAddressOffset 0
+#define IC_COMP_PARAM_1_APB_DATA_WIDTH_RegisterSize 2
+
+#define IC_COMP_PARAM_1_MAX_SPEED_MODE_BitAddressOffset 2
+#define IC_COMP_PARAM_1_MAX_SPEED_MODE_RegisterSize 2
+
+#define IC_COMP_PARAM_1_HC_COUNT_VALUES_BitAddressOffset 4
+#define IC_COMP_PARAM_1_HC_COUNT_VALUES_RegisterSize 1
+
+#define IC_COMP_PARAM_1_INTR_IO_BitAddressOffset 5
+#define IC_COMP_PARAM_1_INTR_IO_RegisterSize 1
+
+#define IC_COMP_PARAM_1_HAS_DMA_BitAddressOffset 6
+#define IC_COMP_PARAM_1_HAS_DMA_RegisterSize 1
+
+#define IC_COMP_PARAM_1_ADD_ENCODED_PARAMS_BitAddressOffset 7
+#define IC_COMP_PARAM_1_ADD_ENCODED_PARAMS_RegisterSize 1
+
+#define IC_COMP_PARAM_1_RX_BUFFER_DEPTH_BitAddressOffset 8
+#define IC_COMP_PARAM_1_RX_BUFFER_DEPTH_RegisterSize 8
+
+#define IC_COMP_PARAM_1_TX_BUFFER_DEPTH_BitAddressOffset 16
+#define IC_COMP_PARAM_1_TX_BUFFER_DEPTH_RegisterSize 8
+
+#define IC_COMP_PARAM_1_RSVD_IC_COMP_PARAM_1_BitAddressOffset 24
+#define IC_COMP_PARAM_1_RSVD_IC_COMP_PARAM_1_RegisterSize 8
+
+#define IC_COMP_VERSION (DW_apb_i2c_addr_block1_BaseAddress + 0xf8)
+#define IC_COMP_VERSION_RegisterSize 32
+#define IC_COMP_VERSION_RegisterResetValue 0x3230342a
+#define IC_COMP_VERSION_RegisterResetMask 0xffffffff
+
+#define IC_COMP_VERSION_IC_COMP_VERSION_BitAddressOffset 0
+#define IC_COMP_VERSION_IC_COMP_VERSION_RegisterSize 32
+
+#define IC_COMP_TYPE (DW_apb_i2c_addr_block1_BaseAddress + 0xfc)
+#define IC_COMP_TYPE_RegisterSize 32
+#define IC_COMP_TYPE_RegisterResetValue 0x44570140
+#define IC_COMP_TYPE_RegisterResetMask 0xffffffff
+
+#define IC_COMP_TYPE_IC_COMP_TYPE_BitAddressOffset 0
+#define IC_COMP_TYPE_IC_COMP_TYPE_RegisterSize 32

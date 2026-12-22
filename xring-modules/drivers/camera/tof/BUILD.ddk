@@ -1,0 +1,19 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "stmvl53l8",
+    srcs = glob(["stmvl53l8/*"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)
+
+xring_ddk_module(
+    name = "vi5301",
+    srcs = glob(["vi5301/*"]),
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

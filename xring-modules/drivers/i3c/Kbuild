@@ -1,0 +1,2 @@
+obj-$(CONFIG_XR_I3C_MASTER) := xring_i3c.o
+xring_i3c-objs := dw-i3c-master.o xring-i3c-dma.o xring-i3c-common.o xring-i3c-debug.o

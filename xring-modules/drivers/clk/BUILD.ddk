@@ -1,0 +1,214 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr-clk",
+    srcs = [
+        "debug/xr-clk-debug.h",
+        "debug/xr-clk-test.h",
+        "debug/trace/trace.h",
+        "xr-clk-pm-monitor.h",
+        "clk.h",
+        "xr-clk-fixed-rate.c",
+        "xr-clk-fixed-rate.h",
+        "xr-clk-gate.c",
+        "xr-clk-gate.h",
+        "xr-clk-scgate.c",
+        "xr-clk-scgate.h",
+        "xr-clk-divider.c",
+        "xr-clk-divider.h",
+        "xr-clk-mux.c",
+        "xr-clk-mux.h",
+        "xr-clk-pll.c",
+        "xr-clk-pll.h",
+        "xr-clk-pmu.c",
+        "xr-clk-pmu.h",
+        "xr-clk-fast-dfs.c",
+        "xr-clk-fast-dfs.h",
+        "clk.c",
+        "xr-dvfs-private.h",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_CLK_PMDVFS_BASIC_O1": {
+            True: [
+                "xr-dvfs-private.h",
+                "platform/xring_o1/xr-dvs-cfg.c",
+                "platform/xring_o1/xr-dvs-cfg.h",
+                "xr-clk-dvfs.c",
+                "xr-clk-dvfs.h",
+                "xr-dvfs-vote.c",
+                "xr-dvfs-vote.h",
+                "dvfs/xr-common-hw-dvs.c",
+                "dvfs/xr-common-hw-dvs.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_PMDVFS_BASIC_O3": {
+            True: [
+                "xr-dvfs-private.h",
+                "platform/xring_o3/xr-dvs-cfg.c",
+                "platform/xring_o3/xr-dvs-cfg.h",
+                "xr-clk-dvfs.c",
+                "xr-clk-dvfs.h",
+                "xr-dvfs-vote.c",
+                "xr-dvfs-vote.h",
+                "dvfs/xr-common-hw-dvs.c",
+                "dvfs/xr-common-hw-dvs.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_DVFS_MNTN": {
+            True: [
+                "dvfs/xr-dvfs-mntn.c",
+                "dvfs/xr-dvfs-mntn.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_COMMON": {
+            True: [
+                "xr-clk-common.c",
+                "xr-clk-common.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_TRACE": {
+            True: [
+                "debug/trace/clk_trace.c",
+                "debug/trace/trace.h",
+            ],
+        },
+        "CONFIG_XRING_DVFS_TRACE": {
+            True: [
+                "debug/trace/dvfs_trace.c",
+                "debug/trace/trace.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_DEBUG_O1": {
+            True: [
+                "debug/clk-traverse-o1.c",
+                "debug/xr-clk-test.c",
+                "debug/xr-clk-test.h",
+                "debug/xr-clk-debug.c",
+                "debug/xr-clk-debug.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_DEBUG_O3": {
+            True: [
+                "debug/clk-traverse-o3.c",
+                "debug/xr-clk-test.c",
+                "debug/xr-clk-test.h",
+                "debug/xr-clk-debug.c",
+                "debug/xr-clk-debug.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_PM_MONITOR": {
+            True: [
+                "xr-clk-pm-monitor.c",
+                "xr-clk-pm-monitor.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_O1": {
+            True: [
+                "platform/xring_o1/clk-xring-cfg.c",
+                "platform/xring_o1/clk-xring-cfg.h",
+            ],
+        },
+        "CONFIG_XRING_CLK_O3": {
+            True: [
+                "platform/xring_o3/clk-xring-cfg.c",
+                "platform/xring_o3/clk-xring-cfg.h",
+            ],
+        },
+        "CONFIG_XRING_CLOCK_TRACE": {
+            True: [
+                "clock_trace.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/doze:xr_doze",
+        "//xring-modules/drivers/dmd:dmd",
+        "//xring-modules/drivers/pm_comm:xr_pm_comm",
+    ],
+    kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+    name = "media-dvfs",
+    srcs = [
+        "dvfs/xr-peri-hw-dvs.h",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_CLK_MEDIADVFS": {
+            True: [
+                "xr-dvfs-private.h",
+                "xr-dvfs-vote.h",
+                "xr-clk-common.h",
+                "platform/xring_o3/xr-dvs-cfg.h",
+                "dvfs/xr-media-hw-dvs.c",
+                "dvfs/xr-media-hw-dvs.h",
+                "dvfs/xr-common-hw-dvs.h",
+                "dvfs/xr-dvfs-mntn.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/clk:xr-clk",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/ddr:xr_ddr",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+        "//xring-modules/drivers/doze:xr_doze",
+        "//xring-modules/drivers/dmd:dmd",
+    ],
+    kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+    name = "peri-dvfs",
+    srcs = [
+        "dvfs/xr-peri-hw-dvs.h",
+    ],
+    copts = [
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_CLK_PERIDVFS": {
+            True: [
+                "xr-dvfs-private.h",
+                "xr-dvfs-vote.h",
+                "xr-clk-common.h",
+                "platform/xring_o3/xr-dvs-cfg.h",
+                "dvfs/xr-common-hw-dvs.h",
+                "dvfs/xr-peri-hw-dvs.c",
+                "dvfs/xr-peri-hw-dvs.h",
+                "dvfs/xr-dvfs-mntn.h",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/clk:xr-clk",
+        "//xring-modules/drivers/vote_mng:xr_vote_mng",
+        "//xring-modules/drivers/pmic:xr-pmic-spmi",
+        "//xring-modules/drivers/doze:xr_doze",
+        "//xring-modules/drivers/dmd:dmd",
+    ],
+    kconfig = "Kconfig",
+)

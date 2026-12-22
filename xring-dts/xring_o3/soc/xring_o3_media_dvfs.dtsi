@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Clock specification for X-Ring O3
+ *
+ * (C) Copyright 2025 - 2025, X-Ring, Inc.
+ *
+ * Zhengshaobo <zhengshaobo1@xiaomi.com>
+ */
+
+#include <dt-bindings/interrupt-controller/arm-gic.h>
+#include <dt-bindings/xring/xr-clock-base.h>
+#include <dt-bindings/xring/xr-clk-vote.h>
+#include "xring_o3_clock.dtsi"
+
+/ {
+	media_dvfs_ctrl: media_dvfs_ctrl {
+		compatible = "xring,media-dvfs-fea";
+		opp-millivolt = <550 600 700 800
+				 550 600 700 800
+				 550 600 700 800
+				 550 600 700 800
+				 550 600 700 800
+				 550 600 700 800
+				 550 600 700 800>;
+		opp-millivolt-bias = <0 0 0 0>;
+		status = "okay";
+	};
+
+	dvs_media_ctrl: dvs_media_ctrl {
+		compatible = "xring,media-dvs-ctrl";
+		xring,base-addr = <XR_CLK_LPISACTRLCRG>;
+		/* offset mask shift */
+		xring,lowtemp-reg = <0x1fac 0xC000 14>;
+		interrupts = <GIC_SPI 398 IRQ_TYPE_LEVEL_HIGH>;
+		interrupt-names = "dvs_media_irq";
+		/* valid vote_channel vote_type vote_value */
+		xring,constraint-with-ddr = <1 12 7 1672>;
+		status = "okay";
+	};
+
+	dvs_media1bus: dvs_media1bus {
+		compatible = "xring,media-dvs-media1bus";
+		xring,mediabus_id = <0>;
+		xring,link_clock_num = <2>;
+		clocks = <&xr_clk XR_CLK_MEDIA1_NOC_DATA>,
+		         <&xr_clk XR_PCLK_MEDIA1_SYS_CFG>;
+		clock-names = "dm0_clock", "dm1_clock";
+		xring,mediabus-clock0-freq-tbl = <0 208896 417792 595200 960000>;
+		xring,mediabus-clock1-freq-tbl = <0 87960 119370 185690 238740>;
+		xring,mediabus-lowtemp-volt-level = <3>;
+		status = "okay";
+	};
+
+	dvs_media2bus: dvs_media2bus {
+		compatible = "xring,media-dvs-media2bus";
+		xring,mediabus_id = <1>;
+		xring,link_clock_num = <2>;
+		clocks = <&xr_clk XR_CLK_M2NUB_DATA>,
+		         <&xr_clk XR_CLK_MEDIA2_NOC_CFG>;
+		clock-names = "dm0_clock", "dm1_clock";
+		xring,mediabus-clock0-freq-tbl = <0 238740 364800 557060 729600>;
+		xring,mediabus-clock1-freq-tbl = <0 119370 139264 198400 238740>;
+		xring,mediabus-lowtemp-volt-level = <3>;
+		status = "okay";
+	};
+
+	dvs_media_channel: dvs_media_channel {
+		compatible = "xring,media-dvs-channel";
+		xring,base-addr = <XR_CLK_DVSMEDIA>;
+		xring,channel-num = <4>;
+		xring,ch0-record-reg = <0x1fb0 0x7 0>; /* dpuveu */
+		xring,ch1-record-reg = <0x1fb0 0x38 3>; /* vdec */
+		xring,ch2-record-reg = <0x1fb0 0x1C0 6>; /* isp */
+		xring,ch3-record-reg = <0x1fb0 0xE00 9>; /* venc */
+		status = "okay";
+	};
+
+	dvs_media_mntn: dvs_media_mntn {
+		compatible = "xring,media-dvs-mntn";
+		xring,base-addr = <XR_CLK_LPISACTRLCRG>;
+		xring,record-reg = <0x1fb0>;
+		xring,fixed-volt-reg = <0x1fb0 0x7000 12>;
+		status = "okay";
+	};
+
+	mediadvs_vote: mediadvs_vote {
+		compatible = "xring,media-dvs-vote";
+		status = "okay";
+
+		clk_dpuveu_vt {
+			mediavote-poll-id = <CLK_DPUVEU_VOTE_ID>;
+			mediavote-poll-channel = <0>;
+			mediavote-poll-mediabus = <0>; /* 0 media1bus, 1 media2bus */
+			mediavote-output-names = "clk_dpuveu_vt";
+		};
+		clk_vdec_vt {
+			mediavote-poll-id = <CLK_VDEC_VOTE_ID>;
+			mediavote-poll-channel = <1>;
+			mediavote-poll-mediabus = <0>; /* 0 media1bus, 1 media2bus */
+			mediavote-output-names = "clk_vdec_vt";
+		};
+		clk_isp_func1_vt {
+			mediavote-poll-id = <CLK_ISPFUNC1_VOTE_ID>;
+			mediavote-poll-channel = <2>;
+			mediavote-poll-mediabus = <1>; /* 0 media1bus, 1 media2bus */
+			mediavote-output-names = "clk_isp_func1_vt";
+		};
+		clk_isp_func2_vt {
+			mediavote-poll-id = <CLK_ISPFUNC2_VOTE_ID>;
+			mediavote-poll-channel = <2>;
+			mediavote-poll-mediabus = <1>; /* 0 media1bus, 1 media2bus */
+			mediavote-output-names = "clk_isp_func2_vt";
+		};
+		clk_isp_func3_vt {
+			mediavote-poll-id = <CLK_ISPFUNC3_VOTE_ID>;
+			mediavote-poll-channel = <2>;
+			mediavote-poll-mediabus = <1>; /* 0 media1bus, 1 media2bus */
+			mediavote-output-names = "clk_isp_func3_vt";
+		};
+		clk_venc_vt {
+			mediavote-poll-id = <CLK_VENC_VOTE_ID>;
+			mediavote-poll-channel = <3>;
+			mediavote-poll-mediabus = <1>; /* 0 media1bus, 1 media2bus */
+			mediavote-output-names = "clk_venc_vt";
+		};
+	};
+};

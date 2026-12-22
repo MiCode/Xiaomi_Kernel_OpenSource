@@ -1,0 +1,38 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_library")
+
+xring_ddk_library(
+    name = "hyp",
+    srcs = [
+        "arm-smmu-v3-pv.c",
+        "arm-smmu-v3-common-lib.c",
+        "arm-smmu-v3-lib-hyp.c",
+        "arm-smmu-v3-lib-hyp.h",
+        "io-pgtable-arm-hyp.c",
+        "arm_smmu_v3.h",
+        "arm-smmu-v3-module.h",
+        "io-pgtable-arm.c",
+        "io-pgtable-arm.h",
+        "arm-smmu-v3.h",
+        "xring-shmem-common.h",
+    ],
+    # These flags are only applicable to el2
+    local_defines = [],
+
+    # Indicate that this builds EL2 hypervisor code.
+    pkvm_el2 = True,
+
+    # Only visible to the ddk_module that builds EL1.
+    visibility = ["//xring-modules/drivers/pkvm_modules/pvsmmu:__pkg__"],
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+
+    hdrs = [
+        "arm_smmu_v3.h",
+        "arm-smmu-v3.h",
+        "io-pgtable-arm.h",
+    ],
+    includes = [ "." ],
+)

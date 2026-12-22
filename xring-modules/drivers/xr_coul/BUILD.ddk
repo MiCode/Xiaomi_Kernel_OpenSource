@@ -1,0 +1,33 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+################################################################################
+# xr_coul.ko
+################################################################################
+xring_ddk_module(
+    name = "xr_coul",
+    srcs = [
+    ] + glob(["*.h"]),
+
+    conditional_srcs = {
+        "CONFIG_XRING_COUL": {
+            True: ["xr_coul_nv.c", "xr_coul_sysfs.c"],
+        },
+        "CONFIG_XRING_COUL_SP_V500": {
+            True: ["xr_coul_sp_v500.c"],
+        },
+    },
+
+    copts = [
+    ],
+
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers",
+    ],
+
+    module_deps = [
+        "//xring-modules/drivers/nv:xr_nv",
+    ],
+    kconfig = "Kconfig",
+)

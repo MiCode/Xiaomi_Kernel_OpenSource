@@ -1,0 +1,13 @@
+config XRING_FIRQ_V1
+	tristate "support sensorhub to ap firq"
+	depends on XRING_SH_DRV
+	default n
+	help
+	  This enables the XRing firq driver.
+
+config XRING_FIRQ_V2
+	tristate "support sensorhub to ap firq"
+	depends on XRING_SH_DRV
+	default n
+	help
+	  This enables the XRing firq driver.

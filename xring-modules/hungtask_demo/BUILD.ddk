@@ -1,0 +1,9 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "hungtask_demo",
+    srcs = [
+        "hungtask_demo.c",
+    ],
+    kconfig = "Kconfig",
+)

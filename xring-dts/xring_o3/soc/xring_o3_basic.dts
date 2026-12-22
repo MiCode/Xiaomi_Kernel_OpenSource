@@ -1,0 +1,135 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2024 XiaoMi
+ */
+
+/dts-v1/;
+
+#include "xring_o3.dtsi"
+#include "xring_o3_uart.dtsi"
+#include "xring_o3_timer.dtsi"
+#include "xring_o3_pinctrl.dtsi"
+#include "xring_o3_gic.dtsi"
+#include "xring_o3_pcie.dtsi"
+#include "xring_o3_mmc.dtsi"
+#include "xring_o3_sdio.dtsi"
+#include "xring_o3_ufs.dtsi"
+#include "xring_o3_mpam.dtsi"
+#include "xring_o3_usb.dtsi"
+#include "xring_o3_wifi.dtsi"
+#include "xring_o3_bt.dtsi"
+#include "xring_o3_camera.dtsi"
+#include "xring_o3_mitee.dtsi"
+#include "xring_o3_reserved_memory.dtsi"
+#include "xring_o3_ub.dtsi"
+#include "xring_o3_ub_trace.dtsi"
+#include "xring_o3_ipc.dtsi"
+#include "xring_o3_xrse.dtsi"
+#include "xring_o3_l3_devfreq.dtsi"
+#include "xring_o3_ddr_devfreq.dtsi"
+#include "xring_o3_ddr_vote_dev.dtsi"
+#include "xring_o3_ddr_flux.dtsi"
+#include "xring_o3_ddr_info.dtsi"
+#include "xring_o3_xctrl_ddr_sync.dtsi"
+#include "xring_o3_lpctrl.dtsi"
+#include "xring_o3_hpc.dtsi"
+#include "xring_o3_reset.dtsi"
+#include "xring_o3_dmac.dtsi"
+#include "xring_o3_i2c.dtsi"
+#include "xring_o3_i3c.dtsi"
+#include "xring_o3_gpu.dtsi"
+#include "xring_o3_npu_freq.dtsi"
+#include "xring_o3_slc.dtsi"
+#include "xring_o3_noc.dtsi"
+#include "xring_o3_dmd.dtsi"
+#include "xring_o3_smmu_vm.dtsi"
+#include "xring_o3_smmu.dtsi"
+#include "xring_o3_memory_test.dtsi"
+#include "xring_o3_regulator.dtsi"
+#include "xring_o3_display.dtsi"
+#include "xring_o3_xgmac.dtsi"
+#include "xring_o3_vote_mng.dtsi"
+#include "xring_o3_xctrl_cpu_debug.dtsi"
+#include "xring_o3_vpu.dtsi"
+#include "xring_o3_audio.dtsi"
+#include "xring_o3_pmic.dtsi"
+#include "xring_o3_privacy_key.dtsi"
+#include "xring_o3_sensorhub.dtsi"
+#include "xring_o3_spi.dtsi"
+#include "xring_o3_xrcp.dtsi"
+#include "xring_o3_pm_comm.dtsi"
+#include "xring_o3_doze_vote.dtsi"
+#include "xring_o3_x_sys_pm.dtsi"
+#include "xring_o3_pmodel.dtsi"
+#include "xring_o3_gpufreq.dtsi"
+#include "xring_o3_thermal.dtsi"
+#include "xring_o3_bcl.dtsi"
+#include "xring_o3_bigdata.dtsi"
+#include "xring_o3_media_dvfs.dtsi"
+#include "xring_o3_peri_dvfs.dtsi"
+#include "xring_o3_pstore.dtsi"
+#include "xring_o3_lbmnt.dtsi"
+#include "xring_o3_eadvfs.dtsi"
+
+/ {
+    model = "XiaoMi Xring_o3 Basic";
+    compatible = "XiaoMi,Xring_o3-basic";
+    #size-cells = <2>;
+    #address-cells = <2>;
+
+    xring_o3_memory: memory@0 {
+        device_type = "memory";
+        reg = <0x00000000 0x00000000 0x00000000 0xA0000000
+        0x00000001 0x00000000 0x00000001 0x00000000
+        0x00000010 0x00000000 0x00000000 0x60000000
+        >;
+    };
+
+    chosen: chosen {
+        bootargs = "kasan=off rdinit=/init printk.devkmsg=on arm64.nomops rcupdate.rcu_expedited=1 rcu_nocbs=0-9";
+    };
+
+    aliases {
+        serial0 = &serial0;
+        serial1 = &serial1;
+        serial2 = &serial2;
+        serial3 = &serial3;
+        serial4 = &serial4;
+        serial5 = &serial5;
+        serial6 = &serial6;
+        serial7 = &serial7;
+        serial8 = &serial8;
+        i2c0 = &dw_i2c0;
+        i2c1 = &dw_i2c1;
+        i2c2 = &dw_i2c2;
+        i2c3 = &dw_i2c3;
+        i2c4 = &dw_i2c4;
+        i2c5 = &dw_i2c5;
+        i2c6 = &dw_i2c6;
+        i2c7 = &dw_i2c7;
+        i2c8 = &dw_i2c8;
+        i2c9 = &dw_i2c9;
+        i2c10 = &dw_i2c10;
+        i2c11 = &dw_i2c11;
+        i2c12 = &dw_i2c12;
+        i2c13 = &dw_i2c13;
+        i2c14 = &dw_i2c14;
+        i2c15 = &dw_i2c15;
+        i2c16 = &dw_i2c16;
+        i2c17 = &dw_i2c17;
+        i2c18 = &dw_i2c18;
+        i2c19 = &dw_i2c19;
+        i2c28 = &dw_i2c28;
+        i2c29 = &dw_i2c29;
+        spi2 = &dw_spi2;
+        spi3 = &dw_spi3;
+        spi4 = &dw_spi4;
+        spi5 = &dw_spi5;
+        spi6 = &dw_spi6;
+        spi8 = &dw_spi8;
+        spi10 = &dw_spi10;
+        spi11 = &dw_spi11;
+        spi15 = &dw_spi15;
+        spi16 = &dw_spi16;
+    };
+};

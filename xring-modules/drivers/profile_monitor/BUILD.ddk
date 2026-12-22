@@ -1,0 +1,25 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_ip_freq_trace",
+    srcs = [
+        "pmonitor_default_def.h",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_IP_FREQ_TRACE": {
+            True: ["xr_ip_freq_trace.c"],
+        }
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+    ],
+    module_deps = [
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/atf_shmem:atf_shmem",
+        "//xring-modules/drivers/thermal:xring_thermal",
+        "//xring-modules/drivers/clk:xr-clk",
+    ],
+    kconfig = "Kconfig",
+)

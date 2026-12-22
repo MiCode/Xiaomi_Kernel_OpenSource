@@ -1,0 +1,40 @@
+blocklist dw_wdt_test
+blocklist test_gic
+blocklist xring_pmt
+blocklist xr_sdio
+blocklist wmt_chrdev_wifi_connac3
+blocklist wlan_drv_gen4m_eap_6653
+blocklist sched-walt-debug
+blocklist sched-walt-ui-debug
+blocklist test_sched_clock
+blocklist test_walt
+blocklist test_qis
+blocklist conninfra
+blocklist xring_pwm_test.ko
+blocklist sample_kernel_ca
+blocklist thinmd_exception
+blocklist mtk_common
+blocklist mtk_pcie
+blocklist gpio_sap_ctrl
+blocklist xring_ramdisk.ko
+blocklist wwan_gpio_pwrctl
+blocklist pcie-xring-device
+blocklist pcie-xring-cycle
+blocklist pcie-xring-device
+blocklist pcie-xring-cycle
+blocklist gps_scp
+blocklist gps_sync_eintcnt
+blocklist shub_chre_router.ko
+
+#kdump demo
+blocklist softlockup_demo.ko
+blocklist hungtask_demo.ko
+blocklist oops_demo.ko
+blocklist rcu_demo.ko
+
+#eth
+blocklist dwmac_xring
+blocklist xpcs_xring
+
+# usb
+blocklist xring_usb_adsp_stub.ko

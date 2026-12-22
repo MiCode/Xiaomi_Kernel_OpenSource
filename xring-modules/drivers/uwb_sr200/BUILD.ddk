@@ -1,0 +1,20 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "uwb_sr200",
+    out = "uwb-sr200.ko",
+    srcs = [
+        "sr200.c",
+        "sr200.h",
+    ],
+    copts = [
+        "-DDYNAMIC_DEBUG_MODULE",
+    ],
+    kconfig = "Kconfig",
+    defconfig = "defconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

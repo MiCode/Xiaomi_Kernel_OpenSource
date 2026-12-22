@@ -1,0 +1,22 @@
+# 覆盖 GCOV 配置（如果存在）
+GCOV_PROFILE := $(CONFIG_XIAOMI_SFP_GCOV)
+
+# 根据配置决定是否编译 sfp_core 模块
+obj-$(CONFIG_XIAOMI_SFP_SUPPORT) += sfp_core.o
+
+# 定义模块的组成对象文件
+sfp_core-objs := \
+    sfp_mgr.o    \
+    sfp_fwd.o    \
+    sfp_intf.o   \
+    sfp_proc.o   \
+    sysctl_net_sfp.o \
+    sfp_ct.o     \
+    sfp_hook.o   \
+    sfp_tuple.o  \
+    sfp_netlink.o
+
+# 条件编译测试模块
+ifeq ($(CONFIG_XIAOMI_SFP_TEST),y)
+    sfp_core-objs += sfp_test.o
+endif

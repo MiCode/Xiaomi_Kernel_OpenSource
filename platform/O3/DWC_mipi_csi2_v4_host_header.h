@@ -1,0 +1,1587 @@
+
+#define MAIN_BaseAddress 0x0
+
+#define CORE_ID (MAIN_BaseAddress + 0x0)
+#define CORE_ID_RegisterSize 32
+#define CORE_ID_RegisterResetValue 0x3130302a
+#define CORE_ID_RegisterResetMask 0xffffffff
+
+#define CORE_ID_CORE_ID_BitAddressOffset 0
+#define CORE_ID_CORE_ID_RegisterSize 32
+
+#define VERSION (MAIN_BaseAddress + 0x4)
+#define VERSION_RegisterSize 32
+#define VERSION_RegisterResetValue 0x1a010100
+#define VERSION_RegisterResetMask 0xffffffff
+
+#define VERSION_VER_NUMBER_BitAddressOffset 0
+#define VERSION_VER_NUMBER_RegisterSize 16
+
+#define VERSION_TYPE_NUM_BitAddressOffset 16
+#define VERSION_TYPE_NUM_RegisterSize 8
+
+#define VERSION_PKG_NUM_BitAddressOffset 24
+#define VERSION_PKG_NUM_RegisterSize 4
+
+#define VERSION_TYPE_ENUM_BitAddressOffset 28
+#define VERSION_TYPE_ENUM_RegisterSize 4
+
+#define PWR_UP (MAIN_BaseAddress + 0xc)
+#define PWR_UP_RegisterSize 32
+#define PWR_UP_RegisterResetValue 0x0
+#define PWR_UP_RegisterResetMask 0xffffffff
+
+#define PWR_UP_PWR_UP_BitAddressOffset 0
+#define PWR_UP_PWR_UP_RegisterSize 1
+
+#define PWR_UP_reserved_31_1_BitAddressOffset 1
+#define PWR_UP_reserved_31_1_RegisterSize 31
+
+#define SOFT_RESET_0 (MAIN_BaseAddress + 0x10)
+#define SOFT_RESET_0_RegisterSize 32
+#define SOFT_RESET_0_RegisterResetValue 0x0
+#define SOFT_RESET_0_RegisterResetMask 0xffffffff
+
+#define SOFT_RESET_0_CSI_SOFT_RSTN_REQ_BitAddressOffset 0
+#define SOFT_RESET_0_CSI_SOFT_RSTN_REQ_RegisterSize 1
+
+#define SOFT_RESET_0_SDI_DP_SOFT_RSTN_REQ_BitAddressOffset 1
+#define SOFT_RESET_0_SDI_DP_SOFT_RSTN_REQ_RegisterSize 1
+
+#define SOFT_RESET_0_reserved_31_2_BitAddressOffset 2
+#define SOFT_RESET_0_reserved_31_2_RegisterSize 30
+
+#define READY0_STATUS (MAIN_BaseAddress + 0x18)
+#define READY0_STATUS_RegisterSize 32
+#define READY0_STATUS_RegisterResetValue 0x0
+#define READY0_STATUS_RegisterResetMask 0xffffffff
+
+#define READY0_STATUS_PHY_DP_READY_BitAddressOffset 0
+#define READY0_STATUS_PHY_DP_READY_RegisterSize 1
+
+#define READY0_STATUS_SYS_DP_READY_BitAddressOffset 1
+#define READY0_STATUS_SYS_DP_READY_RegisterSize 1
+
+#define READY0_STATUS_SDI_DP_READY_BitAddressOffset 2
+#define READY0_STATUS_SDI_DP_READY_RegisterSize 1
+
+#define READY0_STATUS_CSE_DP_READY_BitAddressOffset 3
+#define READY0_STATUS_CSE_DP_READY_RegisterSize 1
+
+#define READY0_STATUS_reserved_15_4_BitAddressOffset 4
+#define READY0_STATUS_reserved_15_4_RegisterSize 12
+
+#define READY0_STATUS_PHY_DP_L0_HSRX_READY_BitAddressOffset 16
+#define READY0_STATUS_PHY_DP_L0_HSRX_READY_RegisterSize 1
+
+#define READY0_STATUS_PHY_DP_L1_HSRX_READY_BitAddressOffset 17
+#define READY0_STATUS_PHY_DP_L1_HSRX_READY_RegisterSize 1
+
+#define READY0_STATUS_PHY_DP_L2_HSRX_READY_BitAddressOffset 18
+#define READY0_STATUS_PHY_DP_L2_HSRX_READY_RegisterSize 1
+
+#define READY0_STATUS_PHY_DP_L3_HSRX_READY_BitAddressOffset 19
+#define READY0_STATUS_PHY_DP_L3_HSRX_READY_RegisterSize 1
+
+#define READY0_STATUS_reserved_31_20_BitAddressOffset 20
+#define READY0_STATUS_reserved_31_20_RegisterSize 12
+
+#define TO_HSRX_CFG (MAIN_BaseAddress + 0x24)
+#define TO_HSRX_CFG_RegisterSize 32
+#define TO_HSRX_CFG_RegisterResetValue 0x0
+#define TO_HSRX_CFG_RegisterResetMask 0xffffffff
+
+#define TO_HSRX_CFG_TO_HSRX_CFG_BitAddressOffset 0
+#define TO_HSRX_CFG_TO_HSRX_CFG_RegisterSize 32
+
+#define CORE_STATUS (MAIN_BaseAddress + 0x40)
+#define CORE_STATUS_RegisterSize 32
+#define CORE_STATUS_RegisterResetValue 0x0
+#define CORE_STATUS_RegisterResetMask 0xffffffff
+
+#define CORE_STATUS_CORE_BUSY_BitAddressOffset 0
+#define CORE_STATUS_CORE_BUSY_RegisterSize 1
+
+#define CORE_STATUS_CORE_FIFO_NOT_EMPTY_BitAddressOffset 1
+#define CORE_STATUS_CORE_FIFO_NOT_EMPTY_RegisterSize 1
+
+#define CORE_STATUS_reserved_3_2_BitAddressOffset 2
+#define CORE_STATUS_reserved_3_2_RegisterSize 2
+
+#define CORE_STATUS_PHY_BUSY_BitAddressOffset 4
+#define CORE_STATUS_PHY_BUSY_RegisterSize 1
+
+#define CORE_STATUS_PHY_FIFO_NOT_EMPTY_BitAddressOffset 5
+#define CORE_STATUS_PHY_FIFO_NOT_EMPTY_RegisterSize 1
+
+#define CORE_STATUS_reserved_7_6_BitAddressOffset 6
+#define CORE_STATUS_reserved_7_6_RegisterSize 2
+
+#define CORE_STATUS_SYS_BUSY_BitAddressOffset 8
+#define CORE_STATUS_SYS_BUSY_RegisterSize 1
+
+#define CORE_STATUS_reserved_11_9_BitAddressOffset 9
+#define CORE_STATUS_reserved_11_9_RegisterSize 3
+
+#define CORE_STATUS_SDI_BUSY_BitAddressOffset 12
+#define CORE_STATUS_SDI_BUSY_RegisterSize 1
+
+#define CORE_STATUS_SDI_FIFO_NOT_EMPTY_BitAddressOffset 13
+#define CORE_STATUS_SDI_FIFO_NOT_EMPTY_RegisterSize 1
+
+#define CORE_STATUS_reserved_15_14_BitAddressOffset 14
+#define CORE_STATUS_reserved_15_14_RegisterSize 2
+
+#define CORE_STATUS_reserved_16_BitAddressOffset 16
+#define CORE_STATUS_reserved_16_RegisterSize 1
+
+#define CORE_STATUS_reserved_17_BitAddressOffset 17
+#define CORE_STATUS_reserved_17_RegisterSize 1
+
+#define CORE_STATUS_reserved_19_18_BitAddressOffset 18
+#define CORE_STATUS_reserved_19_18_RegisterSize 2
+
+#define CORE_STATUS_CSE_BUSY_BitAddressOffset 20
+#define CORE_STATUS_CSE_BUSY_RegisterSize 1
+
+#define CORE_STATUS_reserved_31_21_BitAddressOffset 21
+#define CORE_STATUS_reserved_31_21_RegisterSize 11
+
+#define PHY_BaseAddress 0x100
+
+#define PHY_MODE_CFG (PHY_BaseAddress + 0x0)
+#define PHY_MODE_CFG_RegisterSize 32
+#define PHY_MODE_CFG_RegisterResetValue 0x0
+#define PHY_MODE_CFG_RegisterResetMask 0xffffffff
+
+#define PHY_MODE_CFG_PHY_MODE_BitAddressOffset 0
+#define PHY_MODE_CFG_PHY_MODE_RegisterSize 1
+
+#define PHY_MODE_CFG_reserved_7_1_BitAddressOffset 1
+#define PHY_MODE_CFG_reserved_7_1_RegisterSize 7
+
+#define PHY_MODE_CFG_PHY_L0_DISABLE_BitAddressOffset 8
+#define PHY_MODE_CFG_PHY_L0_DISABLE_RegisterSize 1
+
+#define PHY_MODE_CFG_PHY_L1_DISABLE_BitAddressOffset 9
+#define PHY_MODE_CFG_PHY_L1_DISABLE_RegisterSize 1
+
+#define PHY_MODE_CFG_PHY_L2_DISABLE_BitAddressOffset 10
+#define PHY_MODE_CFG_PHY_L2_DISABLE_RegisterSize 1
+
+#define PHY_MODE_CFG_PHY_L3_DISABLE_BitAddressOffset 11
+#define PHY_MODE_CFG_PHY_L3_DISABLE_RegisterSize 1
+
+#define PHY_MODE_CFG_reserved_15_12_BitAddressOffset 12
+#define PHY_MODE_CFG_reserved_15_12_RegisterSize 4
+
+#define PHY_MODE_CFG_PPI_WIDTH_BitAddressOffset 16
+#define PHY_MODE_CFG_PPI_WIDTH_RegisterSize 2
+
+#define PHY_MODE_CFG_reserved_31_18_BitAddressOffset 18
+#define PHY_MODE_CFG_reserved_31_18_RegisterSize 14
+
+#define PHY_DESKEW_CFG (PHY_BaseAddress + 0x4)
+#define PHY_DESKEW_CFG_RegisterSize 32
+#define PHY_DESKEW_CFG_RegisterResetValue 0x0
+#define PHY_DESKEW_CFG_RegisterResetMask 0xffffffff
+
+#define PHY_DESKEW_CFG_DESKEW_SYS_CYCLES_BitAddressOffset 0
+#define PHY_DESKEW_CFG_DESKEW_SYS_CYCLES_RegisterSize 8
+
+#define PHY_DESKEW_CFG_reserved_31_8_BitAddressOffset 8
+#define PHY_DESKEW_CFG_reserved_31_8_RegisterSize 24
+
+#define PHY_LANE01_STATUS (PHY_BaseAddress + 0x8)
+#define PHY_LANE01_STATUS_RegisterSize 32
+#define PHY_LANE01_STATUS_RegisterResetValue 0x0
+#define PHY_LANE01_STATUS_RegisterResetMask 0xffffffff
+
+#define PHY_LANE01_STATUS_PHY_L0_STOPSTATE_BitAddressOffset 0
+#define PHY_LANE01_STATUS_PHY_L0_STOPSTATE_RegisterSize 1
+
+#define PHY_LANE01_STATUS_PHY_L0_DIRECTION_BitAddressOffset 1
+#define PHY_LANE01_STATUS_PHY_L0_DIRECTION_RegisterSize 1
+
+#define PHY_LANE01_STATUS_reserved_15_2_BitAddressOffset 2
+#define PHY_LANE01_STATUS_reserved_15_2_RegisterSize 14
+
+#define PHY_LANE01_STATUS_PHY_L1_STOPSTATE_BitAddressOffset 16
+#define PHY_LANE01_STATUS_PHY_L1_STOPSTATE_RegisterSize 1
+
+#define PHY_LANE01_STATUS_PHY_L1_DIRECTION_BitAddressOffset 17
+#define PHY_LANE01_STATUS_PHY_L1_DIRECTION_RegisterSize 1
+
+#define PHY_LANE01_STATUS_reserved_31_18_BitAddressOffset 18
+#define PHY_LANE01_STATUS_reserved_31_18_RegisterSize 14
+
+#define PHY_LANE23_STATUS (PHY_BaseAddress + 0xc)
+#define PHY_LANE23_STATUS_RegisterSize 32
+#define PHY_LANE23_STATUS_RegisterResetValue 0x0
+#define PHY_LANE23_STATUS_RegisterResetMask 0xffffffff
+
+#define PHY_LANE23_STATUS_PHY_L2_STOPSTATE_BitAddressOffset 0
+#define PHY_LANE23_STATUS_PHY_L2_STOPSTATE_RegisterSize 1
+
+#define PHY_LANE23_STATUS_PHY_L2_DIRECTION_BitAddressOffset 1
+#define PHY_LANE23_STATUS_PHY_L2_DIRECTION_RegisterSize 1
+
+#define PHY_LANE23_STATUS_reserved_15_2_BitAddressOffset 2
+#define PHY_LANE23_STATUS_reserved_15_2_RegisterSize 14
+
+#define PHY_LANE23_STATUS_PHY_L3_STOPSTATE_BitAddressOffset 16
+#define PHY_LANE23_STATUS_PHY_L3_STOPSTATE_RegisterSize 1
+
+#define PHY_LANE23_STATUS_PHY_L3_DIRECTION_BitAddressOffset 17
+#define PHY_LANE23_STATUS_PHY_L3_DIRECTION_RegisterSize 1
+
+#define PHY_LANE23_STATUS_reserved_31_18_BitAddressOffset 18
+#define PHY_LANE23_STATUS_reserved_31_18_RegisterSize 14
+
+#define CSI2_BaseAddress 0x200
+
+#define CSI2_GENERAL_CFG (CSI2_BaseAddress + 0x0)
+#define CSI2_GENERAL_CFG_RegisterSize 32
+#define CSI2_GENERAL_CFG_RegisterResetValue 0x1
+#define CSI2_GENERAL_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_GENERAL_CFG_CSI2_RXSYNCHS_FILTER_EN_BitAddressOffset 0
+#define CSI2_GENERAL_CFG_CSI2_RXSYNCHS_FILTER_EN_RegisterSize 1
+
+#define CSI2_GENERAL_CFG_ECC_VCX_OVERRIDE_BitAddressOffset 1
+#define CSI2_GENERAL_CFG_ECC_VCX_OVERRIDE_RegisterSize 1
+
+#define CSI2_GENERAL_CFG_reserved_31_2_BitAddressOffset 2
+#define CSI2_GENERAL_CFG_reserved_31_2_RegisterSize 30
+
+#define CSI2_DESCRAMBLING_CFG (CSI2_BaseAddress + 0x4)
+#define CSI2_DESCRAMBLING_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING_CFG_RegisterResetValue 0x1
+#define CSI2_DESCRAMBLING_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING_CFG_CSI2_DESCRAMBLING_EN_BitAddressOffset 0
+#define CSI2_DESCRAMBLING_CFG_CSI2_DESCRAMBLING_EN_RegisterSize 1
+
+#define CSI2_DESCRAMBLING_CFG_reserved_31_1_BitAddressOffset 1
+#define CSI2_DESCRAMBLING_CFG_reserved_31_1_RegisterSize 31
+
+#define CSI2_DESCRAMBLING0_CFG (CSI2_BaseAddress + 0x8)
+#define CSI2_DESCRAMBLING0_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING0_CFG_RegisterResetValue 0x10810
+#define CSI2_DESCRAMBLING0_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING0_CFG_CSI2_DESCRAMBLING_L0_SEED0_BitAddressOffset 0
+#define CSI2_DESCRAMBLING0_CFG_CSI2_DESCRAMBLING_L0_SEED0_RegisterSize 16
+
+#define CSI2_DESCRAMBLING0_CFG_CSI2_DESCRAMBLING_L0_SEED1_BitAddressOffset 16
+#define CSI2_DESCRAMBLING0_CFG_CSI2_DESCRAMBLING_L0_SEED1_RegisterSize 16
+
+#define CSI2_DESCRAMBLING1_CFG (CSI2_BaseAddress + 0xc)
+#define CSI2_DESCRAMBLING1_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING1_CFG_RegisterResetValue 0x10081818
+#define CSI2_DESCRAMBLING1_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING1_CFG_CSI2_DESCRAMBLING_L0_SEED2_BitAddressOffset 0
+#define CSI2_DESCRAMBLING1_CFG_CSI2_DESCRAMBLING_L0_SEED2_RegisterSize 16
+
+#define CSI2_DESCRAMBLING1_CFG_CSI2_DESCRAMBLING_L0_SEED3_BitAddressOffset 16
+#define CSI2_DESCRAMBLING1_CFG_CSI2_DESCRAMBLING_L0_SEED3_RegisterSize 16
+
+#define CSI2_DESCRAMBLING2_CFG (CSI2_BaseAddress + 0x10)
+#define CSI2_DESCRAMBLING2_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING2_CFG_RegisterResetValue 0x1800990
+#define CSI2_DESCRAMBLING2_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING2_CFG_CSI2_DESCRAMBLING_L1_SEED0_BitAddressOffset 0
+#define CSI2_DESCRAMBLING2_CFG_CSI2_DESCRAMBLING_L1_SEED0_RegisterSize 16
+
+#define CSI2_DESCRAMBLING2_CFG_CSI2_DESCRAMBLING_L1_SEED1_BitAddressOffset 16
+#define CSI2_DESCRAMBLING2_CFG_CSI2_DESCRAMBLING_L1_SEED1_RegisterSize 16
+
+#define CSI2_DESCRAMBLING3_CFG (CSI2_BaseAddress + 0x14)
+#define CSI2_DESCRAMBLING3_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING3_CFG_RegisterResetValue 0x11881998
+#define CSI2_DESCRAMBLING3_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING3_CFG_CSI2_DESCRAMBLING_L1_SEED2_BitAddressOffset 0
+#define CSI2_DESCRAMBLING3_CFG_CSI2_DESCRAMBLING_L1_SEED2_RegisterSize 16
+
+#define CSI2_DESCRAMBLING3_CFG_CSI2_DESCRAMBLING_L1_SEED3_BitAddressOffset 16
+#define CSI2_DESCRAMBLING3_CFG_CSI2_DESCRAMBLING_L1_SEED3_RegisterSize 16
+
+#define CSI2_DESCRAMBLING4_CFG (CSI2_BaseAddress + 0x18)
+#define CSI2_DESCRAMBLING4_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING4_CFG_RegisterResetValue 0x2400a51
+#define CSI2_DESCRAMBLING4_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING4_CFG_CSI2_DESCRAMBLING_L2_SEED0_BitAddressOffset 0
+#define CSI2_DESCRAMBLING4_CFG_CSI2_DESCRAMBLING_L2_SEED0_RegisterSize 16
+
+#define CSI2_DESCRAMBLING4_CFG_CSI2_DESCRAMBLING_L2_SEED1_BitAddressOffset 16
+#define CSI2_DESCRAMBLING4_CFG_CSI2_DESCRAMBLING_L2_SEED1_RegisterSize 16
+
+#define CSI2_DESCRAMBLING5_CFG (CSI2_BaseAddress + 0x1c)
+#define CSI2_DESCRAMBLING5_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING5_CFG_RegisterResetValue 0x12481a59
+#define CSI2_DESCRAMBLING5_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING5_CFG_CSI2_DESCRAMBLING_L2_SEED2_BitAddressOffset 0
+#define CSI2_DESCRAMBLING5_CFG_CSI2_DESCRAMBLING_L2_SEED2_RegisterSize 16
+
+#define CSI2_DESCRAMBLING5_CFG_CSI2_DESCRAMBLING_L2_SEED3_BitAddressOffset 16
+#define CSI2_DESCRAMBLING5_CFG_CSI2_DESCRAMBLING_L2_SEED3_RegisterSize 16
+
+#define CSI2_DESCRAMBLING6_CFG (CSI2_BaseAddress + 0x20)
+#define CSI2_DESCRAMBLING6_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING6_CFG_RegisterResetValue 0x3c00bd0
+#define CSI2_DESCRAMBLING6_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING6_CFG_CSI2_DESCRAMBLING_L3_SEED0_BitAddressOffset 0
+#define CSI2_DESCRAMBLING6_CFG_CSI2_DESCRAMBLING_L3_SEED0_RegisterSize 16
+
+#define CSI2_DESCRAMBLING6_CFG_CSI2_DESCRAMBLING_L3_SEED1_BitAddressOffset 16
+#define CSI2_DESCRAMBLING6_CFG_CSI2_DESCRAMBLING_L3_SEED1_RegisterSize 16
+
+#define CSI2_DESCRAMBLING7_CFG (CSI2_BaseAddress + 0x24)
+#define CSI2_DESCRAMBLING7_CFG_RegisterSize 32
+#define CSI2_DESCRAMBLING7_CFG_RegisterResetValue 0x13c81bd8
+#define CSI2_DESCRAMBLING7_CFG_RegisterResetMask 0xffffffff
+
+#define CSI2_DESCRAMBLING7_CFG_CSI2_DESCRAMBLING_L3_SEED2_BitAddressOffset 0
+#define CSI2_DESCRAMBLING7_CFG_CSI2_DESCRAMBLING_L3_SEED2_RegisterSize 16
+
+#define CSI2_DESCRAMBLING7_CFG_CSI2_DESCRAMBLING_L3_SEED3_BitAddressOffset 16
+#define CSI2_DESCRAMBLING7_CFG_CSI2_DESCRAMBLING_L3_SEED3_RegisterSize 16
+
+#define CSI2_CTRL (CSI2_BaseAddress + 0x28)
+#define CSI2_CTRL_RegisterSize 32
+#define CSI2_CTRL_RegisterResetValue 0x0
+#define CSI2_CTRL_RegisterResetMask 0xffffffff
+
+#define CSI2_CTRL_RX_FIFO_FLUSH_CTRL_BitAddressOffset 0
+#define CSI2_CTRL_RX_FIFO_FLUSH_CTRL_RegisterSize 1
+
+#define CSI2_CTRL_reserved_31_1_BitAddressOffset 1
+#define CSI2_CTRL_reserved_31_1_RegisterSize 31
+
+#define CSE_CFG (CSI2_BaseAddress + 0x80)
+#define CSE_CFG_RegisterSize 32
+#define CSE_CFG_RegisterResetValue 0x0
+#define CSE_CFG_RegisterResetMask 0xffffffff
+
+#define CSE_CFG_SDI_DEC_EN_BitAddressOffset 0
+#define CSE_CFG_SDI_DEC_EN_RegisterSize 1
+
+#define CSE_CFG_IPI_DEC_EN_BitAddressOffset 1
+#define CSE_CFG_IPI_DEC_EN_RegisterSize 1
+
+#define CSE_CFG_reserved_15_2_BitAddressOffset 2
+#define CSE_CFG_reserved_15_2_RegisterSize 14
+
+#define CSE_CFG_SEP_CHECK_EN_BitAddressOffset 16
+#define CSE_CFG_SEP_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH2_CHECK_EN_BitAddressOffset 17
+#define CSE_CFG_EPH2_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH3_CHECK_EN_BitAddressOffset 18
+#define CSE_CFG_EPH3_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH4_CHECK_EN_BitAddressOffset 19
+#define CSE_CFG_EPH4_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH5_CHECK_EN_BitAddressOffset 20
+#define CSE_CFG_EPH5_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH6_CHECK_EN_BitAddressOffset 21
+#define CSE_CFG_EPH6_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH7_CHECK_EN_BitAddressOffset 22
+#define CSE_CFG_EPH7_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH8_CHECK_EN_BitAddressOffset 23
+#define CSE_CFG_EPH8_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPH9_CHECK_EN_BitAddressOffset 24
+#define CSE_CFG_EPH9_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPHF_CHECK_EN_BitAddressOffset 25
+#define CSE_CFG_EPHF_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPF0_CHECK_EN_BitAddressOffset 26
+#define CSE_CFG_EPF0_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_EPF1_CHECK_EN_BitAddressOffset 27
+#define CSE_CFG_EPF1_CHECK_EN_RegisterSize 1
+
+#define CSE_CFG_reserved_31_28_BitAddressOffset 28
+#define CSE_CFG_reserved_31_28_RegisterSize 4
+
+#define IPI_BaseAddress 0x300
+
+#define SDI_BaseAddress 0x400
+
+#define SDI_CFG (SDI_BaseAddress + 0x0)
+#define SDI_CFG_RegisterSize 32
+#define SDI_CFG_RegisterResetValue 0x0
+#define SDI_CFG_RegisterResetMask 0xffffffff
+
+#define SDI_CFG_SDI_ENABLE_BitAddressOffset 0
+#define SDI_CFG_SDI_ENABLE_RegisterSize 1
+
+#define SDI_CFG_SDI_ENCODE_MODE_BitAddressOffset 1
+#define SDI_CFG_SDI_ENCODE_MODE_RegisterSize 1
+
+#define SDI_CFG_reserved_31_2_BitAddressOffset 2
+#define SDI_CFG_reserved_31_2_RegisterSize 30
+
+#define SDI_FILTER_CFG (SDI_BaseAddress + 0x4)
+#define SDI_FILTER_CFG_RegisterSize 32
+#define SDI_FILTER_CFG_RegisterResetValue 0x0
+#define SDI_FILTER_CFG_RegisterResetMask 0xffffffff
+
+#define SDI_FILTER_CFG_SDI_SELECT_VC_BitAddressOffset 0
+#define SDI_FILTER_CFG_SDI_SELECT_VC_RegisterSize 5
+
+#define SDI_FILTER_CFG_reserved_7_5_BitAddressOffset 5
+#define SDI_FILTER_CFG_reserved_7_5_RegisterSize 3
+
+#define SDI_FILTER_CFG_SDI_SELECT_DT_BitAddressOffset 8
+#define SDI_FILTER_CFG_SDI_SELECT_DT_RegisterSize 6
+
+#define SDI_FILTER_CFG_reserved_15_14_BitAddressOffset 14
+#define SDI_FILTER_CFG_reserved_15_14_RegisterSize 2
+
+#define SDI_FILTER_CFG_SDI_SELECT_VC_EN_BitAddressOffset 16
+#define SDI_FILTER_CFG_SDI_SELECT_VC_EN_RegisterSize 1
+
+#define SDI_FILTER_CFG_SDI_SELECT_DT_EN_BitAddressOffset 17
+#define SDI_FILTER_CFG_SDI_SELECT_DT_EN_RegisterSize 1
+
+#define SDI_FILTER_CFG_SDI_EXCLUDE_SP_BitAddressOffset 18
+#define SDI_FILTER_CFG_SDI_EXCLUDE_SP_RegisterSize 1
+
+#define SDI_FILTER_CFG_SDI_EXCLUDE_HDR_FE_BitAddressOffset 19
+#define SDI_FILTER_CFG_SDI_EXCLUDE_HDR_FE_RegisterSize 1
+
+#define SDI_FILTER_CFG_SDI_HDR_FE_SP_BitAddressOffset 20
+#define SDI_FILTER_CFG_SDI_HDR_FE_SP_RegisterSize 1
+
+#define SDI_FILTER_CFG_reserved_31_21_BitAddressOffset 21
+#define SDI_FILTER_CFG_reserved_31_21_RegisterSize 11
+
+#define SDI_CTRL (SDI_BaseAddress + 0x8)
+#define SDI_CTRL_RegisterSize 32
+#define SDI_CTRL_RegisterResetValue 0x0
+#define SDI_CTRL_RegisterResetMask 0xffffffff
+
+#define SDI_CTRL_SDI_BUFFER_FLUSH_BitAddressOffset 0
+#define SDI_CTRL_SDI_BUFFER_FLUSH_RegisterSize 1
+
+#define SDI_CTRL_reserved_31_1_BitAddressOffset 1
+#define SDI_CTRL_reserved_31_1_RegisterSize 31
+
+#define INT_BaseAddress 0x500
+
+#define INT_ST_MAIN (INT_BaseAddress + 0x0)
+#define INT_ST_MAIN_RegisterSize 32
+#define INT_ST_MAIN_RegisterResetValue 0x0
+#define INT_ST_MAIN_RegisterResetMask 0xffffffff
+
+#define INT_ST_MAIN_INT_ST_RX_BitAddressOffset 0
+#define INT_ST_MAIN_INT_ST_RX_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_DESKEW_BitAddressOffset 1
+#define INT_ST_MAIN_INT_ST_DESKEW_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_TO_BitAddressOffset 2
+#define INT_ST_MAIN_INT_ST_TO_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_PHY01_BitAddressOffset 3
+#define INT_ST_MAIN_INT_ST_PHY01_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_PHY23_BitAddressOffset 4
+#define INT_ST_MAIN_INT_ST_PHY23_RegisterSize 1
+
+#define INT_ST_MAIN_reserved_5_BitAddressOffset 5
+#define INT_ST_MAIN_reserved_5_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_SDI_BitAddressOffset 6
+#define INT_ST_MAIN_INT_ST_SDI_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_CSI2_BitAddressOffset 7
+#define INT_ST_MAIN_INT_ST_CSI2_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_FRAME_BitAddressOffset 8
+#define INT_ST_MAIN_INT_ST_FRAME_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_LINE_BitAddressOffset 9
+#define INT_ST_MAIN_INT_ST_LINE_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_CSE_BitAddressOffset 10
+#define INT_ST_MAIN_INT_ST_CSE_RegisterSize 1
+
+#define INT_ST_MAIN_INT_ST_CSEMC_BitAddressOffset 11
+#define INT_ST_MAIN_INT_ST_CSEMC_RegisterSize 1
+
+#define INT_ST_MAIN_reserved_31_12_BitAddressOffset 12
+#define INT_ST_MAIN_reserved_31_12_RegisterSize 20
+
+#define INT_ST_RX (INT_BaseAddress + 0x20)
+#define INT_ST_RX_RegisterSize 32
+#define INT_ST_RX_RegisterResetValue 0x0
+#define INT_ST_RX_RegisterResetMask 0xffffffff
+
+#define INT_ST_RX_VALID_LANE_LAYOUT_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_RX_VALID_LANE_LAYOUT_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_RX_RX_FIFO_OVF_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_RX_RX_FIFO_OVF_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_RX_reserved_31_2_BitAddressOffset 2
+#define INT_ST_RX_reserved_31_2_RegisterSize 30
+
+#define INT_ST_DESKEW (INT_BaseAddress + 0x24)
+#define INT_ST_DESKEW_RegisterSize 32
+#define INT_ST_DESKEW_RegisterResetValue 0x0
+#define INT_ST_DESKEW_RegisterResetMask 0xffffffff
+
+#define INT_ST_DESKEW_DESKEW_LANE0_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_DESKEW_DESKEW_LANE0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_DESKEW_LANE1_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_DESKEW_DESKEW_LANE1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_DESKEW_LANE2_ERR_IRQ_BitAddressOffset 2
+#define INT_ST_DESKEW_DESKEW_LANE2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_DESKEW_LANE3_ERR_IRQ_BitAddressOffset 3
+#define INT_ST_DESKEW_DESKEW_LANE3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_reserved_15_4_BitAddressOffset 4
+#define INT_ST_DESKEW_reserved_15_4_RegisterSize 12
+
+#define INT_ST_DESKEW_DESKEW_OVF_LANE0_ERR_IRQ_BitAddressOffset 16
+#define INT_ST_DESKEW_DESKEW_OVF_LANE0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_DESKEW_OVF_LANE1_ERR_IRQ_BitAddressOffset 17
+#define INT_ST_DESKEW_DESKEW_OVF_LANE1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_DESKEW_OVF_LANE2_ERR_IRQ_BitAddressOffset 18
+#define INT_ST_DESKEW_DESKEW_OVF_LANE2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_DESKEW_OVF_LANE3_ERR_IRQ_BitAddressOffset 19
+#define INT_ST_DESKEW_DESKEW_OVF_LANE3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_DESKEW_reserved_31_20_BitAddressOffset 20
+#define INT_ST_DESKEW_reserved_31_20_RegisterSize 12
+
+#define INT_ST_TO (INT_BaseAddress + 0x28)
+#define INT_ST_TO_RegisterSize 32
+#define INT_ST_TO_RegisterResetValue 0x0
+#define INT_ST_TO_RegisterResetMask 0xffffffff
+
+#define INT_ST_TO_HSRX_TO_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_TO_HSRX_TO_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_TO_reserved_31_1_BitAddressOffset 1
+#define INT_ST_TO_reserved_31_1_RegisterSize 31
+
+#define INT_ST_PHY01 (INT_BaseAddress + 0x2c)
+#define INT_ST_PHY01_RegisterSize 32
+#define INT_ST_PHY01_RegisterResetValue 0x0
+#define INT_ST_PHY01_RegisterResetMask 0xffffffff
+
+#define INT_ST_PHY01_ERRSOTSYNCHS_L0_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_PHY01_ERRSOTSYNCHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRSOTHS_L0_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_PHY01_ERRSOTHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_RXINVALIDCODEHS_L0_ERR_IRQ_BitAddressOffset 2
+#define INT_ST_PHY01_RXINVALIDCODEHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRESC_L0_ERR_IRQ_BitAddressOffset 3
+#define INT_ST_PHY01_ERRESC_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRSYNCESC_L0_ERR_IRQ_BitAddressOffset 4
+#define INT_ST_PHY01_ERRSYNCESC_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRCONTROL_L0_ERR_IRQ_BitAddressOffset 5
+#define INT_ST_PHY01_ERRCONTROL_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRCONTENTIONLP0_L0_ERR_IRQ_BitAddressOffset 6
+#define INT_ST_PHY01_ERRCONTENTIONLP0_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRCONTENTIONLP1_L0_ERR_IRQ_BitAddressOffset 7
+#define INT_ST_PHY01_ERRCONTENTIONLP1_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_RXERRORCALHS_L0_ERR_IRQ_BitAddressOffset 8
+#define INT_ST_PHY01_RXERRORCALHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_reserved_15_9_BitAddressOffset 9
+#define INT_ST_PHY01_reserved_15_9_RegisterSize 7
+
+#define INT_ST_PHY01_ERRSOTSYNCHS_L1_ERR_IRQ_BitAddressOffset 16
+#define INT_ST_PHY01_ERRSOTSYNCHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRSOTHS_L1_ERR_IRQ_BitAddressOffset 17
+#define INT_ST_PHY01_ERRSOTHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_RXINVALIDCODEHS_L1_ERR_IRQ_BitAddressOffset 18
+#define INT_ST_PHY01_RXINVALIDCODEHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRESC_L1_ERR_IRQ_BitAddressOffset 19
+#define INT_ST_PHY01_ERRESC_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRSYNCESC_L1_ERR_IRQ_BitAddressOffset 20
+#define INT_ST_PHY01_ERRSYNCESC_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRCONTROL_L1_ERR_IRQ_BitAddressOffset 21
+#define INT_ST_PHY01_ERRCONTROL_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRCONTENTIONLP0_L1_ERR_IRQ_BitAddressOffset 22
+#define INT_ST_PHY01_ERRCONTENTIONLP0_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_ERRCONTENTIONLP1_L1_ERR_IRQ_BitAddressOffset 23
+#define INT_ST_PHY01_ERRCONTENTIONLP1_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_RXERRORCALHS_L1_ERR_IRQ_BitAddressOffset 24
+#define INT_ST_PHY01_RXERRORCALHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY01_reserved_31_25_BitAddressOffset 25
+#define INT_ST_PHY01_reserved_31_25_RegisterSize 7
+
+#define INT_ST_PHY23 (INT_BaseAddress + 0x30)
+#define INT_ST_PHY23_RegisterSize 32
+#define INT_ST_PHY23_RegisterResetValue 0x0
+#define INT_ST_PHY23_RegisterResetMask 0xffffffff
+
+#define INT_ST_PHY23_ERRSOTSYNCHS_L2_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_PHY23_ERRSOTSYNCHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRSOTHS_L2_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_PHY23_ERRSOTHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_RXINVALIDCODEHS_L2_ERR_IRQ_BitAddressOffset 2
+#define INT_ST_PHY23_RXINVALIDCODEHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRESC_L2_ERR_IRQ_BitAddressOffset 3
+#define INT_ST_PHY23_ERRESC_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRSYNCESC_L2_ERR_IRQ_BitAddressOffset 4
+#define INT_ST_PHY23_ERRSYNCESC_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRCONTROL_L2_ERR_IRQ_BitAddressOffset 5
+#define INT_ST_PHY23_ERRCONTROL_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRCONTENTIONLP0_L2_ERR_IRQ_BitAddressOffset 6
+#define INT_ST_PHY23_ERRCONTENTIONLP0_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRCONTENTIONLP1_L2_ERR_IRQ_BitAddressOffset 7
+#define INT_ST_PHY23_ERRCONTENTIONLP1_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_RXERRORCALHS_L2_ERR_IRQ_BitAddressOffset 8
+#define INT_ST_PHY23_RXERRORCALHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_reserved_15_9_BitAddressOffset 9
+#define INT_ST_PHY23_reserved_15_9_RegisterSize 7
+
+#define INT_ST_PHY23_ERRSOTSYNCHS_L3_ERR_IRQ_BitAddressOffset 16
+#define INT_ST_PHY23_ERRSOTSYNCHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRSOTHS_L3_ERR_IRQ_BitAddressOffset 17
+#define INT_ST_PHY23_ERRSOTHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_RXINVALIDCODEHS_L3_ERR_IRQ_BitAddressOffset 18
+#define INT_ST_PHY23_RXINVALIDCODEHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRESC_L3_ERR_IRQ_BitAddressOffset 19
+#define INT_ST_PHY23_ERRESC_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRSYNCESC_L3_ERR_IRQ_BitAddressOffset 20
+#define INT_ST_PHY23_ERRSYNCESC_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRCONTROL_L3_ERR_IRQ_BitAddressOffset 21
+#define INT_ST_PHY23_ERRCONTROL_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRCONTENTIONLP0_L3_ERR_IRQ_BitAddressOffset 22
+#define INT_ST_PHY23_ERRCONTENTIONLP0_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_ERRCONTENTIONLP1_L3_ERR_IRQ_BitAddressOffset 23
+#define INT_ST_PHY23_ERRCONTENTIONLP1_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_RXERRORCALHS_L3_ERR_IRQ_BitAddressOffset 24
+#define INT_ST_PHY23_RXERRORCALHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_PHY23_reserved_31_25_BitAddressOffset 25
+#define INT_ST_PHY23_reserved_31_25_RegisterSize 7
+
+#define INT_ST_SDI (INT_BaseAddress + 0x38)
+#define INT_ST_SDI_RegisterSize 32
+#define INT_ST_SDI_RegisterResetValue 0x0
+#define INT_ST_SDI_RegisterResetMask 0xffffffff
+
+#define INT_ST_SDI_SDI_BUFFER_OVF_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_SDI_SDI_BUFFER_OVF_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_SDI_reserved_31_1_BitAddressOffset 1
+#define INT_ST_SDI_reserved_31_1_RegisterSize 31
+
+#define INT_ST_CSI2 (INT_BaseAddress + 0x3c)
+#define INT_ST_CSI2_RegisterSize 32
+#define INT_ST_CSI2_RegisterResetValue 0x0
+#define INT_ST_CSI2_RegisterResetMask 0xffffffff
+
+#define INT_ST_CSI2_HDR_FATAL_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_CSI2_HDR_FATAL_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSI2_HDR_NON_FATAL_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_CSI2_HDR_NON_FATAL_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSI2_INVALID_RX_LENGTH_ERR_IRQ_BitAddressOffset 2
+#define INT_ST_CSI2_INVALID_RX_LENGTH_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSI2_CRC_ERR_IRQ_BitAddressOffset 3
+#define INT_ST_CSI2_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSI2_INVALID_DT_ERR_IRQ_BitAddressOffset 4
+#define INT_ST_CSI2_INVALID_DT_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSI2_MAX_N_DATA_IDS_ERR_IRQ_BitAddressOffset 5
+#define INT_ST_CSI2_MAX_N_DATA_IDS_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSI2_reserved_31_6_BitAddressOffset 6
+#define INT_ST_CSI2_reserved_31_6_RegisterSize 26
+
+#define INT_ST_FRAME (INT_BaseAddress + 0x40)
+#define INT_ST_FRAME_RegisterSize 32
+#define INT_ST_FRAME_RegisterResetValue 0x0
+#define INT_ST_FRAME_RegisterResetMask 0xffffffff
+
+#define INT_ST_FRAME_FRAME_BOUNDARY_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_FRAME_FRAME_BOUNDARY_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_FRAME_FRAME_SEQUENCE_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_FRAME_FRAME_SEQUENCE_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_FRAME_reserved_23_2_BitAddressOffset 2
+#define INT_ST_FRAME_reserved_23_2_RegisterSize 22
+
+#define INT_ST_FRAME_VIRTUAL_CHANNEL_BitAddressOffset 24
+#define INT_ST_FRAME_VIRTUAL_CHANNEL_RegisterSize 5
+
+#define INT_ST_FRAME_reserved_31_29_BitAddressOffset 29
+#define INT_ST_FRAME_reserved_31_29_RegisterSize 3
+
+#define INT_ST_LINE (INT_BaseAddress + 0x44)
+#define INT_ST_LINE_RegisterSize 32
+#define INT_ST_LINE_RegisterResetValue 0x0
+#define INT_ST_LINE_RegisterResetMask 0xffffffff
+
+#define INT_ST_LINE_LINE_BOUNDARY_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_LINE_LINE_BOUNDARY_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_LINE_LINE_SEQUENCE_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_LINE_LINE_SEQUENCE_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_LINE_reserved_15_2_BitAddressOffset 2
+#define INT_ST_LINE_reserved_15_2_RegisterSize 14
+
+#define INT_ST_LINE_DATA_TYPE_BitAddressOffset 16
+#define INT_ST_LINE_DATA_TYPE_RegisterSize 6
+
+#define INT_ST_LINE_reserved_23_22_BitAddressOffset 22
+#define INT_ST_LINE_reserved_23_22_RegisterSize 2
+
+#define INT_ST_LINE_VIRTUAL_CHANNEL_BitAddressOffset 24
+#define INT_ST_LINE_VIRTUAL_CHANNEL_RegisterSize 5
+
+#define INT_ST_LINE_reserved_31_29_BitAddressOffset 29
+#define INT_ST_LINE_reserved_31_29_RegisterSize 3
+
+#define INT_ST_CSE (INT_BaseAddress + 0x48)
+#define INT_ST_CSE_RegisterSize 32
+#define INT_ST_CSE_RegisterResetValue 0x0
+#define INT_ST_CSE_RegisterResetMask 0xffffffff
+
+#define INT_ST_CSE_EPHF_CRC_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_CSE_EPHF_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPF_CRC_ERR_IRQ_BitAddressOffset 1
+#define INT_ST_CSE_EPF_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_OUT_OF_RANGE_EDT_IRQ_BitAddressOffset 2
+#define INT_ST_CSE_OUT_OF_RANGE_EDT_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_INVALID_EDT_IRQ_BitAddressOffset 3
+#define INT_ST_CSE_INVALID_EDT_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_OUT_OF_RANGE_EVC_IRQ_BitAddressOffset 4
+#define INT_ST_CSE_OUT_OF_RANGE_EVC_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EVC_MISM_IRQ_BitAddressOffset 5
+#define INT_ST_CSE_EVC_MISM_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_SEP_ID_ERR_IRQ_BitAddressOffset 6
+#define INT_ST_CSE_SEP_ID_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_SEP_PL_ERR_IRQ_BitAddressOffset 7
+#define INT_ST_CSE_SEP_PL_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_reserved_15_8_BitAddressOffset 8
+#define INT_ST_CSE_reserved_15_8_RegisterSize 8
+
+#define INT_ST_CSE_SEP_ERR_IRQ_BitAddressOffset 16
+#define INT_ST_CSE_SEP_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH2_ERR_IRQ_BitAddressOffset 17
+#define INT_ST_CSE_EPH2_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH3_ERR_IRQ_BitAddressOffset 18
+#define INT_ST_CSE_EPH3_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH4_ERR_IRQ_BitAddressOffset 19
+#define INT_ST_CSE_EPH4_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH5_ERR_IRQ_BitAddressOffset 20
+#define INT_ST_CSE_EPH5_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH6_ERR_IRQ_BitAddressOffset 21
+#define INT_ST_CSE_EPH6_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH7_ERR_IRQ_BitAddressOffset 22
+#define INT_ST_CSE_EPH7_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH8_ERR_IRQ_BitAddressOffset 23
+#define INT_ST_CSE_EPH8_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPH9_ERR_IRQ_BitAddressOffset 24
+#define INT_ST_CSE_EPH9_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPHF_ERR_IRQ_BitAddressOffset 25
+#define INT_ST_CSE_EPHF_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPF0_ERR_IRQ_BitAddressOffset 26
+#define INT_ST_CSE_EPF0_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_EPF1_ERR_IRQ_BitAddressOffset 27
+#define INT_ST_CSE_EPF1_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSE_reserved_31_28_BitAddressOffset 28
+#define INT_ST_CSE_reserved_31_28_RegisterSize 4
+
+#define INT_ST_CSEMC (INT_BaseAddress + 0x4c)
+#define INT_ST_CSEMC_RegisterSize 32
+#define INT_ST_CSEMC_RegisterResetValue 0x0
+#define INT_ST_CSEMC_RegisterResetMask 0xffffffff
+
+#define INT_ST_CSEMC_MC_ERR_IRQ_BitAddressOffset 0
+#define INT_ST_CSEMC_MC_ERR_IRQ_RegisterSize 1
+
+#define INT_ST_CSEMC_reserved_15_1_BitAddressOffset 1
+#define INT_ST_CSEMC_reserved_15_1_RegisterSize 15
+
+#define INT_ST_CSEMC_EXTENDED_VIRTUAL_CHANNEL_BitAddressOffset 16
+#define INT_ST_CSEMC_EXTENDED_VIRTUAL_CHANNEL_RegisterSize 5
+
+#define INT_ST_CSEMC_reserved_31_21_BitAddressOffset 21
+#define INT_ST_CSEMC_reserved_31_21_RegisterSize 11
+
+#define INT_UNMASK_RX (INT_BaseAddress + 0x80)
+#define INT_UNMASK_RX_RegisterSize 32
+#define INT_UNMASK_RX_RegisterResetValue 0x0
+#define INT_UNMASK_RX_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_RX_UNMASK_VALID_LANE_LAYOUT_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_RX_UNMASK_VALID_LANE_LAYOUT_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_RX_UNMASK_RX_FIFO_OVF_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_RX_UNMASK_RX_FIFO_OVF_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_RX_reserved_31_2_BitAddressOffset 2
+#define INT_UNMASK_RX_reserved_31_2_RegisterSize 30
+
+#define INT_UNMASK_DESKEW (INT_BaseAddress + 0x84)
+#define INT_UNMASK_DESKEW_RegisterSize 32
+#define INT_UNMASK_DESKEW_RegisterResetValue 0x0
+#define INT_UNMASK_DESKEW_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE0_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE1_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE2_ERR_IRQ_BitAddressOffset 2
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE3_ERR_IRQ_BitAddressOffset 3
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_LANE3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_reserved_15_4_BitAddressOffset 4
+#define INT_UNMASK_DESKEW_reserved_15_4_RegisterSize 12
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE0_ERR_IRQ_BitAddressOffset 16
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE1_ERR_IRQ_BitAddressOffset 17
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE2_ERR_IRQ_BitAddressOffset 18
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE3_ERR_IRQ_BitAddressOffset 19
+#define INT_UNMASK_DESKEW_UNMASK_DESKEW_OVF_LANE3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_DESKEW_reserved_31_20_BitAddressOffset 20
+#define INT_UNMASK_DESKEW_reserved_31_20_RegisterSize 12
+
+#define INT_UNMASK_TO (INT_BaseAddress + 0x88)
+#define INT_UNMASK_TO_RegisterSize 32
+#define INT_UNMASK_TO_RegisterResetValue 0x0
+#define INT_UNMASK_TO_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_TO_UNMASK_HSRX_TO_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_TO_UNMASK_HSRX_TO_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_TO_reserved_31_1_BitAddressOffset 1
+#define INT_UNMASK_TO_reserved_31_1_RegisterSize 31
+
+#define INT_UNMASK_PHY01 (INT_BaseAddress + 0x8c)
+#define INT_UNMASK_PHY01_RegisterSize 32
+#define INT_UNMASK_PHY01_RegisterResetValue 0x0
+#define INT_UNMASK_PHY01_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTSYNCHS_L0_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTSYNCHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTHS_L0_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_RXINVALIDCODEHS_L0_ERR_IRQ_BitAddressOffset 2
+#define INT_UNMASK_PHY01_UNMASK_RXINVALIDCODEHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRESC_L0_ERR_IRQ_BitAddressOffset 3
+#define INT_UNMASK_PHY01_UNMASK_ERRESC_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRSYNCESC_L0_ERR_IRQ_BitAddressOffset 4
+#define INT_UNMASK_PHY01_UNMASK_ERRSYNCESC_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTROL_L0_ERR_IRQ_BitAddressOffset 5
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTROL_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP0_L0_ERR_IRQ_BitAddressOffset 6
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP0_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP1_L0_ERR_IRQ_BitAddressOffset 7
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP1_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_RXERRORCALHS_L0_ERR_IRQ_BitAddressOffset 8
+#define INT_UNMASK_PHY01_UNMASK_RXERRORCALHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_reserved_15_9_BitAddressOffset 9
+#define INT_UNMASK_PHY01_reserved_15_9_RegisterSize 7
+
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTSYNCHS_L1_ERR_IRQ_BitAddressOffset 16
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTSYNCHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTHS_L1_ERR_IRQ_BitAddressOffset 17
+#define INT_UNMASK_PHY01_UNMASK_ERRSOTHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_RXINVALIDCODEHS_L1_ERR_IRQ_BitAddressOffset 18
+#define INT_UNMASK_PHY01_UNMASK_RXINVALIDCODEHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRESC_L1_ERR_IRQ_BitAddressOffset 19
+#define INT_UNMASK_PHY01_UNMASK_ERRESC_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRSYNCESC_L1_ERR_IRQ_BitAddressOffset 20
+#define INT_UNMASK_PHY01_UNMASK_ERRSYNCESC_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTROL_L1_ERR_IRQ_BitAddressOffset 21
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTROL_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP0_L1_ERR_IRQ_BitAddressOffset 22
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP0_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP1_L1_ERR_IRQ_BitAddressOffset 23
+#define INT_UNMASK_PHY01_UNMASK_ERRCONTENTIONLP1_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_UNMASK_RXERRORCALHS_L1_ERR_IRQ_BitAddressOffset 24
+#define INT_UNMASK_PHY01_UNMASK_RXERRORCALHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY01_reserved_31_25_BitAddressOffset 25
+#define INT_UNMASK_PHY01_reserved_31_25_RegisterSize 7
+
+#define INT_UNMASK_PHY23 (INT_BaseAddress + 0x90)
+#define INT_UNMASK_PHY23_RegisterSize 32
+#define INT_UNMASK_PHY23_RegisterResetValue 0x0
+#define INT_UNMASK_PHY23_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTSYNCHS_L2_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTSYNCHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTHS_L2_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_RXINVALIDCODEHS_L2_ERR_IRQ_BitAddressOffset 2
+#define INT_UNMASK_PHY23_UNMASK_RXINVALIDCODEHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRESC_L2_ERR_IRQ_BitAddressOffset 3
+#define INT_UNMASK_PHY23_UNMASK_ERRESC_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRSYNCESC_L2_ERR_IRQ_BitAddressOffset 4
+#define INT_UNMASK_PHY23_UNMASK_ERRSYNCESC_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTROL_L2_ERR_IRQ_BitAddressOffset 5
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTROL_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP0_L2_ERR_IRQ_BitAddressOffset 6
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP0_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP1_L2_ERR_IRQ_BitAddressOffset 7
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP1_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_RXERRORCALHS_L2_ERR_IRQ_BitAddressOffset 8
+#define INT_UNMASK_PHY23_UNMASK_RXERRORCALHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_reserved_15_9_BitAddressOffset 9
+#define INT_UNMASK_PHY23_reserved_15_9_RegisterSize 7
+
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTSYNCHS_L3_ERR_IRQ_BitAddressOffset 16
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTSYNCHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTHS_L3_ERR_IRQ_BitAddressOffset 17
+#define INT_UNMASK_PHY23_UNMASK_ERRSOTHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_RXINVALIDCODEHS_L3_ERR_IRQ_BitAddressOffset 18
+#define INT_UNMASK_PHY23_UNMASK_RXINVALIDCODEHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRESC_L3_ERR_IRQ_BitAddressOffset 19
+#define INT_UNMASK_PHY23_UNMASK_ERRESC_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRSYNCESC_L3_ERR_IRQ_BitAddressOffset 20
+#define INT_UNMASK_PHY23_UNMASK_ERRSYNCESC_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTROL_L3_ERR_IRQ_BitAddressOffset 21
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTROL_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP0_L3_ERR_IRQ_BitAddressOffset 22
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP0_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP1_L3_ERR_IRQ_BitAddressOffset 23
+#define INT_UNMASK_PHY23_UNMASK_ERRCONTENTIONLP1_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_UNMASK_RXERRORCALHS_L3_ERR_IRQ_BitAddressOffset 24
+#define INT_UNMASK_PHY23_UNMASK_RXERRORCALHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_PHY23_reserved_31_25_BitAddressOffset 25
+#define INT_UNMASK_PHY23_reserved_31_25_RegisterSize 7
+
+#define INT_UNMASK_SDI (INT_BaseAddress + 0x98)
+#define INT_UNMASK_SDI_RegisterSize 32
+#define INT_UNMASK_SDI_RegisterResetValue 0x0
+#define INT_UNMASK_SDI_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_SDI_UNMASK_SDI_BUFFER_OVF_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_SDI_UNMASK_SDI_BUFFER_OVF_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_SDI_reserved_31_1_BitAddressOffset 1
+#define INT_UNMASK_SDI_reserved_31_1_RegisterSize 31
+
+#define INT_UNMASK_CSI2 (INT_BaseAddress + 0x9c)
+#define INT_UNMASK_CSI2_RegisterSize 32
+#define INT_UNMASK_CSI2_RegisterResetValue 0x0
+#define INT_UNMASK_CSI2_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_CSI2_UNMASK_HDR_FATAL_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_CSI2_UNMASK_HDR_FATAL_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSI2_UNMASK_HDR_NON_FATAL_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_CSI2_UNMASK_HDR_NON_FATAL_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSI2_UNMASK_INVALID_RX_LENGTH_ERR_IRQ_BitAddressOffset 2
+#define INT_UNMASK_CSI2_UNMASK_INVALID_RX_LENGTH_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSI2_UNMASK_CRC_ERR_IRQ_BitAddressOffset 3
+#define INT_UNMASK_CSI2_UNMASK_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSI2_UNMASK_INVALID_DT_ERR_IRQ_BitAddressOffset 4
+#define INT_UNMASK_CSI2_UNMASK_INVALID_DT_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSI2_UNMASK_MAX_N_DATA_IDS_ERR_IRQ_BitAddressOffset 5
+#define INT_UNMASK_CSI2_UNMASK_MAX_N_DATA_IDS_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSI2_reserved_31_6_BitAddressOffset 6
+#define INT_UNMASK_CSI2_reserved_31_6_RegisterSize 26
+
+#define INT_UNMASK_FRAME (INT_BaseAddress + 0xa0)
+#define INT_UNMASK_FRAME_RegisterSize 32
+#define INT_UNMASK_FRAME_RegisterResetValue 0x0
+#define INT_UNMASK_FRAME_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_FRAME_UNMASK_FRAME_BOUNDARY_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_FRAME_UNMASK_FRAME_BOUNDARY_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_FRAME_UNMASK_FRAME_SEQUENCE_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_FRAME_UNMASK_FRAME_SEQUENCE_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_FRAME_reserved_31_2_BitAddressOffset 2
+#define INT_UNMASK_FRAME_reserved_31_2_RegisterSize 30
+
+#define INT_UNMASK_LINE (INT_BaseAddress + 0xa4)
+#define INT_UNMASK_LINE_RegisterSize 32
+#define INT_UNMASK_LINE_RegisterResetValue 0x0
+#define INT_UNMASK_LINE_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_LINE_UNMASK_LINE_BOUNDARY_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_LINE_UNMASK_LINE_BOUNDARY_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_LINE_UNMASK_LINE_SEQUENCE_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_LINE_UNMASK_LINE_SEQUENCE_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_LINE_reserved_31_2_BitAddressOffset 2
+#define INT_UNMASK_LINE_reserved_31_2_RegisterSize 30
+
+#define INT_UNMASK_CSE (INT_BaseAddress + 0xa8)
+#define INT_UNMASK_CSE_RegisterSize 32
+#define INT_UNMASK_CSE_RegisterResetValue 0x0
+#define INT_UNMASK_CSE_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_CSE_UNMASK_EPHF_CRC_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_CSE_UNMASK_EPHF_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPF_CRC_ERR_IRQ_BitAddressOffset 1
+#define INT_UNMASK_CSE_UNMASK_EPF_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_OUT_OF_RANGE_EDT_IRQ_BitAddressOffset 2
+#define INT_UNMASK_CSE_UNMASK_OUT_OF_RANGE_EDT_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_INVALID_EDT_IRQ_BitAddressOffset 3
+#define INT_UNMASK_CSE_UNMASK_INVALID_EDT_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_OUT_OF_RANGE_EVC_IRQ_BitAddressOffset 4
+#define INT_UNMASK_CSE_UNMASK_OUT_OF_RANGE_EVC_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EVC_MISM_IRQ_BitAddressOffset 5
+#define INT_UNMASK_CSE_UNMASK_EVC_MISM_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_SEP_ID_ERR_IRQ_BitAddressOffset 6
+#define INT_UNMASK_CSE_UNMASK_SEP_ID_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_SEP_PL_ERR_IRQ_BitAddressOffset 7
+#define INT_UNMASK_CSE_UNMASK_SEP_PL_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_reserved_15_8_BitAddressOffset 8
+#define INT_UNMASK_CSE_reserved_15_8_RegisterSize 8
+
+#define INT_UNMASK_CSE_UNMASK_SEP_ERR_IRQ_BitAddressOffset 16
+#define INT_UNMASK_CSE_UNMASK_SEP_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH2_ERR_IRQ_BitAddressOffset 17
+#define INT_UNMASK_CSE_UNMASK_EPH2_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH3_ERR_IRQ_BitAddressOffset 18
+#define INT_UNMASK_CSE_UNMASK_EPH3_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH4_ERR_IRQ_BitAddressOffset 19
+#define INT_UNMASK_CSE_UNMASK_EPH4_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH5_ERR_IRQ_BitAddressOffset 20
+#define INT_UNMASK_CSE_UNMASK_EPH5_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH6_ERR_IRQ_BitAddressOffset 21
+#define INT_UNMASK_CSE_UNMASK_EPH6_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH7_ERR_IRQ_BitAddressOffset 22
+#define INT_UNMASK_CSE_UNMASK_EPH7_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH8_ERR_IRQ_BitAddressOffset 23
+#define INT_UNMASK_CSE_UNMASK_EPH8_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPH9_ERR_IRQ_BitAddressOffset 24
+#define INT_UNMASK_CSE_UNMASK_EPH9_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPHF_ERR_IRQ_BitAddressOffset 25
+#define INT_UNMASK_CSE_UNMASK_EPHF_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPF0_ERR_IRQ_BitAddressOffset 26
+#define INT_UNMASK_CSE_UNMASK_EPF0_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_UNMASK_EPF1_ERR_IRQ_BitAddressOffset 27
+#define INT_UNMASK_CSE_UNMASK_EPF1_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSE_reserved_31_28_BitAddressOffset 28
+#define INT_UNMASK_CSE_reserved_31_28_RegisterSize 4
+
+#define INT_UNMASK_CSEMC (INT_BaseAddress + 0xac)
+#define INT_UNMASK_CSEMC_RegisterSize 32
+#define INT_UNMASK_CSEMC_RegisterResetValue 0x0
+#define INT_UNMASK_CSEMC_RegisterResetMask 0xffffffff
+
+#define INT_UNMASK_CSEMC_UNMASK_MC_ERR_IRQ_BitAddressOffset 0
+#define INT_UNMASK_CSEMC_UNMASK_MC_ERR_IRQ_RegisterSize 1
+
+#define INT_UNMASK_CSEMC_reserved_31_1_BitAddressOffset 1
+#define INT_UNMASK_CSEMC_reserved_31_1_RegisterSize 31
+
+#define INT_FORCE_RX (INT_BaseAddress + 0xe0)
+#define INT_FORCE_RX_RegisterSize 32
+#define INT_FORCE_RX_RegisterResetValue 0x0
+#define INT_FORCE_RX_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_RX_FORCE_VALID_LANE_LAYOUT_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_RX_FORCE_VALID_LANE_LAYOUT_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_RX_FORCE_RX_FIFO_OVF_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_RX_FORCE_RX_FIFO_OVF_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_RX_reserved_31_2_BitAddressOffset 2
+#define INT_FORCE_RX_reserved_31_2_RegisterSize 30
+
+#define INT_FORCE_DESKEW (INT_BaseAddress + 0xe4)
+#define INT_FORCE_DESKEW_RegisterSize 32
+#define INT_FORCE_DESKEW_RegisterResetValue 0x0
+#define INT_FORCE_DESKEW_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE0_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE1_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE2_ERR_IRQ_BitAddressOffset 2
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE3_ERR_IRQ_BitAddressOffset 3
+#define INT_FORCE_DESKEW_FORCE_DESKEW_LANE3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_reserved_15_4_BitAddressOffset 4
+#define INT_FORCE_DESKEW_reserved_15_4_RegisterSize 12
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE0_ERR_IRQ_BitAddressOffset 16
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE1_ERR_IRQ_BitAddressOffset 17
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE2_ERR_IRQ_BitAddressOffset 18
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE3_ERR_IRQ_BitAddressOffset 19
+#define INT_FORCE_DESKEW_FORCE_DESKEW_OVF_LANE3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_DESKEW_reserved_31_20_BitAddressOffset 20
+#define INT_FORCE_DESKEW_reserved_31_20_RegisterSize 12
+
+#define INT_FORCE_TO (INT_BaseAddress + 0xe8)
+#define INT_FORCE_TO_RegisterSize 32
+#define INT_FORCE_TO_RegisterResetValue 0x0
+#define INT_FORCE_TO_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_TO_FORCE_HSRX_TO_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_TO_FORCE_HSRX_TO_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_TO_reserved_31_1_BitAddressOffset 1
+#define INT_FORCE_TO_reserved_31_1_RegisterSize 31
+
+#define INT_FORCE_PHY01 (INT_BaseAddress + 0xec)
+#define INT_FORCE_PHY01_RegisterSize 32
+#define INT_FORCE_PHY01_RegisterResetValue 0x0
+#define INT_FORCE_PHY01_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_PHY01_FORCE_ERRSOTSYNCHS_L0_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_PHY01_FORCE_ERRSOTSYNCHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRSOTHS_L0_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_PHY01_FORCE_ERRSOTHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_RXINVALIDCODEHS_L0_ERR_IRQ_BitAddressOffset 2
+#define INT_FORCE_PHY01_FORCE_RXINVALIDCODEHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRESC_L0_ERR_IRQ_BitAddressOffset 3
+#define INT_FORCE_PHY01_FORCE_ERRESC_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRSYNCESC_L0_ERR_IRQ_BitAddressOffset 4
+#define INT_FORCE_PHY01_FORCE_ERRSYNCESC_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRCONTROL_L0_ERR_IRQ_BitAddressOffset 5
+#define INT_FORCE_PHY01_FORCE_ERRCONTROL_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP0_L0_ERR_IRQ_BitAddressOffset 6
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP0_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP1_L0_ERR_IRQ_BitAddressOffset 7
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP1_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_RXERRORCALHS_L0_ERR_IRQ_BitAddressOffset 8
+#define INT_FORCE_PHY01_FORCE_RXERRORCALHS_L0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_reserved_15_9_BitAddressOffset 9
+#define INT_FORCE_PHY01_reserved_15_9_RegisterSize 7
+
+#define INT_FORCE_PHY01_FORCE_ERRSOTSYNCHS_L1_ERR_IRQ_BitAddressOffset 16
+#define INT_FORCE_PHY01_FORCE_ERRSOTSYNCHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRSOTHS_L1_ERR_IRQ_BitAddressOffset 17
+#define INT_FORCE_PHY01_FORCE_ERRSOTHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_RXINVALIDCODEHS_L1_ERR_IRQ_BitAddressOffset 18
+#define INT_FORCE_PHY01_FORCE_RXINVALIDCODEHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRESC_L1_ERR_IRQ_BitAddressOffset 19
+#define INT_FORCE_PHY01_FORCE_ERRESC_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRSYNCESC_L1_ERR_IRQ_BitAddressOffset 20
+#define INT_FORCE_PHY01_FORCE_ERRSYNCESC_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRCONTROL_L1_ERR_IRQ_BitAddressOffset 21
+#define INT_FORCE_PHY01_FORCE_ERRCONTROL_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP0_L1_ERR_IRQ_BitAddressOffset 22
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP0_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP1_L1_ERR_IRQ_BitAddressOffset 23
+#define INT_FORCE_PHY01_FORCE_ERRCONTENTIONLP1_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_FORCE_RXERRORCALHS_L1_ERR_IRQ_BitAddressOffset 24
+#define INT_FORCE_PHY01_FORCE_RXERRORCALHS_L1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY01_reserved_31_25_BitAddressOffset 25
+#define INT_FORCE_PHY01_reserved_31_25_RegisterSize 7
+
+#define INT_FORCE_PHY23 (INT_BaseAddress + 0xf0)
+#define INT_FORCE_PHY23_RegisterSize 32
+#define INT_FORCE_PHY23_RegisterResetValue 0x0
+#define INT_FORCE_PHY23_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_PHY23_FORCE_ERRSOTSYNCHS_L2_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_PHY23_FORCE_ERRSOTSYNCHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRSOTHS_L2_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_PHY23_FORCE_ERRSOTHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_RXINVALIDCODEHS_L2_ERR_IRQ_BitAddressOffset 2
+#define INT_FORCE_PHY23_FORCE_RXINVALIDCODEHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRESC_L2_ERR_IRQ_BitAddressOffset 3
+#define INT_FORCE_PHY23_FORCE_ERRESC_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRSYNCESC_L2_ERR_IRQ_BitAddressOffset 4
+#define INT_FORCE_PHY23_FORCE_ERRSYNCESC_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRCONTROL_L2_ERR_IRQ_BitAddressOffset 5
+#define INT_FORCE_PHY23_FORCE_ERRCONTROL_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP0_L2_ERR_IRQ_BitAddressOffset 6
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP0_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP1_L2_ERR_IRQ_BitAddressOffset 7
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP1_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_RXERRORCALHS_L2_ERR_IRQ_BitAddressOffset 8
+#define INT_FORCE_PHY23_FORCE_RXERRORCALHS_L2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_reserved_15_9_BitAddressOffset 9
+#define INT_FORCE_PHY23_reserved_15_9_RegisterSize 7
+
+#define INT_FORCE_PHY23_FORCE_ERRSOTSYNCHS_L3_ERR_IRQ_BitAddressOffset 16
+#define INT_FORCE_PHY23_FORCE_ERRSOTSYNCHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRSOTHS_L3_ERR_IRQ_BitAddressOffset 17
+#define INT_FORCE_PHY23_FORCE_ERRSOTHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_RXINVALIDCODEHS_L3_ERR_IRQ_BitAddressOffset 18
+#define INT_FORCE_PHY23_FORCE_RXINVALIDCODEHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRESC_L3_ERR_IRQ_BitAddressOffset 19
+#define INT_FORCE_PHY23_FORCE_ERRESC_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRSYNCESC_L3_ERR_IRQ_BitAddressOffset 20
+#define INT_FORCE_PHY23_FORCE_ERRSYNCESC_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRCONTROL_L3_ERR_IRQ_BitAddressOffset 21
+#define INT_FORCE_PHY23_FORCE_ERRCONTROL_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP0_L3_ERR_IRQ_BitAddressOffset 22
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP0_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP1_L3_ERR_IRQ_BitAddressOffset 23
+#define INT_FORCE_PHY23_FORCE_ERRCONTENTIONLP1_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_FORCE_RXERRORCALHS_L3_ERR_IRQ_BitAddressOffset 24
+#define INT_FORCE_PHY23_FORCE_RXERRORCALHS_L3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_PHY23_reserved_31_25_BitAddressOffset 25
+#define INT_FORCE_PHY23_reserved_31_25_RegisterSize 7
+
+#define INT_FORCE_SDI (INT_BaseAddress + 0xf8)
+#define INT_FORCE_SDI_RegisterSize 32
+#define INT_FORCE_SDI_RegisterResetValue 0x0
+#define INT_FORCE_SDI_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_SDI_FORCE_SDI_BUFFER_OVF_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_SDI_FORCE_SDI_BUFFER_OVF_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_SDI_reserved_31_1_BitAddressOffset 1
+#define INT_FORCE_SDI_reserved_31_1_RegisterSize 31
+
+#define INT_FORCE_CSI2 (INT_BaseAddress + 0xfc)
+#define INT_FORCE_CSI2_RegisterSize 32
+#define INT_FORCE_CSI2_RegisterResetValue 0x0
+#define INT_FORCE_CSI2_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_CSI2_FORCE_HDR_FATAL_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_CSI2_FORCE_HDR_FATAL_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSI2_FORCE_HDR_NON_FATAL_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_CSI2_FORCE_HDR_NON_FATAL_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSI2_FORCE_INVALID_RX_LENGTH_ERR_IRQ_BitAddressOffset 2
+#define INT_FORCE_CSI2_FORCE_INVALID_RX_LENGTH_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSI2_FORCE_CRC_ERR_IRQ_BitAddressOffset 3
+#define INT_FORCE_CSI2_FORCE_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSI2_FORCE_INVALID_DT_ERR_IRQ_BitAddressOffset 4
+#define INT_FORCE_CSI2_FORCE_INVALID_DT_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSI2_FORCE_MAX_N_DATA_IDS_ERR_IRQ_BitAddressOffset 5
+#define INT_FORCE_CSI2_FORCE_MAX_N_DATA_IDS_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSI2_reserved_31_6_BitAddressOffset 6
+#define INT_FORCE_CSI2_reserved_31_6_RegisterSize 26
+
+#define INT_FORCE_FRAME (INT_BaseAddress + 0x100)
+#define INT_FORCE_FRAME_RegisterSize 32
+#define INT_FORCE_FRAME_RegisterResetValue 0x0
+#define INT_FORCE_FRAME_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_FRAME_FORCE_FRAME_BOUNDARY_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_FRAME_FORCE_FRAME_BOUNDARY_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_FRAME_FORCE_FRAME_SEQUENCE_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_FRAME_FORCE_FRAME_SEQUENCE_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_FRAME_reserved_23_2_BitAddressOffset 2
+#define INT_FORCE_FRAME_reserved_23_2_RegisterSize 22
+
+#define INT_FORCE_FRAME_FORCE_VIRTUAL_CHANNEL_BitAddressOffset 24
+#define INT_FORCE_FRAME_FORCE_VIRTUAL_CHANNEL_RegisterSize 5
+
+#define INT_FORCE_FRAME_reserved_31_29_BitAddressOffset 29
+#define INT_FORCE_FRAME_reserved_31_29_RegisterSize 3
+
+#define INT_FORCE_LINE (INT_BaseAddress + 0x104)
+#define INT_FORCE_LINE_RegisterSize 32
+#define INT_FORCE_LINE_RegisterResetValue 0x0
+#define INT_FORCE_LINE_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_LINE_FORCE_LINE_BOUNDARY_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_LINE_FORCE_LINE_BOUNDARY_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_LINE_FORCE_LINE_SEQUENCE_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_LINE_FORCE_LINE_SEQUENCE_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_LINE_reserved_15_2_BitAddressOffset 2
+#define INT_FORCE_LINE_reserved_15_2_RegisterSize 14
+
+#define INT_FORCE_LINE_FORCE_DATA_TYPE_BitAddressOffset 16
+#define INT_FORCE_LINE_FORCE_DATA_TYPE_RegisterSize 6
+
+#define INT_FORCE_LINE_reserved_23_22_BitAddressOffset 22
+#define INT_FORCE_LINE_reserved_23_22_RegisterSize 2
+
+#define INT_FORCE_LINE_FORCE_VIRTUAL_CHANNEL_BitAddressOffset 24
+#define INT_FORCE_LINE_FORCE_VIRTUAL_CHANNEL_RegisterSize 5
+
+#define INT_FORCE_LINE_reserved_31_29_BitAddressOffset 29
+#define INT_FORCE_LINE_reserved_31_29_RegisterSize 3
+
+#define INT_FORCE_CSE (INT_BaseAddress + 0x108)
+#define INT_FORCE_CSE_RegisterSize 32
+#define INT_FORCE_CSE_RegisterResetValue 0x0
+#define INT_FORCE_CSE_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_CSE_FORCE_EPHF_CRC_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_CSE_FORCE_EPHF_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPF_CRC_ERR_IRQ_BitAddressOffset 1
+#define INT_FORCE_CSE_FORCE_EPF_CRC_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_OUT_OF_RANGE_EDT_IRQ_BitAddressOffset 2
+#define INT_FORCE_CSE_FORCE_OUT_OF_RANGE_EDT_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_INVALID_EDT_IRQ_BitAddressOffset 3
+#define INT_FORCE_CSE_FORCE_INVALID_EDT_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_OUT_OF_RANGE_EVC_IRQ_BitAddressOffset 4
+#define INT_FORCE_CSE_FORCE_OUT_OF_RANGE_EVC_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EVC_MISM_IRQ_BitAddressOffset 5
+#define INT_FORCE_CSE_FORCE_EVC_MISM_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_SEP_ID_ERR_IRQ_BitAddressOffset 6
+#define INT_FORCE_CSE_FORCE_SEP_ID_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_SEP_PL_ERR_IRQ_BitAddressOffset 7
+#define INT_FORCE_CSE_FORCE_SEP_PL_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_reserved_15_8_BitAddressOffset 8
+#define INT_FORCE_CSE_reserved_15_8_RegisterSize 8
+
+#define INT_FORCE_CSE_FORCE_SEP_ERR_IRQ_BitAddressOffset 16
+#define INT_FORCE_CSE_FORCE_SEP_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH2_ERR_IRQ_BitAddressOffset 17
+#define INT_FORCE_CSE_FORCE_EPH2_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH3_ERR_IRQ_BitAddressOffset 18
+#define INT_FORCE_CSE_FORCE_EPH3_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH4_ERR_IRQ_BitAddressOffset 19
+#define INT_FORCE_CSE_FORCE_EPH4_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH5_ERR_IRQ_BitAddressOffset 20
+#define INT_FORCE_CSE_FORCE_EPH5_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH6_ERR_IRQ_BitAddressOffset 21
+#define INT_FORCE_CSE_FORCE_EPH6_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH7_ERR_IRQ_BitAddressOffset 22
+#define INT_FORCE_CSE_FORCE_EPH7_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH8_ERR_IRQ_BitAddressOffset 23
+#define INT_FORCE_CSE_FORCE_EPH8_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPH9_ERR_IRQ_BitAddressOffset 24
+#define INT_FORCE_CSE_FORCE_EPH9_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPHF_ERR_IRQ_BitAddressOffset 25
+#define INT_FORCE_CSE_FORCE_EPHF_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPF0_ERR_IRQ_BitAddressOffset 26
+#define INT_FORCE_CSE_FORCE_EPF0_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_FORCE_EPF1_ERR_IRQ_BitAddressOffset 27
+#define INT_FORCE_CSE_FORCE_EPF1_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSE_reserved_31_28_BitAddressOffset 28
+#define INT_FORCE_CSE_reserved_31_28_RegisterSize 4
+
+#define INT_FORCE_CSEMC (INT_BaseAddress + 0x10c)
+#define INT_FORCE_CSEMC_RegisterSize 32
+#define INT_FORCE_CSEMC_RegisterResetValue 0x0
+#define INT_FORCE_CSEMC_RegisterResetMask 0xffffffff
+
+#define INT_FORCE_CSEMC_FORCE_MC_ERR_IRQ_BitAddressOffset 0
+#define INT_FORCE_CSEMC_FORCE_MC_ERR_IRQ_RegisterSize 1
+
+#define INT_FORCE_CSEMC_reserved_15_1_BitAddressOffset 1
+#define INT_FORCE_CSEMC_reserved_15_1_RegisterSize 15
+
+#define INT_FORCE_CSEMC_FORCE_EXTENDED_VIRTUAL_CHANNEL_BitAddressOffset 16
+#define INT_FORCE_CSEMC_FORCE_EXTENDED_VIRTUAL_CHANNEL_RegisterSize 5
+
+#define INT_FORCE_CSEMC_reserved_31_21_BitAddressOffset 21
+#define INT_FORCE_CSEMC_reserved_31_21_RegisterSize 11

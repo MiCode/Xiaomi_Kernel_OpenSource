@@ -1,0 +1,164 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+	name = "xring_thermal",
+	srcs = [
+		"xr_tm_main.c",
+		"xr_tm_main.h",
+		"trace_xr_thermal.h",
+	],
+	conditional_srcs = {
+		"CONFIG_XRING_SOC_THERMAL": {
+			True: [
+				"xr_soc_tm.c",
+				"xr_soc_tm.h",
+				"sysfs/xr_soc_tm_sysfs.c",
+			],
+		},
+		"CONFIG_XRING_SOC_THERMAL_HOST_LPC": {
+			True: [
+				"sysfs/lpc_sysfs.c",
+			],
+		},
+		"CONFIG_XRING_SOC_THERMAL_HOST_XCTRL": {
+			True: [
+				"sysfs/xctrl_sysfs.c",
+			],
+		},
+		"CONFIG_XRING_SOC_THERMAL_BCL": {
+			True: [
+				"sysfs/bcl_sysfs.c",
+			],
+		},
+		"CONFIG_XRING_SOC_TSENSOR_V1_0": {
+			True: [
+				"xr_tsens_v1_0.c",
+			],
+		},
+		"CONFIG_XRING_SOC_TSENSOR_V1_3": {
+			True: [
+				"xr_tsens_v1_3.c",
+			],
+		},
+		"CONFIG_XRING_BOARD_THERMAL": {
+			True: [
+				"xr_board_tm.c",
+				"xr_board_tm.h",
+			],
+		},
+		"CONFIG_XRING_VIRTUAL_THERMAL": {
+			True: [
+				"xr_virt_tm.c",
+			],
+		},
+		"CONFIG_XRING_CPUFREQ_CDEV": {
+			True: [
+				"cpufreq_cdev.c",
+			],
+		},
+		"CONFIG_XRING_CPU_PAUSE_CDEV": {
+			True: [
+				"cpu_pause_cdev.c",
+			],
+		},
+		"CONFIG_XRING_CPU_HOTPLUG_CDEV": {
+			True: [
+				"cpu_hotplug_cdev.c",
+			],
+		},
+		"CONFIG_XRING_TASK_PP": {
+			True: [
+				"walt_thermal.c",
+				"trace_walt_thermal.h",
+			],
+		},
+	},
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+	module_deps = [
+		"//xring-modules/drivers/cpu_sched/walt:sched-walt",
+		"//xring-modules/drivers/vote_mng:xr_vote_mng",
+		"//xring-modules/drivers/timestamp:xr_timestamp",
+		"//xring-modules/drivers/bcl:cpu_hotplug_vote",
+	],
+	kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+	name = "gpufreq_cdev",
+	srcs = [
+		"gpufreq_cdev.c",
+	],
+	copts = [
+	],
+	conditional_srcs = {
+	},
+	module_deps = [
+	],
+	kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+	name = "gpu_hotplug_cdev",
+	srcs = [
+		"gpu_hotplug_cdev.c",
+	],
+	copts = [
+	],
+	conditional_srcs = {
+	},
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+	kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+	name = "thermal_passive_policy",
+	srcs = [
+		"thermal_passive_policy.c",
+		"thermal_passive_policy.h",
+		"xr_soc_tm.h",
+	],
+	copts = [
+	],
+	conditional_srcs = {
+	},
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+	module_deps = [
+		"//xring-modules/drivers/thermal:xring_thermal",
+		"//xring-modules/drivers/vote_mng:xr_vote_mng",
+		"//xring-modules/drivers/cpu_sched/walt:sched-walt",
+		"//xring-modules/drivers/bcl:cpu_hotplug_vote",
+		"//xring-modules/drivers/ipc:xr_ipc",
+	],
+	kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+	name = "thermal_trace",
+	srcs = [
+		"thermal_trace.c",
+		"xr_soc_tm.h",
+	],
+	copts = [
+	],
+	conditional_srcs = {
+	},
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+	module_deps = [
+		"//xring-modules/drivers/thermal:xring_thermal",
+		"//xring-modules/drivers/atf_shmem:atf_shmem",
+	],
+	kconfig = "Kconfig",
+)

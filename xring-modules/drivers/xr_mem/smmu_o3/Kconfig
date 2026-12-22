@@ -1,0 +1,77 @@
+menu "XRING SMMU"
+
+config XRING_SMMU
+        tristate "XRING SMMU Driver"
+        depends on IOMMU_SUPPORT
+        help
+          Choose this option to enable xring arm smmu driver.
+          media1, media2, npu, pcie ip module have smmu, when smmu driver
+          enabled, masters can get iova instead of pa, and then use iova
+          for transfer, smmu receive iova from master and transfer it to phy
+
+config XRING_SMMU_PMU
+        bool "XRING SMMU PMU Driver"
+        depends on IOMMU_SUPPORT
+        help
+          Choose this option to enable xring arm smmu pmu driver.
+          when smmu pmu driver enabled, user can check cycles/transaction/
+          tlb_miss/config_cache_miss/trans_table_walk_access/config_struct_access
+          those parameters, with those parameters, we can see performance of
+          masters and according to those parameters, improve performance of master.
+
+config XRING_IOMMU_MAP
+        bool "XRING IOMMU DMA Support"
+        depends on IOMMU_SUPPORT
+        help
+          Choose this option to enable xring iommu apis.
+          After turning on this option, all dma_map_ops functions will be
+          replaced by xring_iommu_dma_ops functions implemented by xring.
+          The implementation of these functions is in the file xring_iommu_map.c
+
+config XRING_SMMU_DUMP_PGTABLE
+        bool "XRING SMMU PGTABLE DUMP Support"
+        depends on IOMMU_SUPPORT
+        help
+          Choose this option to enable xring smmu dump pgtable.
+          This option is mainly used to enhance the dimensionality of SMMU.
+          After turning on this option, when SMMU generates an event,
+          SMMU's stream table will be dumped.
+
+config XRING_SMMU_DEBUGFS
+        bool "XRING SMMU DEBUGFS Support"
+        depends on IOMMU_SUPPORT
+        help
+          Choose this option to enable xring smmu debugfs.
+          When this option is turned on, a debugfs node will be created,
+          which can be used to dump SMMU's stream table and SMMU-managed
+          iova information.
+
+config XRING_SMMU_CONTIGUOUS
+        bool "XRING SMMU CONTIGUOUS"
+        default n
+        help
+          Choose this option to enable xring smmu contiguous.
+          When this option is turned on, xr_smmu_contiguous, the heap
+          order adds 9-2m requests, and smmu uses contiguous bit and
+          block mapping when establishing the mapping.
+
+config XRING_SMMU_SUPPORT_ATOMIC_MAP
+        bool "XRING SMMU SUPPORT ATOMIC MAP & UNMAP"
+        default n
+        help
+          Choose this option to enable xring smmu iova atomic map.
+
+config XRING_SMMU_MAP_LESS_4K
+        bool "XRING SMMU SUPPORT MAP/UNMAP SGT LESS THAN 4K"
+        default n
+        help
+          Choose this option to support map/unmap sgt size less than 4k.
+
+config XRING_SMMU_DEBUG_ENG
+        bool "ENABLE XRING SMMU DEBUG LOG IN ENG VERSION"
+        depends on XRING_SMMU
+        default n
+        help
+          Choose this option to enable debug log printing in the eng version.
+
+endmenu

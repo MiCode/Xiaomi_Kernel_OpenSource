@@ -1,0 +1,38 @@
+# [dtboimg.cfg]
+# Global options
+#
+# Security basic dtb place with id=0xFFFFFFFF
+xring_o3_security_basic.dtb
+  id=0xFFFFFFFF
+  rev=0x00
+  custom0=0x00
+
+# UDP overlay
+xring_o3_security_udp_phone_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+xring_o3_security_udp_pad_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+# Q18 Phone Overlay Config
+xring_o3_security_q18_phone_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+# Q1 Phone Overlay Config
+xring_o3_security_q1_phone_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+
+# Q81A Pad Overlay Config
+xring_o3_security_q81a_pad_overlay.dtbo
+  id=/:board_id
+  rev=/:board_rev
+  custom0=0xabc
+

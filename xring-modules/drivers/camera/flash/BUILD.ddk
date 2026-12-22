@@ -1,0 +1,21 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xrisp_flash",
+    srcs = ["xrisp_flash.c"],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    kconfig = "Kconfig",
+)
+
+xring_ddk_module(
+    name = "sgm37864",
+    srcs = ["sgm37864.c"],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = ["//xring-modules/drivers/camera/flash:xrisp_flash"],
+)
+

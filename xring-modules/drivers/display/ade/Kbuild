@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+LINUXINCLUDE += -I$(KERNEL_SRC)/../xring-uapi/
+
+xring-ade-y += xplayer/xring_xplayer_drv.o \
+	xplayer/xring_xplayer_utils.o \
+	xplayer/xring_xplayer_source.o \
+	xplayer/xring_xplayer_sink.o
+
+xring-ade-y += xring_ade_register.o \
+
+obj-$(CONFIG_XRING_ADE) += xring-ade.o

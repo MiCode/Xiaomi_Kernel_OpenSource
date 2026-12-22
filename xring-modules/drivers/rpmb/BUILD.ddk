@@ -1,0 +1,25 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_rpmb",
+    out = "xr_rpmb.ko",
+    srcs = [
+        "core.c",
+        "rpmb-cdev.h",
+    ],
+    includes = ["."],
+    kconfig = "Kconfig",
+    copts = [
+        "-D__CHECK_ENDIAN__",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    conditional_srcs = {
+        "CONFIG_XRING_RPMB_INTF_DEV": {
+            True: ["cdev.c"],
+        },
+    },
+)

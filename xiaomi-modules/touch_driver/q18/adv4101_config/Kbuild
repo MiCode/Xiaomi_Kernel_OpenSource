@@ -1,0 +1,1 @@
+obj-m += adv4101_config.o

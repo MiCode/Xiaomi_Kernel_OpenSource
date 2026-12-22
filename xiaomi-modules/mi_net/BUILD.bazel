@@ -1,0 +1,86 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//build/kernel/xiaomi:xiaomi_ddk.bzl", "xiaomi_ddk_modules", "xiaomi_module_struct")
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+xiaomi_ddk_modules(
+    name = "mi_net_modules",
+    modules = [
+        xiaomi_module_struct(
+            name = "sla",
+            srcs = [ "slm/stats.c" ],
+            out = "sla.ko",
+            hdrs = [ "slm/sla_stats.h" ],
+            includes = [ "slm" ],
+            copts = [
+                "-Wno-missing-prototypes",
+                "-Wno-implicit-function-declaration",
+            ],
+        ),
+        xiaomi_module_struct(
+            name = "minet",
+            srcs = glob([
+                "minet/*.c",
+            ]),
+            out = "minet.ko",
+            hdrs =glob([
+                "minet/*.h",
+            ]),
+            includes = [ "minet" ],
+            copts = [
+                "-Wno-missing-prototypes",
+                "-Wno-implicit-function-declaration",
+            ],
+        ),
+        xiaomi_module_struct(
+            name = "mibbr",
+            srcs = glob([
+                "mibbr/*.c",
+            ]),
+            out = "mibbr.ko",
+            hdrs =glob([
+                "mibbr/*.h",
+            ]),
+            includes = [
+                "mibbr",
+            ],
+            copts = [
+                "-Wno-missing-prototypes",
+                "-Wno-implicit-function-declaration",
+            ],
+        ),
+        xiaomi_module_struct(
+            name = "miscore",
+            srcs = glob([
+                "miscore/*.c",
+                "miscore/*.h",
+            ]),
+            out = "miscore.ko",
+            hdrs =glob([
+                "miscore/*.h",
+            ]),
+            includes = [
+                "miscore",
+            ],
+        ),
+        xiaomi_module_struct(
+            name = "miicmpfilter",
+            srcs = glob([
+                "miicmpfilter/*.c",
+            ]),
+            out = "miicmpfilter.ko",
+            hdrs =glob([
+                "miicmpfilter/*.h",
+            ]),
+            includes = [
+                "miicmpfilter",
+            ],
+            copts = [
+                "-Wno-missing-prototypes",
+                "-Wno-implicit-function-declaration",
+            ],
+        ),
+    ],
+)

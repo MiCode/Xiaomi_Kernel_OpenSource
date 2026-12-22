@@ -1,0 +1,34 @@
+From 9f44a4e3be88335c48a06742f683e2950c5424b7 Mon Sep 17 00:00:00 2001
+From: liyingshuo <liyingshuo@xiaomi.com>
+Date: Fri, 5 Jul 2024 13:21:30 +0800
+Subject: [PATCH] [FEA]: O2S: add root privilage in factory
+
+[JIRA]: BUGO2S-21
+[PROJ]: O2S
+
+Signed-off-by: liyingshuo <liyingshuo@xiaomi.com>
+Change-Id: I139ef4243aca7dcb655e155d453cf8ec2dc91b6f
+---
+ security/commoncap.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/security/commoncap.c b/security/commoncap.c
+index bc05211041979..34c370caae454 100644
+--- a/security/commoncap.c
++++ b/security/commoncap.c
+@@ -75,7 +75,11 @@ int cap_capable(const struct cred *cred, struct user_namespace *targ_ns,
+ 	for (;;) {
+ 		/* Do we have the necessary capabilities? */
+ 		if (ns == cred->user_ns)
+-			return cap_raised(cred->cap_effective, cap) ? 0 : -EPERM;
++			#if IS_ENABLED(CONFIG_FACTORY_BUILD)
++				return 0;
++			#else
++				return cap_raised(cred->cap_effective, cap) ? 0 : -EPERM;
++			#endif
+ 
+ 		/*
+ 		 * If we're already at a lower level than we're looking for,
+-- 
+2.25.1
+

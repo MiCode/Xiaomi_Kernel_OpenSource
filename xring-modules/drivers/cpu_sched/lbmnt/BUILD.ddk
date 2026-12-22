@@ -1,0 +1,18 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+	name = "lbmnt",
+	out = "xr-lbmnt.ko",
+	srcs = glob([
+		"*.c",
+		"*.h"
+	]),
+	copts = [],
+	kconfig = "Kconfig",
+	deps = [
+		"//xring-modules:xring_modules_headers",
+		"//xring-modules:xring_modules_headers_o3",
+	],
+)

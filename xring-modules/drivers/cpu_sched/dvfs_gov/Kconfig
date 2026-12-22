@@ -1,0 +1,18 @@
+config XRING_DVFS_GOV
+	tristate "Support for XRing DVFS gov Driver"
+	depends on XRING_VOTE_MNG
+	default n
+	help
+	  This enables the XRing xsee and memlat driver.
+
+config XRING_XSEE_V1
+	bool "Support for XRing xsee V1 Driver"
+	default n
+	help
+	  This enables the XRing xsee v1 driver.
+
+config XRING_XSEE_V2
+	bool "Support for XRing xsee V2 Driver"
+	default n
+	help
+	  This enables the XRing xsee v2 driver.

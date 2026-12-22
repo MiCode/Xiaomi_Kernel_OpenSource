@@ -1,0 +1,37 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "xrisp_ldo",
+    srcs = glob(["*.c", "common/*.c", "**/*.h"]),
+    conditional_srcs = {
+        "CONFIG_XRING_ISP_LDO_WL28681C": {
+            True: ["wl28681c/xrisp_wl28681c.c"]
+        },
+        "CONFIG_XRING_ISP_LDO_ET5907MV": {
+            True: ["et5907mv/xrisp_et5907mv.c"],
+        },
+        "CONFIG_XRING_ISP_LDO_WL2868C": {
+            True: ["wl2868c/xrisp_wl2868c.c"],
+        },
+        "CONFIG_XRING_ISP_LDO_SGM38121": {
+            True: ["sgm38121/xrisp_sgm38121.c"],
+        },
+    },
+    kconfig = "Kconfig",
+    includes = [
+        ".",
+        "include",
+        "common",
+        "et5907mv",
+        "wl2868c",
+        "wl28681c",
+        "sgm38121",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/camera/common:xrisp_common_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/camera/common:xrisp_com"
+    ],
+)

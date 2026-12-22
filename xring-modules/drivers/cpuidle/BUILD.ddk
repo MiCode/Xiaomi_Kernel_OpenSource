@@ -1,0 +1,56 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_cpuidle",
+    srcs = [
+        "custom.h",
+        "custom_sysfs.h",
+        "custom_util.h",
+        "trace.h",
+        "custom_sysfs.c",
+        "custom_util.c",
+        "xring_gov.c",
+    ],
+    copts = [
+    ],
+    kconfig = "Kconfig",
+    # defconfig = "defconfig",
+    conditional_srcs = {
+        "CONFIG_XRING_CPUIDLE_MENU_GOVERNOR": {
+            True: [
+                "menu.h",
+                "menu.c",
+            ],
+        },
+        "CONFIG_XRING_CPUIDLE_MAPE_GOVERNOR": {
+            True: [
+                "mape.h",
+                "mape_agent.h",
+                "mape_timer.h",
+                "mape.c",
+                "mape_agent.c",
+                "mape_timer.c",
+                "mape_sysfs.c",
+            ],
+        },
+        "CONFIG_XRING_CPUIDLE_DOMAIN_GOVERNOR": {
+            True: [
+                "domain.h",
+                "domain_trace.h",
+                "domain.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules:xring_modules_headers_o3",
+        "//xring-uapi:xring_uapi_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/cpu_sched/walt:sched-walt",
+        "//xring-modules/drivers/pm_comm:xr_pm_comm",
+        "//xring-modules/drivers/bcl:cpu_hotplug_vote",
+    ],
+)

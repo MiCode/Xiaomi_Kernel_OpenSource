@@ -1,0 +1,15 @@
+menu "XRING SLC"
+
+config XRING_SLC
+	tristate "slc driver"
+	help
+		system level cache driver.
+
+config SLC_ROUTE_BL31
+	bool "Enable slc use bl31 code"
+	default n
+	depends on XRING_SLC
+	help
+		Enable slc use bl31 code.
+
+endmenu

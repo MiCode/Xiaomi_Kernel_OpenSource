@@ -1,0 +1,17 @@
+config XRING_DMD
+	tristate "Support for XRing dmd driver"
+
+config XRING_ATF_DMD
+	bool "Support for XRing atf dmd driver"
+	depends on XRING_DMD
+
+config XRING_DMD_ERRNO_CDC
+	bool "Support for Distinguish dmd errno"
+	depends on XRING_DMD
+
+config XRING_DMD_TEST
+	tristate "Support for XRing dmd test driver"
+	depends on XRING_DMD
+
+config XRING_ATF_DMD_TEST
+	bool "Support for XRing atf dmd test"

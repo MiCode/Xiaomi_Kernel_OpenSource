@@ -1,0 +1,7 @@
+config XRING_HEAP_DMA_MAP
+        bool "XRING HEAP DMA MAP"
+        help
+          Choose this option to enable xring heap dma map.
+          When enable this option, dma_map_sgtable will be replaced by
+          xring_iommu_map_dmabuf to get iova when a device has an iommu behind,
+          and then can AFBC feature can be enabled by this operation.

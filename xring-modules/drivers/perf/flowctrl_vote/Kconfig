@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# sys flowctrl_vote subsystem configuration
+#
+
+config XRING_SYS_FLOWCTRL_VOTE
+	tristate "XRING SYS FLOWCTRL_VOTE driver"
+	default n
+	help
+		Say yes here to Support sys flowctrl_vote
+
+config XRING_SYS_FLOWCTRL_VOTE_O1
+	bool "XRING SYS FLOWCTRL_VOTE for o1"
+	default n
+	depends on XRING_SYS_FLOWCTRL_VOTE
+	help
+	  This is an option to select different configuration on platform o1
+
+config XRING_SYS_FLOWCTRL_VOTE_O3
+	bool "XRING SYS FLOWCTRL_VOTE for o3"
+	default n
+	depends on XRING_SYS_FLOWCTRL_VOTE
+	help
+	  This is an option to select different configuration on platform o3

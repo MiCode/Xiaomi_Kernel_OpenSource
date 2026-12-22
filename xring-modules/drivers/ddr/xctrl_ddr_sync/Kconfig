@@ -1,0 +1,5 @@
+config XRING_XCTRL_DDR_SYNC
+	tristate "Support for XRing XCTRL DDR SYNC Driver"
+	depends on XRING_DDR_DRIVER
+	help
+	  This enables the XRing XCTRL DDR SYNC Driver.

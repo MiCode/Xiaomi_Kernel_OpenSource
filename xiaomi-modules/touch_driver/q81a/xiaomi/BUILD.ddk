@@ -1,0 +1,37 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(
+    default_visibility = [
+        "//visibility:public",
+    ],
+)
+
+xring_ddk_module(
+    name = "xiaomi_touch_yingtian",
+    out = "xiaomi_touch_yingtian.ko",
+    srcs = glob([
+                "*.c",
+                "*.h",
+            ]),
+    copts = [
+                "-DTOUCH_PLATFORM_XRING",
+                "-DTOUCH_THP_SUPPORT",
+                "-DCONFIG_TOUCHSCREEN_NVT_DEBUG_FS",
+                "-DTOUCH_FOLDABLE_SCREEN_SUPPORT",
+                "-DTOUCH_STYLUS_SUPPORT",
+            ],
+    deps = [
+                "//xring-modules:xring_modules_headers",
+            ],
+    module_deps = [
+                "//xring-modules/drivers/display/dpu:xring-drm",
+                "//xring-modules/drivers/timestamp:xr_timestamp",
+                "//xring-modules/drivers/sensorhub/ipc:shub_ipc_drv",
+                "//xring-modules/drivers/sensorhub/boot_prepare:shub_boot_prepare",
+                "//xring-modules/drivers/sensorhub/firq:xr_firq",
+            ],
+    hdrs = glob([
+                "*.h",
+        ]),
+    includes = ["xiaomi"],
+)

@@ -1,0 +1,15 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "pcie-xring-cycle",
+    srcs = glob(["xring_o3/pcie-xring-cycle.c"]),
+    copts = ["-I$(GENDIR)/../xring-modules/drivers/pcie_test/xring_o3"],
+    kconfig = "Kconfig",
+	module_deps = [
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/pci:pcie_xring"
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)

@@ -1,0 +1,195 @@
+def merge_arrays(kolist1, kolist2):
+    result = list(kolist1)
+    for item in kolist2:
+        if item not in result:
+            result.append(item)
+    return result
+
+dijun_module_list = [
+    # "consumerir/ir_spi.ko",
+    "touch_driver/o2s/xiaomi_touch_dijun.ko",
+    "touch_driver/o2s/synaptics_tcm2.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "wifi_gpio/xiaomi_wifi_gpio.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    "mi_dynamic_readahead/dynamic_readahead.ko",
+    "vendor_stability/xring/mtd/mtdoops.ko",
+    "vendor_stability/xring/boottime/boottime.ko",
+    "vendor_stability/xring/io_monitor/io_monitor.ko",
+    "vendor_stability/xring/mi_rss_monitor/mi_rss_monitor.ko",
+    "mi_power/mi_power.ko",
+    "mi_power/xm_power.ko",
+    "mem_perf/debug_ext/debug_ext.ko",
+]
+
+dijun_eng_module_list = [
+
+]
+
+jinghu_module_list = [
+    # "consumerir/ir_spi.ko",
+    "touch_driver/o80/xiaomi_touch_jinghu.ko",
+    "touch_driver/o80/goodix_core.ko",
+    "wifi_gpio/xiaomi_wifi_gpio.ko",
+    "keyboard_driver/jinghu/xiaomi_keyboard_driver.ko",
+    "keyboard_driver/jinghu/nanosic_driver.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    "mi_dynamic_readahead/dynamic_readahead.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "vendor_stability/xring/mtd/mtdoops.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "mi_hall/hall_key.ko",
+    "vendor_stability/xring/boottime/boottime.ko",
+    "mi_power/mi_power.ko",
+    "mi_power/xm_power.ko",
+    "mem_perf/debug_ext/debug_ext.ko",
+    "vendor_stability/xring/io_monitor/io_monitor.ko",
+]
+
+jinghu_eng_module_list = [
+
+]
+
+violin_module_list = [
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    # "wifi_gpio/xiaomi_wifi_gpio.ko",
+    "mi_dynamic_readahead/dynamic_readahead.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "consumerir/ir_spi.ko",
+    "touch_driver/o81a/xiaomi_touch_violin.ko",
+    "touch_driver/o81a/nt36532_tc_touch.ko",
+    "keyboard_driver/violin/nanosic_driver.ko",
+    "keyboard_driver/violin/xiaomi_keyboard_driver.ko",
+    "mi_hall/hall_key.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "mi_power/mi_power.ko",
+    "mi_power/xm_power.ko",
+    "mem_perf/debug_ext/debug_ext.ko",
+    "vendor_stability/xring/boottime/boottime.ko",
+    "vendor_stability/xring/mtd/mtdoops.ko",
+    "vendor_stability/xring/io_monitor/io_monitor.ko",
+]
+
+violin_eng_module_list = [
+
+]
+
+lhasa_module_list = [
+    "consumerir/ir_spi.ko",
+    "touch_driver/q18/xiaomi_touch_lhasa.ko",
+    "touch_driver/q18/adv4101_config.ko",
+    "touch_driver/q18/nt38900_touch.ko",
+    "touch_driver/q18/goodix_core_9926.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+    "mi_t_chip_jtag/mi_t_chip_jtag.ko",
+    "vendor_stability_common/stability/watchpoint/hung_wp_screen.ko",
+    "vendor_stability_common/stability/watchpoint/pm_test.ko",
+    "vendor_stability_common/stability/boottime/mi_boottime.ko",
+    "vendor_stability_common/stability/bootmonitor/bootmonitor.ko",
+    "vendor_stability_common/stability/hungtask_enhance/hung_task_enhance.ko",
+    "vendor_stability_common/stability/hungtask_enhance/hung_task_demo.ko",
+    "vendor_stability_common/stability/mqs_event/mqs_device.ko",
+    "vendor_stability_common/stability/mqs_event/mqs_test.ko",
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+    "vendor_stability_common/stability/mtdoops/mi_mtdoops.ko",
+    "vendor_stability_common/stability/mi_stack/mi_stack.ko",
+    "vendor_stability_common/stability/mi_ubt/mi_ubt.ko",
+    "vendor_stability_common/stability/mi_ubt/test/mi_ubt_test.ko",
+    "vendor_stability_common/stability/printk_enhance/printk_enhance.ko",
+    "vendor_stability_common/stability/io_monitor/mi_io_monitor.ko",
+    "vendor_stability_common/stability/init_monitor/init_monitor.ko",
+    "vendor_stability_common/stability/init_monitor/test/init_monitor_test.ko",
+
+]
+
+lhasa_eng_module_list = [
+
+]
+
+yingtian_module_list = [
+    "consumerir/ir_spi.ko",
+    "keyboard_driver/yingtian/nanosic_driver.ko",
+    "keyboard_driver/yingtian/xiaomi_keyboard_driver.ko",
+    "touch_driver/q81a/xiaomi_touch_yingtian.ko",
+    "touch_driver/q81a/nt36536e_tc_touch.ko",
+    "fingerprint/xring_drv/mi_fp.ko",
+]
+
+yingtian_eng_module_list = [
+
+]
+
+rome_module_list = [
+    "consumerir/ir_spi.ko",
+
+]
+rome_eng_module_list = [
+
+]
+
+feynman_module_list = [
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+]
+
+feynman_eng_module_list = [
+
+]
+
+fermi_module_list = [
+    "vendor_stability/xring/bootinfo/bootinfo.ko",
+    "vendor_stability/xring/hardwareinfo/hardwareinfo.ko",
+]
+
+fermi_eng_module_list = [
+
+]
+
+F1_XIAOMI_MODULE_DICT = {
+    "xring":{
+        "module_outs": dijun_module_list,
+        "module_outs_eng": dijun_eng_module_list,
+    },
+    "dijun":{
+        "module_outs": dijun_module_list,
+        "module_outs_eng": dijun_eng_module_list,
+    },
+    "jinghu":{
+        "module_outs": jinghu_module_list,
+        "module_outs_eng": jinghu_eng_module_list,
+    },
+    "violin":{
+        "module_outs": violin_module_list,
+        "module_outs_eng": violin_eng_module_list,
+    },
+}
+
+F3_XIAOMI_MODULE_DICT = {
+    "xring":{
+        "module_outs": lhasa_module_list,
+        "module_outs_eng": lhasa_eng_module_list,
+    },
+    "lhasa":{
+        "module_outs": lhasa_module_list,
+        "module_outs_eng": lhasa_eng_module_list,
+    },
+    "yingtian":{
+        "module_outs": yingtian_module_list,
+        "module_outs_eng": yingtian_eng_module_list,
+    },
+    "rome":{
+        "module_outs": rome_module_list,
+        "module_outs_eng": rome_eng_module_list,
+    },
+    "feynman":{
+        "module_outs": feynman_module_list,
+        "module_outs_eng": feynman_eng_module_list,
+    },
+    "fermi":{
+        "module_outs": fermi_module_list,
+        "module_outs_eng": fermi_eng_module_list,
+    },
+
+}

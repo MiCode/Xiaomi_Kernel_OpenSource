@@ -1,0 +1,26 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xr_ip_reset",
+    srcs = [
+        "xr_reset.c",
+        "xr_reset_internal.h",
+    ],
+    kconfig = "Kconfig",
+    # defconfig = "defconfig",
+    conditional_srcs = {
+        "CONFIG_XRING_RESET_O3": {
+            True: [ "xr_o3_reset.c" ],
+        },
+        "CONFIG_XRING_RESET_O1": {
+            True: [ "xr_o1_reset.c" ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+         "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+    ],
+)

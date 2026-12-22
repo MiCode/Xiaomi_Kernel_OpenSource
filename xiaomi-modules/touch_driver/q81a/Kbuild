@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: GPL-2.0-only
+$(warning CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE_Q81A: $(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE_Q81A))
+$(warning CONFIG_TOUCHSCREEN_NT36536_TCH: $(CONFIG_TOUCHSCREEN_NT36536_TCH))
+
+ifeq ($(CONFIG_FACTORY_BUILD), m)
+    CDEFINES += -DCONFIG_TOUCH_FACTORY_BUILD
+else ifeq ($(CONFIG_FACTORY_BUILD), y)
+    CDEFINES += -DCONFIG_TOUCH_FACTORY_BUILD
+endif
+
+LINUX_INC += -Iinclude/linux \
+			 -Iinclude/linux/drm
+
+CDEFINES += -Wall\
+	-Werror\
+	-D__linux__
+
+KBUILD_CPPFLAGS += $(CDEFINES)
+
+CDEFINES += \
+	-DTOUCH_PLATFORM_XRING \
+	-DTOUCH_THP_SUPPORT \
+	-DTOUCH_STYLUS_SUPPORT
+
+ccflags-y += $(LINUX_INC)
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/include/
+ccflags-y += -I$(KERNEL_SRC)/../xiaomi-modules/touch_driver/q81a/
+ccflags-y += -I$(KERNEL_SRC)/../xring-modules/drivers/sensorhub/firq
+
+ifeq ($(call cc-option-yn, -Wmaybe-uninitialized),y)
+EXTRA_CFLAGS += -Wmaybe-uninitialized
+endif
+
+ifeq ($(call cc-option-yn, -Wheader-guard),y)
+EXTRA_CFLAGS += -Wheader-guard
+endif
+
+#LINUXINCLUDE += -I$(MMRM_ROOT)/driver/src
+
+# First build xiaomi_touch
+XIAOMI_TOUCH_DIR = ./xiaomi
+obj-$(CONFIG_TOUCHSCREEN_XIAOMI_TOUCHFEATURE_Q81A) += xiaomi_touch_yingtian.o
+xiaomi_touch_yingtian-m := \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_knock_data.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_core.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_proc.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_operations.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_sys.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_mode.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_evdev.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_sensorhub.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_netlink.o \
+			$(XIAOMI_TOUCH_DIR)/xiaomi_touch_device.o
+$(warning Compiled xiaomi_touch_yingtian.ko)
+
+# DIR := $(dir $(realpath $(lastword $(MAKEFILE_LIST))))
+NVT_DIR := ../q81a/
+obj-$(CONFIG_TOUCHSCREEN_NT36536_TCH) += nt36536e_tc_touch.o
+nt36536e_tc_touch-y :=  $(NVT_DIR)nt36xxx.o \
+	$(NVT_DIR)nt36xxx_fw_update.o \
+	$(NVT_DIR)nt36xxx_ext_proc.o \
+	$(NVT_DIR)nt36xxx_mp_ctrlram.o \

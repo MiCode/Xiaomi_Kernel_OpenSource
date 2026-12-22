@@ -1,0 +1,626 @@
+#include <dt-bindings/xring/platform-specific/pmic/pmic_regulator_def.h>
+#include <dt-bindings/xring/platform-specific/ip_regulator_define.h>
+#include <dt-bindings/xring/platform-specific/vote_mng_define.h>
+#include <dt-bindings/xring/xr-o3-clock.h>
+#include "xring_o3_vote_mng.dtsi"
+
+/ {
+	xring_ip_regulator: xring_ip_regulator {
+		compatible = "simple-bus";
+
+		media1_subsys: media1_subsys {
+			compatible = "xring,regulator_lpcore";
+			regulator-name = "media1_subsys";
+			regulator-id = <MEDIA1_SUBSYS_ID>;
+			xring,regulator_trace_id = <2>;
+			vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH2>;
+			vote-mng-names = "m1_mng_media1_subsys";
+			clocks = <&xr_clk XR_CLK_MEDIA1_NOC_DATA>,
+				 <&xr_clk XR_PCLK_MEDIA1_SYS_CFG>;
+			clock-names = "clk_media1_noc_data",
+				      "pclk_media1_sys_cfg";
+			clock-rate-dis = <26112000>;
+			clock-rate-en = <208896000 87960000>;
+		};
+
+		dpu0: dpu0 {
+			compatible = "xring,regulator_xsp";
+			regulator-name = "dpu0";
+			regulator-id = <DPU0_ID>;
+			xring,supply_name = "media1_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		veu_top_subsys: veu_top_subsys {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "veu_top_subsys";
+			regulator-id = <VEU_TOP_SUBSYS_ID>;
+			xring,supply_name = "media1_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		vdec_subsys: vdec_subsys {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "vdec_subsys";
+			regulator-id = <VDEC_SUBSYS_ID>;
+			xring,supply_name = "media1_subsys";
+			xring,regulator_trace_id = <0>;
+		};
+
+		dpu1: dpu1 {
+			compatible = "xring,regulator_xsp";
+			regulator-name = "dpu1";
+			regulator-id = <DPU1_ID>;
+			xring,supply_name = "dpu0";
+			xring,regulator_trace_id = <2>;
+		};
+
+		dpu2: dpu2 {
+			compatible = "xring,regulator_xsp";
+			regulator-name = "dpu2";
+			regulator-id = <DPU2_ID>;
+			xring,supply_name = "dpu1";
+			xring,regulator_trace_id = <0>;
+		};
+
+		dpu3: dpu3 {
+			compatible = "xring,regulator_xsp";
+			regulator-name = "dpu3";
+			regulator-id = <DPU3_ID>;
+			xring,supply_name = "dpu2";
+			xring,regulator_trace_id = <0>;
+		};
+
+		media2_subsys: media2_subsys {
+			compatible = "xring,regulator_lpcore";
+			regulator-name = "media2_subsys";
+			regulator-id = <MEDIA2_SUBSYS_ID>;
+			xring,regulator_trace_id = <2>;
+			vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH2>;
+			vote-mng-names = "m1_mng_media2_subsys";
+			clocks = <&xr_clk XR_CLK_MEDIA2_NOC_DATA_INI>,
+			         <&xr_clk XR_CLK_MEDIA2_NOC_CFG>;
+			clock-names = "clk_media2_noc_data_ini",
+				      "clk_media2_noc_cfg";
+			clock-rate-dis = <26112000>;
+			clock-rate-en = <238740000 119370000>;
+		};
+
+		isp_subsys: isp_subsys {
+			compatible = "xring,regulator_xsp";
+			regulator-name = "isp_subsys";
+			regulator-id = <ISP_SUBSYS_ID>;
+			xring,supply_name = "media2_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		venc_subsys: venc_subsys {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "venc_subsys";
+			regulator-id = <VENC_SUBSYS_ID>;
+			xring,supply_name = "media2_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		isp_fe_hdr: isp_fe_hdr {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "isp_fe_hdr";
+			regulator-id = <ISP_FE_HDR_ID>;
+			xring,supply_name = "isp_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		isp_fe_hres0: isp_fe_hres0 {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "isp_fe_hres0";
+			regulator-id = <ISP_FE_HRES0_ID>;
+			xring,supply_name = "isp_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		isp_fe_hres1: isp_fe_hres1 {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "isp_fe_hres1";
+			regulator-id = <ISP_FE_HRES1_ID>;
+			xring,supply_name = "isp_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		isp_pe: isp_pe {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "isp_pe";
+			regulator-id = <ISP_PE_ID>;
+			xring,supply_name = "isp_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		isp_cve: isp_cve {
+			compatible = "xring,regulator_gpc";
+			regulator-name = "isp_cve";
+			regulator-id = <ISP_CVE_ID>;
+			xring,supply_name = "isp_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		isp_mcu: isp_mcu {
+			compatible = "xring,regulator_xsp";
+			regulator-name = "isp_mcu";
+			regulator-id = <ISP_MCU_ID>;
+			xring,supply_name = "isp_subsys";
+			xring,regulator_trace_id = <2>;
+		};
+
+		gpu_subchip: gpu_subchip {
+			compatible = "xring,regulator_xctrl_cpu";
+			regulator-name = "gpu_subchip";
+			regulator-id = <GPU_SUBCHIP_ID>;
+			vote-mngs = <&m1_arbiter_xctrlcpu VOTE_MNG_M1_XCTRLCPU_CH2>;
+			vote-mng-names = "m1_mng_gpu_subchip";
+			vote-mng-mode = <1>;
+			xring,regulator_trace_id = <1>;
+		};
+
+		gpu_top: gpu_top {
+			compatible = "xring,regulator_xctrl_cpu";
+			regulator-name = "gpu_top";
+			regulator-id = <GPU_TOP_ID>;
+			xring,supply_name = "gpu_subchip";
+			vote-mngs = <&m1_arbiter_xctrlcpu VOTE_MNG_M1_XCTRLCPU_CH2>;
+			vote-mng-names = "m1_mng_gpu_top";
+			vote-mng-mode = <1>;
+			xring,regulator_pwron_null;
+			xring,regulator_trace_id = <1>;
+		};
+
+		gpu_core: gpu_core {
+			compatible = "xring,regulator_xctrl_cpu";
+			regulator-name = "gpu_core";
+			regulator-id = <GPU_CORE_ID>;
+			xring,supply_name = "gpu_top";
+			vote-mngs = <&m1_arbiter_xctrlcpu VOTE_MNG_M1_XCTRLCPU_CH2>;
+			vote-mng-names = "m1_mng_gpu_core";
+			vote-mng-mode = <1>;
+			xring,regulator_trace_id = <1>;
+		};
+
+		npu_subsys: npu_subsys {
+			compatible = "xring,regulator_lpcore";
+			regulator-name = "npu_subsys";
+			regulator-id = <NPU_SUBSYS_ID>;
+			xring,regulator_trace_id = <2>;
+			vote-mngs = <&m3_arbiter_lpctrl VOTE_MNG_M3_LPCTRL_CH5>;
+			vote-mng-names = "m3_mng_npu_subsys";
+			vote-mng-mode = <3>;
+			vote-mng-ch = <0>;
+			vote-off-sync = <1>;
+		};
+
+		vdsp_core: vdsp_core {
+			compatible = "xring,regulator_lpcore";
+			regulator-name = "vdsp_core";
+			regulator-id = <VDSP_CORE_ID>;
+			xring,regulator_trace_id = <2>;
+
+			vote-mngs = <&m3_arbiter_lpctrl VOTE_MNG_M3_LPCTRL_CH6>;
+			vote-mng-names = "m3_mng_npu_vdsp";
+			vote-mng-mode = <3>;
+			vote-mng-ch = <0>;
+			vote-off-sync = <1>;
+		};
+
+		asp: asp{
+			compatible = "xring,regulator_lpcore";
+			regulator-name = "asp";
+			regulator-id = <ASP_ID>;
+			xring,regulator_trace_id = <2>;
+			vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH8>;
+			vote-mng-names = "m1_mng_asp";
+			xring,sr_pwr_check_log_lvl = "warn";
+		};
+
+
+		hss2_subsys: hss2_subsys {
+			compatible = "xring,regulator_apsw";
+			regulator-name = "hss2_subsys";
+			regulator-id = <HSS2_SUBSYS_ID>;
+			xring,regulator_trace_id = <2>;
+			regulator-always-on;
+			regulator-state-mem {
+			    regulator-off-in-suspend;
+			};
+		};
+
+		pcie_eth: pcie_eth {
+			compatible = "xring,regulator_apsw";
+			regulator-name = "pcie_eth";
+			regulator-id = <PCIE_ETH_ID>;
+			xring,supply_name = "hss2_subsys";
+			xring,regulator_trace_id = <2>;
+			regulator-always-on;
+			regulator-state-mem {
+			    regulator-off-in-suspend;
+			};
+		};
+	};
+
+	soc_bus: soc {
+		xring_spmi: spmi@CF038000 {
+			pmic: pmic@f {
+			};
+		};
+	};
+};
+
+&pmic {
+	mbuck1: mbuck1 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mbuck1";
+		regulator-id = <MPMIC_MBUCK1>;
+		step-uV = <5000>;
+		regulator-always-on;
+		xring,regulator_trace_id = <2>;
+	};
+
+	mbuck5: mbuck5 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mbuck5";
+		regulator-id = <MPMIC_MBUCK5>;
+		regulator-min-microvolt = <650000>;
+		regulator-max-microvolt = <1000000>;
+		step-uV = <5000>;
+		regulator-always-on;
+		xring,regulator_trace_id = <2>;
+	};
+
+	mbuck9: mbuck9 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mbuck9";
+		regulator-id = <MPMIC_MBUCK9>;
+		step-uV = <5000>;
+		xring,sub_regulator_on_delay = <50>;
+		regulator-always-on;
+		xring,regulator_trace_id = <2>;
+	};
+
+	lldo3: lldo3 {
+		compatible = "xring,pmic-regulator_lpcore";
+		regulator-name = "lldo3";
+		regulator-id = <MPMIC_LLDO3>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck9>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH7>;
+		vote-mng-names = "m1_mng_pmic_lldo3";
+	};
+
+	lldo4: lldo4 {
+		compatible = "xring,pmic-regulator_lpcore";
+		regulator-name = "lldo4";
+		regulator-id = <MPMIC_LLDO4>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck9>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH7>;
+		vote-mng-names = "m1_mng_pmic_lldo4";
+	};
+
+	lldo5: lldo5 {
+		compatible = "xring,pmic-regulator_lpcore";
+		regulator-name = "lldo5";
+		regulator-id = <MPMIC_LLDO5>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck9>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH7>;
+		vote-mng-names = "m1_mng_pmic_lldo5";
+	};
+
+	lldo6: lldo6 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "lldo6";
+		regulator-id = <MPMIC_LLDO6>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck9>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+	};
+
+	mldo1: mldo1 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mldo1";
+		regulator-id = <MPMIC_MLDO1>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck1>;
+		step-uV = <10000>;
+	};
+
+	mldo4: mldo4 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mldo4";
+		regulator-id = <MPMIC_MLDO4>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck1>;
+		regulator-min-microvolt = <1600000>;
+		regulator-max-microvolt = <2000000>;
+		step-uV = <10000>;
+	};
+
+	mldo5: mldo5 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mldo5";
+		regulator-id = <MPMIC_MLDO5>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck1>;
+		regulator-min-microvolt = <1600000>;
+		regulator-max-microvolt = <2000000>;
+		step-uV = <10000>;
+	};
+
+	mldo6: mldo6 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mldo6";
+		regulator-id = <MPMIC_MLDO6>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck1>;
+		regulator-min-microvolt = <1600000>;
+		regulator-max-microvolt = <2000000>;
+		step-uV = <10000>;
+	};
+
+	mldo7: mldo7 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mldo7";
+		regulator-id = <MPMIC_MLDO7>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck1>;
+		regulator-min-microvolt = <1600000>;
+		regulator-max-microvolt = <2000000>;
+		step-uV = <10000>;
+	};
+
+	mldo9: mldo9 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "mldo9";
+		regulator-id = <MPMIC_MLDO9>;
+		xring,regulator_trace_id = <2>;
+		vin-supply = <&mbuck1>;
+		regulator-min-microvolt = <1600000>;
+		regulator-max-microvolt = <2000000>;
+		step-uV = <10000>;
+	};
+
+	hldo1: hldo1 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo1";
+		regulator-id = <MPMIC_HLDO1>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2400000>;
+		regulator-max-microvolt = <3020000>;
+		step-uV = <20000>;
+		regulator-always-on;
+	};
+
+	hldo2: hldo2 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo2";
+		regulator-id = <MPMIC_HLDO2>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+	};
+
+	hldo3: hldo3 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo3";
+		regulator-id = <MPMIC_HLDO3>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+	};
+
+	hldo4: hldo4 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo4";
+		regulator-id = <MPMIC_HLDO4>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+	};
+
+	hldo5: hldo5 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo5";
+		regulator-id = <MPMIC_HLDO5>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+	};
+
+	hldo6: hldo6 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo6";
+		regulator-id = <MPMIC_HLDO6>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+	};
+
+	hldo7: hldo7 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo7";
+		regulator-id = <MPMIC_HLDO7>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+	};
+
+	hldo8: hldo8 {
+		compatible = "xring,pmic-regulator";
+		regulator-name = "hldo8";
+		regulator-id = <MPMIC_HLDO8>;
+		xring,regulator_trace_id = <2>;
+		regulator-min-microvolt = <2700000>;
+		regulator-max-microvolt = <3475000>;
+		step-uV = <25000>;
+		regulator-always-on;
+	};
+
+	csi_power: csi_power {
+		compatible = "xring,pmic-regulator_lpcore";
+		regulator-name = "csi_power";
+		regulator-id = <CSI_POWER_ID>;
+		xring,regulator_trace_id = <2>;
+		step-uV = <10000>;
+		vote-mngs = <&m1_arbiter_lpctrl VOTE_MNG_M1_LPCTRL_CH7>;
+		vote-mng-names = "m1_mng_csi_power";
+		vote-mng-extra_msg = <MPMIC_ULLDO3>;
+		vote-off-sync = <1>;
+	};
+
+	uefi_mbuck2: uefi_mbuck2 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "mbuck2";
+		regulator-id = <MPMIC_MBUCK2>;
+		regulator-min-microvolt = <350000>;
+		regulator-max-microvolt = <1000000>;
+		step-uV = <5000>;
+	};
+
+	uefi_mbuck3: uefi_mbuck3 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "mbuck3";
+		regulator-id = <MPMIC_MBUCK3>;
+		regulator-min-microvolt = <350000>;
+		regulator-max-microvolt = <1000000>;
+		step-uV = <5000>;
+	};
+
+	uefi_mbuck4: uefi_mbuck4 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "mbuck4";
+		regulator-id = <MPMIC_MBUCK4>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1000000>;
+		step-uV = <5000>;
+	};
+
+	uefi_mbuck6: uefi_mbuck6 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "mbuck6";
+		regulator-id = <MPMIC_MBUCK6>;
+		regulator-min-microvolt = <270000>;
+		regulator-max-microvolt = <570000>;
+		step-uV = <5000>;
+	};
+
+	uefi_mbuck9: uefi_mbuck9 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "mbuck9";
+		regulator-id = <MPMIC_MBUCK9>;
+		regulator-min-microvolt = <600000>;
+		regulator-max-microvolt = <1420000>;
+		step-uV = <5000>;
+	};
+
+	uefi_ulldo1: uefi_ulldo1 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "ulldo1";
+		regulator-id = <MPMIC_ULLDO1>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+	};
+
+	uefi_ulldo4: uefi_ulldo4 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "ulldo4";
+		regulator-id = <MPMIC_ULLDO4>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+	};
+
+	uefi_lldo2: uefi_lldo2 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "lldo2";
+		regulator-id = <MPMIC_LLDO2>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+	};
+
+	uefi_lldo9: uefi_lldo9 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "lldo9";
+		regulator-id = <MPMIC_LLDO9>;
+		regulator-min-microvolt = <500000>;
+		regulator-max-microvolt = <1320000>;
+		step-uV = <10000>;
+	};
+
+	uefi_mldo8: uefi_mldo8 {
+		compatible = "xring,uefi-pmic-regulator";
+		regulator-name = "mldo8";
+		regulator-id = <MPMIC_MLDO8>;
+		regulator-min-microvolt = <1600000>;
+		regulator-max-microvolt = <2000000>;
+		step-uV = <10000>;
+	};
+};
+
+&dw_i2c8 {
+	buckboost1: buckboost@75 {
+		compatible = "xring,buckboost-regulator";
+		reg = <0x75>;
+		regulator-name = "buckboost1";
+		regulator-id = <0>;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <3500000>;
+		regulator-always-on;
+		xring,step-uV = <25000>;
+		xring,vout_addr = <0x4>;
+		status = "disabled";
+	};
+};
+
+&dw_i2c28 {
+	buckboost2: buckboost@75 {
+		compatible = "xring,buckboost-regulator";
+		reg = <0x75>;
+		regulator-name = "buckboost2";
+		regulator-id = <1>;
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <4000000>;
+		regulator-always-on;
+		xring,step-uV = <25000>;
+		xring,vout_addr = <0x5>;
+		status = "disabled";
+	};
+};
+
+/ {
+	volt_switch_mng_1: volt_switch_mng_1 {
+		compatible = "xring,volt_switch_mng";
+		parent-supply = <&buckboost1>;
+		status = "disabled";
+	};
+
+	volt_switch_mng_2: volt_switch_mng_2 {
+		compatible = "xring,volt_switch_mng";
+		parent-supply = <&buckboost2>;
+		status = "disabled";
+	};
+};

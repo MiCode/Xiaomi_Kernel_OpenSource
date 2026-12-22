@@ -1,0 +1,13 @@
+# CME Configuration
+menu "xring cme"
+
+config XRING_CME
+	tristate "xring cme"
+	default n
+	help
+	  This configraution allows XRing control of the CMEs, which
+	  includes the task scheduling and dvfs towards CME. Enabling
+	  it also allows custom configuration of CME schedule and power
+	  settings for each of the CME on demand.
+
+endmenu

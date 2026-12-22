@@ -1,0 +1,11 @@
+config XRING_SH_FTEST
+	tristate "sensorhub ftest"
+	default n
+	help
+		support sensorhub ftest function.
+
+config XRING_SH_CMD_TRANS
+	tristate "sensorhub cmd trans"
+	default n
+	help
+	support sensorhub cmd transmit function.

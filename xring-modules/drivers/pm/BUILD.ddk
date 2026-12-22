@@ -1,0 +1,23 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_sys_pm",
+    srcs = glob(["x_sys_pm.c", "x_sys_pm_private.h"]),
+    kconfig = "Kconfig",
+    conditional_srcs = {
+        "CONFIG_XRING_SYS_PM_DFX": {
+            True: ["x_sys_pm_dfx.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-uapi:xring_uapi_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/pm_comm:xr_pm_comm",
+        "//xring-modules/drivers/dfx:xr_dfx",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+    ],
+)

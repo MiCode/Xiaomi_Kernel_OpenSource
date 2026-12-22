@@ -1,0 +1,100 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * GPU subsystem specification for X-Ring Xring_o3
+ *
+ * (C) Copyright 2023 - 2023, X-Ring, Inc.
+ *
+ */
+
+&soc_bus {
+    gpu0: gpu@D2000000 {
+        status = "okay";
+        compatible = "arm,mali-midgard";
+        reg = <0x00 0xD2000000 0x00 0x580000>;  /* GPU */
+        interrupts = <0 0xB6 4>;
+        interrupt-names = "IRQAW";
+        clock-names = "clk_sys_gpu";
+        system-coherency = <31>;
+        gpu-supply = <&gpu_core>;
+        operating-points-v2 = <&gpu_opp_table>;
+        iommus = <&gpu_smmu 0 0 0>;
+        smmu_stage2;
+        smmu_default_iommu;
+        pbha {
+            propagate-bits = /bits/ 8 <0x0F>;
+        };
+    };
+
+    gpu_opp_table: opp_table0 {
+        status = "okay";
+        compatible = "operating-points-v2";
+        opp@0 {
+                opp-hz = /bits/ 64 <238740000>;
+        };
+
+        opp@1 {
+                opp-hz = /bits/ 64 <278530000>;
+        };
+
+        opp@2 {
+                opp-hz = /bits/ 64 <316800000>;
+        };
+
+        opp@3 {
+                opp-hz = /bits/ 64 <364800000>;
+        };
+
+        opp@4 {
+                opp-hz = /bits/ 64 <412800000>;
+        };
+
+        opp@5 {
+                opp-hz = /bits/ 64 <460800000>;
+        };
+
+        opp@6 {
+                opp-hz = /bits/ 64 <518400000>;
+        };
+
+        opp@7 {
+                opp-hz = /bits/ 64 <576000000>;
+        };
+
+        opp@8 {
+                opp-hz = /bits/ 64 <652800000>;
+        };
+
+        opp@9 {
+                opp-hz = /bits/ 64 <748800000>;
+        };
+
+        opp@10 {
+                opp-hz = /bits/ 64 <854400000>;
+        };
+
+        opp@11 {
+                opp-hz = /bits/ 64 <979200000>;
+        };
+
+        opp@12 {
+                opp-hz = /bits/ 64 <1113600000>;
+        };
+
+        opp@13 {
+                opp-hz = /bits/ 64 <1248000000>;
+        };
+
+        opp@14 {
+                opp-hz = /bits/ 64 <1392000000>;
+        };
+
+        opp@15 {
+                opp-hz = /bits/ 64 <1497600000>;
+        };
+
+        opp@16 {
+                opp-hz = /bits/ 64 <1593600000>;
+        };
+    };
+
+};

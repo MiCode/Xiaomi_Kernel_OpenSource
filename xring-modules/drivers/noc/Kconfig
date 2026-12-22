@@ -1,0 +1,68 @@
+config XRING_NOC
+        tristate "Support for XRing noc"
+
+config XRING_NOC_O1
+	bool "Support for XRing noc o1"
+	depends on XRING_NOC
+
+config XRING_NOC_O3
+	bool "Support for XRing noc o3"
+	depends on XRING_NOC
+
+config XRING_NOC_TEST
+        bool "Support for XRing noc test"
+        depends on XRING_NOC && DEBUG_FS
+
+config XRING_NOC_STATISTIC
+	bool "Enable XRing statistic"
+	depends on XRING_NOC
+
+config XRING_NOC_DDR_DEBUG
+        bool "Support for XRing noc ddr debug"
+        depends on XRING_NOC
+
+config XRING_NOC_EXCEPTION_PROCESS
+	bool "Enable XRing noc exception process"
+	depends on XRING_NOC
+
+config XRING_NOC_EXCEPTION_COMMON
+	bool "Enable XRing noc common exception process"
+	depends on XRING_NOC_EXCEPTION_PROCESS
+
+config XRING_NOC_CB
+	bool "Enable XRing noc callback"
+	depends on XRING_NOC
+
+config XRING_NOC_TRACE
+	bool "Enable XRing noc trace process"
+	depends on XRING_NOC
+
+config XRING_UB
+        tristate "Support for XRing ub"
+        help
+          Choose this option to enable xring unify bus error driver
+
+config XRING_UB_TMO_WORKAROUND
+        bool "Support for XRing ub tmo workaround"
+        depends on XRING_UB
+        help
+          Choose this option to enable xring unify bus error driver tmo workaround"
+
+config XRING_UB_EXCEPTION_PROCESS
+	bool "Enable XRing ub exception process"
+	depends on XRING_UB
+
+config XRING_UB_TEST
+        bool "Support for XRing ub test"
+        depends on XRING_UB
+        help
+          Choose this option to enable xring unify bus error driver test
+
+config XRING_UB_TRACE
+        tristate "Support for XRing ub trace"
+        help
+          Choose this option to enable xring unify bus trace driver
+
+config XRING_NOC_DMA_EXCEPTION
+	bool "Enable XRing noc dma exception"
+	depends on XRING_NOC

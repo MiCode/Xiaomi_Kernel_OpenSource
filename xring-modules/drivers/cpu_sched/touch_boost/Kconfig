@@ -1,0 +1,6 @@
+config XRING_TOUCH_BOOST
+	tristate "Support for XRing Touch Boost Driver"
+	depends on XRING_SCHED_WALT
+	default n
+	help
+	  This enables the XRing Touch Boost Driver.

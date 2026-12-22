@@ -1,0 +1,44 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * Copyright (C) 2022-2023 XiaoMi, Inc.
+ */
+
+#ifndef __NOC_STATISTIC_H__
+#define __NOC_STATISTIC_H__
+
+#define STATEN		0x8
+#define ALARMEN		0x10
+#define ISP_PORTSEL_SHIFT	0x20
+#define	ISP_COUNTERS_0_SRC_VAL	0x8
+#define	ISP_COUNTERS_1_SRC_VAL	0x10
+#define ISP_ALARMMODE_MAX	8
+#define	ISP_COUNTER_MAX	4
+
+#define	VENC_COUNT_MAX	10
+
+#define	PROFILER_SHIFT	4
+
+#define DPU_THRESHOLDS_MAX	4
+#define	DPU_FILTER_MAX	4
+#define	DPU_COUNT_MAX	20
+#define	DPU_PROFILER_MAX	4
+
+#define STATALARM_EN 1
+#define CFGCTL_EN	1
+#define	TRANSPROFILER_EN	1
+#define STATALARM_STOP	0
+#define CFGCTL_STOP	0
+#define MAINCTL_STOP	0
+#define	TRANSPROFILER_STOP	0
+#define	MODE_VAL	0
+#define	NTENURELINES_VAL	0xf
+#define	ALARMCLR	1
+#define	ALARMMODE_VAL	2
+#define COUNTER_SHIFT	16
+#define FILTER_COUNTER_SHIFT	0x80
+#define STATALARMMAX_VAL	0
+#define	FILTER_MODE_VAL	1
+#define	FILTER_OPCODE_VAL	3
+#define	FILTER_ADDRWINDOWSIZE_VAL	0x3f
+
+#endif

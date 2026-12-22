@@ -1,0 +1,103 @@
+menu "X-Ring Audio Third Device"
+
+config XRING_SMARTPA_CS35L41B
+	tristate "X-Ring audio smartpa cs35l41b"
+	help
+		This feature supports build third drivers.
+		Include cs35l41b driver.
+
+config XRING_SMARTPA_CS35L43
+	tristate "X-Ring audio smartpa cs35l43"
+	help
+		This feature supports build third drivers.
+		Include cs35l43 driver.
+
+config XRING_SMARTPA_CS35L45
+	tristate "X-Ring audio smartpa cs35l45"
+	help
+		This feature supports build third drivers.
+		Include cs35l45 driver.
+
+config XRING_SMARTPA_AW85XXX
+	tristate "X-Ring audio smartpa aw85xxx"
+	help
+		This feature supports build third drivers.
+		Include aw85xxx driver.
+
+config XRING_SMARTPA_AW882XX
+	tristate "X-Ring audio smartpa aw882xx"
+	help
+		This feature supports build third drivers.
+		Include aw882xx driver.
+
+config XRING_SMARTPA_TFA98XX
+	tristate "X-Ring audio smartpa tfa98xx"
+	help
+		This feature supports build third drivers.
+		Include tfa98xx driver.
+
+config XRING_PA_SIA91XX
+	tristate "X-Ring audio pa SIA9197"
+	help
+		This feature supports build third drivers.
+		Include sia91XX driver.
+
+config XRING_HAPTIC_CS40L26
+	tristate "X-Ring audio haptic cs40l26"
+	help
+		This feature supports build third drivers.
+		Include cs40l26 driver.
+
+config XRING_HAPTIC_FS3001
+	tristate "X-Ring audio haptic fs3001"
+	help
+		This feature supports build third drivers.
+		Include fs3001 driver.
+
+config XRING_HAPTIC_AW86938
+	tristate "X-Ring Awinic high voltage LRA haptic driver"
+	help
+		This feature supports build third drivers.
+		Include aw86938 driver.
+
+config XRING_CODEC_MFD_CS47L92
+	tristate "X-Ring audio codec mfd cs47l92"
+	help
+		This feature supports third audio drivers.
+		Include cs47l92 driver.
+
+config XRING_CODEC_MFD_CODEC
+	tristate "X-Ring audio codec mfd codec"
+	select XRING_CODEC_MFD_CS47L92
+	help
+		This feature supports build third drivers.
+		Include cirrus codec driver.
+
+config XRING_CODEC_TLV320AIC3X
+	tristate "X-Ring audio e-CALL"
+	default m
+	help
+		This feature supports build third drivers.
+		Include ecall driver.
+
+config XRING_FM_TEF668X
+	tristate "X-Ring audio fm tef668x"
+	default m
+	help
+		This feature supports build third drivers.
+		Include fm driver.
+
+config XRING_AUDIO_HW_THIRD
+	tristate "X-Ring audio third driver"
+	select XRING_CODEC_MFD_CODEC
+	select XRING_CODEC_MFD_CS47L92
+	select XRING_CODEC_TLV320AIC3X
+	select XRING_FM_TEF668X
+	default m
+	help
+		This feature supports build third drivers.
+		Include all third driver.
+
+
+
+endmenu

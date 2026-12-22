@@ -1,0 +1,61 @@
+/*
+ * Copyright (C) 2022-2023 XiaoMi, Inc.
+ *
+ */
+#ifndef __AP_USED_LOCK_INFO_H__
+#define __AP_USED_LOCK_INFO_H__
+
+#include "ap_spin_lock_id.h"
+
+typedef struct hw_lock_info {
+	uint32_t domain;
+	uint32_t used_lockid;
+} hw_lock_info_t;
+
+typedef struct hw_lock_dev {
+	hw_lock_info_t *dev;
+	uint32_t size;
+} hw_lock_dev_t;
+#define AP_LPIS_HWLOCK_INFO(b) (hw_lock_info_t){.domain = AP_LPIS_SPIN_LOCK, .used_lockid = b}
+#define AP_PERI_HWLOCK_INFO(b) (hw_lock_info_t){.domain = AP_PERI_SPIN_LOCK, .used_lockid = b}
+
+static hw_lock_info_t used_hwlock_info[] = {
+
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_0_0),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_0_1),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_0_2),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_0_3),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_0_4),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_1_0),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_1_1),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_1_2),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_4_0),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_4_1),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_4_2),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_4_3),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_4_4),
+	AP_PERI_HWLOCK_INFO(AP_PERI_SPIN_LOCK_ID_4_5),
+
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_0_0),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_0_1),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_0_2),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_0_3),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_0_4),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_1_0),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_1_1),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_1_2),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_1_3),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_1_4),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_1_5),
+	AP_LPIS_HWLOCK_INFO(AP_LPIS_SPIN_LOCK_ID_3_6),
+};
+#ifndef ARRAY_SIZE
+#define ARRAY_SIZE(a)      (sizeof(a) / sizeof((a)[0]))
+#endif
+
+static hw_lock_dev_t used_hwlock = {
+	.dev = used_hwlock_info,
+	.size = ARRAY_SIZE(used_hwlock_info),
+};
+
+#endif

@@ -1,0 +1,532 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Copyright 2023 XiaoMi
+ *
+ */
+
+#include <dt-bindings/xring/platform-specific/intr_ipc_acpu.h>
+#include <dt-bindings/xring/platform-specific/ipc_resource.h>
+
+&soc_bus{
+    xring_ipc: xring_ipc@40020000 {
+        compatible = "xring,ipc", "arm,primecell";
+        arm,primecell-periphid = <0x00041320>;
+        clock-names = "apb_pclk";
+        clocks = <&xr_clk XR_PCLK_PERI_IPC1>;
+        ipc_ip_num = <4>;
+        capability = <15>;
+        ip_name = "PERI_IPC1_NS",
+                  "PERI_IPC2_NS",
+                  "PERI_IPC3_NS",
+                  "LPIS_IPC_NS";
+        max_ipc_vc_num = <9>,
+                         <7>,
+                         <10>,
+                         <7>;
+        is_lpis = <IPC_PERI>,
+                  <IPC_PERI>,
+                  <IPC_PERI>,
+                  <IPC_LPIS>;
+        status = "disabled";
+        reg = <0x00 0xDE820000 0x00 0x4000>,
+              <0x00 0xDE824000 0x00 0x4000>,
+              <0x00 0xDE828000 0x00 0x4000>,
+              <0x00 0xCF24C000 0x00 0x4000>;
+        ipc_vesion = <IPC_VERSION_1>;
+        /* PERI_IPC1_NS */
+        PERI_NS_AP_LP_COMMON0@0 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_LP_COMMON0>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_LP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_LP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(0)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_LP_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_LP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_LP(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH0_LP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_LP_MID>;
+        };
+        PERI_NS_AP_LP_COMMON1@1 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_LP_COMMON_1>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_LP_1";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_LP_1>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(1)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_LP_AP_1";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_LP_AP_1>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_LP(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH1_LP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_LP_MID>;
+        };
+        PERI_NS_AP_ADSP_AUDIO@2 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ADSP_AUDIO>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_ADSP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_ADSP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(2)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_ADSP_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_ADSP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_ADSP(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH2_ADSP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_core_num = <2>;
+            dst_mid = <IPC_ADSP0_MID>, <IPC_ADSP1_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+        PERI_NS_AP_SH_RESV@3 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_SH_RESV>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_SH_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_SH_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(3)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_SH_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_SH_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_SH(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH3_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+        };
+        PERI_NS_AP_ISP_COM_CAM@4 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ISP_COM_CAM>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_ISP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_ISP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(4)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_ISP_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_ISP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_ISP(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH4_ISP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_ISP_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+        PERI_NS_AP_LP_CLOCK@5 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_LP_CLOCK>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_LP_2";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_LP_2>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(5)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_LP_AP_2";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_LP_AP_2>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_LP(2)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH5_LP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_LP_MID>;
+        };
+        PERI_NS_AP_LP_DDR@6 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_LP_DDR>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_AP_LP_3";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_AP_LP_3>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(6)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_LP_AP_3";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_LP_AP_3>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_LP(3)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH6_LP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_LP_MID>;
+        };
+        PERI_NS_AP_ISP_COM_CAM1@7 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ISP_COM_CAM1>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_RESV_ISP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_RESV_ISP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(7)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_RESV_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_RESV_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_ISP(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH7_RESV_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_ISP_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+        PERI_NS_AP_ISP_COM_CAM2@8 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ISP_COM_CAM2>;
+            dst_chn_name = "IPC_CHN_PERI_IPC1_NS_RESV_ISP_1";
+            dst_chn_id = <IPC_CHN_PERI_IPC1_NS_RESV_ISP_1>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_AP(8)>;
+            src_chn_name = "IPC_CHN_PERI_IPC1_NS_RESV_AP_1";
+            src_chn_id = <IPC_CHN_PERI_IPC1_NS_RESV_AP_1>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC1_NS_ISP(2)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC1_NS_CH8_RESV_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_ISP_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+
+        /* PERI_IPC2_NS */
+        PERI_NS_AP_XCPU_COM@9 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XCPU_COM>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_XCPU_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_XCPU_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(0)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_XCPU_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_XCPU_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_XCPU(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH14_XCPU_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XCPU_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+        PERI_NS_AP_XDDR_DDR_FM@10 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XDDR_DDR_FM>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_XDDR_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_XDDR_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(1)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_XDDR_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_XDDR_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_XDDR(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH17_XDDR_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XDDR_MID>;
+        };
+        PERI_NS_AP_XCPU_GPU_FM@11 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XCPU_GPU_FM>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_XCPU_1";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_XCPU_1>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(2)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_XCPU_AP_1";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_XCPU_AP_1>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_XCPU(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH15_XCPU_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XCPU_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+        PERI_NS_AP_XCPU_CPU_FM@12 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XCPU_CPU_FM>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_XCPU_2";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_XCPU_2>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(3)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_XCPU_AP_2";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_XCPU_AP_2>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_XCPU(2)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH16_XCPU_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XCPU_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+        PERI_NS_AP_SAT_STA@13 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_SAT_STA>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_SAT_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_SAT_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(4)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_SAT_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_SAT_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_SAT(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH18_SAT_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SAT0_MID>;
+        };
+        PERI_NS_AP_SAT_REPO@14 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_SAT_REPO>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_SAT_1";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_SAT_1>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(5)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_SAT_AP_1";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_SAT_AP_1>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_SAT(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH19_SAT_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SAT0_MID>;
+        };
+        PERI_NS_AP_XRSE_COM@15 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XRSE_COM>;
+            dst_chn_name = "IPC_CHN_PERI_IPC2_NS_AP_XRSE_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC2_NS_AP_XRSE_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_AP(6)>;
+            src_chn_name = "IPC_CHN_PERI_IPC2_NS_XRSE_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC2_NS_XRSE_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC2_NS_XRSE(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC2_NS_CH6_XRSE_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XRSE_MID>;
+        };
+
+        /* PERI_IPC3_NS */
+        PERI_NS_AP_ADSP_SEV_AUDIO@16 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ADSP_AUDIO_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_ADSP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_ADSP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(0)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_ADSP_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_ADSP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_ADSP(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH0_ADSP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_core_num = <2>;
+            dst_mid = <IPC_ADSP0_MID>, <IPC_ADSP1_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+        PERI_NS_AP_SH_RESV_VIRT@17 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_SH_RESV_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_SH_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_SH_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(1)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_SH_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_SH_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_SH(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH1_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+        };
+        PERI_NS_AP_ISP_COM_VIRT@18 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ISP_COM_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_ISP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_ISP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(2)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_ISP_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_ISP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_ISP(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH2_ISP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_ISP_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+        PERI_NS_AP_LP_CLOCK_VIRT@19 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_LP_CLOCK_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_LP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_LP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(3)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_LP_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_LP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_LP(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH4_LP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_LP_MID>;
+        };
+        PERI_NS_AP_XCPU_COM_VIRT@20 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XCPU_COM_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_XCPU_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_XCPU_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(4)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_XCPU_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_XCPU_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_XCPU(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH5_XCPU_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XCPU_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+        PERI_NS_AP_LP_DDR_VIRT@21 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_LP_DDR_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_LP_1";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_LP_1>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(5)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_LP_AP_1";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_LP_AP_1>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_LP(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH6_LP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_LP_MID>;
+        };
+        PERI_NS_AP_XDDR_DDR_FM_VIRT@22 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XDDR_DDR_FM_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_XDDR_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_XDDR_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(6)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_XDDR_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_XDDR_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_XDDR(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH7_XDDR_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XDDR_MID>;
+        };
+        PERI_NS_AP_XRSE_COM_VIRT@23 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_XRSE_COM_VIRT>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_AP_XRSE_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_AP_XRSE_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(7)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_XRSE_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_XRSE_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_XRSE(0)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH3_XRSE_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_XRSE_MID>;
+        };
+        PERI_NS_AP_ISP_COM_VIRT1@24 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ISP_COM_VIRT1>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_RESV_ISP_0";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_RESV_ISP_0>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(8)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_RESV_AP_0";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_RESV_AP_0>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_ISP(1)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH8_RESV_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_ISP_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+        PERI_NS_AP_ISP_COM_VIRT2@25 {
+            used = <1>;
+            vc_id = <IPC_VC_PERI_NS_AP_ISP_COM_VIRT2>;
+            dst_chn_name = "IPC_CHN_PERI_IPC3_NS_RESV_ISP_1";
+            dst_chn_id = <IPC_CHN_PERI_IPC3_NS_RESV_ISP_1>;
+            tx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_AP(9)>;
+            src_chn_name = "IPC_CHN_PERI_IPC3_NS_RESV_AP_1";
+            src_chn_id = <IPC_CHN_PERI_IPC3_NS_RESV_AP_1>;
+            rx_mbox_id = <IPC_MBOX_PERI_IPC3_NS_ISP(2)>;
+            interrupts = <GIC_SPI INTR_PERI_IPC3_NS_CH9_RESV_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_ISP_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+        };
+
+        /* LPIS_IPC_NS */
+        LPIS_NS_AP_SH_DATA@26 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_SH_DATA>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_SH_0";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_SH_0>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(0)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_SH_AP_0";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_SH_AP_0>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_SH(0)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH0_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+            com_mbox = <IPC_COM_MAILBOX>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+        LPIS_NS_AP_SH_TP@27 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_SH_TP>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_SH_0";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_SH_0>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(0)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_SH_AP_1";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_SH_AP_1>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_SH(1)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH1_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+            com_mbox = <IPC_COM_MAILBOX>;
+        };
+        LPIS_NS_AP_SH_DEFAULT@28 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_SH_DEFAULT>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_SH_0";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_SH_0>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(0)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_SH_AP_2";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_SH_AP_2>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_SH(2)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH2_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+            com_mbox = <IPC_COM_MAILBOX>;
+        };
+        LPIS_NS_AP_SH_AOD@29 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_SH_AOD>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_SH_1";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_SH_1>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(1)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_SH_AP_3";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_SH_AP_3>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_SH(3)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH3_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+        };
+        LPIS_NS_AP_ADSP_WAKE_UP@30 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_ADSP_WAKE_UP>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_ADSP_0";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_ADSP_0>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(2)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_ADSP_AP_0";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_ADSP_AP_0>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_ADSP(0)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH4_ADSP_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_core_num = <2>;
+            dst_mid = <IPC_ADSP0_MID>, <IPC_ADSP1_MID>;
+            bypass_prot = <IPC_BYPASS_PROT>;
+            fast_ack = <IPC_FAST_ACK>;
+        };
+        LPIS_NS_AP_SH_AOC@31 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_SH_AOC>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_SH_2";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_SH_2>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(3)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_SH_AP_4";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_SH_AP_4>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_SH(4)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH5_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+        };
+        LPIS_NS_AP_SH_OIS@32 {
+            used = <1>;
+            vc_id = <IPC_VC_LPIS_NS_AP_SH_OIS>;
+            dst_chn_name = "IPC_CHN_LPIS_IPC_NS_AP_SH_3";
+            dst_chn_id = <IPC_CHN_LPIS_IPC_NS_AP_SH_3>;
+            tx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_AP(4)>;
+            src_chn_name = "IPC_CHN_LPIS_IPC_NS_SH_AP_5";
+            src_chn_id = <IPC_CHN_LPIS_IPC_NS_SH_AP_5>;
+            rx_mbox_id = <IPC_MBOX_LPIS_IPC_NS_SH(5)>;
+            interrupts = <GIC_SPI INTR_LPIS_IPC_NS_CH6_SH_AP IRQ_TYPE_LEVEL_HIGH>;
+            wait_ack_timeout = <300>;
+            wait_resp_timeout = <300>;
+            dst_mid = <IPC_SH_MID>;
+        };
+    };
+};

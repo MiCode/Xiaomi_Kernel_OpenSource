@@ -1,0 +1,141 @@
+# Kconfig for wwan modem driver (T9X platform)
+# This file is used for ddk_module compilation
+
+config XRING_MODEM_T9X
+    tristate "XRING modem T9X driver"
+    default n
+    help
+      Whether to compile modem driver for T9X platform
+
+config MTK_THINMD_SLT_ENABLE
+    tristate "thin modem slt"
+    default n
+    help
+      Whether to compile modem driver for slt feature
+
+menu "T9X Modem Driver"
+
+config MTK_DATA_CPU_LOADING_OPTIMIZE
+    tristate "DATA CPU LOADING OPTIMIZE"
+    default y
+    help
+      Enable DL flow thread/task affinity optimization
+
+config MTK_HOST_DRV_WWAN_SUPPORT
+    tristate "HOST DRV WWAN SUPPORT"
+    default y
+    help
+      Enable wwan driver to use wwan subsystem
+
+config MTK_WWAN_PWRCTL_SUPPORT
+    tristate "WWAN PWRCTL SUPPORT"
+    default y
+    help
+      Support wwan driver and pwrctl driver communication
+
+config MTK_MEMLOG_EVENT_SUPPORT
+    tristate "MTK MEMLOG EVENT SUPPORT"
+    default y
+    help
+      Enable wwan driver memory log in hex format
+
+config MTK_AUDIODSP_SUPPORT
+    tristate "MTK AUDIODSP SUPPORT"
+    default n
+    help
+      Enable ADSP support for modem driver
+
+config MTK_WWAN_QOS_DSCP_ONLY
+    bool "DSCP-only QoS path for cockpit (disable skb->mark)"
+    depends on MTK_HOST_DRV_WWAN_SUPPORT
+    default n
+    help
+      When enabled, mtk_wwan_get_pkt_prio() skips the skb->mark
+      based priority assignment and relies solely on DSCP + ACK/ICMP.
+      Intended for cockpit projects (FEYNMAN/FERMI) where upper layer
+      only uses DSCP to mark QoS classes and skb->mark from iptables
+      may interfere with the classification.
+
+endmenu # T9X Modem Driver
+
+menu "DEVLINK Support"
+
+config MTK_DEVLINK
+    bool "mtk devlink support"
+    default y
+    help
+      Used to control the whole devlink on the platform
+
+config MTK_DEVLINK_LOGDUMP_SUPPORT
+    bool "mtk devlink logdump support"
+    default y
+    help
+      Used to control devlink logdump feature on the platform
+
+endmenu # DEVLINK Support
+
+menu "Debug Support"
+
+config DEBUG_FS
+    bool "Debug filesystem support"
+    default y
+    help
+      Enable debug filesystem support for debugging
+
+config CONFIG_SUPPORT_DBG
+    bool "Debug support"
+    default n
+    help
+      Enable debug support
+
+endmenu # Debug Support
+
+menu "SLT Support"
+
+config MTK_THINMD_SLT_ENABLE
+    bool "MTK THINMD SLT ENABLE"
+    default n
+    help
+      Enable SLT (System Level Test) support for modem driver
+
+endmenu # SLT Support
+
+menu "Data Plane Features"
+
+config MTK_WWAN_NETDEV_MAX
+    int "MTK WWAN max netdev"
+    depends on MTK_HOST_DRV_WWAN_SUPPORT
+    range 1 20
+    default 20
+    help
+      Maximum number of net devices created by MTK WWAN driver.
+
+config CONFIG_DATA_GRO_WITHOUT_NAPI_POLL
+    bool "DATA GRO WITHOUT NAPI POLL"
+    default n
+    help
+      Enable GRO without NAPI poll
+
+config MTK_DATA_FEATURE_TEST
+    bool "MTK DATA FEATURE TEST"
+    default n
+    help
+      Enable data feature test
+
+config MTK_DATA_TEST
+    bool "MTK DATA TEST"
+    default n
+    help
+      Enable data test mode
+
+endmenu # Data Plane Features
+
+menu "PCIe Link Error Debug"
+
+config MTK_PCIE_LINK_ERR_DEBUG_SUPPORT
+    bool "MTK PCIE LINK ERR DEBUG SUPPORT"
+    default n
+    help
+      Enable PCIe link error debug support
+
+endmenu # PCIe Link Error Debug

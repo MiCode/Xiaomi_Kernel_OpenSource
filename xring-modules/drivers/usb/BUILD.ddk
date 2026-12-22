@@ -1,0 +1,258 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+ddk_headers(
+    name = "usb_gadget_internal_hdrs",
+    hdrs = [
+        "//common:drivers/usb/gadget/function/rndis.h",
+        "//common:drivers/usb/gadget/function/ndis.h",
+        "//common:drivers/usb/gadget/function/u_ether.h",
+        "//common:drivers/usb/gadget/function/u_ncm.h",
+        "//common:drivers/usb/gadget/function/u_rndis.h",
+        "//common:drivers/usb/gadget/configfs.h",
+    ],
+)
+
+# xring_usb.ko
+xring_ddk_module(
+    name = "xring_usb",
+    srcs = [
+        "xr-usb-core.c",
+        "xr-usb-core.h",
+        "xr-usb-gadget-ops.c",
+        "xr-usb-pm-override.c",
+        "xr-usb-monitor.c",
+        "xr-usb-debugfs.h",
+        "xr-usb-generic-phy.h",
+        "xr-usb-plat.h",
+        "xr-usb-util.h",
+        "xr-usbdp-subsys.h",
+        "xr-usb-smmu-config.h",
+        "xr-usb-dmd.h",
+        "gki-usb-618/dwc3/core.h",
+    ],
+    conditional_srcs = {
+
+
+        "CONFIG_XRING_USB_O3": {
+            True: ["xr-usb-o3.c", "xr-usb-smmu-config.c", "xr-usbdp-subsys.c"],
+        },
+        "CONFIG_XRING_USB_RESET_DMD": {
+            True: ["xr-usb-dmd.c"],
+        },
+    },
+    kconfig = "Kconfig618",
+    deps = [
+        "//xring-modules:xring_modules_headers", # 引用 xring-modules/include/ 下的头文件，定义在 xring-modules/BUILD.bazel 里
+        "//xring-modules/mca_common/driver/mca/mca_hardware_ic/redriver:redriver_export_headers",
+        ":usb_gadget_internal_hdrs",
+    ],
+    module_deps = [
+        "//xring-modules/mca_common/driver/mca/mca_hardware_ic/redriver:redriver",
+        "//xring-modules/drivers/doze:xr_doze",
+        "//xring-modules/drivers/xr_mem/smmu_o3:xring_smmu",
+        "//xring-modules/drivers/dmd:dmd",
+    ],
+    hdrs = ["xr-usb-core.h", "xr-usbdp-subsys.h"],
+    includes = [ "." ],
+)
+
+# xring_usb_phy
+xring_ddk_module(
+    name = "xring_usb_phy",
+    srcs = [
+        "xr-usb-phy.c",
+        "xr-usb-generic-phy.h",
+        "xr-usb-util.h",
+        "xr-usb-repeater.h",
+    ],
+    conditional_srcs = {
+
+        "CONFIG_XRING_USB_O3": {
+            True: ["xr-usb-hsphy-o3.c", "xr-usb-combophy-o3.c", "combophy_fw_o3.h"],
+        }
+    },
+    kconfig = "Kconfig618",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/usb:xring_usb_repeater",
+    ],
+)
+
+# xring_usb_reset.ko
+xring_ddk_module(
+    name = "xring_usb_reset",
+    srcs = [
+        "xr-usb-reset.c",
+        "xr-usb-reset-plat.h",
+    ],
+    kconfig = "Kconfig618",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+)
+
+# repeater
+xring_ddk_module(
+    name = "xring_usb_repeater",
+    srcs = glob([
+        "xr-usb-repeater.c",
+        "xr-usb-repeater.h",
+    ]),
+    includes = ["."],
+    kconfig = "Kconfig618",
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    hdrs = ["xr-usb-repeater.h"],
+)
+
+# rndis
+xring_ddk_module(
+    name = "xring_usb_rndis",
+    srcs = [
+        "gadget-function/f_rndis.c",
+        "gadget-function/rndis.c",
+        "gadget-function/u_ether_override.c",
+        "gadget-function/u_ether_override.h",
+        "gadget-function/xr_ether_configfs.h",
+    ],
+    deps = [
+        ":usb_gadget_internal_hdrs",
+    ],
+)
+
+# usb_adsp_stub
+xring_ddk_module(
+    name = "xring_usb_adsp_stub",
+    srcs = [
+        "adsp/recovery_stub.c",
+    ],
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/usb:xring_usb",
+    ]
+)
+
+
+# usb adsp for o3
+xring_ddk_module(
+    name = "xring_usb_adsp_v2",
+    srcs = glob([
+        "adsp/v2/core.c",
+        "adsp/v2/switch.c",
+        "adsp/v2/hcd.c",
+        "adsp/v2/ipc.c",
+        "adsp/v2/xhci-helper.c",
+        "adsp/v2/adsp-pm.c",
+        "adsp/v2/*.h",
+        "gki-usb-618/host/*.h",
+    ]),
+    conditional_srcs = {
+
+        "CONFIG_TRACING": {
+            True: ["adsp/v2/trace.c"],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+        "//xring-modules/drivers/sound:xring_audio_hdrs_o3",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/usb:xring_usb",
+        "//xring-modules/secure/securelib:securelib",
+        "//xring-modules/drivers/sound:xring_audio_asoc",
+        "//xring-modules/drivers/usb:xring-xhci-hcd",
+    ],
+    includes = ["adsp/v2"],
+    kconfig = "adsp/Kconfig",
+)
+
+# xring usb dwc3
+xring_ddk_module(
+    name = "xring-dwc3",
+    srcs = [
+        "gki-usb-618/dwc3/core.c",
+        "gki-usb-618/dwc3/core.h",
+        "gki-usb-618/dwc3/debug.h",
+        "gki-usb-618/dwc3/gadget.h",
+        "gki-usb-618/dwc3/glue.h",
+        "gki-usb-618/dwc3/io.h",
+        "gki-usb-618/dwc3/trace.h",
+    ],
+    conditional_srcs = {
+        "CONFIG_TRACING": {
+            True: ["gki-usb-618/dwc3/trace.c"],
+        },
+        "CONFIG_USB_DWC3_HOST": {
+            True: ["gki-usb-618/dwc3/host.c"],
+        },
+        "CONFIG_USB_DWC3_GADGET": {
+            True: ["gki-usb-618/dwc3/gadget.c", "gki-usb-618/dwc3/ep0.c"],
+        },
+        "CONFIG_USB_DWC3_DUAL_ROLE": {
+            True: [
+                "gki-usb-618/dwc3/drd.c",
+                "gki-usb-618/dwc3/host.c",
+                "gki-usb-618/dwc3/gadget.c",
+                "gki-usb-618/dwc3/ep0.c"
+            ],
+        },
+        "CONFIG_USB_DWC3_ULPI": {
+            True: ["gki-usb-618/dwc3/ulpi.c"],
+        },
+        "CONFIG_DEBUG_FS": {
+            True: ["gki-usb-618/dwc3/debugfs.c"],
+        },
+    },
+    deps = [
+    ],
+    module_deps = [
+    ],
+    includes = ["gki-usb-618/dwc3"],
+    kconfig = "Kconfig618",
+)
+
+# xring usb xhci
+xring_ddk_module(
+    name = "xring-xhci-hcd",
+    srcs = glob([
+        "gki-usb-618/host/xhci.c",
+        "gki-usb-618/host/xhci-mem.c",
+        "gki-usb-618/host/xhci-ring.c",
+        "gki-usb-618/host/xhci-hub.c",
+        "gki-usb-618/host/xhci-dbg.c",
+        "gki-usb-618/host/xhci-ext-caps.c",
+        "gki-usb-618/host/xhci-plat.c",
+        "gki-usb-618/host/*.h",
+    ]),
+    conditional_srcs = {
+        "CONFIG_TRACING": {
+            True: ["gki-usb-618/host/xhci-trace.c"],
+        },
+        "CONFIG_USB_XHCI_SIDEBAND": {
+            True: ["gki-usb-618/host/xhci-sideband.c"],
+        },
+        "CONFIG_XRING_USB_ADSP_USE_CMA": {
+            True: ["gki-usb-618/host/xring-xhci-sideband.c"],
+        },
+        "CONFIG_USB_XHCI_DBGCAP": {
+            True: ["gki-usb-618/host/xhci-dbgcap.c", "gki-usb-618/host/xhci-dbgtty.c"],
+        },
+        "CONFIG_DEBUG_FS": {
+            True: ["gki-usb-618/host/xhci-debugfs.c"],
+        },
+    },
+    deps = [
+    ],
+    module_deps = [
+    ],
+    includes = ["gki-usb-618/host"],
+    linux_includes = ["gki-usb-618/host"],
+    kconfig = "Kconfig618",
+)

@@ -1,0 +1,24 @@
+load("//build/kernel/kleaf:kernel.bzl", "ddk_headers", "ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+filegroup(
+    name = "xring_uapi",
+    srcs = glob(
+                ["**"],
+                exclude = [
+                    "BUILD.bazel",
+                    "**/*.bzl",
+                    ".git/**",
+                ],
+            ),
+    visibility = ["//visibility:public",],
+)
+
+ddk_headers(
+    name = "xring_uapi_headers",
+    hdrs = glob(["**/*.h"]),
+    includes = [
+        ".",
+    ],
+    visibility = ["//visibility:public"],
+)

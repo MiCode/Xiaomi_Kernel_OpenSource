@@ -1,0 +1,16 @@
+load("@kleaf//build/kernel/kleaf:kernel.bzl", "ddk_headers")
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "ab_slot_bootable_ctrl",
+    srcs = [
+        "ab_slot_bootable_ctrl.c",
+    ],
+    includes = ["."],
+    kconfig = "Kconfig",
+    deps = [
+        "//xring-modules:xring_modules_headers", # 引用 xring-modules/include/ 下的头文件，定义在 xring-modules/BUILD.bazel 里
+    ],
+)
+

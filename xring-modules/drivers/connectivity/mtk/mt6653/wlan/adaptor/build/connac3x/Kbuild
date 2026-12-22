@@ -1,0 +1,9 @@
+CONNAC_VER := 3_0
+MODULE_NAME := wmt_chrdev_wifi_connac3
+
+KO_PATH := $(if $(filter /%,$(src)),,$(srctree)/)$(src)
+
+$(info KO_PATH $(KO_PATH))
+$(info srctree = $(srctree),  src = $(src))
+include $(KO_PATH)/../../Kbuild
+#include $(srctree)$(src)/../../Kbuild

@@ -1,0 +1,14 @@
+# CBQC Configuration
+config XRING_CBQC
+	tristate "xring cbqc"
+	default n
+	help
+	  This allows user configuration of CBQC
+
+config XRING_CBQC_ENG_DEBUG
+	bool "Xring CBQC Eng Debug"
+	depends on XRING_CBQC
+	default n
+	help
+	  Turn on CBQC engineering debug features, including
+	  read-write access to QoS regulator and bypass sysfs nodes.

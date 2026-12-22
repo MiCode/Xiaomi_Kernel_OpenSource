@@ -1,0 +1,234 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * X-Ring DWMAC specific glue layer.
+ *
+ * Copyright (C) 2024 XiaoMi, Inc.
+ *
+ */
+#ifndef DWMAC_XRING_H
+#define DWMAC_XRING_H
+
+#include <eth_sctrl.h>
+#include <flowctrl_header.h>
+#include <lpis_actrl.h>
+#include <pctrl.h>
+#include <pcie_eth_sys_sctrl.h>
+#include <hss2_sub_crg.h>
+#include <pcie_eth_smmu_sctrl.h>
+#include <tpc.h>
+
+#include "dwxgmac2.h"
+#include "stmmac_ptp.h"
+
+/* Bit Operation */
+#define SET_BIT(data, idx)      (__set_bit(idx, (unsigned long *)(void *)&data))
+#define CLR_BIT(data, idx)      (__clear_bit(idx, (unsigned long *)(void *)&data))
+#define CHK_BIT(data, idx)      (test_bit(idx, (unsigned long *)(void *)&data))
+
+/* Smmu Sid/ssid*/
+#define XGMAC_SMMU_SID(sid)      ((sid << PCIE_ETH_SYS_SCTRL_TBU_ETH_SID_SC_TBU_ETH_AWSID_SHIFT) |\
+				(sid << PCIE_ETH_SYS_SCTRL_TBU_ETH_SID_SC_TBU_ETH_ARSID_SHIFT))
+
+#define XGMAC_SMMU_SSID(ssid)    ((ssid << PCIE_ETH_SYS_SCTRL_TBU_ETH_SSID_SC_TBU_ETH_ARSSID_SHIFT) |\
+				(ssid << PCIE_ETH_SYS_SCTRL_TBU_ETH_SSID_SC_TBU_ETH_AWSSID_SHIFT))
+#define XGMAC_SMMU_SSIDV(ssidv)  ((ssidv << PCIE_ETH_SYS_SCTRL_TBU_ETH_SSID_SC_TBU_ETH_ARSSIDV_SHIFT) |\
+				(ssidv << PCIE_ETH_SYS_SCTRL_TBU_ETH_SSID_SC_TBU_ETH_AWSSIDV_SHIFT))
+
+/* XGMAC_TX_CONFIG RGMII TC */
+#define RGMII_TC_SHIFT          12
+#define RGMII_TC_MASK           (1U << RGMII_TC_SHIFT)
+#define TC_DISABLE              0
+#define TC_ENABLE               1
+
+/* XGMAC_TX_CONFIG RGMII Link Up or Down */
+#define RGMII_LINK_UD_SHIFT     13
+#define RGMII_LINK_UD_MASK      (1U << RGMII_LINK_UD_SHIFT)
+#define LINK_UP                 1
+#define LINK_DOWN               0
+
+/* MAC_Interrupt_Enable Config */
+#define XGMAC_FPEIE_SHIFT       15
+#define XGMAC_FPEIE_MASK        (1U << XGMAC_FPEIE_SHIFT)
+#define XGMAC_RXESIE_SHIFT      14
+#define XGMAC_RXESIE_MASK       (1U << XGMAC_RXESIE_SHIFT)
+#define XGMAC_TXESIE_SHIFT      13
+#define XGMAC_TXESIE_MASK       (1U << XGMAC_TXESIE_SHIFT)
+#define XGMAC_TSIE_SHIFT        12
+#define XGMAC_TSIE_MASK         (1U << XGMAC_TSIE_SHIFT)
+#define XGMAC_LSIE_SHIFT        0
+#define XGMAC_LSIE_MASK         (1U << XGMAC_LSIE_SHIFT)
+#define XGMAC_LPIE_SHIFT        5
+#define XGMAC_LPIE_MASK         (1U << XGMAC_LPIE_SHIFT)
+#define INT_ENABLE              1
+#define INT_DISABLE             0
+#define XGMAC_TXUIE             BIT(0)
+
+/* MAC_Interrupt_Status */
+#define XGMII_LINK_STATUS_SHIFT   24
+#define XGMII_LINK_STATUS_MASK    (0x03U << XGMII_LINK_STATUS_SHIFT)
+#define XGMII_LINK_STATUS_OK      (0x00U << XGMII_LINK_STATUS_SHIFT)
+#define XGMII_LOCAL_LINK_FAULT    (0x02U << XGMII_LINK_STATUS_SHIFT)
+#define XGMII_REMOTE_LINK_FAULT   (0x03U << XGMII_LINK_STATUS_SHIFT)
+#define XGMAC_RXESIE_STATUS_SHIFT XGMAC_RXESIE_SHIFT
+#define XGMAC_TXESIE_STATUS_SHIFT XGMAC_TXESIE_SHIFT
+#define XGMIAC_FPEIE_STATUS_SHIFT 16
+
+/* MTL_RxQ(#i)_Operation_Mode FUP & FEP */
+#define FUP_SHIFT               3
+#define FUP_MASK                (1U << FUP_SHIFT)
+#define FEP_SHIFT               4
+#define FEP_MASK                (1U << FEP_SHIFT)
+
+#define XGMAC_INTM_SHIFT        12
+#define XGMAC_INTM_MASK         (0x2U << XGMAC_INTM_SHIFT)
+
+/**************************ACTRL & SCTRL & PCTRL Config************************************/
+/* actrl */
+#define XGMAC_IDLEREQ_OFFSET    LPIS_ACTRL_HSS2_SUB_NOC_PDOM_REQ
+#define XGMAC_IDLEACK_MASK      LPIS_ACTRL_HSS2_SUB_NOC_PDOM_IDLE_HSS2_NOC_PDOM_XGMAC_IDLEACK_MASK
+#define XGMAC_IDLEREQ_MASK      LPIS_ACTRL_HSS2_SUB_NOC_PDOM_REQ_HSS2_NOC_PDOM_XGMAC_IDLEREQ_MASK
+#define XGMAC_IDLEREQ_SHIFT     LPIS_ACTRL_HSS2_SUB_NOC_PDOM_REQ_HSS2_NOC_PDOM_XGMAC_IDLEREQ_SHIFT
+
+#define XGMAC_IDLE_OFFSET       LPIS_ACTRL_HSS2_SUB_NOC_PDOM_IDLE
+#define XGMAC_IDLE_MASK         LPIS_ACTRL_HSS2_SUB_NOC_PDOM_IDLE_HSS2_NOC_PDOM_XGMAC_IDLE_MASK
+#define XGMAC_IDLE_SHIFT        LPIS_ACTRL_HSS2_SUB_NOC_PDOM_IDLE_HSS2_NOC_PDOM_XGMAC_IDLE_SHIFT
+
+/* sctrl */
+#define PHY_INTF_SEL_SHIFT      ETH_SCTRL_CFG50_CFG_PHY_INTF_SEL_SHIFT
+#define PHY_INTF_SEL_MASK       ETH_SCTRL_CFG50_CFG_PHY_INTF_SEL_MASK
+#define INTERFACE_NON_RGMII     (0x00U << PHY_INTF_SEL_SHIFT)
+#define INTERFACE_RGMII         (0x01U << PHY_INTF_SEL_SHIFT)
+#define INTERFACE_RMII          (0x02U << PHY_INTF_SEL_SHIFT)
+
+/* xpcs mode */
+#define XPCS_2PT5G_MODE_SHIFT   ETH_SCTRL_CFG46_SW_XPCS_2PT5G_MODE_SHIFT
+#define XPCS_2PT5G_MODE_MASK    ETH_SCTRL_CFG46_SW_XPCS_2PT5G_MODE_MASK
+#define XPCS_XGM_2PT5G_SHIFT    ETH_SCTRL_CFG46_SW_XPCS_XGM_2PT5G_SHIFT
+#define XPCS_XGM_2PT5G_MASK     ETH_SCTRL_CFG46_SW_XPCS_XGM_2PT5G_MASK
+#define HW_CTL_FLAG_SHIFT       ETH_SCTRL_CFG46_SW_HW_CTL_FLAG_SHIFT
+#define HW_CTL_FLAG_MASK        ETH_SCTRL_CFG46_SW_HW_CTL_FLAG_MASK
+
+/* MAC_Rx_Tx_Status */
+#define XGMAC_RX_TX_STATUS      0x000000B8
+#define XGMAC_PCE               BIT(13)
+#define XGMAC_IHE               BIT(12)
+
+// RGMII TX delay
+#define RGMII_PHASESEL_SHIFT      ETH_SCTRL_CFG51_PHASESEL_SHIFT
+#define RGMII_PHASESEL_MASK       ETH_SCTRL_CFG51_PHASESEL_MASK
+#define RGMII_DELAY_ADD_0T5       (1U << 5)
+#define RGMII_DELAY_NOADD_0T5     (0U << 5)
+#define RGMII_DELAY_BIGGER_4T     (1U << 4)
+#define RGMII_DELAY_SMALLER_4T    (0U << 4)
+#define RGMII_DELAY_0T            (RGMII_DELAY_SMALLER_4T | 0x00)
+#define RGMII_DELAY_1T            (RGMII_DELAY_SMALLER_4T | 0x01)
+#define RGMII_DELAY_2T            (RGMII_DELAY_SMALLER_4T | 0x02)
+#define RGMII_DELAY_3T            (RGMII_DELAY_SMALLER_4T | 0x03)
+#define RGMII_DELAY_4T            (RGMII_PHASE_BIGGER_4T | (0x00U << 2))
+#define RGMII_DELAY_5T            (RGMII_PHASE_BIGGER_4T | (0x01U << 2))
+#define RGMII_DELAY_6T            (RGMII_PHASE_BIGGER_4T | (0x02U << 2))
+#define RGMII_DELAY_7T            (RGMII_PHASE_BIGGER_4T | (0x03U << 2))
+
+// PTP Timestamp
+#define PTP_TIMESTAMP_L           ETH_SCTRL_CFG0
+#define PTP_TIMESTAMP_H           ETH_SCTRL_CFG1
+#define LOCAL_PTP_TIMESTAMP_L     ETH_SCTRL_CFG2
+#define LOCAL_PTP_TIMESTAMP_H     ETH_SCTRL_CFG3
+#define TIMESTAMP_H_MASK          (0xFFFFFFFFULL << 32)
+#define TIMESTAMP_L_MASK          (0xFFFFFFFFU << 0)
+
+#define PTP_OFFSET                PTP_XGMAC_OFFSET
+#define PTP_TCR_ESTI_SHIFT        20
+#define PTP_TCR_ESTI_MASK         (1U << PTP_TCR_ESTI_SHIFT)
+/* MAC_PTO_Control */
+#define PTP_PTO                   0xC0
+#define PTP_PTOEN_SHIFT           0
+#define PTO_ENABLE                (1U << PTP_PTOEN_SHIFT)
+
+/* PPS OUT Source */
+#define PPS_OUT_SR_OFFSET        ETH_SCTRL_CFG62
+#define PPS_OUT_SR_SHIFT         ETH_SCTRL_CFG62_PPS_OUT_SEL_SHIFT
+#define PPS_OUT_SR_MASK          ETH_SCTRL_CFG62_PPS_OUT_SEL_MASK
+
+// PPS INT mask
+#define PPS_INTR_MASK_OFFSET      ETH_SCTRL_INTR_PPS_INT_MASK
+#define PPS_INTR_MASK_SHIFT       ETH_SCTRL_INTR_PPS_INT_MASK_INTR_PPS_PULSE_MASK_SHIFT
+#define PPS_INTR_MASK_MASK        ETH_SCTRL_INTR_PPS_INT_MASK_INTR_PPS_PULSE_MASK_MASK
+
+// ETH idle
+#define ETH_IDLE_SHIFT            ETH_SCTRL_CFG60_ETH_IDLE_SHIFT
+#define ETH_IDLE_MASK             ETH_SCTRL_CFG60_ETH_IDLE_MASK
+
+// ETH PMT INTR status OBV60
+#define ETH_INTR_PMT_STATUS_SHIFT ETH_SCTRL_OBV60_ETHPMT_ACPU_INTR_STATUS_SHIFT
+#define ETH_INTR_PMT_STATUS_MASK  ETH_SCTRL_OBV60_ETHPMT_ACPU_INTR_STATUS_MASK
+#define ETH_PMT_INTR_MASK         (0x01U << 3)
+
+// ETH INTR status OBV61
+#define ETH_INTR_STATUS_SHIFT     ETH_SCTRL_OBV61_ETH_ACPU_INTR_STATUS_SHIFT
+#define ETH_INTR_STATUS_MASK      ETH_SCTRL_OBV61_ETH_ACPU_INTR_STATUS_MASK
+#define ETH_INTR_PPS_SHIFT        0
+#define ETH_INTR_PPS_MASK         (0x01U << ETH_INTR_PPS_SHIFT)
+#define ETH_INTR_XPCS_SHIFT       1
+#define ETH_INTR_XPCS_MASK        (0x02U << ETH_INTR_XPCS_SHIFT)
+#define ETH_INTR_XGMAC_RX_SHIFT   2
+#define ETH_INTR_XGMAC_RX_MASK    (0x03F3U << ETH_INTR_XGMAC_RX_SHIFT)
+#define ETH_INTR_XGMAC_TX_SHIFT   10
+#define ETH_INTR_XGMAC_TX_MASK    (0x03F3U << ETH_INTR_XGMAC_TX_SHIFT)
+#define ETH_INTR_XGMAC_SHIFT      18
+#define ETH_INTR_XGMAC_MASK       (0x01U << ETH_INTR_XGMAC_SHIFT)
+
+// ETH INTR mask CFG57
+#define XGMAC_SBD_PERCH_TX_INTR_O_ACPU_MASK      (0X3FU << 24)
+#define XGMAC_SBD_PERCH_RX_INTR_O_ACPU_MASK      (0X3FU << 16)
+
+// ETH INTR mask CFG58
+#define XGMAC_SBD_PERCH_CH6_TX_INTR_O_ADSP_MASK      ((u32)0X40 << 24)
+#define XGMAC_SBD_PERCH_CH7_TX_INTR_O_ADSP_MASK      ((u32)0X80 << 24)
+#define XGMAC_SBD_PERCH_CH6_RX_INTR_O_ADSP_MASK      ((u32)0X40 << 16)
+#define XGMAC_SBD_PERCH_CH7_RX_INTR_O_ADSP_MASK      ((u32)0X80 << 16)
+
+// ETH INTR mask CFG59
+#define XGMAC_SBD_INTR_O_ACPU_MASK         (0X01U << 15)
+#define XPCS_SBD_INTR_O_ACPU_MASK          (0X01U << 14)
+#define INTR_PPS_ACPU_MASK                 (0X01U << 13)
+#define PMT_INTR_O_ACPU_MASK               (0X01U << 1)
+#define XGMAC_LPI_INTR_O_ACPU_MASK         (0X01U << 0)
+
+#define DMA_SBD_PERCH_CH6_TX_INTR_O_ADSP_MASK  (0X40U << 16)
+#define DMA_SBD_PERCH_CH7_TX_INTR_O_ADSP_MASK  (0X80U << 16)
+
+// ETH INTR mask CFG61
+#define INTR_ETH_HSS2_ACPU_MASK          (0X01U << 8)
+#define INTR_ETHPMT_HSS2_ACPU_MASK       (0X01U << 2)
+
+#define INTR_ETH_HSS2_ADSP_MASK          (0X01U << 7)
+#define INTR_ETHDMA_TX_HSS2_ADSP_MASK    (0X01U << 4)
+
+// ETH INTR status for FPGA
+#define FPHY_AN_INTR_MASK         (0x01U << 19)
+#define PHY_INTR_N_MASK           (0x01U << 20)
+#define SWITCH_INTR_N_MASK        (0x01U << 21)
+#define PHY_PME_N_MASK            (0x01U << 22)
+
+/* pctrl */
+#define MEM_LGROUP0_OFFSET        PCTRL_HSS2_MEM_LGROUP0
+#define XGMAC_MEM_SD_SHIFT        PCTRL_HSS2_MEM_LGROUP0_SC_XGMAC_MEM_SD_SHIFT
+#define XGMAC_MEM_SD_MASK         PCTRL_HSS2_MEM_LGROUP0_SC_XGMAC_MEM_SD_MASK
+#define XGMAC_MEM_DS_SHIFT        PCTRL_HSS2_MEM_LGROUP0_SC_XGMAC_MEM_DS_SHIFT
+#define XGMAC_MEM_DS_MASK         PCTRL_HSS2_MEM_LGROUP0_SC_XGMAC_MEM_DS_MASK
+
+#define MEM_LPSTATUS0_OFFSET      PCTRL_HSS2_MEM_LPSTATUS0
+#define XGMAC_MEM_SD_ACK_SHIFT    PCTRL_HSS2_MEM_LPSTATUS0_XGMAC_MEM_SD_ACK_SHIFT
+#define XGMAC_MEM_SD_ACK_MASK     PCTRL_HSS2_MEM_LPSTATUS0_XGMAC_MEM_SD_ACK_MASK
+#define XGMAC_MEM_DS_ACK_SHIFT    PCTRL_HSS2_MEM_LPSTATUS0_XGMAC_MEM_DS_ACK_SHIFT
+#define XGMAC_MEM_DS_ACK_MASK     PCTRL_HSS2_MEM_LPSTATUS0_XGMAC_MEM_DS_ACK_MASK
+
+#define CRG_RST_OFFSET        0x04
+#define ARRARY_SIZE           3
+#define MAX_NAME_LEN          32
+#define MAX_CLK_NUM           30
+
+#define ETH_SCTRL_REGSIZE     1000
+
+#endif  /* DWMAC_XRING_H */

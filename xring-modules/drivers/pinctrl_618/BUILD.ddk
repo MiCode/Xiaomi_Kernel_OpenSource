@@ -1,0 +1,39 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+xring_ddk_module(
+    name = "pinctrl-xr",
+    srcs = [
+        "pinctrl-xr-main.c",
+
+    ] + glob(["*.h"]),
+    kconfig = "Kconfig",
+    conditional_srcs = {
+        "CONFIG_XRING_PINCTRL_O1": {
+            True: [
+                "o1/pinctrl-o1.c",
+                "o1/xr_gpio_ops.c",
+                "o1/xr_iocm_ops.c",
+            ],
+        },
+        "CONFIG_XRING_PINCTRL_O3": {
+            True: [
+                "o3/pinctrl-o3.c",
+                "o3/xr_gpio_ops.c",
+                "o3/xr_iocm_ops.c",
+            ],
+        },
+        "CONFIG_XRING_GPIO_DEBUG": {
+            True: [
+                "xr_gpio_debug.c",
+            ],
+        },
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    module_deps = [
+        "//xring-modules/drivers/xsp/xsp1:xrsp_driver",
+        "//xring-modules/drivers/pm_comm:xr_pm_comm",
+        "//xring-modules/drivers/timestamp:xr_timestamp",
+    ],
+)

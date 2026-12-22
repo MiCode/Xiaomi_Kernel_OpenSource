@@ -1,0 +1,29 @@
+menu "X-Ring Audio Device"
+
+source "../xring-modules/drivers/sound/hw/third/Kconfig"
+source "../xring-modules/drivers/sound/hw/soc/Kconfig"
+
+config XRING_AUDIO_ASOC
+	tristate "X-Ring audio asoc driver"
+	select XRING_AUDIO_HW_SOC
+	select XRING_AUDIO_HW_THIRD
+	default m
+	help
+	  This feature supports build xring audio drivers.
+	  If M, enable called.
+	  Enable audio driver.
+
+config XRING_SND_SOC_TEST
+	tristate "X-Ring audio test"
+	help
+		This feature supports audio test.
+		Enable audio test.
+
+config XRING_SND_SOC_V3_0
+	tristate "X-Ring sound soc v3"
+	select XRING_SND_SOC_TEST
+	help
+		This feature supports sound soc v3.
+		Enable audio test.
+
+endmenu

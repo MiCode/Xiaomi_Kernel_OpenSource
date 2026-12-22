@@ -1,0 +1,19 @@
+load("//xring/kleaf:xring_module.bzl", "xring_ddk_module")
+
+package(default_visibility = ["//visibility:public"])
+
+xring_ddk_module(
+    name = "xring_avs",
+    srcs = glob(["*.c"]),
+    conditional_srcs = {
+    },
+    deps = [
+        "//xring-modules:xring_modules_headers",
+    ],
+    kconfig = "Kconfig",
+    module_deps = [
+        "//xring-modules/drivers/dmd:dmd",
+        "//xring-modules/drivers/nv:xr_nv",
+    ],
+    includes = [ "." ],
+)
