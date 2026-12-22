@@ -267,3 +267,4 @@
 | tanzanite-w-oss | Redmi Note 14 | Android W | t-alps-release-b0.mp1.tc8sp2-V1 |[tanzanite-w-oss](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/tanzanite-w-oss) |
 | songyuan-w-oss | POCO F9 Ultra / REDMI K100 Pro Max | Android W | LA.VENDOR.16.2.0.r1-15300-r1.0.r1_000033.0 |[songyuan-w-oss](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/songyuan-w-oss) |
 | shuntian-x-oss | Xiaomi Pad 9 Pro | Android x | LA.VENDOR.16.2.0.r1-15300-r1.0.r1_000033.0 |[shuntian-x-oss](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/shuntian-x-oss) |
+| lhasa-x-oss | Xiaomi 18 Fold / Xiaomi Pad 9 Pro Max | Android x | release-26-O3 |[lhasa-x-oss](https://github.com/MiCode/Xiaomi_Kernel_OpenSource/tree/bsp-lhasa-x-oss) |
